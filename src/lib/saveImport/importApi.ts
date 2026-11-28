@@ -37,12 +37,26 @@ export async function importPlayerSnapshot(
   if (resources.length === 0) {
     throw new Error("No mapped resources to import.");
   }
-  if (titanComponents.length !== 7) {
+  
+  /**
+   * Validate the expected Titan equipment count.
+   *
+   * Five permanent components must always be present.
+   * The two optional utility slots may be empty, producing
+   * a valid import containing five, six or seven records.
+   *
+   * The Titan extractor performs the more detailed checks
+   * for required slots, component compatibility and duplicates.
+   */
+  if (
+    titanComponents.length < 5 ||
+    titanComponents.length > 7
+  ) {
     throw new Error(
-      "The game save must contain seven Titan components."
+      "The game save must contain five to seven Titan components."
     );
   }
-
+  
   const payload = resources.map(resource => ({
     game_resource_key: resource.gameResourceKey,
     resource_amt: resource.amount,

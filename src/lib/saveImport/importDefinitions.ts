@@ -52,7 +52,20 @@ export interface PublicImportDefinitions {
 }
 
 export interface ExistingImportState {
-  components: Array<{ slot_number: number; core_upgrade_id: number; current_level: number }>;
+  /**
+   * Previously saved Titan equipment.
+   *
+   * A component ID may be NULL when an optional utility
+   * slot has explicitly been saved as empty.
+   *
+   * A slot may also be absent entirely when the database
+   * was populated from a game snapshot without that utility.
+   */
+  components: Array<{
+    slot_number: number;
+    core_upgrade_id: number | null;
+    current_level: number;
+  }>;
   crew: Array<{ crew_upgrade_id: number; current_level: number }>;
   warps: Array<{ warp_id: number; unlocked: boolean; max_difficulty: number; current_skein: string }>;
   nodes: Array<{ warp_node_id: number; current_level: number; unlocked: boolean }>;

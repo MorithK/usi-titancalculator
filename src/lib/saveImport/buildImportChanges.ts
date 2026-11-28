@@ -44,18 +44,94 @@ export function buildImportChanges(
     changes.push(item("Resources", resource.gameResourceKey, resource.resourceName,
       resource.currentAmount, resource.amount));
   }
-  const currentComponents = new Map(defs.current.components.map(x => [x.slot_number, x]));
-  const coreNames = new Map(defs.core.map(x => [x.core_upgrade_id, x.core_upgrade_name]));
-  for (const incoming of titan) {
-    const old = currentComponents.get(incoming.slotNumber);
+  
+  /**
+   * Compare Titan equipment across all physical slots.
+   *
+   * Imported snapshots may omit unequipped utilities, but
+   * the comparison must still detect components removed
+   * from the player's existing database state.
+   *
+   * Absence of an optional utility is represented as "Empty"
+   * in the preview rather than inventing an equipped component.
+   */
+  const currentComponents = new Map(
+    defs.current.components.map(component => [
+      component.slot_number,
+      component
+    ])
+  );
+  
+  const incomingComponents = new Map(
+    titan.map(component => [
+      component.slotNumber,
+      component
+    ])
+  );
+  
+  const coreNames = new Map(
+    defs.core.map(component => [
+      component.core_upgrade_id,
+      component.core_upgrade_name
+    ])
+  );
+  
+  /**
+   * Compare all seven Titan slots.
+   *
+   * Slot configuration is currently fixed by the game save's
+   * physical slot numbering. The database importer separately
+   * validates that all five permanent slots are present.
+   */
+  for (const slotNumber of [1, 2, 3, 4, 5, 6, 7]) {
+  
+    const old = currentComponents.get(slotNumber);
+    const incoming = incomingComponents.get(slotNumber);
+  
     const oldId = old?.core_upgrade_id ?? null;
-    if (oldId !== null && oldId !== incoming.coreUpgradeId) {
-      changes.push(item("Titan Components", `slot-type-${incoming.slotNumber}`,
-        `Slot ${incoming.slotNumber} equipped`, coreNames.get(oldId) ?? String(oldId), incoming.name));
+    const incomingId = incoming?.coreUpgradeId ?? null;
+  
+    /**
+     * Resolve component names for the comparison.
+     *
+     * An absent component is displayed as Empty.
+     * This ensures unequipping a utility is visible before
+     * the imported game state overwrites the database state.
+     */
+    const oldName = oldId === null
+      ? "Empty"
+      : coreNames.get(oldId) ?? String(oldId);
+  
+    const incomingName = incoming?.name ?? "Empty";
+  
+    if (oldId !== incomingId) {
+      changes.push(item(
+        "Titan Components",
+        `slot-type-${slotNumber}`,
+        `Slot ${slotNumber} equipped`,
+        oldName,
+        incomingName
+      ));
     }
-    changes.push(item("Titan Components", `slot-level-${incoming.slotNumber}`,
-      `Slot ${incoming.slotNumber} level`, old ? String(old.current_level) : null, String(incoming.level)));
+  
+    /**
+     * Empty slots have level zero.
+     *
+     * Compare levels independently so that reintegration
+     * resets and component upgrades remain visible.
+     */
+    const oldLevel = old?.current_level ?? 0;
+    const incomingLevel = incoming?.level ?? 0;
+  
+    changes.push(item(
+      "Titan Components",
+      `slot-level-${slotNumber}`,
+      `Slot ${slotNumber} level`,
+      old ? String(oldLevel) : null,
+      String(incomingLevel)
+    ));
   }
+
   const currentCrew = new Map(defs.current.crew.map(x => [x.crew_upgrade_id, x.current_level]));
   for (const incoming of crew) {
     const old = currentCrew.get(incoming.crewUpgradeId);

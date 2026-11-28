@@ -309,7 +309,10 @@ async function handleApplyImport() {
     !mapping ||
     mapping.mapped.length === 0 ||
     !progression ||
-    titanComponents.length !== 7 ||
+    // Titan imports require five permanent components.
+    // Either or both optional utility slots may be absent.
+    titanComponents.length < 5 ||
+    titanComponents.length > 7 ||
     !warps ||
     crewUpgrades.length === 0 ||
     (onApplyResourceImport && changes.length === 0)

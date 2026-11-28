@@ -24,18 +24,33 @@ type UpgradeDefinition = {
   milestone_levels: number[]
 }
 
+
+/**
+ * Represents the player's equipped component state.
+ *
+ * A NULL core_upgrade_id means the slot is empty.
+ * Empty utility slots must have current_level = 0.
+ */
 type ComponentSlot = {
   slot_number: number
   core_upgrade_id: number | null
   current_level: number
 }
 
+/**
+ * Defines the physical Titan component slots.
+ *
+ * Slot configuration is loaded from titan_slot_reference.
+ * The default component may be NULL for slots that are
+ * initially unequipped, such as utility slots.
+ */
 type TitanSlotDefinition = {
   slot_number: number
   slot_name: string
   component_type: string
-  default_core_upgrade_id: number
+  default_core_upgrade_id: number | null
 }
+
 
 export default function TitanComponentsPanel({
   userId,
@@ -61,11 +76,26 @@ export default function TitanComponentsPanel({
     loading: resourcesLoading,
     loadError: resourcesError
   } = resourceState
+
+  /**
+   * Database-defined slot configuration.
+   * Defines slot names, compatible types and default equipment.
+   */
+  const [slotDefinitions, setSlotDefinitions] =
+    useState<TitanSlotDefinition[]>([])
   
-  const [slotDefinitions, setSlotDefinitions] = useState<TitanSlotDefinition[]>([])
-  const [definitions, setDefinitions] = useState<UpgradeDefinition[]>([])
+  /**
+   * Available Titan components, including costs and unlock rules.
+   */
+  const [definitions, setDefinitions] =
+    useState<UpgradeDefinition[]>([])
+  
+  /**
+   * Current editable component configuration for the player.
+   * This can include unequipped utility slots.
+   */
   const [slots, setSlots] = useState<ComponentSlot[]>([])
-  
+    
   /**
    * Resolves Titan component slots for display.
    *
@@ -109,21 +139,21 @@ export default function TitanComponentsPanel({
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
   const [savingSlot, setSavingSlot] = useState<number | null>(null)
-
-  const initialSlots = slotReferenceData.map(config => {
-    const saved = savedSlots.get(config.slot_number)
   
-    return {
-      slot_number: config.slot_number,
-      core_upgrade_id:
-        saved?.core_upgrade_id ??
-        config.default_core_upgrade_id,
-      current_level: saved?.current_level ?? 0
-    }
-  })
-  
-  setSlots(initialSlots)
-
+  /**
+   * Determines which Titan components are selected for purchasing.
+   *
+   * A component is eligible when:
+   * - It exists and meets the unlock requirement.
+   * - Its level is a valid non-negative integer.
+   * - Its associated resource is available.
+   *
+   * Empty utility slots have no component definition and are
+   * automatically excluded.
+   *
+   * Manual selections remain valid only for the resource revision
+   * in which they were made.
+   */
   const selectedSlots = slots
     .filter(slot => {
       const definition = definitions.find(
@@ -169,68 +199,140 @@ export default function TitanComponentsPanel({
     
       setPurchasePreview(null)
     }   
-  
-  useEffect(() => {
-    let cancelled = false
-
-    void Promise.all([
-      supabase
-        .from('titan_slot_reference')
-        .select('*')
-        .order('slot_number'),
-
-      supabase
-        .from('core_upgrade_cost_reference')
-        .select('*')
-        .order('core_upgrade_id'),
-
-      supabase
-        .from('player_titan_components')
-        .select('slot_number, core_upgrade_id, current_level')
-        .eq('user_id', userId)
-    ]).then(([referenceResult, playerResult]) => {
-      if (cancelled) return
-
-      if (referenceResult.error || playerResult.error) {
-        setError(
-          referenceResult.error?.message ??
-          playerResult.error?.message ??
-          'Unable to load components'
-        )
-      } else {
-        setDefinitions(
-          (referenceResult.data ?? []) as UpgradeDefinition[]
-        )
-
-        const savedSlots = new Map(
-          (playerResult.data ?? []).map(row => [
-            row.slot_number,
-            row
+      
+    /**
+     * Loads the Titan slot configuration, available component definitions,
+     * and the authenticated player's saved Titan components.
+     *
+     * The database provides two separate types of information:
+     * - titan_slot_reference defines the physical slots, their supported
+     *   component types, and their default equipment.
+     * - core_upgrade_cost_reference defines the available components,
+     *   including their costs and unlock requirements.
+     *
+     * Player equipment takes precedence over slot defaults. An explicitly
+     * saved NULL represents an empty slot and must remain NULL.
+     *
+     * The effect reloads when the authenticated user changes.
+     * The cancellation flag prevents stale requests from updating state
+     * after the component unmounts or the user changes.
+     */
+    useEffect(() => {
+      let cancelled = false
+    
+      async function loadTitanComponents() {
+        setLoading(true)
+        setError('')
+    
+        try {
+          /**
+           * Load all three datasets concurrently because the requests
+           * are independent. Process the results together to ensure
+           * the displayed slots use matching reference definitions.
+           */
+          const [
+            slotResult,
+            referenceResult,
+            playerResult
+          ] = await Promise.all([
+            supabase
+              .from('titan_slot_reference')
+              .select('*')
+              .order('slot_number'),
+    
+            supabase
+              .from('core_upgrade_cost_reference')
+              .select('*')
+              .order('core_upgrade_id'),
+    
+            supabase
+              .from('player_titan_components')
+              .select('slot_number, core_upgrade_id, current_level')
+              .eq('user_id', userId)
           ])
-        )
-
-        setSlots(
-          slotDefinitions.map(config => {
-            const saved = savedSlots.get(config.slot_number)
-
-            return {
-              slot_number: config.slot_number,
-              core_upgrade_id:
-                saved?.core_upgrade_id ?? config.default_core_upgrade_id,
-              current_level: saved?.current_level ?? 0
-            }
-          })
-        )
+    
+          if (cancelled) return
+    
+          /**
+           * Stop initialization if any required dataset fails.
+           * Partial configuration could produce incorrect equipment,
+           * misleading costs, or invalid purchase calculations.
+           */
+          const loadError =
+            slotResult.error ??
+            referenceResult.error ??
+            playerResult.error
+    
+          if (loadError) {
+            throw loadError
+          }
+    
+          const slotReferenceData =
+            (slotResult.data ?? []) as TitanSlotDefinition[]
+    
+          const upgradeReferenceData =
+            (referenceResult.data ?? []) as UpgradeDefinition[]
+    
+          /**
+           * Build a lookup of saved components by their physical slot.
+           * This avoids repeatedly searching the player data while
+           * constructing the panel's seven component slots.
+           */
+          const savedSlots = new Map(
+            (playerResult.data ?? []).map(row => [
+              row.slot_number,
+              row
+            ])
+          )
+    
+          /**
+           * Initialize each slot from its saved state when present.
+           *
+           * An existing row containing core_upgrade_id = NULL means
+           * the player intentionally left that slot empty.
+           *
+           * Only slots without a saved row use their database default.
+           */
+          const initialSlots: ComponentSlot[] =
+            slotReferenceData.map(config => {
+              const saved = savedSlots.get(config.slot_number)
+    
+              return {
+                slot_number: config.slot_number,
+                core_upgrade_id: saved
+                  ? saved.core_upgrade_id
+                  : config.default_core_upgrade_id,
+                current_level: saved?.current_level ?? 0
+              }
+            })
+    
+          setSlotDefinitions(slotReferenceData)
+          setDefinitions(upgradeReferenceData)
+          setSlots(initialSlots)
+    
+        } catch (err) {
+          if (cancelled) return
+    
+          setError(
+            err instanceof Error
+              ? err.message
+              : 'Unable to load Titan components.'
+          )
+    
+        } finally {
+          if (!cancelled) {
+            setLoading(false)
+          }
+        }
       }
-
-      setLoading(false)
-    })
-
-    return () => {
-      cancelled = true
-    }
-  }, [userId])
-
+    
+      void loadTitanComponents()
+    
+      return () => {
+        cancelled = true
+      }
+    }, [userId])
+    
   function updateSlot(
     slotNumber: number,
     changes: Partial<ComponentSlot>
@@ -248,39 +350,89 @@ export default function TitanComponentsPanel({
 
   async function saveSlot(slot: ComponentSlot) {
     if (savingSlot !== null) return
-
-    const definition = definitions.find(
-      item => item.core_upgrade_id === slot.core_upgrade_id
-    )
-
+   
+    /**
+     * Resolve the slot's configuration and currently selected component.
+     *
+     * Slot rules come from titan_slot_reference rather than
+     * relying on hard-coded slot numbers.
+     */
     const config = slotDefinitions.find(
       item => item.slot_number === slot.slot_number
     )
+    
+    const definition = definitions.find(
+      item => item.core_upgrade_id === slot.core_upgrade_id
+    )
+    
+    /**
+     * Utility slots may legitimately be empty.
+     *
+     * The player can leave utilities unequipped before unlocking them
+     * or deliberately remove an equipped utility later.
+     *
+     * Empty slots must have level 0 and are exempt from the normal
+     * component compatibility and unlock checks.
+     */
+    const isEmptyUtility =
+      config?.component_type === 'Utility' &&
+      slot.core_upgrade_id === null
+    
+    /**
+     * Reject invalid component configurations before writing to Supabase.
+     *
+     * Equipped components must:
+     * - Match the physical slot's supported component type.
+     * - Meet the required sector unlock.
+     * - Have a valid non-negative integer level.
+     *
+     * Empty utility slots are permitted only at level 0.
+     */
 
     if (
-      !definition ||
       !config ||
       !Number.isSafeInteger(slot.current_level) ||
       slot.current_level < 0 ||
-      highestSector < definition.sector_unlock ||
-      (config.slot_number > 3 &&
-        definition.component_type !== config.component_type)
+      slot.current_level > 2147483647 ||
+      (isEmptyUtility && slot.current_level !== 0) ||
+      (!isEmptyUtility && (
+        !definition ||
+        highestSector < definition.sector_unlock ||
+        definition.component_type !== config.component_type
+      ))
     ) {
       setMessage('Invalid component configuration or level.')
       return
     }
-
+    
+    /**
+     * Each utility component may only be equipped once.
+     *
+     * Both utility slots are interchangeable, but the player cannot
+     * equip two copies of the same utility.
+     *
+     * Empty slots are ignored because multiple empty utility slots
+     * are valid.
+     *
+     * Determine utility slots from their reference definitions rather
+     * than assuming they always occupy slots 6 and 7.
+     */
     if (
       config.component_type === 'Utility' &&
+      slot.core_upgrade_id !== null &&
       slots.some(other =>
         other.slot_number !== slot.slot_number &&
-        other.slot_number >= 6 &&
+        slotDefinitions.some(otherConfig =>
+          otherConfig.slot_number === other.slot_number &&
+          otherConfig.component_type === 'Utility'
+        ) &&
         other.core_upgrade_id === slot.core_upgrade_id
       )
     ) {
       setMessage('Utilities must be unique.')
       return
     }
+    
 
     if (!writeGuard.begin()) {
       setMessage('Another save is in progress.')
@@ -363,7 +515,10 @@ export default function TitanComponentsPanel({
           item => item.core_upgrade_id === slot.core_upgrade_id
         )
   
+        // Empty slots cannot participate in purchase simulations.
+        // Equipped components must also exist and be unlocked.
         if (
+          slot.core_upgrade_id === null ||
           !definition ||
           highestSector < definition.sector_unlock
         ) {
@@ -371,6 +526,7 @@ export default function TitanComponentsPanel({
             `Invalid or locked component in slot ${slot.slot_number}`
           )
         }
+        
   
         items.push({
           id: String(slot.slot_number),
@@ -507,6 +663,18 @@ export default function TitanComponentsPanel({
                 item => item.slot_number === slot.slot_number
               )!
  
+              /**
+               * Determine which components can be selected for this slot.
+               *
+               * A component must match the slot's supported type and meet
+               * its sector unlock requirement.
+               *
+               * Utility slots are interchangeable, but a utility already
+               * equipped in another slot cannot be selected again.
+               *
+               * The current slot's selection is not considered a duplicate.
+               * This ensures an existing selection remains available.
+               */
               const availableComponents = definitions.filter(item =>
                 item.component_type === config.component_type &&
                 highestSector >= item.sector_unlock &&
@@ -514,7 +682,10 @@ export default function TitanComponentsPanel({
                   config.component_type !== 'Utility' ||
                   !displaySlots.some(other =>
                     other.slot_number !== slot.slot_number &&
-                    other.slot_number >= 6 &&
+                    slotDefinitions.some(otherConfig =>
+                      otherConfig.slot_number === other.slot_number &&
+                      otherConfig.component_type === 'Utility'
+                    ) &&
                     other.core_upgrade_id === item.core_upgrade_id
                   )
                 )
@@ -628,10 +799,17 @@ export default function TitanComponentsPanel({
                     type="checkbox"
                     checked={selectedSlots.includes(slot.slot_number)}
                     disabled={
+                      // Workspace mode is currently read-only.
+                      workspaceReadOnly ||
+                    
+                      // Empty slots cannot purchase component upgrades.
+                      slot.core_upgrade_id === null ||
+                    
+                      // Only valid, unlocked components can be purchased.
                       locked ||
                       !validLevel ||
                       savingSlot !== null
-                    }
+                    }                   
                     onChange={() => toggleSlot(slot.slot_number)}
                     aria-label={`Select ${config.slot_name} for purchase`}
                     className="h-4 w-4 cursor-pointer
@@ -647,28 +825,56 @@ export default function TitanComponentsPanel({
               {/* Component Dropdown */}       
                     <td className="py-3 pr-4">
                     {configurable ? (
-                      <select
-                        value={slot.core_upgrade_id}
-                        disabled={workspaceReadOnly || savingSlot !== null}
-                        onChange={e => updateSlot(
-                          slot.slot_number,
-                          { core_upgrade_id: Number(e.target.value) }
-                        )}
-                        className="rounded-md border border-slate-700
-                          bg-slate-900 px-3 py-2 text-white"
-                      >
-                        {availableComponents.map(component => (
-                          <option
-                            key={component.core_upgrade_id}
-                            value={component.core_upgrade_id}
-                          >
-                            {component.core_upgrade_name}
-                          </option>
-                        ))}
-                      </select>
+
+                    <select
+                      /**
+                       * React select values use strings.
+                       * An empty string represents a NULL component ID.
+                       */
+                      value={slot.core_upgrade_id ?? ''}
+                      disabled={workspaceReadOnly || savingSlot !== null}
+                      onChange={e => {
+                        /**
+                         * Convert the selected value into a component ID.
+                         *
+                         * Empty means no component is equipped.
+                         * When unequipping a utility, reset its level to zero
+                         * so the saved state cannot contain an empty component
+                         * with purchased upgrade levels.
+                         */
+                        const value = e.target.value
+
+                        const componentId =
+                          value === '' ? null : Number(value)
+
+                        updateSlot(slot.slot_number, {
+                          core_upgrade_id: componentId,
+                          current_level:
+                            componentId === null ? 0 : slot.current_level
+                        })
+                      }}
+                      className="rounded-md border border-slate-700
+                        bg-slate-900 px-3 py-2 text-white"
+                    >
+                      {/* Utility slots can be left unequipped. */}
+                      {config.component_type === 'Utility' && (
+                        <option value="">Empty</option>
+                      )}
+
+                      {/* Only compatible, unlocked components are offered. */}
+                      {availableComponents.map(component => (
+                        <option
+                          key={component.core_upgrade_id}
+                          value={component.core_upgrade_id}
+                        >
+                          {component.core_upgrade_name}
+                        </option>
+                      ))}
+                    </select>
                     ) : (
                       <span className="text-white">
-                        {definition?.core_upgrade_name ?? 'Unknown'}
+                        {/* Show the component name or an empty-slot placeholder. */}
+                        {definition?.core_upgrade_name ?? 'Empty'}
                       </span>
                     )}
                   </td>
@@ -682,9 +888,16 @@ export default function TitanComponentsPanel({
                         step={1}
                         value={slot.current_level}
                         disabled={
+                          // Workspace mode cannot edit component levels yet.
                           workspaceReadOnly ||
-                          savingSlot !== null || 
-                          locked}
+                        
+                          // Empty utilities have no level to upgrade.
+                          slot.core_upgrade_id === null ||
+                        
+                          // Prevent edits during a save or when locked.
+                          savingSlot !== null ||
+                          locked
+                        }
                         onFocus={e => e.currentTarget.select()}
                         onChange={e => updateSlot(
                           slot.slot_number,

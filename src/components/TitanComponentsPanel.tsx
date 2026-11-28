@@ -11,7 +11,8 @@ import PurchasePreview from './PurchasePreview'
 import { type WriteGuard } from '../utils/writeGuard'
 import { getResourceImageSrc } from '../utils/resourceImages'
 import { type ApplyPurchases } from '../utils/purchaseApi'
- 
+import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
+
 type UpgradeDefinition = {
   core_upgrade_id: number
   core_upgrade_name: string
@@ -25,25 +26,15 @@ type UpgradeDefinition = {
 
 type ComponentSlot = {
   slot_number: number
-  core_upgrade_id: number
+  core_upgrade_id: number | null
   current_level: number
 }
 
-
-const slotDefinitions = [
-  { slot: 1, label: 'Weapon 1', defaultId: 2, type: 'Weapon' },
-  { slot: 2, label: 'Weapon 2', defaultId: 2, type: 'Weapon' },
-  { slot: 3, label: 'Weapon 3', defaultId: 2, type: 'Weapon' },
-  { slot: 4, label: 'Titan Array', defaultId: 4, type: 'Array' },
-  { slot: 5, label: 'Titan Shield', defaultId: 5, type: 'Shield' },
-  { slot: 6, label: 'Utility 1', defaultId: 6, type: 'Utility' },
-  { slot: 7, label: 'Utility 2', defaultId: 7, type: 'Utility' }
-]
-
-const resourceNames: Record<number, string> = {
-  2: 'Veil',
-  3: 'Antum',
-  4: 'Penum'
+type TitanSlotDefinition = {
+  slot_number: number
+  slot_name: string
+  component_type: string
+  default_core_upgrade_id: number
 }
 
 export default function TitanComponentsPanel({
@@ -52,7 +43,8 @@ export default function TitanComponentsPanel({
   resourceState,
   resourceRevision,
   writeGuard,
-  onApplyPurchases
+  onApplyPurchases,
+  workspaceModel
 }: {
   userId: string
   highestSector: number
@@ -60,6 +52,8 @@ export default function TitanComponentsPanel({
   resourceRevision: number
   writeGuard: WriteGuard
   onApplyPurchases: ApplyPurchases
+  /** Optional simulated workspace data for migration. */
+  workspaceModel?: TitanPanelModel
 }) {
   const {
     resources,
@@ -67,10 +61,40 @@ export default function TitanComponentsPanel({
     loading: resourcesLoading,
     loadError: resourcesError
   } = resourceState
-
+  
+  const [slotDefinitions, setSlotDefinitions] = useState<TitanSlotDefinition[]>([])
   const [definitions, setDefinitions] = useState<UpgradeDefinition[]>([])
   const [slots, setSlots] = useState<ComponentSlot[]>([])
   
+  /**
+   * Resolves Titan component slots for display.
+   *
+   * During migration, the panel can receive slots
+   * from PlayerWorkspace without changing the
+   * authenticated database-loading workflow.
+   *
+   * Workspace data is converted to the existing
+   * component's internal slot structure.
+   */
+  const displaySlots: ComponentSlot[] = workspaceModel
+    ? workspaceModel.slots.map(slot => ({
+        slot_number: slot.slotNumber,
+        core_upgrade_id: slot.coreUpgradeId,
+        current_level: slot.level
+      }))
+    : slots;
+
+  /**
+   * Workspace mode initially supports display only.
+   *
+   * Component editing and purchases remain disabled
+   * until their actions are connected to PlayerWorkspace.
+   *
+   * The authenticated interface retains its existing
+   * controls and Supabase persistence.
+   */
+  const workspaceReadOnly = workspaceModel !== undefined;
+
   const [selection, setSelection] = useState<{
     revision: number
     overrides: Partial<Record<number, boolean>>
@@ -85,7 +109,21 @@ export default function TitanComponentsPanel({
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
   const [savingSlot, setSavingSlot] = useState<number | null>(null)
+
+  const initialSlots = slotReferenceData.map(config => {
+    const saved = savedSlots.get(config.slot_number)
   
+    return {
+      slot_number: config.slot_number,
+      core_upgrade_id:
+        saved?.core_upgrade_id ??
+        config.default_core_upgrade_id,
+      current_level: saved?.current_level ?? 0
+    }
+  })
+  
+  setSlots(initialSlots)
+
   const selectedSlots = slots
     .filter(slot => {
       const definition = definitions.find(
@@ -137,6 +175,11 @@ export default function TitanComponentsPanel({
 
     void Promise.all([
       supabase
+        .from('titan_slot_reference')
+        .select('*')
+        .order('slot_number'),
+
+      supabase
         .from('core_upgrade_cost_reference')
         .select('*')
         .order('core_upgrade_id'),
@@ -168,12 +211,12 @@ export default function TitanComponentsPanel({
 
         setSlots(
           slotDefinitions.map(config => {
-            const saved = savedSlots.get(config.slot)
+            const saved = savedSlots.get(config.slot_number)
 
             return {
-              slot_number: config.slot,
+              slot_number: config.slot_number,
               core_upgrade_id:
-                saved?.core_upgrade_id ?? config.defaultId,
+                saved?.core_upgrade_id ?? config.default_core_upgrade_id,
               current_level: saved?.current_level ?? 0
             }
           })
@@ -211,7 +254,7 @@ export default function TitanComponentsPanel({
     )
 
     const config = slotDefinitions.find(
-      item => item.slot === slot.slot_number
+      item => item.slot_number === slot.slot_number
     )
 
     if (
@@ -220,15 +263,15 @@ export default function TitanComponentsPanel({
       !Number.isSafeInteger(slot.current_level) ||
       slot.current_level < 0 ||
       highestSector < definition.sector_unlock ||
-      (config.slot > 3 &&
-        definition.component_type !== config.type)
+      (config.slot_number > 3 &&
+        definition.component_type !== config.component_type)
     ) {
       setMessage('Invalid component configuration or level.')
       return
     }
 
     if (
-      config.type === 'Utility' &&
+      config.component_type === 'Utility' &&
       slots.some(other =>
         other.slot_number !== slot.slot_number &&
         other.slot_number >= 6 &&
@@ -262,7 +305,7 @@ export default function TitanComponentsPanel({
       setMessage(
         error
           ? `Save failed: ${error.message}`
-          : `${config.label} saved.`
+          : `${config.slot_name} saved.`
       )
     } catch (err) {
       setMessage(
@@ -459,17 +502,17 @@ export default function TitanComponentsPanel({
           </thead>       
 
           <tbody>
-            {slots.map(slot => {
+            {displaySlots.map(slot => {
               const config = slotDefinitions.find(
-                item => item.slot === slot.slot_number
+                item => item.slot_number === slot.slot_number
               )!
  
               const availableComponents = definitions.filter(item =>
-                item.component_type === config.type &&
+                item.component_type === config.component_type &&
                 highestSector >= item.sector_unlock &&
                 (
-                  config.type !== 'Utility' ||
-                  !slots.some(other =>
+                  config.component_type !== 'Utility' ||
+                  !displaySlots.some(other =>
                     other.slot_number !== slot.slot_number &&
                     other.slot_number >= 6 &&
                     other.core_upgrade_id === item.core_upgrade_id
@@ -478,8 +521,8 @@ export default function TitanComponentsPanel({
               )
             
               const configurable =
-                config.type === 'Weapon' ||
-                config.type === 'Utility'
+                config.component_type === 'Weapon' ||
+                config.component_type === 'Utility'
 
               const definition = definitions.find(
                 item =>
@@ -590,7 +633,7 @@ export default function TitanComponentsPanel({
                       savingSlot !== null
                     }
                     onChange={() => toggleSlot(slot.slot_number)}
-                    aria-label={`Select ${config.label} for purchase`}
+                    aria-label={`Select ${config.slot_name} for purchase`}
                     className="h-4 w-4 cursor-pointer
                       accent-cyan-500 disabled:opacity-40"
                   />
@@ -598,7 +641,7 @@ export default function TitanComponentsPanel({
 
               {/* Slot Name  */}       
                   <td className="py-3 pr-4 text-slate-400">
-                    {config.label}
+                    {config.slot_name}
                   </td>
               
               {/* Component Dropdown */}       
@@ -606,7 +649,7 @@ export default function TitanComponentsPanel({
                     {configurable ? (
                       <select
                         value={slot.core_upgrade_id}
-                        disabled={savingSlot !== null}
+                        disabled={workspaceReadOnly || savingSlot !== null}
                         onChange={e => updateSlot(
                           slot.slot_number,
                           { core_upgrade_id: Number(e.target.value) }
@@ -638,7 +681,10 @@ export default function TitanComponentsPanel({
                         min={0}
                         step={1}
                         value={slot.current_level}
-                        disabled={savingSlot !== null || locked}
+                        disabled={
+                          workspaceReadOnly ||
+                          savingSlot !== null || 
+                          locked}
                         onFocus={e => e.currentTarget.select()}
                         onChange={e => updateSlot(
                           slot.slot_number,
@@ -679,20 +725,14 @@ export default function TitanComponentsPanel({
                               <span className="inline-flex items-center justify-end gap-2">
                                 {formatScientific(nextCost)}
 
-                                {getResourceImageSrc(
-                                  resource?.resource_name ??
-                                    resourceNames[definition!.resource_type_id]
-                                ) && (
+                                {resource?.resource_name &&
+                                getResourceImageSrc(resource.resource_name) && (
                                   <img
-                                    src={getResourceImageSrc(
-                                      resource?.resource_name ??
-                                        resourceNames[definition!.resource_type_id]
-                                    )}
-                                    alt={resource?.resource_name ??
-                                      resourceNames[definition!.resource_type_id]}
+                                    src={getResourceImageSrc(resource.resource_name)}
+                                    alt={resource.resource_name}
                                     className="h-5 w-5 shrink-0 object-contain"
                                   />
-                                )}
+                              )}
                               </span>                           
                             </>
                           )
@@ -766,7 +806,10 @@ export default function TitanComponentsPanel({
                   <td className="py-3 pl-4 text-right">
                     <button
                       type="button"
-                      disabled={savingSlot !== null || locked}
+                      disabled={
+                        workspaceReadOnly ||
+                        savingSlot !== null || 
+                        locked}
                       onClick={() => void saveSlot(slot)}
                       className="rounded-md bg-cyan-500 px-4 py-2
                         font-medium text-slate-950
@@ -788,6 +831,7 @@ export default function TitanComponentsPanel({
         <button
           type="button"
           disabled={
+            workspaceReadOnly ||
             selectedSlots.length === 0 ||
             resourcesLoading ||
             !!resourcesError ||
@@ -801,7 +845,8 @@ export default function TitanComponentsPanel({
           Preview Max Purchases
         </button>
         
-        {purchasePreview !== null &&
+        {!workspaceReadOnly &&
+          purchasePreview !== null &&
           previewRevision === resourceRevision && (
             <PurchasePreview
               preview={purchasePreview}

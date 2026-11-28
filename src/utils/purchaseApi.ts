@@ -12,9 +12,31 @@ export type AppliedPurchase = {
   applied_at: string
 }
 
+/**
+ * Represents a Titan slot configuration to persist
+ * before applying purchases.
+ *
+ * A null core_upgrade_id represents an empty utility slot.
+ */
+export type TitanLayoutSlot = {
+  slot_number: number
+  core_upgrade_id: number | null
+  current_level: number
+}
+
+/**
+ * Applies a purchase preview using the shared application
+ * purchase workflow.
+ *
+ * Titan purchases may include an unsaved component layout,
+ * which must be persisted before the purchase is processed.
+ *
+ * Crew purchases do not require a Titan layout.
+ */
 export type ApplyPurchases = (
   purchaseType: PurchaseType,
-  preview: PurchaseSimulation
+  preview: PurchaseSimulation,
+  titanLayout?: TitanLayoutSlot[]
 ) => Promise<AppliedPurchase>
 
 export async function applyPurchasePreview(

@@ -75,28 +75,98 @@ export default function App() {
     }
   }
   
+  /**
+   * Coordinates purchase operations through the shared write guard.
+   *
+   * Titan purchases first persist the current component configuration.
+   * This allows the player to change equipment and purchase upgrades
+   * without manually saving every modified slot.
+   *
+   * Crew purchases retain their existing behaviour.
+   *
+   * The write guard covers both requests to prevent another
+   * application-level save from interrupting the workflow.
+   *
+   * IMPORTANT:
+   * Saving the layout and applying purchases are separate database
+   * transactions. A failed purchase does not undo a successful
+   * layout save.
+   */
   const applyPurchases: ApplyPurchases = async (
     purchaseType,
-    preview
+    preview,
+    titanLayout
   ) => {
-    if (!writeGuard.begin()) {
-      throw new Error('Another save is in progress.')
+    if (!user || !writeGuard.begin()) {
+      throw new Error(
+        'Authentication required or another save is in progress.'
+      )
     }
   
     try {
+      /**
+       * Titan purchases must use the current component layout.
+       *
+       * Persist the layout before applying the purchase so the
+       * database configuration matches the preview's component IDs.
+       *
+       * Empty utility slots are preserved using NULL values.
+       */
+      if (purchaseType === 'titan') {
+        if (!titanLayout || titanLayout.length === 0) {
+          throw new Error('Titan layout is required.')
+        }
+  
+        const { error: saveError } = await supabase
+          .from('player_titan_components')
+          .upsert(
+            titanLayout.map(slot => ({
+              user_id: user.id,
+              slot_number: slot.slot_number,
+              core_upgrade_id: slot.core_upgrade_id,
+              current_level: slot.current_level
+            })),
+            {
+              onConflict: 'user_id,slot_number'
+            }
+          )
+  
+        /**
+         * Never execute a purchase when the layout save fails.
+         * The database must agree with the preview's starting state.
+         */
+        if (saveError) {
+          throw new Error(
+            `Unable to save Titan layout: ${saveError.message}`
+          )
+        }
+      }
+  
+      /**
+       * Execute the existing server-side purchase calculation.
+       * Supabase validates component IDs, levels, unlocks,
+       * and resource availability before deducting resources.
+       */
       const result = await applyPurchasePreview(
         purchaseType,
         preview
       )
   
+      /**
+       * Notify resource consumers that database balances changed.
+       * This also invalidates purchase selections and previews
+       * associated with the previous resource revision.
+       */
       setResourceRevision(previous => previous + 1)
   
       return result
   
     } finally {
+      // Always release the lock, including when either request fails.
       writeGuard.end()
     }
   }
+  
   
   const applyResourceImport: ApplyResourceImport =
     async (

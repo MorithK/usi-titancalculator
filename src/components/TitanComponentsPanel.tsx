@@ -95,7 +95,7 @@ export default function TitanComponentsPanel({
    * This can include unequipped utility slots.
    */
   const [slots, setSlots] = useState<ComponentSlot[]>([])
-    
+
   /**
    * Resolves Titan component slots for display.
    *
@@ -569,9 +569,27 @@ export default function TitanComponentsPanel({
     setMessage('')
   
     try {
+
+      /**
+       * Apply purchases using the same Titan configuration
+       * from which the preview was generated.
+       *
+       * The application saves all component slots before executing
+       * the purchase, including empty utilities represented by NULL.
+       *
+       * A copied layout prevents later local state mutations from
+       * modifying the submitted configuration.
+       */
+      const titanLayout = slots.map(slot => ({
+        slot_number: slot.slot_number,
+        core_upgrade_id: slot.core_upgrade_id,
+        current_level: slot.current_level
+      }))
+
       const result = await onApplyPurchases(
         'titan',
-        purchasePreview
+        purchasePreview,
+        titanLayout
       )
   
       setSlots(previous =>

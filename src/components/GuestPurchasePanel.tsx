@@ -119,16 +119,20 @@ export default function GuestPurchasePanel() {
   const snapshot = workspace?.simulatedState ?? null;
 
   /**
- * Adapt the current workspace into the data structure
- * required by the future shared Titan interface.
- *
- * This is derived from simulatedState, so purchases
- * and resets automatically produce a new view model.
- */
-const titanModel = snapshot
-  ? buildTitanPanelModel(snapshot)
-  : null;
-
+   * The guest Titan model combines:
+   * - Equipment and resources from simulatedState.
+   * - Physical slot definitions from public reference data.
+   *
+   * No private player tables are queried.
+   */
+  const titanModel =
+    snapshot && definitions
+      ? buildTitanPanelModel(
+          snapshot,
+          definitions.titanSlots
+        )
+      : null;
+  
   /**
    * A preview is valid only while the exact simulated
    * snapshot that produced it is still active.

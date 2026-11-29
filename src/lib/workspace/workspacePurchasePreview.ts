@@ -1,18 +1,10 @@
 
 import Decimal from "decimal.js";
 import { supabase } from "@/utils/supabase";
-
-import type { PlayerSnapshot } from
-  "@/types/playerWorkspace";
-
-import {
-  simulatePurchases,
-  type PurchaseItem,
-  type PurchaseSimulation
-} from "@/utils/purchaseMath";
-
-import { AFFORDABLE_LEVEL_LIMIT } from
-  "@/utils/upgradeMath";
+import type { PlayerSnapshot } from "@/types/playerWorkspace";
+import { simulatePurchases, type PurchaseItem, type PurchaseSimulation } from "@/utils/purchaseMath";
+import { AFFORDABLE_LEVEL_LIMIT } from "@/utils/upgradeMath";
+import type { TitanSlotReference } from "@/lib/workspace/titanPanelModel";
 
 /**
  * Purchase definition stored in the Titan reference table.
@@ -43,11 +35,17 @@ export interface CrewPurchaseDefinition {
   sector_unlock: number | null;
 }
 
-/** Public upgrade definitions needed by the simulator. */
+/**
+ * Public reference data used by guest calculations.
+ *
+ * No authenticated player data belongs here.
+ */
 export interface WorkspacePurchaseDefinitions {
   titan: TitanPurchaseDefinition[];
   crew: CrewPurchaseDefinition[];
+  titanSlots: TitanSlotReference[];
 }
+
 
 export type WorkspacePurchaseType = "titan" | "crew";
 
@@ -88,18 +86,19 @@ function price(value: unknown, label: string): string {
 export async function loadPublicPurchaseDefinitions():
   Promise<WorkspacePurchaseDefinitions> {
 
-  const [titanResult, crewResult] = await Promise.all([
-    supabase
-      .from("core_upgrade_cost_reference")
-      .select(`
-        core_upgrade_id,
-        core_upgrade_name,
-        base_cost::text,
-        scale::text,
-        resource_type_id,
-        sector_unlock,
-        component_type
-      `),
+    const [titanResult, crewResult, slotResult] =
+    await Promise.all([
+      supabase
+        .from("core_upgrade_cost_reference")
+        .select(`
+            core_upgrade_id,
+            core_upgrade_name,
+            base_cost::text,
+            scale::text,
+            resource_type_id,
+            sector_unlock,
+            component_type
+        `),
  
       supabase
         .from("crew_upgrade_cost_reference")
@@ -110,8 +109,20 @@ export async function loadPublicPurchaseDefinitions():
           scale::text,
           resource_type_id,
           upgrade_group
+        `),
+    
+        // Physical Titan slot definitions are public reference data.
+        // No player-specific equipment is retrieved.
+        supabase
+        .from("titan_slot_reference")
+        .select(`
+            slot_number,
+            slot_name,
+            component_type,
+            default_core_upgrade_id
         `)
-      
+        .order("slot_number")
+  
   ]);
 
   if (titanResult.error) {
@@ -120,6 +131,29 @@ export async function loadPublicPurchaseDefinitions():
 
   if (crewResult.error) {
     throw new Error(crewResult.error.message);
+  }
+
+  /**
+   * The shared Titan interface requires the complete
+   * physical slot reference before rendering.
+   *
+   * Do not silently fall back to hardcoded slots when
+   * the database query fails.
+   */
+  if (slotResult.error) {
+    throw new Error(slotResult.error.message);
+  }
+  
+  if (
+    !slotResult.data ||
+    slotResult.data.length !== 7 ||
+    new Set(
+      slotResult.data.map(slot => slot.slot_number)
+    ).size !== 7
+  ) {
+    throw new Error(
+      "Incomplete Titan slot reference definitions."
+    );
   }
 
   if (
@@ -167,9 +201,17 @@ export async function loadPublicPurchaseDefinitions():
           `${row.crew_upgrade_name} scaling`
         )
       }));
-    
-  return { titan, crew };
-}
+
+      /**
+       * Return equipment-slot metadata alongside the
+       * existing upgrade pricing definitions.
+       */
+      return {
+        titan,
+        crew,
+        titanSlots: slotResult.data as TitanSlotReference[]
+      };
+      }
 
 /**
  * Resolves a reference resource requirement.

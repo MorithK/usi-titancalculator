@@ -16,6 +16,20 @@ export interface TitanPanelResource {
   perSecond: string | null;
 }
 
+/**
+ * Public definition of one physical Titan slot.
+ *
+ * This describes the ship layout, not the equipment
+ * currently owned or installed by a player.
+ *
+ * Shared between guest and authenticated sessions.
+ */
+export interface TitanSlotReference {
+  slot_number: number;
+  slot_name: string;
+  component_type: string;
+  default_core_upgrade_id: number | null;
+}
 
 /**
  * Represents one physical Titan equipment slot.
@@ -34,7 +48,6 @@ export interface TitanPanelSlot {
   name: string;
   level: number;
 }
-
 
 /**
  * Data consumed by the Titan interface.
@@ -63,9 +76,9 @@ export interface TitanPanelModel {
  * @returns Data needed by the Titan Components interface.
  */
 export function buildTitanPanelModel(
-  snapshot: PlayerSnapshot
-): TitanPanelModel {
-
+    snapshot: PlayerSnapshot,
+    slotDefinitions: TitanSlotReference[]
+  ): TitanPanelModel {
   const resources = snapshot.resources.map(resource => ({
     resourceTypeId: resource.resourceTypeId,
     resourceName: resource.resourceName,
@@ -73,41 +86,34 @@ export function buildTitanPanelModel(
     perSecond: resource.perSecond
   }));
 
-  
   /**
-   * Define the physical Titan slots for presentation.
+   * Construct the physical Titan layout from shared
+   * Supabase reference definitions.
    *
-   * These slots are a view-model scaffold, not equipment
-   * defaults. They do not create any components or alter
-   * the imported snapshot.
+   * Imported equipment takes precedence.
+   * An unequipped slot remains empty, even when its
+   * reference definition specifies default equipment.
    *
-   * Future integration will load these slot definitions
-   * from the shared Titan reference table.
+   * Reference defaults are not evidence that a player
+   * actually has a component equipped.
    */
-  const physicalSlots = [1, 2, 3, 4, 5, 6, 7];
-  
-  /**
-   * Build a complete seven-slot presentation from the
-   * equipped components stored in simulatedState.
-   *
-   * Missing utility components remain empty.
-   * Never infer equipment from unlocks or purchased levels.
-   */
-  const slots: TitanPanelSlot[] = physicalSlots.map(
-    slotNumber => {
+  const slots: TitanPanelSlot[] = slotDefinitions
+    .slice()
+    .sort((a, b) => a.slot_number - b.slot_number)
+    .map(config => {
   
       const equipped = snapshot.titanComponents.find(
-        component => component.slotNumber === slotNumber
+        component =>
+          component.slotNumber === config.slot_number
       );
   
       return {
-        slotNumber,
+        slotNumber: config.slot_number,
         coreUpgradeId: equipped?.coreUpgradeId ?? null,
         name: equipped?.name ?? "Empty",
         level: equipped?.level ?? 0
       };
-    }
-  );
+    });
   
   return {
     resources,

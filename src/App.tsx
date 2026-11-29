@@ -12,6 +12,8 @@ import { importPlayerSnapshot, type ApplyResourceImport } from "@/lib/saveImport
 import SaveImportPanel from "@/components/SaveImportPanel";
 import PlayerOverview from "./components/PlayerOverview";
 import WarpPanel from "./components/WarpPanel";
+import { usePlayerWorkspace } from '@/hooks/usePlayerWorkspace'
+import GuestPurchasePanel from '@/components/GuestPurchasePanel'
 
 export default function App() {
   const [user, setUser] = useState<User | null>(null)
@@ -262,30 +264,46 @@ export default function App() {
       setError(error.message)
     }
   }
+  
+/**
+   * Access the shared in-memory calculator workspace.
+   *
+   * WorkspaceProvider is mounted above App in main.tsx,
+   * so this state survives navigation and authentication
+   * transitions without requiring a Supabase account.
+   *
+   * Authentication remains separate from simulation state.
+   */
+  const { workspace } = usePlayerWorkspace()
 
   if (loading) return <p>Loading...</p>
   
-  /*
-   * Guest entry point.
+  /**
+   * Guest application entry point.
    *
-   * Guests can decode, preview and load game saves
-   * without an authenticated Supabase account.
+   * Guests use the same navigation as signed-in players,
+   * but their calculator operates exclusively on the
+   * in-memory PlayerWorkspace.
    *
-   * The login form remains available for players
-   * who want to access their cloud-saved data.
+   * The Import section remains available before a snapshot
+   * is loaded. Purchase simulation becomes available once
+   * the workspace contains imported player data.
    */
   if (!user) {
     return (
-      <main className="min-h-screen bg-[#0B1120] p-6">
-        <div className="mx-auto grid max-w-6xl gap-6 lg:grid-cols-2">
+      <AppShell
+        guest
+        initialSection="saveImport"
   
-          {/* Guest game-save import panel. */}
-          <section className="min-w-0">
-            <SaveImportPanel />
-          </section>
-  
-          {/* Existing authenticated login form. */}
-          <section className="min-w-0">
+        sections={{
+          /**
+           * Account access remains available without forcing
+           * guests to sign in before using the calculator.
+           *
+           * Authentication must not silently replace an
+           * existing guest workspace.
+           */
+          overview: (
             <Login
               email={email}
               password={password}
@@ -294,13 +312,44 @@ export default function App() {
               onPasswordChange={setPassword}
               onLogin={handleLogin}
             />
-          </section>
+          ),
   
-        </div>
-      </main>
-    );
+          /**
+           * The guest Core section reads the imported
+           * simulated snapshot and performs local purchases.
+           *
+           * No authenticated purchase callback is supplied.
+           */
+          core: workspace ? (
+            <GuestPurchasePanel />
+          ) : (
+            <div className="rounded-xl border border-slate-800
+              bg-[#111827] p-6">
+              <h3 className="font-semibold text-white">
+                No game save loaded
+              </h3>
+  
+              <p className="mt-2 text-sm text-slate-400">
+                Import a game save from the Save Game Import
+                section to begin using the calculator.
+              </p>
+            </div>
+          ),
+  
+          /**
+           * Guest imports initialize the local workspace.
+           * Omitting onApplyResourceImport prevents the
+           * authenticated database import workflow.
+           */
+          saveImport: (
+            <SaveImportPanel />
+          )
+        }}
+      />
+    )
   }
-   
+
+  
   return (
     <AppShell
       key={user.id}

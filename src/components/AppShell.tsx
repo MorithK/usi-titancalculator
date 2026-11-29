@@ -37,20 +37,50 @@ const navigation: NavItem[] = [
   { id: 'saveImport', label: 'Save Game Import', icon: FileUp }
 ]
 
+/**
+ * Configures the shared application shell.
+ *
+ * Authenticated sessions provide account details and
+ * a logout callback.
+ *
+ * Guest sessions can use the same navigation without
+ * requiring an account or accessing private player data.
+ */
 type AppShellProps = {
-  userEmail: string
-  onSignOut: () => void
+  userEmail?: string
+  onSignOut?: () => void
+  guest?: boolean
+  initialSection?: Section
   sections: Partial<Record<Section, ReactNode>>
   navigationDisabled?: boolean
 }
 
+/**
+ * Renders the shared application navigation and content area.
+ *
+ * Guest and authenticated sessions use the same shell.
+ * The caller controls which sections are available and
+ * which player-data source those sections consume.
+ */
 export default function AppShell({
   userEmail,
   onSignOut,
+  guest = false,
+  initialSection = 'core',
   sections,
   navigationDisabled = false
-}: AppShellProps) {  
-  const [section, setSection] = useState<Section>('core')
+}: AppShellProps) {
+
+  /**
+   * Tracks the currently selected navigation section.
+   *
+   * Guests initially open the import page because they
+   * need a game save before running simulations.
+   *
+   * Authenticated users retain the existing Core landing page.
+   */
+  const [section, setSection] =
+    useState<Section>(initialSection)
 
   function navigationButton(item: NavItem) {
     const active = section === item.id
@@ -96,21 +126,42 @@ export default function AppShell({
           </p>
         </div>
 
+        {/* Session controls are adapted to the current access mode. */}
         <div className="flex items-center gap-4">
-          <span className="hidden text-sm text-slate-400 sm:block">
-            {userEmail}
-          </span>
 
-          <button
-            type="button"
-            onClick={onSignOut}
-            className="flex items-center gap-2 rounded-lg
-              border border-slate-700 px-3 py-2 text-sm
-              hover:bg-slate-800"
-          >
-            <LogOut size={16} />
-            <span className="hidden sm:inline">Log out</span>
-          </button>
+          {guest ? (
+            /**
+             * Guest sessions do not have an authenticated
+             * account or cloud persistence.
+             */
+            <span className="text-sm text-slate-400">
+              Guest Workspace
+            </span>
+          ) : (
+            <>
+              {/* Display the signed-in account. */}
+              <span className="hidden text-sm text-slate-400 sm:block">
+                {userEmail ?? 'Signed in'}
+              </span>
+
+              {/* Only authenticated sessions can sign out. */}
+              {onSignOut && (
+                <button
+                  type="button"
+                  onClick={onSignOut}
+                  className="flex items-center gap-2 rounded-lg
+                    border border-slate-700 px-3 py-2 text-sm
+                    hover:bg-slate-800"
+                >
+                  <LogOut size={16} />
+                  <span className="hidden sm:inline">
+                    Log out
+                  </span>
+                </button>
+              )}
+            </>
+          )}
+
         </div>
       </header>
 

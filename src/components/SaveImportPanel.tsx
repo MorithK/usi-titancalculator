@@ -18,7 +18,6 @@ import { buildImportChanges, type ImportChange, } from "@/lib/saveImport/buildIm
 import SnapshotDiffPreview from "@/components/saveImport/SnapshotDiffPreview";
 import { usePlayerWorkspace } from "@/hooks/usePlayerWorkspace";
 import type { PlayerSnapshot, WorkspaceSource } from "@/types/playerWorkspace";
-import GuestPurchasePanel from "@/components/GuestPurchasePanel";
 
 /**
  * Displays the game-save decoder and import preview.
@@ -631,18 +630,6 @@ async function handleApplyImport() {
         </p>
       </section>
     )}
-
-    {/*
-    * Guest purchase simulator.
-    *
-    * Only render after a game save has been loaded into
-    * PlayerWorkspace. Authenticated imports continue using
-    * the original Titan and Crew panels.
-    */}
-    {!onApplyResourceImport && workspace !== null && (
-      <GuestPurchasePanel />
-    )}
-
 
       {loading && <p>Decoding save file...</p>}
 

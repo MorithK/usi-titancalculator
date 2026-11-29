@@ -228,12 +228,14 @@ import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
 
   const [selection, setSelection] = useState<{
     revision: number
+    farmingRegionId: number | null
     overrides: Partial<Record<number, boolean>>
   }>({
     revision: resourceRevision,
+    farmingRegionId: workspaceModel?.farmingRegionId ?? null,
     overrides: {}
   })
-  
+
   const [purchasePreview, setPurchasePreview] = useState<PurchaseSimulation | null>(null)
   const [previewRevision, setPreviewRevision] = useState<number | null>(null)
   const [loading, setLoading] = useState(true)
@@ -278,35 +280,56 @@ import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
   
       if (!resource) return false
   
+      
       const override =
-        selection.revision === resourceRevision
+        selection.revision === resourceRevision &&
+        (
+          !workspaceReadOnly ||
+          selection.farmingRegionId ===
+            workspaceModel?.farmingRegionId
+        )
           ? selection.overrides[slot.slot_number]
           : undefined
   
-      // Authenticated mode retains automatic selection based
-      // on active resource generation.
-      //
-      // Guest mode starts with no purchase selections.
-      // The player explicitly chooses what to simulate.
+        // Authenticated mode retains automatic selection based
+        // on active resource generation.
+        //
+        // Guest mode starts with no purchase selections.
+        // The player explicitly chooses what to simulate.
       return override ?? (
-        workspaceReadOnly ? false : resource.gain_active
+          workspaceReadOnly ? false : resource.gain_active
       ) 
    })
     .map(slot => slot.slot_number)
   
+
     function toggleSlot(slotNumber: number) {
-      setSelection(previous => ({
-        revision: resourceRevision,
-        overrides: {
-          ...(previous.revision === resourceRevision
-            ? previous.overrides
-            : {}),
-          [slotNumber]: !selectedSlots.includes(slotNumber)
-        }
-      }))
-    
-      setPurchasePreview(null)
-    }   
+      setSelection(previous => {
+        const sameRevision =
+          previous.revision === resourceRevision;
+
+        const sameRegion =
+          !workspaceReadOnly ||
+          previous.farmingRegionId ===
+            workspaceModel?.farmingRegionId;
+
+        return {
+          revision: resourceRevision,
+          farmingRegionId:
+            workspaceModel?.farmingRegionId ?? null,
+
+          overrides: {
+            ...(sameRevision && sameRegion
+              ? previous.overrides
+              : {}),
+
+            [slotNumber]: !selectedSlots.includes(slotNumber)
+          }
+        };
+      });
+
+      setPurchasePreview(null);
+    }
       
     /**
      * Loads the Titan slot configuration, available component definitions,

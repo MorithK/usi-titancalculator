@@ -732,7 +732,6 @@ export default function GuestPurchasePanel() {
       
       {titanModel && (
         <TitanComponentsPanel
-          key={titanModel.farmingRegionId}
           workspaceModel={titanModel}
           highestSector={
             snapshot.progression.regions.find(

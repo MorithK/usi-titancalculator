@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { usePlayerWorkspace } from "@/hooks/usePlayerWorkspace";
 import type { PlayerSnapshot } from "@/types/playerWorkspace";
+import { formatScientific } from "@/utils/resourceMath";
 
 import type { PurchaseSimulation } from
   "@/utils/purchaseMath";
@@ -16,6 +17,7 @@ import {
 import { applyWorkspacePurchase } from "@/lib/workspace/applyWorkspacePurchase";
 import { buildTitanPanelModel } from "@/lib/workspace/titanPanelModel";
 import TitanComponentsPanel from "@/components/TitanComponentsPanel";
+import { getResourceImageSrc } from '../utils/resourceImages'
 
 /**
  * Records the preview and the exact simulated snapshot
@@ -336,6 +338,88 @@ export default function GuestPurchasePanel() {
   return (
     <section className="space-y-4 rounded-lg border
       border-slate-700 p-4">
+
+    {/*
+    * Guest resource overview.
+    *
+    * All balances come from the current simulated workspace.
+    * Purchases update this same snapshot, so displayed
+    * balances change automatically without reloading data.
+    *
+    * This is intentionally read-only. Resource editing will
+    * be connected to workspace actions separately.
+    */}
+    <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+      {(["Fragment", "Specimen"] as const).map(resourceType => {
+
+        const resources = snapshot.resources.filter(
+          resource =>
+            resource.resourceType === resourceType &&
+            resource.resourceTypeId !== 10
+        );
+
+        return (
+          <section
+            key={resourceType}
+            className="rounded-xl border border-slate-800
+              bg-[#111827] p-4"
+          >
+            <h3 className="mb-3 font-semibold text-white">
+              {resourceType === "Fragment"
+                ? "Fragments"
+                : "Specimens"}
+            </h3>
+
+            <div className="space-y-2">
+              {resources.map(resource => (
+                <div
+                  key={resource.resourceTypeId}
+                  className="flex items-center justify-between
+                    gap-4 border-b border-slate-800 py-2"
+                >
+                  <td className="py-2 pr-4 font-medium text-white">
+                    <div className="flex items-center gap-2 ">
+                
+                      {getResourceImageSrc(resource.resourceName) && (
+                        <img
+                          src={getResourceImageSrc(resource.resourceName)}
+                          alt=""
+                          aria-hidden="true"
+                          className={`h-6 w-6 shrink-0 object-contain ${
+                            resourceType === 'Specimen' ? 'brightness-0 invert' : ''
+                          }`}
+                          />
+                        )}
+                
+                      <span>{resource.resourceName}</span>
+                
+                    </div>
+                  </td>
+
+                  <div className="text-right font-mono text-sm">
+                    <div className="text-cyan-400">
+                      {formatScientific(resource.amount)}
+                    </div>
+
+                    <div className="text-xs text-slate-500">
+                      {resource.perSecond === null
+                        ? "Rate unavailable"
+                        : `${formatScientific(resource.perSecond)}/s`}
+                    </div>
+                  </div>
+                </div>
+              ))}
+
+              {resources.length === 0 && (
+                <p className="text-sm text-slate-500">
+                  No imported {resourceType.toLowerCase()} resources.
+                </p>
+              )}
+            </div>
+          </section>
+        );
+      })}
+    </div>
 
     {/*
     * Shared Titan interface, currently read-only.

@@ -804,15 +804,28 @@ async function handleApplyImport() {
                     
           {/* Apply to account or load into guest workspace. */}
           <Button
-            disabled={
-              importing ||
-              !mapping ||
-              !progression ||
-              mapping.mapped.length === 0 ||
-              titanComponents.length !== 7 ||
-              !warps ||
-              crewUpgrades.length === 0
-            }
+          disabled={
+            importing ||
+            !mapping ||
+            !progression ||
+            mapping.mapped.length === 0 ||
+
+            /**
+             * Titan saves contain five permanent components
+             * and up to two optional utilities.
+             *
+             * The Sector 151 save legitimately contains only
+             * five equipped components.
+             *
+             * Detailed slot validation has already been
+             * performed by extractTitanComponents().
+             */
+            titanComponents.length < 5 ||
+            titanComponents.length > 7 ||
+
+            !warps ||
+            crewUpgrades.length === 0
+          }
             onClick={() => void handleApplyImport()}
           >
             {importing

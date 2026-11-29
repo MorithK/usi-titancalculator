@@ -64,12 +64,48 @@ export function extractWarps(
   if (supported.length === 0) {
     throw new Error("No supported Titan Warp definitions found.");
   }
+  
+  /**
+   * Resolve the active Warp tether recorded in the game save.
+   *
+   * Early Titan saves may still be tethered to Rumina,
+   * which belongs to the previous game phase.
+   *
+   * An active pre-Titan tether is valid game state.
+   * It must not be replaced with Senectus simply because
+   * Senectus is the first supported Titan Warp.
+   */
   const tetheredWarpName = warpRecord.tether_target;
-  if (typeof tetheredWarpName !== "string" ||
-      !supported.some(def => def.game_save_key === tetheredWarpName)) {
-    throw new Error("Unsupported or missing Titan Warp tether.");
+  
+  /**
+   * Validate that the save contains a recognizable tether.
+   */
+  if (
+    typeof tetheredWarpName !== "string" ||
+    tetheredWarpName.trim().length === 0
+  ) {
+    throw new Error("Missing Warp tether.");
   }
-  const warps = supported.map(def => {
+  
+  /**
+   * Resolve supported Titan Warps through reference definitions.
+   *
+   * The early-Titan Rumina tether is handled separately
+   * because it is not part of the Titan Warp reference table.
+   */
+  const titanTether = supported.find(
+    definition =>
+      definition.game_save_key === tetheredWarpName
+  );
+  
+  const isPreTitanTether = tetheredWarpName === "Rumina";
+  
+  if (!titanTether && !isPreTitanTether) {
+    throw new Error(
+      `Unsupported Warp tether: ${tetheredWarpName}`
+    );
+  }
+    const warps = supported.map(def => {
     const key = def.game_save_key;
     const skein = def.skein_resource_key;
     if (!key || !skein) throw new Error(`Incomplete Warp reference: ${def.warp_name}`);
@@ -95,8 +131,11 @@ export function extractWarps(
     };
   });
   return {
-    tetheredWarpName: supported.find(def => def.game_save_key === tetheredWarpName)!.warp_name,
-    residium: decimal(balances.WarpResiduum, "WarpResiduum"),
+    // Preserve the actual active tether.
+    // Rumina remains Rumina rather than becoming an
+    // invented Titan Warp selection.
+    tetheredWarpName:
+      titanTether?.warp_name ?? tetheredWarpName,    residium: decimal(balances.WarpResiduum, "WarpResiduum"),
     warps,
     nodes,
   };

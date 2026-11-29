@@ -16,18 +16,25 @@ export interface TitanPanelResource {
   perSecond: string | null;
 }
 
+
 /**
- * One equipped Titan component.
+ * Represents one physical Titan equipment slot.
  *
- * Slot numbers and upgrade IDs remain separate because
- * several weapon slots may equip the same component.
+ * The component ID is nullable because utility slots
+ * may be unequipped in the imported game save.
+ *
+ * An empty slot has:
+ * - coreUpgradeId = null
+ * - name = "Empty"
+ * - level = 0
  */
 export interface TitanPanelSlot {
   slotNumber: number;
-  coreUpgradeId: number;
+  coreUpgradeId: number | null;
   name: string;
   level: number;
 }
+
 
 /**
  * Data consumed by the Titan interface.
@@ -66,13 +73,42 @@ export function buildTitanPanelModel(
     perSecond: resource.perSecond
   }));
 
-  const slots = snapshot.titanComponents.map(component => ({
-    slotNumber: component.slotNumber,
-    coreUpgradeId: component.coreUpgradeId,
-    name: component.name,
-    level: component.level
-  }));
-
+  
+  /**
+   * Define the physical Titan slots for presentation.
+   *
+   * These slots are a view-model scaffold, not equipment
+   * defaults. They do not create any components or alter
+   * the imported snapshot.
+   *
+   * Future integration will load these slot definitions
+   * from the shared Titan reference table.
+   */
+  const physicalSlots = [1, 2, 3, 4, 5, 6, 7];
+  
+  /**
+   * Build a complete seven-slot presentation from the
+   * equipped components stored in simulatedState.
+   *
+   * Missing utility components remain empty.
+   * Never infer equipment from unlocks or purchased levels.
+   */
+  const slots: TitanPanelSlot[] = physicalSlots.map(
+    slotNumber => {
+  
+      const equipped = snapshot.titanComponents.find(
+        component => component.slotNumber === slotNumber
+      );
+  
+      return {
+        slotNumber,
+        coreUpgradeId: equipped?.coreUpgradeId ?? null,
+        name: equipped?.name ?? "Empty",
+        level: equipped?.level ?? 0
+      };
+    }
+  );
+  
   return {
     resources,
     slots,

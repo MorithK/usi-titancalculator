@@ -71,7 +71,8 @@ import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
     onApplyPurchases,
     workspaceModel,
     onWorkspaceLevelChange,
-    onWorkspaceEquipmentChange
+    onWorkspaceEquipmentChange,
+    onWorkspacePreviewPurchases
   }: {
     userId?: string
     highestSector: number
@@ -101,6 +102,19 @@ import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
     onWorkspaceEquipmentChange?: (
       slotNumber: number,
       componentId: number | null
+    ) => void
+
+    /**
+    * Requests a guest purchase preview for selected slots.
+    *
+    * The shared Titan panel controls selection.
+    * The workspace owner calculates affordability using
+    * the current simulated snapshot.
+    *
+    * This callback performs no database writes.
+    */
+    onWorkspacePreviewPurchases?: (
+      selectedSlotNumbers: number[]
     ) => void
   }) {
 
@@ -219,7 +233,7 @@ import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
    * Manual selections remain valid only for the resource revision
    * in which they were made.
    */
-  const selectedSlots = slots
+  const selectedSlots = displaySlots
     .filter(slot => {
       const definition = definitions.find(
         item => item.core_upgrade_id === slot.core_upgrade_id
@@ -247,8 +261,15 @@ import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
           ? selection.overrides[slot.slot_number]
           : undefined
   
-      return override ?? resource.gain_active
-    })
+      // Authenticated mode retains automatic selection based
+      // on active resource generation.
+      //
+      // Guest mode starts with no purchase selections.
+      // The player explicitly chooses what to simulate.
+      return override ?? (
+        workspaceReadOnly ? false : resource.gain_active
+      ) 
+   })
     .map(slot => slot.slot_number)
   
     function toggleSlot(slotNumber: number) {
@@ -967,17 +988,18 @@ import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
                     type="checkbox"
                     checked={selectedSlots.includes(slot.slot_number)}
                     disabled={
-                      // Workspace mode is currently read-only.
-                      workspaceReadOnly ||
-                    
-                      // Empty slots cannot purchase component upgrades.
+                      // Guest selection requires the workspace callback.
+                      (workspaceReadOnly &&
+                        !onWorkspacePreviewPurchases) ||
+
+                      // Empty utilities cannot purchase upgrades.
                       slot.core_upgrade_id === null ||
-                    
-                      // Only valid, unlocked components can be purchased.
+
+                      // Only valid, unlocked components are eligible.
                       locked ||
                       !validLevel ||
                       savingSlot !== null
-                    }                   
+                    }
                     onChange={() => toggleSlot(slot.slot_number)}
                     aria-label={`Select ${config.slot_name} for purchase`}
                     className="h-4 w-4 cursor-pointer
@@ -1256,13 +1278,22 @@ import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
         <button
           type="button"
           disabled={
-            workspaceReadOnly ||
             selectedSlots.length === 0 ||
             resourcesLoading ||
             !!resourcesError ||
-            savingSlot !== null
+            savingSlot !== null ||
+            (workspaceReadOnly &&
+              !onWorkspacePreviewPurchases)
           }
-          onClick={previewPurchases}
+          onClick={() => {
+            if (workspaceReadOnly) {
+              // Guest previews use the simulated workspace.
+              onWorkspacePreviewPurchases?.(selectedSlots);
+            } else {
+              // Preserve existing authenticated calculations.
+              previewPurchases();
+            }
+          }}
           className="rounded-md bg-cyan-500 px-4 py-2
             font-medium text-slate-950
             hover:bg-cyan-400 disabled:opacity-50"

@@ -429,8 +429,68 @@ export default function GuestPurchasePanel() {
       );
     }
   }
-
   
+  /**
+  * Calculates maximum affordable Titan purchases for
+  * the slots selected in the shared Titan panel.
+  *
+  * Costs, balances and upgrade levels are taken from
+  * the current simulated workspace and public game
+  * definitions.
+  *
+  * No resources are deducted during preview.
+  */
+  function handleWorkspacePurchasePreview(
+    selectedSlotNumbers: number[]
+  ) {
+    if (!snapshot || !definitions) return;
+
+    setPurchasePreview(null);
+    setPendingPurchase(null);
+    setError(null);
+    setMessage(null);
+
+    try {
+      /**
+      * Request up to the maximum supported number of
+      * levels for every selected component.
+      *
+      * The existing simulator determines how many are
+      * actually affordable.
+      */
+      const result = buildWorkspacePurchasePreview(
+        snapshot,
+        definitions,
+        "titan",
+        selectedSlotNumbers,
+        1000
+      );
+
+      /**
+      * Store the exact snapshot used to calculate
+      * the result, allowing stale previews to be
+      * rejected after another workspace operation.
+      */
+      setPurchasePreview({
+        source: snapshot,
+        result
+      });
+
+      if (result.totalLevelsBought === 0) {
+        setMessage(
+          "Insufficient resources for the selected upgrades."
+        );
+      }
+
+    } catch (err) {
+      setError(
+        err instanceof Error
+          ? err.message
+          : "Unable to preview Titan purchases."
+      );
+    }
+  }
+
   /**
    * Requests a simulated Titan purchase.
    *
@@ -651,6 +711,7 @@ export default function GuestPurchasePanel() {
         }
         onWorkspaceLevelChange={handleWorkspaceLevelChange}
         onWorkspaceEquipmentChange={handleWorkspaceEquipmentChange}
+        onWorkspacePreviewPurchases={handleWorkspacePurchasePreview}
       />
     )}
     

@@ -69,7 +69,8 @@ import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
     resourceRevision = 0,
     writeGuard,
     onApplyPurchases,
-    workspaceModel
+    workspaceModel,
+    onWorkspaceLevelChange
   }: {
     userId?: string
     highestSector: number
@@ -78,6 +79,17 @@ import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
     writeGuard?: WriteGuard
     onApplyPurchases?: ApplyPurchases
     workspaceModel?: TitanPanelModel
+
+    /**
+    * Allows guest mode to edit simulated component levels.
+    *
+    * The shared panel reports the requested change.
+    * The workspace owner decides how to apply it.
+    */
+    onWorkspaceLevelChange?: (
+      slotNumber: number,
+      level: number
+    ) => void
   }) {
 
   /**
@@ -1032,21 +1044,53 @@ import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
                         step={1}
                         value={slot.current_level}
                         disabled={
-                          // Workspace mode cannot edit component levels yet.
-                          workspaceReadOnly ||
-                        
-                          // Empty utilities have no level to upgrade.
+                          // Empty slots cannot have component levels.
                           slot.core_upgrade_id === null ||
-                        
-                          // Prevent edits during a save or when locked.
+
+                          // Prevent edits during an authenticated save.
                           savingSlot !== null ||
-                          locked
+
+                          // Locked components cannot be edited.
+                          locked ||
+
+                          // Guest editing requires the workspace callback.
+                          (workspaceReadOnly && !onWorkspaceLevelChange)
                         }
                         onFocus={e => e.currentTarget.select()}
-                        onChange={e => updateSlot(
-                          slot.slot_number,
-                          { current_level: Number(e.target.value) }
-                        )}
+                        onChange={event => {
+                          const level = Number(event.target.value)
+
+                          /**
+                          * Reject invalid levels before changing state.
+                          * Match the existing database level bounds.
+                          */
+                          if (
+                            !Number.isSafeInteger(level) ||
+                            level < 0 ||
+                            level > 2147483647
+                          ) {
+                            return
+                          }
+
+                          if (workspaceReadOnly) {
+                            /**
+                            * Guest mode updates the simulated workspace.
+                            * No Supabase persistence is involved.
+                            */
+                            onWorkspaceLevelChange?.(
+                              slot.slot_number,
+                              level
+                            )
+                          } else {
+                            /**
+                            * Authenticated mode retains its existing local
+                            * editing behaviour.
+                            */
+                            updateSlot(slot.slot_number, {
+                              current_level: level
+                            })
+                          }
+                        }}
                         className="w-24 rounded-md border
                           border-slate-700 bg-slate-900 px-3 py-2
                           text-white"

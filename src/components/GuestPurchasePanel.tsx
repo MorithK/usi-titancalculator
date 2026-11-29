@@ -136,6 +136,55 @@ export default function GuestPurchasePanel() {
       : null;
   
   /**
+  * Applies a manual Titan level edit to the guest workspace.
+  *
+  * The imported baseline is never modified.
+  * Resource balances are not deducted by manual edits:
+  * this is a simulation adjustment, not a purchase.
+  *
+  * The functional updater ensures the operation uses the
+  * latest simulated snapshot.
+  */
+  function handleWorkspaceLevelChange(
+    slotNumber: number,
+    level: number
+  ) {
+    if (
+      !Number.isSafeInteger(level) ||
+      level < 0 ||
+      level > 2147483647
+    ) {
+      return;
+    }
+
+    // An existing purchase preview is now potentially stale.
+    setPurchasePreview(null);
+    setPendingPurchase(null);
+    setError(null);
+    setMessage(null);
+
+    applySimulation(current => {
+      const component = current.titanComponents.find(
+        item => item.slotNumber === slotNumber
+      );
+
+      // Do not create equipment in an empty utility slot.
+      if (!component || component.level === level) {
+        return current;
+      }
+
+      return {
+        ...current,
+        titanComponents: current.titanComponents.map(item =>
+          item.slotNumber === slotNumber
+            ? { ...item, level }
+            : item
+        )
+      };
+    });
+  }
+
+  /**
    * A preview is valid only while the exact simulated
    * snapshot that produced it is still active.
    *
@@ -151,29 +200,29 @@ export default function GuestPurchasePanel() {
       ? purchasePreview.result
       : null;
       
-      /*
-       * Determine what happened to the submitted purchase.
-       *
-       * Accepted:
-       * The workspace now contains our calculated target.
-       *
-       * Pending:
-       * React still exposes the original source snapshot.
-       *
-       * Rejected:
-       * Some other snapshot became active instead.
-       *
-       * This is derived from actual workspace state, not
-       * from a promise that React has scheduled an update.
-       */
-      const purchaseStatus =
-        pendingPurchase === null
-          ? null
-          : snapshot === pendingPurchase.target
-            ? "accepted"
-            : snapshot === pendingPurchase.source
-              ? "pending"
-              : "rejected";
+  /*
+  * Determine what happened to the submitted purchase.
+  *
+  * Accepted:
+  * The workspace now contains our calculated target.
+  *
+  * Pending:
+  * React still exposes the original source snapshot.
+  *
+  * Rejected:
+  * Some other snapshot became active instead.
+  *
+  * This is derived from actual workspace state, not
+  * from a promise that React has scheduled an update.
+  */
+  const purchaseStatus =
+    pendingPurchase === null
+      ? null
+      : snapshot === pendingPurchase.target
+        ? "accepted"
+        : snapshot === pendingPurchase.source
+          ? "pending"
+          : "rejected";
       
   /**
    * Generate a purchase preview using real game costs.
@@ -430,6 +479,7 @@ export default function GuestPurchasePanel() {
     * The temporary guest purchase simulator remains below
     * until simulated purchases are wired into this panel.
     */}
+    
     {titanModel && (
       <TitanComponentsPanel
         workspaceModel={titanModel}
@@ -438,153 +488,151 @@ export default function GuestPurchasePanel() {
             region => region.regionId === 1
           )?.currentRunHighest ?? 0
         }
+        onWorkspaceLevelChange={handleWorkspaceLevelChange}
       />
     )}
-      <div>
+    
+    <div>
 
-        <h3 className="font-semibold">
-          Guest Titan Purchase Simulator
-        </h3>
+      <h3 className="font-semibold">
+        Guest Titan Purchase Simulator
+      </h3>
 
-        <p className="text-xs text-slate-400">
-          Experimental in-memory simulation.
-          Purchases do not modify your game or Supabase.
+      <p className="text-xs text-slate-400">
+        Experimental in-memory simulation.
+        Purchases do not modify your game or Supabase.
+      </p>
+    </div>
+
+    {/* Select an equipped Titan component slot. */}
+    <div className="space-y-2">
+      <label
+        htmlFor="guest-titan-slot"
+        className="block text-sm font-medium"
+      >
+        Titan Component
+      </label>
+
+      <select
+        id="guest-titan-slot"
+        value={selectedSlot}
+        onChange={event => {
+          // A new preview clears the previous purchase confirmation.
+          setPendingPurchase(null);        
+          setSelectedSlot(Number(event.target.value));
+          setPurchasePreview(null);
+          setError(null);
+          setMessage(null);
+        }}
+        className="w-full rounded-lg border border-slate-700
+          bg-slate-900 px-3 py-2 text-white"
+      >
+        {snapshot.titanComponents.map(component => (
+          <option
+            key={component.slotNumber}
+            value={component.slotNumber}
+          >
+            Slot {component.slotNumber}: {component.name}
+          </option>
+        ))}
+      </select>
+    </div>
+
+    {/* Show current state before purchasing. */}
+    {selectedComponent && (
+      <div className="space-y-1 text-sm">
+        <p>
+          Current level: {selectedComponent.level}
+        </p>
+        <p className="break-all">
+          Available {selectedResource?.resourceName ?? "resource"}:
+          {" "}{selectedResource?.amount ?? "Unavailable"}
         </p>
       </div>
+    )}
 
-      {/* Select an equipped Titan component slot. */}
-      <div className="space-y-2">
-        <label
-          htmlFor="guest-titan-slot"
-          className="block text-sm font-medium"
-        >
-          Titan Component
-        </label>
+    <Button
+      variant="outline"
+      disabled={!selectedComponent || !selectedDefinition}
+      onClick={handlePreview}
+    >
+      Preview 1 Level
+    </Button>
 
-        <select
-          id="guest-titan-slot"
-          value={selectedSlot}
-          onChange={event => {
-            // A new preview clears the previous purchase confirmation.
-            setPendingPurchase(null);        
-            setSelectedSlot(Number(event.target.value));
-            setPurchasePreview(null);
-            setError(null);
-            setMessage(null);
-          }}
-          className="w-full rounded-lg border border-slate-700
-            bg-slate-900 px-3 py-2 text-white"
-        >
-          {snapshot.titanComponents.map(component => (
-            <option
-              key={component.slotNumber}
-              value={component.slotNumber}
-            >
-              Slot {component.slotNumber}: {component.name}
-            </option>
-          ))}
-        </select>
-      </div>
+    {/* Display the real calculated purchase result. */}
+    {activePreview && (
+      <div className="space-y-3 rounded-lg border
+        border-slate-700 bg-slate-900 p-3">
+        <h4 className="font-medium text-cyan-400">
+          Purchase Preview
+        </h4>
 
-      {/* Show current state before purchasing. */}
-      {selectedComponent && (
-        <div className="space-y-1 text-sm">
-          <p>
-            Current level: {selectedComponent.level}
-          </p>
+        {activePreview.items.map(item => (
+          <div key={item.id} className="space-y-1 text-sm">
+            <p>{item.name}</p>
+            <p>
+              Current level: {item.currentLevel}
+            </p>
 
-          <p className="break-all">
-            Available {selectedResource?.resourceName ?? "resource"}:
-            {" "}{selectedResource?.amount ?? "Unavailable"}
-          </p>
-        </div>
-      )}
+            <p>
+              Levels purchased: +{item.levelsBought}
+            </p>
 
-      <Button
-        variant="outline"
-        disabled={!selectedComponent || !selectedDefinition}
-        onClick={handlePreview}
-      >
-        Preview 1 Level
-      </Button>
+            <p>
+              Final level: {item.finalLevel}
+            </p>
 
-      {/* Display the real calculated purchase result. */}
-      {activePreview && (
-        <div className="space-y-3 rounded-lg border
-          border-slate-700 bg-slate-900 p-3">
-
-          <h4 className="font-medium text-cyan-400">
-            Purchase Preview
-          </h4>
-
-          {activePreview.items.map(item => (
-            <div key={item.id} className="space-y-1 text-sm">
-
-              <p>{item.name}</p>
-
-              <p>
-                Current level: {item.currentLevel}
-              </p>
-
-              <p>
-                Levels purchased: +{item.levelsBought}
-              </p>
-
-              <p>
-                Final level: {item.finalLevel}
-              </p>
-
-            </div>
-          ))}
-
-          <div className="space-y-2 border-t
-            border-slate-700 pt-3">
-
-            {Object.entries(activePreview.spent)
-              .filter(([, amount]) => amount !== "0")
-              .map(([resourceId, amount]) => {
-
-                const resource = snapshot.resources.find(
-                  item =>
-                    item.resourceTypeId === Number(resourceId)
-                );
-
-                return (
-                  <div
-                    key={resourceId}
-                    className="space-y-1 text-sm"
-                  >
-                    <p>
-                      {resource?.resourceName ?? resourceId}
-                    </p>
-
-                    <p className="break-all">
-                      Cost: {amount}
-                    </p>
-
-                    <p className="break-all">
-                      Remaining: {
-                        activePreview.remainingBalances[
-                          Number(resourceId)
-                        ]
-                      }
-                    </p>
-                  </div>
-                );
-              })}
           </div>
+        ))}
 
-          <Button
-            disabled={
-                activePreview.totalLevelsBought === 0 ||
-                pendingPurchase !== null
-              }
-            onClick={handleApply}
-          >
-            Apply Simulated Purchase
-          </Button>
+        <div className="space-y-2 border-t
+          border-slate-700 pt-3">
+
+          {Object.entries(activePreview.spent)
+            .filter(([, amount]) => amount !== "0")
+            .map(([resourceId, amount]) => {
+
+              const resource = snapshot.resources.find(
+                item =>
+                  item.resourceTypeId === Number(resourceId)
+              );
+
+              return (
+                <div
+                  key={resourceId}
+                  className="space-y-1 text-sm"
+                >
+                  <p>
+                    {resource?.resourceName ?? resourceId}
+                  </p>
+
+                  <p className="break-all">
+                    Cost: {amount}
+                  </p>
+
+                  <p className="break-all">
+                    Remaining: {
+                      activePreview.remainingBalances[
+                        Number(resourceId)
+                      ]
+                    }
+                  </p>
+                </div>
+              );
+            })}
         </div>
-      )}
+
+        <Button
+          disabled={
+              activePreview.totalLevelsBought === 0 ||
+              pendingPurchase !== null
+            }
+          onClick={handleApply}
+        >
+          Apply Simulated Purchase
+        </Button>
+      </div>
+    )}
 
     {/* Confirm simulated purchases from observed workspace state. */}
     {pendingPurchase && purchaseStatus === "pending" && (

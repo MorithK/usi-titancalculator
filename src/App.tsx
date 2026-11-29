@@ -104,21 +104,21 @@ export default function App() {
         'Authentication required or another save is in progress.'
       )
     }
-  
+    
     try {
       /**
-       * Titan purchases must use the current component layout.
-       *
-       * Persist the layout before applying the purchase so the
-       * database configuration matches the preview's component IDs.
-       *
-       * Empty utility slots are preserved using NULL values.
-       */
+      * Titan purchases must use the current component layout.
+      *
+      * Persist the layout before applying the purchase so the
+      * database configuration matches the preview's component IDs.
+      *
+      * Empty utility slots are preserved using NULL values.
+      */
       if (purchaseType === 'titan') {
         if (!titanLayout || titanLayout.length === 0) {
           throw new Error('Titan layout is required.')
         }
-  
+      
         const { error: saveError } = await supabase
           .from('player_titan_components')
           .upsert(
@@ -126,49 +126,48 @@ export default function App() {
               user_id: user.id,
               slot_number: slot.slot_number,
               core_upgrade_id: slot.core_upgrade_id,
-              current_level: slot.current_level
+            current_level: slot.current_level
             })),
             {
               onConflict: 'user_id,slot_number'
             }
           )
-  
+      
         /**
-         * Never execute a purchase when the layout save fails.
-         * The database must agree with the preview's starting state.
-         */
+        * Never execute a purchase when the layout save fails.
+        * The database must agree with the preview's starting state.
+        */
         if (saveError) {
           throw new Error(
             `Unable to save Titan layout: ${saveError.message}`
           )
         }
       }
-  
+      
       /**
-       * Execute the existing server-side purchase calculation.
-       * Supabase validates component IDs, levels, unlocks,
-       * and resource availability before deducting resources.
-       */
+      * Execute the existing server-side purchase calculation.
+      * Supabase validates component IDs, levels, unlocks,
+      * and resource availability before deducting resources.
+      */
       const result = await applyPurchasePreview(
         purchaseType,
         preview
       )
-  
+      
       /**
-       * Notify resource consumers that database balances changed.
-       * This also invalidates purchase selections and previews
-       * associated with the previous resource revision.
-       */
+      * Notify resource consumers that database balances changed.
+      * This also invalidates purchase selections and previews
+      * associated with the previous resource revision.
+      */
       setResourceRevision(previous => previous + 1)
-  
-      return result
-  
+    
+        return result
+    
     } finally {
       // Always release the lock, including when either request fails.
       writeGuard.end()
-    }
+      }
   }
-  
   
   const applyResourceImport: ApplyResourceImport =
     async (
@@ -205,151 +204,149 @@ export default function App() {
     };
   
     useEffect(() => {
-    supabase.auth.getUser().then(({ data }) => {
-      setUser(data.user)
-      setLoading(false)
-    })
-
-    const { data: { subscription } } =
-      supabase.auth.onAuthStateChange((_event, session) => {
-        setUser(session?.user ?? null)
+      supabase.auth.getUser().then(({ data }) => {
+        setUser(data.user)
         setLoading(false)
       })
 
-    return () => subscription.unsubscribe()
-  }, [])
+      const { data: { subscription } } =
+        supabase.auth.onAuthStateChange((_event, session) => {
+          setUser(session?.user ?? null)
+          setLoading(false)
+        })
 
-  const userId = user?.id
+      return () => subscription.unsubscribe()
+    }, [])
 
-  useEffect(() => {
-    if (!userId) return
+    const userId = user?.id
 
-    let cancelled = false
+    useEffect(() => {
+      if (!userId) return
 
-    void supabase
-      .from('player_saves')
-      .select('highest_sector, region_id')
-      .eq('user_id', userId)
-      .maybeSingle()
-      .then(({ data, error }) => {
-        if (cancelled) return
+      let cancelled = false
 
-        if (error) {
-          console.error('Error loading player data:', error)
-          return
-        }
+      void supabase
+        .from('player_saves')
+        .select('highest_sector, region_id')
+        .eq('user_id', userId)
+        .maybeSingle()
+        .then(({ data, error }) => {
+          if (cancelled) return
 
-        if (data) {
-          setHighestSector(data.highest_sector)
-          setRegion(data.region_id)
-          setSavedRegion(data.region_id)
-        }
+          if (error) {
+            console.error('Error loading player data:', error)
+            return
+          }
+
+          if (data) {
+            setHighestSector(data.highest_sector)
+            setRegion(data.region_id)
+            setSavedRegion(data.region_id)
+          }
+        })
+
+      return () => {
+        cancelled = true
+      }
+    }, [userId])
+
+    async function handleLogin() {
+      setError('')
+
+      const { error } = await supabase.auth.signInWithPassword({
+        email,
+        password
       })
 
-    return () => {
-      cancelled = true
+      if (error) {
+        setError(error.message)
+      }
     }
-  }, [userId])
+  
+    /**
+    * Access the shared in-memory calculator workspace.
+    *
+    * WorkspaceProvider is mounted above App in main.tsx,
+    * so this state survives navigation and authentication
+    * transitions without requiring a Supabase account.
+    *
+    * Authentication remains separate from simulation state.
+    */
+    const { workspace } = usePlayerWorkspace()
 
-
-  async function handleLogin() {
-    setError('')
-
-    const { error } = await supabase.auth.signInWithPassword({
-      email,
-      password
-    })
-
-    if (error) {
-      setError(error.message)
+    if (loading) return <p>Loading...</p>
+    
+    /**
+    * Guest application entry point.
+    *
+    * Guests use the same navigation as signed-in players,
+    * but their calculator operates exclusively on the
+    * in-memory PlayerWorkspace.
+    *
+    * The Import section remains available before a snapshot
+    * is loaded. Purchase simulation becomes available once
+    * the workspace contains imported player data.
+    */
+    if (!user) {
+      return (
+        <AppShell
+          guest
+          initialSection="saveImport"
+    
+          sections={{
+            /**
+            * Account access remains available without forcing
+            * guests to sign in before using the calculator.
+            *
+            * Authentication must not silently replace an
+            * existing guest workspace.
+            */
+            overview: (
+              <Login
+                email={email}
+                password={password}
+                error={error}
+                onEmailChange={setEmail}
+                onPasswordChange={setPassword}
+                onLogin={handleLogin}
+              />
+            ),
+    
+            /**
+            * The guest Core section reads the imported
+            * simulated snapshot and performs local purchases.
+            *
+            * No authenticated purchase callback is supplied.
+            */
+            core: workspace ? (
+              <GuestPurchasePanel />
+            ) : (
+              <div className="rounded-xl border border-slate-800
+                bg-[#111827] p-6">
+                <h3 className="font-semibold text-white">
+                  No game save loaded
+                </h3>
+    
+                <p className="mt-2 text-sm text-slate-400">
+                  Import a game save from the Save Game Import
+                  section to begin using the calculator.
+                </p>
+              </div>
+            ),
+    
+            /**
+            * Guest imports initialize the local workspace.
+            * Omitting onApplyResourceImport prevents the
+            * authenticated database import workflow.
+            */
+            saveImport: (
+              <SaveImportPanel />
+            )
+          }}
+        />
+      )
     }
-  }
-  
-/**
-   * Access the shared in-memory calculator workspace.
-   *
-   * WorkspaceProvider is mounted above App in main.tsx,
-   * so this state survives navigation and authentication
-   * transitions without requiring a Supabase account.
-   *
-   * Authentication remains separate from simulation state.
-   */
-  const { workspace } = usePlayerWorkspace()
 
-  if (loading) return <p>Loading...</p>
-  
-  /**
-   * Guest application entry point.
-   *
-   * Guests use the same navigation as signed-in players,
-   * but their calculator operates exclusively on the
-   * in-memory PlayerWorkspace.
-   *
-   * The Import section remains available before a snapshot
-   * is loaded. Purchase simulation becomes available once
-   * the workspace contains imported player data.
-   */
-  if (!user) {
-    return (
-      <AppShell
-        guest
-        initialSection="saveImport"
-  
-        sections={{
-          /**
-           * Account access remains available without forcing
-           * guests to sign in before using the calculator.
-           *
-           * Authentication must not silently replace an
-           * existing guest workspace.
-           */
-          overview: (
-            <Login
-              email={email}
-              password={password}
-              error={error}
-              onEmailChange={setEmail}
-              onPasswordChange={setPassword}
-              onLogin={handleLogin}
-            />
-          ),
-  
-          /**
-           * The guest Core section reads the imported
-           * simulated snapshot and performs local purchases.
-           *
-           * No authenticated purchase callback is supplied.
-           */
-          core: workspace ? (
-            <GuestPurchasePanel />
-          ) : (
-            <div className="rounded-xl border border-slate-800
-              bg-[#111827] p-6">
-              <h3 className="font-semibold text-white">
-                No game save loaded
-              </h3>
-  
-              <p className="mt-2 text-sm text-slate-400">
-                Import a game save from the Save Game Import
-                section to begin using the calculator.
-              </p>
-            </div>
-          ),
-  
-          /**
-           * Guest imports initialize the local workspace.
-           * Omitting onApplyResourceImport prevents the
-           * authenticated database import workflow.
-           */
-          saveImport: (
-            <SaveImportPanel />
-          )
-        }}
-      />
-    )
-  }
-
-  
   return (
     <AppShell
       key={user.id}
@@ -366,7 +363,7 @@ export default function App() {
             revision={progressionRevision}
           />        
         ),
-      
+        
         core: (
           <fieldset
             disabled={writing}
@@ -378,7 +375,7 @@ export default function App() {
               onRegionChange={setRegion}
               onSave={() => void savePlayerData()}
             />
-      
+        
             <CorePanel
               userId={user.id}
               highestSector={highestSector}
@@ -388,7 +385,7 @@ export default function App() {
             />
           </fieldset>
         ),
-      
+        
         saveImport: (
           <fieldset
             disabled={writing}
@@ -409,6 +406,6 @@ export default function App() {
       }}
     />
   )
-  }
+}
 
 

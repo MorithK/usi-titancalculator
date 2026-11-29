@@ -75,7 +75,9 @@ import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
     onWorkspacePreviewPurchases,
     workspacePurchasePreview,
     onWorkspaceApplyPurchase,
-    onWorkspaceClosePreview
+    onWorkspaceClosePreview,
+    workspaceStatusMessage,
+    workspaceErrorMessage,
   }: {
     userId?: string
     highestSector: number
@@ -92,7 +94,7 @@ import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
     * The workspace owner decides how to apply it.
     */
     onWorkspaceLevelChange?: (
-      slotNumber: number,
+      slotNumber: number, 
       level: number
     ) => void
 
@@ -133,6 +135,8 @@ import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
 
     /** Close and invalidate the current guest preview. */
     onWorkspaceClosePreview?: () => void
+    workspaceStatusMessage?: string | null
+    workspaceErrorMessage?: string | null
 
   }) {
 
@@ -1356,6 +1360,20 @@ import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
       <p role="status" className="mt-4 text-sm text-slate-400">
         {message}
       </p>
+
+      {/* Guest simulation feedback, owned by PlayerWorkspace. */}
+      {workspaceReadOnly && workspaceStatusMessage && (
+        <p role="status" className="mt-3 text-sm text-green-400">
+          {workspaceStatusMessage}
+        </p>
+      )}
+
+      {workspaceReadOnly && workspaceErrorMessage && (
+        <p role="alert" className="mt-3 text-sm text-red-400">
+          {workspaceErrorMessage}
+        </p>
+      )}
+
     </section>
   )
 }

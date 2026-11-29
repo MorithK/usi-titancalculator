@@ -1,6 +1,5 @@
 
 import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
 import { usePlayerWorkspace } from "@/hooks/usePlayerWorkspace";
 import type { PlayerSnapshot } from "@/types/playerWorkspace";
 import { formatScientific } from "@/utils/resourceMath";
@@ -60,13 +59,44 @@ export default function GuestPurchasePanel() {
     workspace,
     applySimulation
   } = usePlayerWorkspace();
+  
+  /**
+  * Changes the active farming region for guest simulations.
+  *
+  * Only simulatedState changes. The imported baseline,
+  * progression history and equipment remain untouched.
+  */
+  function handleFarmingRegionChange(regionId: number) {
+    if (
+      !Number.isInteger(regionId) ||
+      regionId < 1 ||
+      regionId > 4
+    ) {
+      return;
+    }
+
+    // Avoid unnecessary workspace updates.
+    if (
+      workspace?.simulatedState.farmingRegionId === regionId
+    ) {
+      return;
+    }
+
+    // An existing purchase preview is no longer valid.
+    setPurchasePreview(null);
+    setPendingPurchase(null);
+    setError(null);
+    setMessage(null);
+
+    applySimulation(current => ({
+      ...current,
+      farmingRegionId: regionId
+    }));
+  }
 
   // Public reference definitions used for purchase costs.
   const [definitions, setDefinitions] =
     useState<WorkspacePurchaseDefinitions | null>(null);
-
-  // Titan slot selected for the next purchase.
-  const [selectedSlot, setSelectedSlot] = useState(1);
 
   // The currently calculated purchase preview.
   const [purchasePreview, setPurchasePreview] =
@@ -384,52 +414,26 @@ export default function GuestPurchasePanel() {
         : snapshot === pendingPurchase.source
           ? "pending"
           : "rejected";
-      
-  /**
-   * Generate a purchase preview using real game costs.
-   *
-   * Initially, we request one level in one Titan slot.
-   */
-  function handlePreview() {
-
-    if (!snapshot || !definitions) return;
-    // A new preview clears the previous purchase confirmation.
-    setPendingPurchase(null);
-    setError(null);
-    setMessage(null);
-    setPurchasePreview(null);
-
-    try {
-
-      const result = buildWorkspacePurchasePreview(
-        snapshot,
-        definitions,
-        "titan",
-        [selectedSlot],
-        1
-      );
-
-      setPurchasePreview({
-        source: snapshot,
-        result
-      });
-
-      if (result.totalLevelsBought === 0) {
-        setMessage(
-          "Insufficient resources to purchase this level."
-        );
-      }
-
-    } catch (err) {
-
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Unable to preview purchase."
-      );
-    }
-  }
   
+  /**
+  * Derive purchase feedback from the observed workspace.
+  *
+  * Never report success merely because an update was
+  * requested. Success requires the expected snapshot
+  * to have become the active simulated state.
+  */
+  const workspaceStatusMessage =
+    pendingPurchase && purchaseStatus === "pending"
+      ? "Applying simulated purchase..."
+      : pendingPurchase && purchaseStatus === "accepted"
+        ? `${pendingPurchase.levelsBought} Titan level(s) simulated successfully. No database changes made.`
+        : message;
+
+  const workspaceErrorMessage =
+    pendingPurchase && purchaseStatus === "rejected"
+      ? "The workspace changed before the purchase was applied. Generate a new purchase preview."
+      : error; 
+        
   /**
   * Calculates maximum affordable Titan purchases for
   * the slots selected in the shared Titan panel.
@@ -586,25 +590,6 @@ export default function GuestPurchasePanel() {
     );
   }
 
-  // Find the component selected by the player.
-  const selectedComponent = snapshot.titanComponents.find(
-    component => component.slotNumber === selectedSlot
-  );
-
-  // Find its actual price definition.
-  const selectedDefinition = definitions.titan.find(
-    definition =>
-      definition.core_upgrade_id ===
-      selectedComponent?.coreUpgradeId
-  );
-
-  // Identify the resource that this component consumes.
-  const selectedResource = snapshot.resources.find(
-    resource =>
-      resource.resourceTypeId ===
-      selectedDefinition?.resource_type_id
-  );
-
   /**
   * Closes the guest purchase preview.
   *
@@ -620,279 +605,151 @@ export default function GuestPurchasePanel() {
   return (
     <section className="space-y-4 rounded-lg border
       border-slate-700 p-4">
+      
+      {/* Active farming region for the guest calculator. */}
+      <div className="rounded-xl border border-slate-800
+        bg-[#111827] p-4">
 
-    {/*
-    * Guest resource overview.
-    *
-    * All balances come from the current simulated workspace.
-    * Purchases update this same snapshot, so displayed
-    * balances change automatically without reloading data.
-    *
-    * This is intentionally read-only. Resource editing will
-    * be connected to workspace actions separately.
-    */}
-    <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-      {(["Fragment", "Specimen"] as const).map(resourceType => {
+        <label
+          htmlFor="guest-farming-region"
+          className="mb-2 block text-sm font-medium text-white"
+        >
+          Active Farming Region
+        </label>
 
-        const resources = snapshot.resources.filter(
-          resource =>
-            resource.resourceType === resourceType &&
-            resource.resourceTypeId !== 10
-        );
+        <select
+          id="guest-farming-region"
+          value={snapshot.farmingRegionId}
+          onChange={event =>
+            handleFarmingRegionChange(
+              Number(event.target.value)
+            )
+          }
+          className="w-full rounded-md border border-slate-700
+            bg-slate-900 px-3 py-2 text-white"
+        >
+          <option value={1}>Surface</option>
+          <option value={2}>Antumbra</option>
+          <option value={3}>Penumbra</option>
+          <option value={4}>Umbra</option>
+        </select>
 
-        return (
-          <section
-            key={resourceType}
-            className="rounded-xl border border-slate-800
-              bg-[#111827] p-4"
-          >
-            <h3 className="mb-3 font-semibold text-white">
-              {resourceType === "Fragment"
-                ? "Fragments"
-                : "Specimens"}
-            </h3>
+        <p className="mt-2 text-xs text-slate-400">
+          Changes calculator calculations only.
+          Your imported progression remains unchanged.
+        </p>
+      </div>
 
-            <div className="space-y-2">
-              {resources.map(resource => (
-                <div
-                  key={resource.resourceTypeId}
-                  className="flex items-center justify-between
-                    gap-4 border-b border-slate-800 py-2"
-                >
-                  <td className="py-2 pr-4 font-medium text-white">
-                    <div className="flex items-center gap-2 ">
-                
-                      {getResourceImageSrc(resource.resourceName) && (
-                        <img
-                          src={getResourceImageSrc(resource.resourceName)}
-                          alt=""
-                          aria-hidden="true"
-                          className={`h-6 w-6 shrink-0 object-contain ${
-                            resourceType === 'Specimen' ? 'brightness-0 invert' : ''
-                          }`}
-                          />
-                        )}
-                
-                      <span>{resource.resourceName}</span>
-                
+      {/*
+      * Guest resource overview.
+      *
+      * All balances come from the current simulated workspace.
+      * Purchases update this same snapshot, so displayed
+      * balances change automatically without reloading data.
+      *
+      * This is intentionally read-only. Resource editing will
+      * be connected to workspace actions separately.
+      */}
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
+        {(["Fragment", "Specimen"] as const).map(resourceType => {
+
+          const resources = snapshot.resources.filter(
+            resource =>
+              resource.resourceType === resourceType &&
+              resource.resourceTypeId !== 10
+          );
+
+          return (
+            <section
+              key={resourceType}
+              className="rounded-xl border border-slate-800
+                bg-[#111827] p-4"
+            >
+              <h3 className="mb-3 font-semibold text-white">
+                {resourceType === "Fragment"
+                  ? "Fragments"
+                  : "Specimens"}
+              </h3>
+
+              <div className="space-y-2">
+                {resources.map(resource => (
+                  <div
+                    key={resource.resourceTypeId}
+                    className="flex items-center justify-between
+                      gap-4 border-b border-slate-800 py-2"
+                  >
+                  <div className="flex items-center gap-2 ">
+                  
+                    {getResourceImageSrc(resource.resourceName) && (
+                      <img
+                        src={getResourceImageSrc(resource.resourceName)}
+                        alt=""
+                        aria-hidden="true"
+                        className={`h-6 w-6 shrink-0 object-contain ${
+                          resourceType === 'Specimen' ? 'brightness-0 invert' : ''
+                        }`}
+                        />
+                      )}
+                  
+                    <span>{resource.resourceName}</span>
+                  
                     </div>
-                  </td>
 
-                  <div className="text-right font-mono text-sm">
-                    <div className="text-cyan-400">
-                      {formatScientific(resource.amount)}
-                    </div>
+                    <div className="text-right font-mono text-sm">
+                      <div className="text-cyan-400">
+                        {formatScientific(resource.amount)}
+                      </div>
 
-                    <div className="text-xs text-slate-500">
-                      {resource.perSecond === null
-                        ? "Rate unavailable"
-                        : `${formatScientific(resource.perSecond)}/s`}
+                      <div className="text-xs text-slate-500">
+                        {resource.perSecond === null
+                          ? "Rate unavailable"
+                          : `${formatScientific(resource.perSecond)}/s`}
+                      </div>
                     </div>
                   </div>
-                </div>
-              ))}
+                ))}
 
-              {resources.length === 0 && (
-                <p className="text-sm text-slate-500">
-                  No imported {resourceType.toLowerCase()} resources.
-                </p>
-              )}
-            </div>
-          </section>
-        );
-      })}
-    </div>
-
-    {/*
-    * Shared Titan interface, currently read-only.
-    *
-    * Uses the simulated workspace for player data and
-    * public reference definitions for game configuration.
-    *
-    * The temporary guest purchase simulator remains below
-    * until simulated purchases are wired into this panel.
-    */}
-    
-    {titanModel && (
-      <TitanComponentsPanel
-        workspaceModel={titanModel}
-        highestSector={
-          snapshot.progression.regions.find(
-            region => region.regionId === 1
-          )?.currentRunHighest ?? 0
-        }
-        onWorkspaceLevelChange={handleWorkspaceLevelChange}
-        onWorkspaceEquipmentChange={handleWorkspaceEquipmentChange}
-        onWorkspacePreviewPurchases={handleWorkspacePurchasePreview}
-        workspacePurchasePreview={activePreview}
-        onWorkspaceApplyPurchase={handleApply}
-        onWorkspaceClosePreview={handleWorkspaceClosePreview}
-      />
-    )}
-    
-    <div>
-
-      <h3 className="font-semibold">
-        Guest Titan Purchase Simulator
-      </h3>
-
-      <p className="text-xs text-slate-400">
-        Experimental in-memory simulation.
-        Purchases do not modify your game or Supabase.
-      </p>
-    </div>
-
-    {/* Select an equipped Titan component slot. */}
-    <div className="space-y-2">
-      <label
-        htmlFor="guest-titan-slot"
-        className="block text-sm font-medium"
-      >
-        Titan Component
-      </label>
-
-      <select
-        id="guest-titan-slot"
-        value={selectedSlot}
-        onChange={event => {
-          // A new preview clears the previous purchase confirmation.
-          setPendingPurchase(null);        
-          setSelectedSlot(Number(event.target.value));
-          setPurchasePreview(null);
-          setError(null);
-          setMessage(null);
-        }}
-        className="w-full rounded-lg border border-slate-700
-          bg-slate-900 px-3 py-2 text-white"
-      >
-        {snapshot.titanComponents.map(component => (
-          <option
-            key={component.slotNumber}
-            value={component.slotNumber}
-          >
-            Slot {component.slotNumber}: {component.name}
-          </option>
-        ))}
-      </select>
-    </div>
-
-    {/* Show current state before purchasing. */}
-    {selectedComponent && (
-      <div className="space-y-1 text-sm">
-        <p>
-          Current level: {selectedComponent.level}
-        </p>
-        <p className="break-all">
-          Available {selectedResource?.resourceName ?? "resource"}:
-          {" "}{selectedResource?.amount ?? "Unavailable"}
-        </p>
+                {resources.length === 0 && (
+                  <p className="text-sm text-slate-500">
+                    No imported {resourceType.toLowerCase()} resources.
+                  </p>
+                )}
+              </div>
+            </section>
+          );
+        })}
       </div>
-    )}
 
-    <Button
-      variant="outline"
-      disabled={!selectedComponent || !selectedDefinition}
-      onClick={handlePreview}
-    >
-      Preview 1 Level
-    </Button>
-
-    {/* Display the real calculated purchase result. */}
-    {activePreview && (
-      <div className="space-y-3 rounded-lg border
-        border-slate-700 bg-slate-900 p-3">
-        <h4 className="font-medium text-cyan-400">
-          Purchase Preview
-        </h4>
-
-        {activePreview.items.map(item => (
-          <div key={item.id} className="space-y-1 text-sm">
-            <p>{item.name}</p>
-            <p>
-              Current level: {item.currentLevel}
-            </p>
-
-            <p>
-              Levels purchased: +{item.levelsBought}
-            </p>
-
-            <p>
-              Final level: {item.finalLevel}
-            </p>
-
-          </div>
-        ))}
-
-        <div className="space-y-2 border-t
-          border-slate-700 pt-3">
-
-          {Object.entries(activePreview.spent)
-            .filter(([, amount]) => amount !== "0")
-            .map(([resourceId, amount]) => {
-
-              const resource = snapshot.resources.find(
-                item =>
-                  item.resourceTypeId === Number(resourceId)
-              );
-
-              return (
-                <div
-                  key={resourceId}
-                  className="space-y-1 text-sm"
-                >
-                  <p>
-                    {resource?.resourceName ?? resourceId}
-                  </p>
-
-                  <p className="break-all">
-                    Cost: {amount}
-                  </p>
-
-                  <p className="break-all">
-                    Remaining: {
-                      activePreview.remainingBalances[
-                        Number(resourceId)
-                      ]
-                    }
-                  </p>
-                </div>
-              );
-            })}
-        </div>
-
-        <Button
-          disabled={
-              activePreview.totalLevelsBought === 0 ||
-              pendingPurchase !== null
-            }
-          onClick={handleApply}
-        >
-          Apply Simulated Purchase
-        </Button>
-      </div>
-    )}
-
-    {/* Confirm simulated purchases from observed workspace state. */}
-    {pendingPurchase && purchaseStatus === "pending" && (
-    <p role="status" className="text-sm text-slate-400">
-        Applying simulated purchase...
-    </p>
-    )}
-
-    {pendingPurchase && purchaseStatus === "accepted" && (
-    <p role="status" className="text-sm text-green-400">
-        {pendingPurchase.levelsBought} Titan level(s)
-        simulated successfully. No database changes made.
-    </p>
-    )}
-
-    {pendingPurchase && purchaseStatus === "rejected" && (
-    <p role="alert" className="text-sm text-amber-400">
-        The workspace changed before the purchase was
-        applied. Generate a new purchase preview.
-    </p>
-    )}
-
+      {/*
+      * Shared Titan interface, currently read-only.
+      *
+      * Uses the simulated workspace for player data and
+      * public reference definitions for game configuration.
+      *
+      * The temporary guest purchase simulator remains below
+      * until simulated purchases are wired into this panel.
+      */}
+      
+      {titanModel && (
+        <TitanComponentsPanel
+          key={titanModel.farmingRegionId}
+          workspaceModel={titanModel}
+          highestSector={
+            snapshot.progression.regions.find(
+              region => region.regionId === 1
+            )?.currentRunHighest ?? 0
+          }
+          onWorkspaceLevelChange={handleWorkspaceLevelChange}
+          onWorkspaceEquipmentChange={handleWorkspaceEquipmentChange}
+          onWorkspacePreviewPurchases={handleWorkspacePurchasePreview}
+          workspacePurchasePreview={activePreview}
+          onWorkspaceApplyPurchase={handleApply}
+          onWorkspaceClosePreview={handleWorkspaceClosePreview}
+          workspaceStatusMessage={workspaceStatusMessage}
+          workspaceErrorMessage={workspaceErrorMessage}
+        />
+      )}
+      
       {message && (
         <p role="status" className="text-sm text-green-400">
           {message}

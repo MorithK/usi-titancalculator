@@ -20,8 +20,11 @@ export interface TitanPurchaseDefinition {
   resource_type_id: number;
   sector_unlock: number;
   component_type: string;
-}
 
+  // Used to maintain valid imported component metadata.
+  game_component_id: string | null;
+  game_upgrade_prefix: string | null;
+}
 /**
  * Purchase definition stored in the Crew reference table.
  */
@@ -91,15 +94,17 @@ export async function loadPublicPurchaseDefinitions():
       supabase
         .from("core_upgrade_cost_reference")
         .select(`
-            core_upgrade_id,
-            core_upgrade_name,
-            base_cost::text,
-            scale::text,
-            resource_type_id,
-            sector_unlock,
-            component_type
+          core_upgrade_id,
+          core_upgrade_name,
+          base_cost::text,
+          scale::text,
+          resource_type_id,
+          sector_unlock,
+          component_type,
+          game_component_id,
+          game_upgrade_prefix
         `),
- 
+         
       supabase
         .from("crew_upgrade_cost_reference")
         .select(`

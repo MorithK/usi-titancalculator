@@ -70,7 +70,8 @@ import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
     writeGuard,
     onApplyPurchases,
     workspaceModel,
-    onWorkspaceLevelChange
+    onWorkspaceLevelChange,
+    onWorkspaceEquipmentChange
   }: {
     userId?: string
     highestSector: number
@@ -89,6 +90,17 @@ import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
     onWorkspaceLevelChange?: (
       slotNumber: number,
       level: number
+    ) => void
+
+    /**
+    * Requests an equipment change in the guest workspace.
+    *
+    * null means that an optional utility slot is empty.
+    * This callback never saves directly to Supabase.
+    */
+    onWorkspaceEquipmentChange?: (
+      slotNumber: number,
+      componentId: number | null
     ) => void
   }) {
 
@@ -988,26 +1000,38 @@ import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
                        * An empty string represents a NULL component ID.
                        */
                       value={slot.core_upgrade_id ?? ''}
-                      disabled={workspaceReadOnly || savingSlot !== null}
-                      onChange={e => {
-                        /**
-                         * Convert the selected value into a component ID.
-                         *
-                         * Empty means no component is equipped.
-                         * When unequipping a utility, reset its level to zero
-                         * so the saved state cannot contain an empty component
-                         * with purchased upgrade levels.
-                         */
-                        const value = e.target.value
+                      disabled={
+                        savingSlot !== null ||
+                        (workspaceReadOnly && !onWorkspaceEquipmentChange)
+                      }                      
+                      onChange={event => {
+                        const value = event.target.value;
 
+                        // An empty selection represents an unequipped utility.
                         const componentId =
-                          value === '' ? null : Number(value)
+                          value === "" ? null : Number(value);
 
-                        updateSlot(slot.slot_number, {
-                          core_upgrade_id: componentId,
-                          current_level:
-                            componentId === null ? 0 : slot.current_level
-                        })
+                        if (workspaceReadOnly) {
+                          /**
+                          * Guest equipment is managed by PlayerWorkspace.
+                          *
+                          * The parent validates the requested selection
+                          * and produces an updated simulated snapshot.
+                          */
+                          onWorkspaceEquipmentChange?.(
+                            slot.slot_number,
+                            componentId
+                          );
+                        } else {
+                          /**
+                          * Preserve the existing authenticated behaviour.
+                          */
+                          updateSlot(slot.slot_number, {
+                            core_upgrade_id: componentId,
+                            current_level:
+                              componentId === null ? 0 : slot.current_level
+                          });
+                        }
                       }}
                       className="rounded-md border border-slate-700
                         bg-slate-900 px-3 py-2 text-white"

@@ -605,6 +605,18 @@ export default function GuestPurchasePanel() {
       selectedDefinition?.resource_type_id
   );
 
+  /**
+  * Closes the guest purchase preview.
+  *
+  * No simulated purchase is applied.
+  * The preview must be regenerated before it can be used.
+  */
+  function handleWorkspaceClosePreview() {
+    setPurchasePreview(null);
+    setMessage(null);
+    setError(null);
+  }
+
   return (
     <section className="space-y-4 rounded-lg border
       border-slate-700 p-4">
@@ -712,6 +724,9 @@ export default function GuestPurchasePanel() {
         onWorkspaceLevelChange={handleWorkspaceLevelChange}
         onWorkspaceEquipmentChange={handleWorkspaceEquipmentChange}
         onWorkspacePreviewPurchases={handleWorkspacePurchasePreview}
+        workspacePurchasePreview={activePreview}
+        onWorkspaceApplyPurchase={handleApply}
+        onWorkspaceClosePreview={handleWorkspaceClosePreview}
       />
     )}
     

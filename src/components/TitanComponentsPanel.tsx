@@ -72,7 +72,10 @@ import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
     workspaceModel,
     onWorkspaceLevelChange,
     onWorkspaceEquipmentChange,
-    onWorkspacePreviewPurchases
+    onWorkspacePreviewPurchases,
+    workspacePurchasePreview,
+    onWorkspaceApplyPurchase,
+    onWorkspaceClosePreview
   }: {
     userId?: string
     highestSector: number
@@ -116,6 +119,21 @@ import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
     onWorkspacePreviewPurchases?: (
       selectedSlotNumbers: number[]
     ) => void
+
+    /**
+    * Guest purchase results calculated by the workspace owner.
+    *
+    * The shared panel displays the results but does not
+    * perform resource deductions itself.
+    */
+    workspacePurchasePreview?: PurchaseSimulation | null
+
+    /** Apply the currently valid guest purchase preview. */
+    onWorkspaceApplyPurchase?: () => void
+
+    /** Close and invalidate the current guest preview. */
+    onWorkspaceClosePreview?: () => void
+
   }) {
 
   /**
@@ -1309,6 +1327,24 @@ import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
               resources={resources}
               onClose={() => setPurchasePreview(null)}
               onApply={() => void applyPreview()}
+            />
+        )}
+
+        {/*
+        * Guest purchase preview.
+        *
+        * Calculation and application are owned by PlayerWorkspace.
+        * This component only presents the results and forwards
+        * the user's Apply or Close action.
+        */}
+        {workspaceReadOnly &&
+          workspacePurchasePreview !== null &&
+          workspacePurchasePreview !== undefined && (
+            <PurchasePreview
+              preview={workspacePurchasePreview}
+              resources={resources}
+              onClose={() => onWorkspaceClosePreview?.()}
+              onApply={() => onWorkspaceApplyPurchase?.()}
             />
         )}
 

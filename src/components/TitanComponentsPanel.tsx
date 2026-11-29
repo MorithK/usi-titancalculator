@@ -13,70 +13,111 @@ import { getResourceImageSrc } from '../utils/resourceImages'
 import { type ApplyPurchases } from '../utils/purchaseApi'
 import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
 
-type UpgradeDefinition = {
-  core_upgrade_id: number
-  core_upgrade_name: string
-  base_cost: string | number
-  scale: string | number
-  resource_type_id: number
-  sector_unlock: number
-  component_type: string
-  milestone_levels: number[]
-}
+  type UpgradeDefinition = {
+    core_upgrade_id: number
+    core_upgrade_name: string
+    base_cost: string | number
+    scale: string | number
+    resource_type_id: number
+    sector_unlock: number
+    component_type: string
+    milestone_levels: number[]
+  }
 
+  /**
+  * Represents the player's equipped component state.
+  *
+  * A NULL core_upgrade_id means the slot is empty.
+  * Empty utility slots must have current_level = 0.
+  */
+  type ComponentSlot = {
+    slot_number: number
+    core_upgrade_id: number | null
+    current_level: number
+  }
 
-/**
- * Represents the player's equipped component state.
- *
- * A NULL core_upgrade_id means the slot is empty.
- * Empty utility slots must have current_level = 0.
- */
-type ComponentSlot = {
-  slot_number: number
-  core_upgrade_id: number | null
-  current_level: number
-}
+  /**
+  * Defines the physical Titan component slots.
+  *
+  * Slot configuration is loaded from titan_slot_reference.
+  * The default component may be NULL for slots that are
+  * initially unequipped, such as utility slots.
+  */
+  type TitanSlotDefinition = {
+    slot_number: number
+    slot_name: string
+    component_type: string
+    default_core_upgrade_id: number | null
+  }
 
-/**
- * Defines the physical Titan component slots.
- *
- * Slot configuration is loaded from titan_slot_reference.
- * The default component may be NULL for slots that are
- * initially unequipped, such as utility slots.
- */
-type TitanSlotDefinition = {
-  slot_number: number
-  slot_name: string
-  component_type: string
-  default_core_upgrade_id: number | null
-}
+  /**
+  * Supports two data sources:
+  *
+  * Authenticated mode:
+  * - Player resources and equipment from Supabase.
+  * - Server-side purchase and save actions.
+  *
+  * Guest mode:
+  * - Equipment and resources from PlayerWorkspace.
+  * - Public reference data only.
+  * - Read-only until simulated actions are wired.
+  */
+  export default function TitanComponentsPanel({
+    userId,
+    highestSector,
+    resourceState,
+    resourceRevision = 0,
+    writeGuard,
+    onApplyPurchases,
+    workspaceModel
+  }: {
+    userId?: string
+    highestSector: number
+    resourceState?: ReturnType<typeof usePlayerResources>
+    resourceRevision?: number
+    writeGuard?: WriteGuard
+    onApplyPurchases?: ApplyPurchases
+    workspaceModel?: TitanPanelModel
+  }) {
 
+  /**
+  * Guest resources are converted into the existing
+  * Resource structure used by the Titan calculations.
+  *
+  * No player-specific Supabase query is involved.
+  *
+  * last_update is NULL because workspace balances are
+  * already the current simulated amounts. This prevents
+  * the authenticated resource ticker from adding income
+  * a second time.
+  */
+  const resources = workspaceModel
+    ? workspaceModel.resources
+        .filter(resource =>
+          resource.resourceType === 'Fragment' ||
+          resource.resourceType === 'Specimen'
+        )
+        .filter(resource => resource.resourceTypeId !== 10)
+        .map(resource => ({
+          resource_type_id: resource.resourceTypeId,
+          resource_type: resource.resourceType,
+          resource_name: resource.resourceName,
+          resource_amt: resource.amount,
+          resource_gain_rate: resource.perSecond ?? '0',
+          last_update: null,
+          gain_active: resource.perSecond !== null
+        }))
+    : resourceState?.resources ?? []
 
-export default function TitanComponentsPanel({
-  userId,
-  highestSector,
-  resourceState,
-  resourceRevision,
-  writeGuard,
-  onApplyPurchases,
-  workspaceModel
-}: {
-  userId: string
-  highestSector: number
-  resourceState: ReturnType<typeof usePlayerResources>
-  resourceRevision: number
-  writeGuard: WriteGuard
-  onApplyPurchases: ApplyPurchases
-  /** Optional simulated workspace data for migration. */
-  workspaceModel?: TitanPanelModel
-}) {
-  const {
-    resources,
-    nowMs,
-    loading: resourcesLoading,
-    loadError: resourcesError
-  } = resourceState
-
+  /**
+  * Authenticated resources retain their live timestamp.
+  * Guest snapshots use fixed balances at the time of the
+  * current simulation, so no elapsed-time adjustment applies.
+  */
+  const nowMs = resourceState?.nowMs ?? 0
+  const resourcesLoading = resourceState?.loading ?? false
+  const resourcesError = resourceState?.loadError ?? ''
+  
   /**
    * Database-defined slot configuration.
    * Defines slot names, compatible types and default equipment.
@@ -225,6 +266,80 @@ export default function TitanComponentsPanel({
         setError('')
     
         try {
+
+          /**
+          * GUEST MODE
+          *
+          * Load only public configuration.
+          *
+          * Equipment and resources already exist in workspaceModel.
+          * Never request player_titan_components without a signed-in
+          * account.
+          */
+          if (workspaceReadOnly) {
+
+            const [slotResult, referenceResult] = await Promise.all([
+              supabase
+                .from('titan_slot_reference')
+                .select('*')
+                .order('slot_number'),
+
+              supabase
+                .from('core_upgrade_cost_reference')
+                .select('*')
+                .order('core_upgrade_id')
+            ])
+
+            if (cancelled) return
+
+            if (slotResult.error || referenceResult.error) {
+              throw (
+                slotResult.error ??
+                referenceResult.error ??
+                new Error('Unable to load Titan definitions.')
+              )
+            }
+
+            const publicSlots =
+              (slotResult.data ?? []) as TitanSlotDefinition[]
+
+            const publicUpgrades =
+              (referenceResult.data ?? []) as UpgradeDefinition[]
+
+            /**
+            * Require a complete reference configuration.
+            * Do not replace missing definitions with hardcoded values.
+            */
+            if (
+              publicSlots.length !== 7 ||
+              publicUpgrades.length === 0
+            ) {
+              throw new Error(
+                'Incomplete public Titan configuration.'
+              )
+            }
+
+            setSlotDefinitions(publicSlots)
+            setDefinitions(publicUpgrades)
+
+            /**
+            * Guest equipment is read directly from workspaceModel
+            * through displaySlots. There is no local database state
+            * to initialize and no write operation.
+            */
+            return
+          }
+
+          /**
+          * AUTHENTICATED MODE
+          *
+          * The existing three-query initialization below remains
+          * unchanged.
+          */
+          if (!userId) {
+            throw new Error('Authenticated Titan user ID is missing.')
+          }
+
           /**
            * Load all three datasets concurrently because the requests
            * are independent. Process the results together to ensure
@@ -331,8 +446,8 @@ export default function TitanComponentsPanel({
       return () => {
         cancelled = true
       }
-    }, [userId])
-    
+    }, [userId, workspaceReadOnly])
+
   function updateSlot(
     slotNumber: number,
     changes: Partial<ComponentSlot>
@@ -349,8 +464,15 @@ export default function TitanComponentsPanel({
   }
 
   async function saveSlot(slot: ComponentSlot) {
-    if (savingSlot !== null) return
-   
+    // Guest mode never saves directly to player tables.
+    if (
+      workspaceReadOnly ||
+      !userId ||
+      !writeGuard ||
+      savingSlot !== null
+    ) {
+      return
+    }   
     /**
      * Resolve the slot's configuration and currently selected component.
      *
@@ -553,9 +675,13 @@ export default function TitanComponentsPanel({
       )
     }
   }
-
   
   async function applyPreview() {
+    // Guest purchases will use applySimulation in a later stage.
+    // Do not invoke authenticated purchase RPCs for guests.
+    if (workspaceReadOnly || !onApplyPurchases) {
+      return
+    }
     if (
       purchasePreview === null ||
       purchasePreview.totalLevelsBought === 0 ||

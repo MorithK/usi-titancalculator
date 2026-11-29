@@ -10,11 +10,12 @@ import type { PlayerSnapshot } from
  * never directly from Supabase.
  */
 export interface TitanPanelResource {
-  resourceTypeId: number;
-  resourceName: string;
-  amount: string;
-  perSecond: string | null;
-}
+    resourceTypeId: number;
+    resourceType: string;
+    resourceName: string;
+    amount: string;
+    perSecond: string | null;
+  }
 
 /**
  * Public definition of one physical Titan slot.
@@ -79,13 +80,13 @@ export function buildTitanPanelModel(
     snapshot: PlayerSnapshot,
     slotDefinitions: TitanSlotReference[]
   ): TitanPanelModel {
-  const resources = snapshot.resources.map(resource => ({
-    resourceTypeId: resource.resourceTypeId,
-    resourceName: resource.resourceName,
-    amount: resource.amount,
-    perSecond: resource.perSecond
-  }));
-
+    const resources = snapshot.resources.map(resource => ({
+      resourceTypeId: resource.resourceTypeId,
+      resourceType: resource.resourceType,
+      resourceName: resource.resourceName,
+      amount: resource.amount,
+      perSecond: resource.perSecond
+    }));
   /**
    * Construct the physical Titan layout from shared
    * Supabase reference definitions.

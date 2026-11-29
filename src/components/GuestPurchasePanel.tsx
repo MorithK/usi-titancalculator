@@ -14,8 +14,8 @@ import {
 } from "@/lib/workspace/workspacePurchasePreview";
 
 import { applyWorkspacePurchase } from "@/lib/workspace/applyWorkspacePurchase";
-
 import { buildTitanPanelModel } from "@/lib/workspace/titanPanelModel";
+import TitanComponentsPanel from "@/components/TitanComponentsPanel";
 
 /**
  * Records the preview and the exact simulated snapshot
@@ -337,54 +337,26 @@ export default function GuestPurchasePanel() {
     <section className="space-y-4 rounded-lg border
       border-slate-700 p-4">
 
+    {/*
+    * Shared Titan interface, currently read-only.
+    *
+    * Uses the simulated workspace for player data and
+    * public reference definitions for game configuration.
+    *
+    * The temporary guest purchase simulator remains below
+    * until simulated purchases are wired into this panel.
+    */}
+    {titanModel && (
+      <TitanComponentsPanel
+        workspaceModel={titanModel}
+        highestSector={
+          snapshot.progression.regions.find(
+            region => region.regionId === 1
+          )?.currentRunHighest ?? 0
+        }
+      />
+    )}
       <div>
-
-{/* Temporary read-only verification of the Titan view model. */}
-{titanModel && (
-  <div className="space-y-3 rounded-lg border
-    border-slate-700 p-3">
-
-    <h4 className="font-medium text-cyan-400">
-      Titan Workspace Verification
-    </h4>
-
-    <p className="text-sm text-slate-400">
-      Farming region ID: {titanModel.farmingRegionId}
-    </p>
-
-    <div className="overflow-x-auto">
-      <table className="w-full text-sm">
-        <thead>
-          <tr className="border-b border-slate-700">
-            <th className="p-2 text-left">Slot</th>
-            <th className="p-2 text-left">Component</th>
-            <th className="p-2 text-right">Level</th>
-          </tr>
-        </thead>
-
-        <tbody>
-          {titanModel.slots.map(slot => (
-            <tr
-              key={slot.slotNumber}
-              className="border-b border-slate-800"
-            >
-              <td className="p-2">{slot.slotNumber}</td>
-              <td className="p-2">{slot.name}</td>
-              <td className="p-2 text-right">
-                {slot.level}
-              </td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
-    </div>
-
-    <p className="text-xs text-slate-400">
-      {titanModel.slots.length} Titan slots,
-      {" "}{titanModel.resources.length} resources.
-    </p>
-  </div>
-)}
 
         <h3 className="font-semibold">
           Guest Titan Purchase Simulator

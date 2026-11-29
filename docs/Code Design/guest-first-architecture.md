@@ -1,56 +1,138 @@
-# Guest-first calculator and public Clear Library
+# Shared PlayerWorkspace calculator architecture
 
-**Status:** Agreed product direction; design proposal, NOT implemented.
+**Decision:** 2026-11-29. **Status:** Accepted target architecture; migration in progress. The diagram and contracts below describe the intended architecture, **not** a claim that all panels have been migrated.
 
-## Product rule
+## Non-negotiable product invariant
 
-Importing a save, exploring all calculators, simulating purchases and submitting a sector-clear report must **not require an account**. Authentication is only required for storing and restoring private progression in Supabase.
+**Guest and authenticated players use exactly the same calculators, game rules, defaults, controls, and simulated state transitions.** The only functional distinction is that an authenticated player may explicitly load or save *private player state* to Supabase. Guests cannot do so.
 
-- **Guest:** browse/import/compare/simulate and submit a public report. No cloud save/restore.
-- **Signed-in:** all guest features plus save/restore/sync private progression.
-- Show sign-in or registration when the user explicitly requests cloud persistence, not on entry or whenever they simulate a purchase.
-- Preserve current guest workspace during sign-in; don't overwrite it automatically with a previous cloud save. Offer an explicit choice to continue current workspace or restore cloud state.
-- Keep guests' unsaved changes in memory initially and warn on reload/navigation; optional local browser storage can be a later explicit decision, with privacy implications.
-- Anonymous public report submission is distinct from anonymous reads of reference data: require validation, reasonable rate limits, spam prevention and moderation before publication. Do not grant broad anonymous INSERT access to arbitrary tables or bypass RLS. Prefer a controlled backend endpoint / Edge Function with abuse controls and a pending review state; ensure no service-role secret is shipped to the browser.
-- Raw game saves can contain account/player-specific data. Only publish a whitelist of extracted report fields; never publish the raw string without consent.
+Public, read-only game definitions may be fetched from Supabase in either mode. Authentication must not determine which calculation runs, what a checkbox defaults to, how farming regions work, or how purchases are simulated.
 
-## Existing dependencies observed on GitHub
+Importing a game export and using Core, the spreadsheet's independent **Crew** system, Warp, Synth, Research, Compute, and future calculators must not require login. Authentication enables private cloud persistence, not different mathematics.
 
-- `src/App.tsx`: currently returns `PlayerLogin` before mounting `AppShell` when `!user`; uses `key={user.id}` and passes `user.id` into all panels. `savePlayerData` invokes the `save_player_settings` RPC. `applyPurchases` calls a database RPC. `applyResourceImport` calls `importPlayerSnapshot`, which writes immediately.
-- `src/components/AppShell.tsx`: `userEmail` and `onSignOut` currently required; needs guest header action (Sign in / Save to Cloud) and signed-in action (Save / Log out).
-- `src/components/SaveImportPanel.tsx`: decoding and extracting are client-side, but `loadImportDefinitions()` requires an authenticated user and loads both reference mappings and private current player rows. The import preview compares against database state; Apply writes via `importApi.ts`.
-- `src/lib/saveImport/importDefinitions.ts`: split public reference metadata retrieval from private cloud state retrieval. A guest import should work with published reference metadata and the local workspace.
-- `src/hooks/usePlayerResources.ts`, `src/components/PlayerOverview.tsx`, `src/components/WarpPanel.tsx`, `src/lib/warp/loadWarpData.ts`: directly read player-specific Supabase tables/views; these must consume local workspace state rather than requiring a user ID for calculations.
-- `src/utils/purchaseApi.ts`: `apply_upgrade_purchases` RPC is a cloud persistence mutation; simulations should update the local workspace first, then persist only via an explicit cloud-save workflow.
-- Existing public reference tables/views need separately verified anonymous `SELECT` permissions or a static bundled reference-data strategy. Do **not** relax player-owned RLS to enable guest mode.
+## Logical layers
 
-## Proposed state boundary
+```text
+        Game save parser             Public game reference definitions
+       (decode/validate)          (safe read-only tables / bundled data)
+                 \                             /
+                  v                           v
+                PlayerWorkspace (canonical local player state)
+                 importedBaseline + simulatedState
+                   |           ^              |
+                   v           |              v
+          Shared domain rules, selectors, and workspace actions
+         (Core / Crew / Warp / Synth / Research / Compute / ...)
+                               |
+                               v
+         One presentation interface for each calculator domain
+           CorePanel | CrewPanel | WarpPanel | SynthPanel | ...
+                               |
+                   optional explicit load/save
+                               v
+              Supabase private persistence adapter
+                (authenticated players only)
+```
 
-1. **Game save parser:** pure decode/extract/validate functions; no authentication and no writes.
-2. **Reference metadata:** read-only game definitions available publicly (through safe published views or bundled static data).
-3. **Working state:** one `PlayerWorkspace` with a distinct `importedBaseline` and `simulatedState`; calculator actions apply immutably to the local state, using decimal-safe arithmetic.
-4. **Cloud persistence adapter:** signed-in load/save of the workspace to existing user-scoped tables and RPCs. No anonymous player writes.
-5. **Clear Library reporting adapter:** independent public submission process with controlled server-side validation and moderation; no reliance on `player_saves`.
+This is a **logical dependency model**, not a requirement that every file import one giant context object. UI components should receive stable view models and callbacks; the workspace provides common player state, while domain modules encapsulate their own rules.
 
-## Implementation sequence (manual TypeScript/React changes by project owner)
+### Responsibilities
 
-1. Introduce typed `PlayerWorkspace` and local state provider/hooks, preserving baseline vs simulation semantics.
-2. Split import reference definitions from existing private player state; allow guest decoding/importing.
-3. Convert one calculation vertical (resources + core purchases, for example) to read/update local workspace and verify guest behavior.
-4. Convert remaining calculators and overview to the same workspace interface.
-5. Make `AppShell` and `App.tsx` accessible to all; move login/registration to explicit persistence actions. Remove the assumption `user.id` always exists; avoid remounting/losing the workspace on auth changes.
-6. Implement signed-in restore/save explicitly, with collision resolution when guest state and cloud state both exist.
-7. Add public browse and controlled no-account submission flow for the Sector Clear Library.
-8. Test logged-out private-table isolation, guest calculation parity, sign-in conversion, logout/account switch and refresh behavior.
+| Layer | Owns | Does not own |
+| --- | --- | --- |
+| Game import | Decode, validation, mapping, baseline creation | Player cloud persistence or purchase rules |
+| Public reference data | Game definitions, slot types, upgrade pricing, unlock and farming rules | Private user data |
+| PlayerWorkspace | Typed `importedBaseline`, `simulatedState`, source metadata, change status | DOM/UI, direct Supabase reads/writes, giant all-in-one calculation functions |
+| Domain logic + actions | Pure selectors, costs, affordability, rate/time calculations, immutable state transitions | React presentation, authentication-dependent branches for game rules |
+| Panels | Layout, controls, human-readable results, user intent callbacks | Duplicate copies of player balances or game algorithms |
+| Persistence adapter | Account-scoped load/save, conflict handling, errors, RLS-safe writes | Independent calculation semantics |
+| Clear Library adapter | Moderated anonymous submissions of whitelisted clear reports | Private progression or raw-save publication |
 
-## Acceptance criteria
+A core purchase must update the **same** simulated resource balance that Research and Synth consume. Derived values should be calculated from the latest snapshot, not independently saved by each panel.
 
-- Open app in a fresh unauthenticated browser; all functional calculators and imports work without errors.
-- An imported baseline remains distinct from purchase simulations, and buying upgrades changes local balances appropriately.
-- Guest calculation calls perform **no private player reads or writes**.
-- Signing in does not silently replace a populated guest workspace.
-- Cloud saves are associated with the authenticated account and protected by existing RLS.
-- Guests can submit Clear Library reports without an account but cannot edit other users' private data or spam public output directly.
-- Public browsing works without login.
+### Domain boundaries
 
-**No application code or Supabase SQL was changed by this design document.**
+- **Core**: Fragments, Specimens, Titan components, and **Crew Upgrades under Core**, assembled by `CorePanel.tsx`.
+- **Crew**: The separate **Crew spreadsheet tab/system**; it is *not* the Crew Upgrades section within Core.
+- **Warp**: Warp state, tether, nodes, Skein and planning.
+- **Synth, Research, Compute**: Independent typed state, rules, actions and UI; dependencies (e.g. production bonuses) flow through shared calculation services and workspace state.
+- **Progression / Overview**: Current vs historical sector, variants, clears, region and reintegration boundaries.
+- Other systems may be introduced as separate domains. Avoid a monolithic `PlayerWorkspace` implementation: organize its snapshot into typed domain state, preserving compatibility with the current snapshot during migration.
+
+A conceptual future shape (NOT an immediate schema change):
+
+```ts
+interface PlayerSnapshot {
+  resources: ResourceState;
+  progression: ProgressionState;
+  core: CoreState;      // Titan + Core Crew upgrades
+  crew: CrewState;      // independent Crew spreadsheet system
+  warp: WarpState;
+  synth: SynthState;
+  research: ResearchState;
+  compute: ComputeState;
+}
+```
+
+Keep domain-level actions and pure functions outside the React panel. Do not make domain panels import one another's UI components for game logic.
+
+## Shared rules: acceptance examples
+
+1. **Resource farming:** guest and authenticated `gain_active` use the *same* region/resource rules, not an approximation based on presence of a production rate. The existing database `fragment_gain_active` function is a verification reference: Surface fragment IDs 1,2; Antumbra 1,3; Penumbra 1,4; Umbra 1,2,3,4; non-Fragments active. Consolidate into one shared pure rule for calculations and keep database behaviour consistent.
+2. **Titan purchase checkboxes:** initial selection follows active farming resources identically for both modes. Manual checkbox choices survive purchases, component edits and level edits. A farming-region change clears manual overrides and establishes defaults for the *new* region; returning to a previous region must not revive earlier overrides. A different component can be temporarily ineligible without erasing a slot preference unnecessarily.
+3. **Simulation:** previewing never deducts resources. Applying a validated purchase updates only `simulatedState` and re-renders all dependent panels; it cannot mutate `importedBaseline`.
+4. **Stale previews:** store the snapshot used to compute a preview and reject Apply if it no longer matches the active snapshot. Never report success before the intended update appears in workspace state.
+5. **Equipment:** empty utilities remain empty; no invented equipment or transferred levels; slot compatibility, current-run unlock and duplicate utility rules apply identically.
+6. **Numeric correctness:** retain decimal-safe strings / precise decimal calculations and existing cost/corruption-cap behaviour in all modes.
+7. **Private access:** unauthenticated activity never reads or writes private player tables or invokes authenticated purchase/save RPCs.
+
+## Current implementation and migration hazards (as of 2026-11-29)
+
+- `src/context/WorkspaceContext.tsx` and `src/lib/workspace/playerWorkspace.ts` provide an in-memory workspace with independent baseline/simulated snapshots, import, reset and immutable updates.
+- `src/components/CorePanel.tsx` is the **authenticated-only** compositor today; it assembles `ResourcePanel`, `TitanComponentsPanel` and `CrewUpgradesPanel` using `usePlayerResources`.
+- `src/components/GuestPurchasePanel.tsx` is a **temporary migration/test harness**, not an intended second Core implementation. It currently owns guest resource UI, farming selection, purchase previews, apply/validation state and wiring to `TitanComponentsPanel`. Retire it after extracting reusable workspace actions and moving the UI to shared Core.
+- `TitanComponentsPanel.tsx` has partial workspace view-model and callbacks but still contains mode-specific branches. Refactor toward one calculation/selection path; do not keep separate guest business rules.
+- `src/App.tsx` still routes guests to `GuestPurchasePanel` and authenticated players to `CorePanel`. Both should eventually use the same CorePanel. Don't change routes before shared Core parity is tested.
+- `usePlayerResources`, `ResourcePanel` and `CrewUpgradesPanel` still have authenticated data/persistence coupling. Extract shared resource presentation/logic and workspace actions before switching authenticated flows.
+- `src/components/SaveImportPanel.tsx` currently supports guest imports and a separate authenticated cloud import path. Long term, importing sets a local baseline in both modes; saving to the cloud is a separate explicit operation.
+- A React hook must not be invoked conditionally by auth mode. Put loading in source adapters/boundaries and pass the same view models/actions into shared panels. Avoid duplicating calculator components as a workaround.
+- Preserve working authenticated behaviour as a regression baseline while migrating, rather than replacing it in one risky pass.
+
+## Implementation plan (TypeScript/React changes performed manually by project owner)
+
+### Phase A: Shared calculation contracts and Core
+1. Characterize existing authenticated defaults, reference SQL (including farming activity), precision, selection retention and purchases; create pure shared rules with tests.
+2. Extract guest purchase/equipment/region handlers from `GuestPurchasePanel` into reusable domain actions/controllers; avoid moving the 700+ line file wholesale into CorePanel.
+3. Move Core resources and Titan view models/commands to the shared workspace interface. Migrate Core Crew Upgrades, maintaining distinct semantics from the spreadsheet's separate Crew system.
+4. Rewire `CorePanel` as one compositor for both modes; render it from `App` for guests and signed-in players. Run guest/auth regression checks before deleting `GuestPurchasePanel`.
+5. Remove remaining guest-only calculation defaults, duplicate UI and mode-specific purchase implementations. Keep the same farming-region selector location and checkbox semantics for both modes.
+
+### Phase B: Other calculator domains
+6. Extend typed workspace state and pure domain modules incrementally for **Crew (separate spreadsheet tab)**, Warp, Synth, Research and Compute. Add panels that read from shared view models/actions. Account for cross-system bonuses and resource interactions.
+7. Move Overview/progression/veil state to workspace selectors. Preserve run-specific vs historical progression and reintegration rules.
+
+### Phase C: Optional cloud persistence and product completeness
+8. Adapt authenticated restore/import to initialize the same workspace used by guests. Separate explicit account-scoped cloud saving from local simulation; provide conflict resolution and no silent overwrite at sign-in.
+9. Protect guest work with honest unsaved-change warnings; evaluate optional local persistence deliberately.
+10. Audit anonymous reference reads, player RLS and RPCs, perform cross-domain parity and cloud round-trip tests.
+11. Preserve separate, moderated public Clear Library submissions: server-side validation, abuse controls, minimal whitelisted report fields; never publish raw game exports implicitly.
+
+This is an incremental migration order, not a promise that existing unfinished domains already operate locally.
+
+## Regression checklist
+
+- Guest and signed-in players given the same snapshot/reference definitions produce the same selected upgrades, purchase costs, affordability, derived rates and post-purchase balances.
+- Surface/Antumbra/Penumbra/Umbra farming changes recompute defaults, reset manual overrides (including switch-back) and leave imported baseline untouched.
+- Explicit choices persist across purchases, component changes, preview close and level edits.
+- A purchase in one domain updates resources displayed by every other domain immediately; stale previews are rejected.
+- Initial Sector 151 imports may have five Titan slots equipped and two empty utilities; pre-Titan Rumina tether is valid.
+- Guest use generates no private player-table queries or writes; signed-in cloud save/restore obeys RLS, one-save-per-user policy and conflict warnings.
+- Guest work is not silently replaced when signing in; refresh warnings reflect whether state is only in memory.
+- The separate Crew spreadsheet system is not collapsed into Core Crew Upgrades.
+- Prior authenticated UI behaviour remains intact until explicit parity tests succeed.
+
+## Related work tracking
+
+MewBoard **USI-Titan Calculator / Platform Architecture** is the implementation tracker. Existing issues retain their history; new shared-Core and domain-state work items are linked through this document. Track completion based on tested acceptance, not just rendered UI.
+
+**This document is architecture guidance only. It does not modify application code or Supabase SQL.**

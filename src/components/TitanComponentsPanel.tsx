@@ -12,7 +12,7 @@ import { type WriteGuard } from '../utils/writeGuard'
 import { getResourceImageSrc } from '../utils/resourceImages'
 import { type ApplyPurchases } from '../utils/purchaseApi'
 import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
-import { isResourceActive } from "@/lib/workspace/resourceActivity";
+import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspace/coreResourceModel";
 
   type UpgradeDefinition = {
     core_upgrade_id: number
@@ -152,30 +152,11 @@ import { isResourceActive } from "@/lib/workspace/resourceActivity";
   * the authenticated resource ticker from adding income
   * a second time.
   */
-  const resources = workspaceModel
-    ? workspaceModel.resources
-        .filter(resource =>
-          resource.resourceType === 'Fragment' ||
-          resource.resourceType === 'Specimen'
-        )
-        .filter(resource => resource.resourceTypeId !== 10)
-        .map(resource => ({
-          resource_type_id: resource.resourceTypeId,
-          resource_type: resource.resourceType,
-          resource_name: resource.resourceName,
-          resource_amt: resource.amount,
-          resource_gain_rate: resource.perSecond ?? '0',
-          last_update: null,
-          gain_active:
-          resource.perSecond !== null &&
-          isResourceActive(
-            resource.resourceTypeId,
-            resource.resourceType,
-            workspaceModel.farmingRegionId
-          )        
-        }))
-    : resourceState?.resources ?? []
+  const resources: CoreResourceRow[] = workspaceModel
+    ? buildWorkspaceCoreResources(workspaceModel)
+    : resourceState?.resources ?? [];
 
+    
   /**
   * Authenticated resources retain their live timestamp.
   * Guest snapshots use fixed balances at the time of the
@@ -286,8 +267,7 @@ import { isResourceActive } from "@/lib/workspace/resourceActivity";
       )
   
       if (!resource) return false
-  
-      
+        
       const override =
         selection.revision === resourceRevision &&
         (

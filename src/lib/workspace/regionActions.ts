@@ -1,18 +1,19 @@
 
 import type { PlayerSnapshot } from "@/types/playerWorkspace";
+import { settleResourceCheckpoint } from "@/lib/workspace/resourceCheckpointActions";
 
 /**
- * Changes the calculator's simulated farming region.
+ * Changes the simulated farming region.
  *
- * Does not modify the imported progression history,
- * resource balances, or equipped components.
+ * First settles accumulated resources using the OLD
+ * region, then changes the region for future production.
  *
- * Returns the original snapshot for invalid
- * or unchanged selections.
+ * Static game-save snapshots remain static.
  */
 export function setFarmingRegion(
   snapshot: PlayerSnapshot,
-  regionId: number
+  regionId: number,
+  atMs: number
 ): PlayerSnapshot {
   if (
     !Number.isInteger(regionId) ||
@@ -23,8 +24,14 @@ export function setFarmingRegion(
     return snapshot;
   }
 
+  // Settle production using the previous farming region.
+  const settled = settleResourceCheckpoint(
+    snapshot,
+    atMs
+  );
+
   return {
-    ...snapshot,
+    ...settled,
     farmingRegionId: regionId
   };
 }

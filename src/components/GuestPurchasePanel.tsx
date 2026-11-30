@@ -64,8 +64,10 @@ export default function GuestPurchasePanel() {
   * Only simulatedState changes. The imported baseline,
   * progression history and equipment remain untouched.
   */
-  function handleFarmingRegionChange(regionId: number) {
-    if (
+  function handleFarmingRegionChange(
+    regionId: number,
+    changedAtMs: number
+  ) {    if (
       !workspace ||
       !Number.isInteger(regionId) ||
       regionId < 1 ||
@@ -81,7 +83,7 @@ export default function GuestPurchasePanel() {
     setMessage(null);
   
     applySimulation(current =>
-      setFarmingRegion(current, regionId)
+      setFarmingRegion(current, regionId, changedAtMs)
     );
   }
   
@@ -465,13 +467,14 @@ export default function GuestPurchasePanel() {
 
         <select
           id="guest-farming-region"
-          value={snapshot.farmingRegionId}
-          onChange={event =>
+          value={snapshot.farmingRegionId}          
+          onChange={event => {
             handleFarmingRegionChange(
-              Number(event.target.value)
-            )
-          }
-          className="w-full rounded-md border border-slate-700
+              Number(event.target.value),
+              Date.now()
+            );
+          }}
+                    className="w-full rounded-md border border-slate-700
             bg-slate-900 px-3 py-2 text-white"
         >
           <option value={1}>Surface</option>

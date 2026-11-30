@@ -12,6 +12,7 @@ import { type WriteGuard } from '../utils/writeGuard'
 import { getResourceImageSrc } from '../utils/resourceImages'
 import { type ApplyPurchases } from '../utils/purchaseApi'
 import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
+import { isResourceActive } from "@/lib/workspace/resourceActivity";
 
   type UpgradeDefinition = {
     core_upgrade_id: number
@@ -165,7 +166,13 @@ import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
           resource_amt: resource.amount,
           resource_gain_rate: resource.perSecond ?? '0',
           last_update: null,
-          gain_active: resource.perSecond !== null
+          gain_active:
+          resource.perSecond !== null &&
+          isResourceActive(
+            resource.resourceTypeId,
+            resource.resourceType,
+            workspaceModel.farmingRegionId
+          )        
         }))
     : resourceState?.resources ?? []
 
@@ -296,13 +303,10 @@ import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
         //
         // Guest mode starts with no purchase selections.
         // The player explicitly chooses what to simulate.
-      return override ?? (
-          workspaceReadOnly ? false : resource.gain_active
-      ) 
-   })
+      return override ?? resource.gain_active;
+    })
     .map(slot => slot.slot_number)
   
-
     function toggleSlot(slotNumber: number) {
       setSelection(previous => {
         const sameRevision =

@@ -1,6 +1,6 @@
 # Shared PlayerWorkspace calculator architecture
 
-**Decision:** 2026-11-29. **Status:** Accepted target architecture; migration in progress. The diagram and contracts below describe the intended architecture, **not** a claim that all panels have been migrated.
+**Decision:** 2026-11-29. **Status:** Accepted target architecture; migration in progress. **Current delivery priority (revised 2026-11-29):** Main application value: Fixtures planning, Reactor bonus modeling, and completion of the independent Crew system, supported by the shared PlayerWorkspace. The Sector Clear Library is shelved, not cancelled. See [Sector Clear Library architecture](sector-clear-library-architecture.md). The diagram and contracts below describe the intended architecture, **not** a claim that all panels have been migrated.
 
 ## Non-negotiable product invariant
 
@@ -46,7 +46,7 @@ This is a **logical dependency model**, not a requirement that every file import
 | Domain logic + actions | Pure selectors, costs, affordability, rate/time calculations, immutable state transitions | React presentation, authentication-dependent branches for game rules |
 | Panels | Layout, controls, human-readable results, user intent callbacks | Duplicate copies of player balances or game algorithms |
 | Persistence adapter | Account-scoped load/save, conflict handling, errors, RLS-safe writes | Independent calculation semantics |
-| Clear Library adapter | Moderated anonymous submissions of whitelisted clear reports | Private progression or raw-save publication |
+| Clear Library adapter | Independent historical-clear draft, evidence validation, moderated public submission and approved-only browsing | PlayerWorkspace mutation, private progression or raw-save publication |
 
 A core purchase must update the **same** simulated resource balance that Research and Synth consume. Derived values should be calculated from the latest snapshot, not independently saved by each panel.
 
@@ -100,24 +100,44 @@ Keep domain-level actions and pure functions outside the React panel. Do not mak
 - A React hook must not be invoked conditionally by auth mode. Put loading in source adapters/boundaries and pass the same view models/actions into shared panels. Avoid duplicating calculator components as a workaround.
 - Preserve working authenticated behaviour as a regression baseline while migrating, rather than replacing it in one risky pass.
 
+## Current delivery priority: practical main-app calculators
+
+**Decision revision, 2026-11-29:** Shelve new Sector Clear Library implementation and resume the main calculator. The next feature priorities are **Fixtures**, **Reactor bonuses**, then **completion of the standalone Crew system**, with shared state integration carried out incrementally. This replaces the previous Clear Library-first delivery priority; the library's design and CLEAR issues are retained for later.
+
+Prioritize a **working useful vertical slice** for each feature rather than demanding complete formulas for all game systems first:
+
+1. **Fixtures (part of Synth):** import each actual fixture and level; separately map **Fixture Creation Speed** (not normal Synth Speed); implement next-level and time-to-target forecasts using verified per-fixture time/cap rules and source modifiers; export resulting stat modifiers when verified. Missing formula or progress remains unknown rather than fabricated.
+2. **Reactor:** import relevant Void Power, generation/storage, powercells, boosts, overdrive, loops and Massive Reactor state as verified from saves; model active-vs-unlocked effects; calculate verified bonuses and expose source-attributed outputs to Synth, Warp, Titan Battle, Compute, Fixtures, etc. Avoid treating the current observed stat breakdown as a universal formula.
+3. **Independent Crew:** import and model eight specialists, active assignments/training, XP and ranks, skill allocations, mastery, humanity/corruption and splicing. Start with a functional overview and planning improvements, then verified rank/XP forecasts and cross-domain modifiers. Keep this separate from Crew Upgrades housed under Core.
+
+**Required first implementation gate:** complete the common workspace calculation path and shared Core integration **before launching new Fixtures/Reactor/Crew panels**. In order: ARCH-4 canonical transitions, ARCH-18 pure Core controllers, ARCH-6 shared resource rules, ARCH-7 + ARCH-8 one Core UI with Core Crew Upgrades, ARCH-11 shared guest/auth routing, and ARCH-5 local-first import decoupling. Verify parity and protect the existing authenticated workflow before removing the temporary `GuestPurchasePanel`. Full account cloud-save features can follow afterward.
+
+**Enabling architecture for each new domain:** extend canonical `PlayerSnapshot` domain by domain, add pure read/extract/derive/update functions with tests, keep guest and authenticated behavior identical, and place React panels over the same view models. Do not implement a guest-only Fixtures/Reactor/Crew branch or require cloud persistence for calculation. Reuse public definitions and the existing decoder; save import sets the baseline, and simulation changes only working state.
+
+**Fixture-specific required question:** 'If I switch to Fixtures right now, at what speed will they complete?' This is a **what-if focus-switch preview**, distinct from current imported Fixture Creation Speed and from time-to-next or time-to-max. Build a pure selector using the same workspace snapshot and verified modifiers to compute effective Fixture Creation Speed under the *proposed* focus, report expected progress/time at that speed, and show changed active/conditional bonus sources. Preview must not mutate `simulatedState`; committing the focus change, if supported, must use a shared workspace action. Do not substitute normal Synth Speed for Fixture Creation Speed or assume all saved effects are active.
+
+**Scope control:** maintain public/private data boundaries, avoid premature monolithic modifier engines, and use actual save evidence plus bonus snapshots to verify formulas before enabling predictive math.
+
+The [Sector Clear Library design](sector-clear-library-architecture.md) is retained as deferred work. No code or database changes are implied by this priority revision.
+
 ## Implementation plan (TypeScript/React changes performed manually by project owner)
 
-### Phase A: Shared calculation contracts and Core
+### Shared-foundation work (incremental alongside new calculators)
 1. Characterize existing authenticated defaults, reference SQL (including farming activity), precision, selection retention and purchases; create pure shared rules with tests.
 2. Extract guest purchase/equipment/region handlers from `GuestPurchasePanel` into reusable domain actions/controllers; avoid moving the 700+ line file wholesale into CorePanel.
 3. Move Core resources and Titan view models/commands to the shared workspace interface. Migrate Core Crew Upgrades, maintaining distinct semantics from the spreadsheet's separate Crew system.
 4. Rewire `CorePanel` as one compositor for both modes; render it from `App` for guests and signed-in players. Run guest/auth regression checks before deleting `GuestPurchasePanel`.
 5. Remove remaining guest-only calculation defaults, duplicate UI and mode-specific purchase implementations. Keep the same farming-region selector location and checkbox semantics for both modes.
 
-### Phase B: Other calculator domains
+### Additional calculator domains and broader convergence
 6. Extend typed workspace state and pure domain modules incrementally for **Crew (separate spreadsheet tab)**, Warp, Synth, Research and Compute. Track Fleet Galaxy completion and artifact upgrades as a cross-domain **bonus source**, without assuming a Fleet calculator interface. Add panels that read from shared view models/actions. Account for cross-system bonuses and resource interactions.
 7. Move Overview/progression/veil state to workspace selectors. Preserve run-specific vs historical progression and reintegration rules.
 
-### Phase C: Optional cloud persistence and product completeness
+### Later: optional cloud persistence and product completeness
 8. Adapt authenticated restore/import to initialize the same workspace used by guests. Separate explicit account-scoped cloud saving from local simulation; provide conflict resolution and no silent overwrite at sign-in.
 9. Protect guest work with honest unsaved-change warnings; evaluate optional local persistence deliberately.
 10. Audit anonymous reference reads, player RLS and RPCs, perform cross-domain parity and cloud round-trip tests.
-11. Preserve separate, moderated public Clear Library submissions: server-side validation, abuse controls, minimal whitelisted report fields; never publish raw game exports implicitly.
+11. When the Clear Library is resumed, integrate its independent workflow with shared application navigation. Preserve server-side validation, abuse controls, approved-only public reads and minimal whitelisted report fields; never publish raw game exports implicitly.
 
 This is an incremental migration order, not a promise that existing unfinished domains already operate locally.
 

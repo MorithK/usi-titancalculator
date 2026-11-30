@@ -142,6 +142,14 @@ Both saved Core damage and max-shield values increase by **exactly ×1.32** upon
 5. Historical saves may change progression and other values automatically, including Veil, Crew growth, Synth progress, resources and timers. Do not infer the exact winning configuration from all post-clear fields.
 6. Store `stat_observation_phase` per statistic/report section, e.g. `pre_clear`, `post_clear`, or `unknown`, and explicit save timestamps / claim-evidence links. Do not label pre-boss snapshots as verified clears in isolation.
 
+### Regional progression boundary and content version
+
+For the source owner's **post-reintegration** run, sectors **151–168** were **merged Umbra**: the 167A clear raised Antumbra, Penumbra and Umbra depth counters together. At **169**, the player returns to distinct **Surface / Antumbra / Penumbra** regions, and depth counters need not move together. No additional Umbra clear-depth or reintegration bonus is currently available to this player until further content. Do **not** generalize the observed ×1.32 correction past this merged transition or assume it holds in all save versions.
+
+The player reports **sector 173 as EOC** for the current game update. Players can continue improving and maxing other systems after reaching EOC, so report extraction must preserve additional progression and effective stats independently of the highest currently supported sector. Store game version alongside EOC-related labels; avoid hardcoding 173 as a permanent global limit.
+
+The Clear Library must capture whether the snapshot is from a merged Umbra phase or separated-region phase. More importantly, validation should use the actual cleared-sector identifiers in the save rather than extrapolating region-specific clears from sector number alone. A pre/post checkpoint comparison is the reference for whether effective battle bonuses changed at the clear.
+
 ## MVP definition of done
 
 - Fresh guest browser can open library and browse approved reports without authentication or private DB access.

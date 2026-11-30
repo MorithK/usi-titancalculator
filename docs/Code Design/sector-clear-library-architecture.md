@@ -1,0 +1,135 @@
+# Sector Clear Library architecture and delivery plan
+
+**Decision:** 2026-11-29. **Status:** Approved architectural direction; implementation pending. **Priority:** Next vertical / MVP ahead of continued shared-Core calculator migration.
+
+## Goal and non-goals
+
+Provide a **login-free community library** of contributed Unnamed Space Idle sector-clear configurations. Anyone can browse reviewed reports; anyone can submit a historical-clear report without creating an account, subject to abuse controls and moderation.
+
+- **MVP:** pick clear, guide historical checkpoint selection, decode locally, validate clear evidence, show preview with provenance, submit safely for review, moderate, then browse approved reports.
+- **After MVP:** detailed cross-report comparisons, advanced recommendations, secure contributor correction/self-service and broader system analysis.
+- **Not MVP:** completing all calculator domains, automatically reproducing every in-game stat formula, a public upload/archive of raw save strings, automatic proof of player attestation, or direct anonymous writes into approved public records.
+
+The Clear Library has **no dependency on completing CorePanel convergence**, Warp planner or full PlayerWorkspace integration. Reuse low-level parsing and public references, but keep clear-report lifecycle and pending changes outside calculator simulation state.
+
+## Architecture / trust boundaries
+
+```text
+      AppShell -> Clear Library route (guest or signed-in)
+              /                             \
+       Public browse                      Report submission
+              |                                 |
+  approved-report read model       local decoder + references
+              |                                 |
+   approved-only public view       normalized ClearDraft in memory
+              |                          validation + preview
+              |                                 |
+              |                      controlled public endpoint
+              |                       (rate limit, anti-abuse,
+              |                       allowlist, size limits)
+              |                                 |
+              |                         pending report store
+              |                                 |
+              |                         moderator workflow
+              |                         approve / reject
+              |                                 |
+              +----------- published approved-only report
+```
+
+**Separate these three concepts:**
+
+1. `PlayerWorkspace`: the player's private/imported game state and simulator, with `importedBaseline` vs `simulatedState`; optional authenticated cloud persistence.
+2. `SectorClearDraft`: transient report preparation, evidence, optional manual edits, provenance, consent and validation; **never** a workspace import. Use pure extractors from the common game-save decoder instead of a second decoder.
+3. `SectorClearReport`: server-side moderated submission and public approved projection. A report describes a **historical clear event**; it is **not** a live player save or a purchase simulation.
+
+A user may inspect and submit a historical save while retaining their existing imported workspace, farming region, purchases and authentication session unchanged.
+
+## Reuse and isolation
+
+| Reuse from current code | Clear-specific work |
+| --- | --- |
+| Save decode, size/format/version checks, public reference mapping | Sector clear event extraction and per-field provenance |
+| Region/sector/variant ID normalization | Claim verification and conflicting evidence findings |
+| Normalization of Core, Warp, Crew etc for display | Privacy-safe report allowlist + schema version |
+| Shared UI/navigation components | Clear flow, preview, moderation and browse panels |
+| Public definitions safely available to anon | Publishable approved-only read model |
+
+Do not call `importPlayerSnapshot`, update `WorkspaceContext`, or invoke account save RPCs from report submission. Avoid reusing `SaveImportPanel` *as a whole* if it carries calculator import side effects; reuse its pure decoder and data extraction services.
+
+## Evidence model
+
+Separate **claim**, **observed evidence** and **provenance**:
+
+- Requested sector, region, optional sector variant, game/compatibility version.
+- Normalized claimed clear event and a verified/uncertain/conflicting assessment with machine-readable reasons.
+- Individual fields with provenance: extracted, user-entered/modified, unknown, or not applicable. Unknown is not zero; edits do not become verified evidence.
+- Optional attribution/display name, sanitized free-text strategy, consent acknowledgements and dates: checkpoint filename/date if supplied, export timestamp, submitted timestamp. A checkpoint filename is user-supplied metadata, not proof.
+- Versioned allowlisted build snapshot for Core/Titan, Warp, separate Crew, Synth/Research/Compute, progression, and other **actually available** details. Do not demand unfinished calculator domain models or invent missing values. Preserve precise scientific strings; do not coerce giant numbers to JS floats.
+- Distinguish metrics with different meanings (e.g. shields vs different damage measurements). Do not compare unlike statistics as equivalent.
+
+### Validation and checkpoints
+
+A clear of **sector N** ordinarily produces a saved checkpoint starting `Sector<N+1>_Reached_` (example: Surface 165 -> `Sector166_Reached_`). This helps locate a file but does **not** itself verify region, variant or clear. Validate against region-specific cleared-sector history (including A/B and Veil transitions) and corroborating progression data, rather than `highest_sector` alone.
+
+Player walkthrough must state:
+1. Back up currently active game save before loading a historical checkpoint.
+2. Enable **Settings -> General -> No Offline Progress BEFORE loading** an older save.
+3. Locate the SectorSaves checkpoint, usually sorted newest-first, then export the loaded checkpoint.
+4. Paste into library's independent import and review a report preview.
+5. Tell users the filename's original checkpoint date and the current export timestamp are **different clocks**. Checkbox attestation of No Offline Progress is player-confirmed, not technically proven.
+6. Show uncertainty and request correction/review for incomplete or conflicting claims instead of silently declaring a clear verified.
+
+Reference: [historical clear submission guide](../Game%20Docs/reference-saves/clear-library-submission-instructions.md).
+
+## Storage and security design (proposed, NOT deployed)
+
+Prefer a small set of explicitly separate storage concerns:
+- **Private pending/moderation records:** unique ID, schema version, claim tuple, validated allowlisted normalized report payload, contributor attribution/notes with privacy limits, evidence summary, status (`pending`, `approved`, `rejected`), server timestamps, moderator ID/reason, duplicate/review fingerprint. An optional revision/evidence table records audit events and corrections.
+- **Public approved projection:** public IDs, sector/region/variant, version/date labels, publishable stats and provenance, attribution/notes that passed moderation. Prefer a separate approved-only view or table/API response with only publishable columns; never expose pending review metadata, contact details, edit tokens or raw save.
+- **No raw private game-save archive for MVP**: decode locally and submit only allowlisted extracted fields. If temporary raw evidence is later required, treat as a separate opt-in storage/privacy decision with retention/deletion policy, not an automatic consequence of submitting.
+
+**Security:** browser uses public anon key only. No embedded service-role key. Guests do not receive direct anon `INSERT` on public report tables or mutable report rows. A controlled server-side endpoint / Supabase Edge Function validates schema, bytes, field lengths, allowed versions, and rate/bot protections, then inserts **pending only** under server permissions. Supabase RLS must deny pending reads, unauthorized edits, and direct promotion/approval from anon/public roles. Moderator access must be separately authorized and audited. Avoid leaking claimant IPs or other personal data in public output. Exact rate limits / anti-bot provider and optional anonymous correction-token workflow require a reviewed implementation design.
+
+**Public browsing:** read only approved projection, use stable cursor/keyset pagination and constrained filter queries; no login dependency. Indexed searchable identifiers include sector, region, variant, game version and review/publish date. Public attribution is opt-in.
+
+**Moderation:** review evidence assessment and uncertain/missing fields, resolve duplicates, approve/reject with reasons, allow takedown/correction. The word 'verified' must indicate what *was actually verified* (e.g. sector clear in save), not that an entire gameplay build or historical source is independently proven.
+
+## Recommended MVP sequence
+
+**Stage 0: architecture contracts and test data**
+1. Agree versioned `ClearDraft`/allowlist/provenance schema, clear-event validator and disclosure/consent requirements. Document Surface and Veil variants and known checkpoint evidence.
+2. Choose approved-only read model, secure pending schema, server submission and moderation authorization. Review SQL/RLS before deploying.
+3. Prepare deterministic, non-published regression fixtures from permissioned example reports and sector 151–155/165 checkpoint examples.
+
+**Stage 1: read-only library path (safe to develop before submissions)**
+4. Build public approved-only query/read endpoint, library landing page/filter/detail and guest navigation, with empty state. Can initially run against review-approved fixtures, not fabricated community reports.
+5. Security-test that anon sees no pending/private rows.
+
+**Stage 2: reports intake and review**
+6. Implement independent ClearDraft decoder/preview with claimant selections and source provenance; no `PlayerWorkspace` mutation.
+7. Implement controlled submission endpoint with abuse controls and idempotent duplicate mitigation; pending only.
+8. Implement moderator queue and approve/reject/publish workflow, then test end-to-end with opted-in fixtures.
+
+**Stage 3: follow-on**
+9. Expand system-specific report tabs, comparisons, community contributions and corrections/revisions after baseline library reliability is demonstrated.
+
+The stages can overlap, but **do not publicly accept reports before moderation and abuse controls are operational**.
+
+## MVP definition of done
+
+- Fresh guest browser can open library and browse approved reports without authentication or private DB access.
+- Guest can prepare a clear from a checkpoint, preview claimed/evidenced/missing fields, and submit a minimal allowlisted report without modifying any PlayerWorkspace.
+- Surface 165 checkpoint `Sector166_Reached_` is correctly explained; filename alone cannot verify A/B and Veil claims.
+- Unverifiable claims remain flagged, not presented as confirmed fact; unknown != zero; large scientific values retain fidelity.
+- Endpoint enforces input limits, rate/bot controls, server-side validation, pending-only insert, safe duplicate handling.
+- Only authorized moderators can promote reports; public reads return **approved-only** columns and content.
+- Raw saves, personal account/player identifiers, edit secrets and nonconsensual attribution never appear in public reads.
+- Both guests and signed-in users use the same library UI and submission rules.
+- A rejected report is not visible publicly; deletion/takedown/correction has an audit path.
+
+## Project implications
+
+- **CLEAR project** is now the priority delivery workstream; **ARCH** provides only enabling public/private boundaries and secure reference access.
+- Leave shared Core refactor issues open but lower their immediate scheduling priority. Do not force completion of ARCH-18 / COR-1 before implementing Clear Library.
+- Avoid a second save decoder and avoid inventing cross-calculator state dependencies merely because the report can display 13 game bonus categories.
+- No Supabase SQL, RLS, Edge Function or React/TypeScript deployment is implied by this design document. Each requires implementation and testing.

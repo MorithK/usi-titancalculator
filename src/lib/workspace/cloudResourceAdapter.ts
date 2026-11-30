@@ -58,7 +58,15 @@ export function mapCloudResourcesToWorkspace(
       resourceName: definition.resource_name,
       resourceType: definition.resource_type,
       amount,
-      perSecond: resource.resource_gain_rate,
+      // Fragment availability changes with farming region.
+      // Preserve its rate for future region switches.
+      //
+      // Other resources use their current effective rate,
+      // so an inactive Specimen cannot begin generating.
+      perSecond:
+        resource.resource_type === "Fragment"
+          ? resource.resource_gain_rate
+          : getEffectiveGainRate(resource),     
       rawPerSecond: null
     };
   });

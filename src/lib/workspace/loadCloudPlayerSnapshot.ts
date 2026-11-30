@@ -1,0 +1,249 @@
+
+import { supabase } from "@/utils/supabase";
+
+import {
+  loadPublicImportDefinitions
+} from "@/lib/saveImport/importDefinitions";
+
+import {
+  loadPublicResourceDefinitions
+} from "@/lib/saveImport/resourceMapping";
+
+import type { PlayerSnapshot } from "@/types/playerWorkspace";
+import type { CoreResourceRow } from "./coreResourceModel";
+
+import type {
+  CloudSnapshotInput
+} from "./cloudSnapshotAdapter";
+
+import {
+  buildCloudPlayerSnapshot
+} from "./cloudSnapshotAdapter";
+
+import { isResourceActive } from "./resourceActivity";
+
+/**
+ * Loads an authenticated player's current cloud state
+ * into a shared PlayerSnapshot.
+ *
+ * This function only reads Supabase records.
+ * It does not update PlayerWorkspace or save anything.
+ */
+export async function loadCloudPlayerSnapshot(
+  atMs: number = Date.now()
+): Promise<PlayerSnapshot> {
+  if (!Number.isSafeInteger(atMs) || atMs < 0) {
+    throw new Error("Invalid cloud load timestamp.");
+  }
+
+  const { data: auth, error: authError } =
+    await supabase.auth.getUser();
+
+  if (authError || !auth.user) {
+    throw new Error("Authentication required.");
+  }
+
+  const userId = auth.user.id;
+
+  const [
+    definitions,
+    resourceDefinitions,
+    saveResult,
+    resourcesResult,
+    regionsResult,
+    veilResult,
+    titanResult,
+    crewResult,
+    warpsResult,
+    nodesResult,
+    tetherResult,
+    residiumResult
+  ] = await Promise.all([
+    loadPublicImportDefinitions(),
+    loadPublicResourceDefinitions(),
+
+    supabase
+      .from("player_saves")
+      .select("region_id")
+      .eq("user_id", userId)
+      .maybeSingle(),
+
+    supabase
+      .from("player_resources")
+      .select(`
+        resource_type_id,
+        resource_amt::text,
+        resource_gain_rate::text,
+        last_update
+      `)
+      .eq("user_id", userId)
+      .in("resource_type_id", [1, 2, 3, 4, 5, 6, 7, 8, 9]),
+
+    supabase
+      .from("player_region_progression")
+      .select(`
+        region_id,
+        historical_highest,
+        current_run_highest,
+        cleared_sector_ids
+      `)
+      .eq("user_id", userId),
+
+    supabase
+      .from("player_veil_state")
+      .select(`
+        current_region_id,
+        current_sector,
+        current_sector_id,
+        next_umbra_sector
+      `)
+      .eq("user_id", userId)
+      .maybeSingle(),
+
+    supabase
+      .from("player_titan_components")
+      .select("slot_number,core_upgrade_id,current_level")
+      .eq("user_id", userId),
+
+    supabase
+      .from("player_crew_upgrades")
+      .select("crew_upgrade_id,current_level")
+      .eq("user_id", userId),
+
+    supabase
+      .from("player_warps")
+      .select(`
+        warp_id,
+        unlocked,
+        max_difficulty,
+        num_completions,
+        current_skein::text,
+        lifetime_skein::text
+      `)
+      .eq("user_id", userId),
+
+    supabase
+      .from("player_warp_nodes")
+      .select("warp_node_id,current_level,unlocked")
+      .eq("user_id", userId),
+
+    supabase
+      .from("player_warp_state")
+      .select("tethered_warp_id")
+      .eq("user_id", userId)
+      .maybeSingle(),
+
+    supabase
+      .from("player_resources")
+      .select("resource_amt::text")
+      .eq("user_id", userId)
+      .eq("resource_type_id", 12)
+      .maybeSingle()
+  ]);
+
+  // Every private query must succeed.
+  for (const result of [
+    saveResult,
+    resourcesResult,
+    regionsResult,
+    veilResult,
+    titanResult,
+    crewResult,
+    warpsResult,
+    nodesResult,
+    tetherResult,
+    residiumResult
+  ]) {
+    if (result.error) {
+      throw new Error(result.error.message);
+    }
+  }
+
+  // Missing rows are not valid substitutes for imported state.
+  if (
+    !saveResult.data ||
+    !veilResult.data ||
+    !tetherResult.data ||
+    !residiumResult.data ||
+    !resourcesResult.data?.length
+  ) {
+    throw new Error(
+      "Cloud player state is incomplete. Import a game save first."
+    );
+  }
+
+  const farmingRegionId = saveResult.data.region_id;
+
+  if (
+    !Number.isSafeInteger(farmingRegionId) ||
+    farmingRegionId < 1 ||
+    farmingRegionId > 4
+  ) {
+    throw new Error("Invalid saved farming region.");
+  }
+
+  // Resolve resource metadata from public definitions.
+  const resourceDefinitionsById = new Map(
+    resourceDefinitions.map(definition => [
+      definition.resource_type_id,
+      definition
+    ])
+  );
+
+  const resources: CoreResourceRow[] =
+    resourcesResult.data.map(row => {
+      const definition = resourceDefinitionsById.get(
+        row.resource_type_id
+      );
+
+      if (!definition) {
+        throw new Error(
+          `Missing resource definition ${row.resource_type_id}.`
+        );
+      }
+
+      return {
+        resource_type_id: row.resource_type_id,
+        resource_type: definition.resource_type,
+        resource_name: definition.resource_name,
+        resource_amt: row.resource_amt,
+        resource_gain_rate: row.resource_gain_rate,
+        last_update: row.last_update,
+        gain_active: isResourceActive(
+          row.resource_type_id,
+          definition.resource_type,
+          farmingRegionId
+        )
+      };
+    });
+
+  const input: CloudSnapshotInput = {
+    atMs,
+    farmingRegionId,
+
+    resources,
+    resourceDefinitions,
+
+    regions: regionsResult.data ?? [],
+    veil: veilResult.data,
+
+    titanComponents: titanResult.data ?? [],
+    coreDefinitions: definitions.core,
+
+    crewUpgrades: crewResult.data ?? [],
+    crewDefinitions: definitions.crew,
+
+    warpData: {
+      warps: warpsResult.data ?? [],
+      nodes: nodesResult.data ?? [],
+      tetheredWarpId:
+        tetherResult.data.tethered_warp_id,
+      residium: residiumResult.data.resource_amt
+    },
+
+    warpDefinitions: definitions.warps,
+    warpNodeDefinitions: definitions.nodes
+  };
+
+  return buildCloudPlayerSnapshot(input);
+}

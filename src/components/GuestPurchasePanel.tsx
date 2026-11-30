@@ -13,6 +13,8 @@ import { applyWorkspacePurchase } from "@/lib/workspace/applyWorkspacePurchase";
 import { buildTitanPanelModel } from "@/lib/workspace/titanPanelModel";
 import TitanComponentsPanel from "@/components/TitanComponentsPanel";
 import { getResourceImageSrc } from '../utils/resourceImages'
+import { setTitanComponentLevel, setTitanEquipment } from "@/lib/workspace/titanActions";
+import { setFarmingRegion } from "@/lib/workspace/regionActions";
 
 /**
  * Records the preview and the exact simulated snapshot
@@ -64,32 +66,25 @@ export default function GuestPurchasePanel() {
   */
   function handleFarmingRegionChange(regionId: number) {
     if (
+      !workspace ||
       !Number.isInteger(regionId) ||
       regionId < 1 ||
-      regionId > 4
+      regionId > 4 ||
+      workspace.simulatedState.farmingRegionId === regionId
     ) {
       return;
     }
-
-    // Avoid unnecessary workspace updates.
-    if (
-      workspace?.simulatedState.farmingRegionId === regionId
-    ) {
-      return;
-    }
-
-    // An existing purchase preview is no longer valid.
+  
     setPurchasePreview(null);
     setPendingPurchase(null);
     setError(null);
     setMessage(null);
-
-    applySimulation(current => ({
-      ...current,
-      farmingRegionId: regionId
-    }));
+  
+    applySimulation(current =>
+      setFarmingRegion(current, regionId)
+    );
   }
-
+  
   // Public reference definitions used for purchase costs.
   const [definitions, setDefinitions] =
     useState<WorkspacePurchaseDefinitions | null>(null);
@@ -171,6 +166,7 @@ export default function GuestPurchasePanel() {
   * The functional updater ensures the operation uses the
   * latest simulated snapshot.
   */
+
   function handleWorkspaceLevelChange(
     slotNumber: number,
     level: number
@@ -183,32 +179,15 @@ export default function GuestPurchasePanel() {
       return;
     }
 
-      // An existing purchase preview is now potentially stale.
-      setPurchasePreview(null);
-      setPendingPurchase(null);
-      setError(null);
-      setMessage(null);
+    setPurchasePreview(null);
+    setPendingPurchase(null);
+    setError(null);
+    setMessage(null);
 
-      applySimulation(current => {
-        const component = current.titanComponents.find(
-          item => item.slotNumber === slotNumber
-        );
-
-        // Do not create equipment in an empty utility slot.
-        if (!component || component.level === level) {
-          return current;
-        }
-
-        return {
-          ...current,
-          titanComponents: current.titanComponents.map(item =>
-            item.slotNumber === slotNumber
-              ? { ...item, level }
-              : item
-          )
-        };
-      });
-    }
+    applySimulation(current =>
+      setTitanComponentLevel(current, slotNumber, level)
+    );
+  }
 
   /**
   * Changes equipment in the simulated Titan loadout.
@@ -226,151 +205,22 @@ export default function GuestPurchasePanel() {
     componentId: number | null
   ) {
     if (!definitions) return;
-
-    const slotDefinition = definitions.titanSlots.find(
-      slot => slot.slot_number === slotNumber
-    );
-
-    if (!slotDefinition) return;
-
-    /**
-    * An empty selection is permitted for utility slots only.
-    */
-    if (
-      componentId === null &&
-      slotDefinition.component_type !== "Utility"
-    ) {
-      return;
-    }
-
-    /**
-    * Resolve the selected component using public reference data.
-    */
-    const selectedDefinition =
-      componentId === null
-        ? null
-        : definitions.titan.find(
-            item => item.core_upgrade_id === componentId
-          );
-
-    if (componentId !== null && !selectedDefinition) {
-      return;
-    }
-
-    /**
-    * Verify compatibility with the physical slot.
-    */
-    if (
-      selectedDefinition &&
-      selectedDefinition.component_type !==
-        slotDefinition.component_type
-    ) {
-      return;
-    }
-
-    // Clear previews tied to the previous equipment layout.
+  
     setPurchasePreview(null);
     setPendingPurchase(null);
     setError(null);
     setMessage(null);
-
-    applySimulation(current => {
-
-      /**
-      * Unlock eligibility is determined by this run's
-      * Surface progression, not historical progress.
-      */
-      const surface = current.progression.regions.find(
-        region => region.regionId === 1
-      );
-
-      if (
-        !surface ||
-        (selectedDefinition &&
-          surface.currentRunHighest <
-            selectedDefinition.sector_unlock)
-      ) {
-        return current;
-      }
-
-      const existing = current.titanComponents.find(
-        item => item.slotNumber === slotNumber
-      );
-
-      // An unchanged selection is not a simulation change.
-      if (
-        (existing?.coreUpgradeId ?? null) === componentId
-      ) {
-        return current;
-      }
-
-      /**
-      * A utility can appear in only one physical slot.
-      */
-      if (
-        componentId !== null &&
-        slotDefinition.component_type === "Utility" &&
-        current.titanComponents.some(
-          item =>
-            item.slotNumber !== slotNumber &&
-            item.coreUpgradeId === componentId
-        )
-      ) {
-        return current;
-      }
-
-      /**
-      * Remove the previous component from this slot.
-      *
-      * An empty utility is represented by the absence
-      * of an equipped-component record.
-      */
-      const remaining = current.titanComponents.filter(
-        item => item.slotNumber !== slotNumber
-      );
-
-      if (componentId === null) {
-        return {
-          ...current,
-          titanComponents: remaining
-        };
-      }
-
-      if (
-        !selectedDefinition?.game_upgrade_prefix ||
-        !selectedDefinition.game_component_id
-      ) {
-        return current;
-      }
-
-      /**
-      * Game save keys use zero-based physical slot indices.
-      *
-      * The component's reference prefix identifies the
-      * upgrade, and slotNumber - 1 identifies its position.
-      */
-      const gameSaveKey =
-        selectedDefinition.game_upgrade_prefix +
-        String(slotNumber - 1);
-
-      return {
-        ...current,
-        titanComponents: [
-          ...remaining,
-          {
-            slotNumber,
-            coreUpgradeId: componentId,
-            name: selectedDefinition.core_upgrade_name,
-            level: 0,
-            gameSaveKey
-          }
-        ].sort(
-          (a, b) => a.slotNumber - b.slotNumber
-        )
-      };
-    });
+  
+    applySimulation(current =>
+      setTitanEquipment(
+        current,
+        slotNumber,
+        componentId,
+        definitions
+      )
+    );
   }
-
+  
   /**
    * A preview is valid only while the exact simulated
    * snapshot that produced it is still active.

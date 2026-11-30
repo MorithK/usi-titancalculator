@@ -67,7 +67,14 @@ export interface ExistingImportState {
     current_level: number;
   }>;
   crew: Array<{ crew_upgrade_id: number; current_level: number }>;
-  warps: Array<{ warp_id: number; unlocked: boolean; max_difficulty: number; current_skein: string }>;
+  warps: Array<{
+    warp_id: number;
+    unlocked: boolean;
+    max_difficulty: number;
+    num_completions: number;
+    current_skein: string;
+    lifetime_skein: string;
+  }>;
   nodes: Array<{ warp_node_id: number; current_level: number; unlocked: boolean }>;
   tetheredWarpId: number | null;
   playerUpdatedAt: string | null;
@@ -145,10 +152,15 @@ export async function loadImportDefinitions():
         "crew_upgrade_id,current_level"
       ).eq("user_id", uid),
 
-      supabase.from("player_warps").select(
-        "warp_id,unlocked,max_difficulty,current_skein::text"
-      ).eq("user_id", uid),
-
+      supabase.from("player_warps").select(`
+        warp_id,
+        unlocked,
+        max_difficulty,
+        num_completions,
+        current_skein::text,
+        lifetime_skein::text
+      `).eq("user_id", uid),
+      
       supabase.from("player_warp_nodes").select(
         "warp_node_id,current_level,unlocked"
       ).eq("user_id", uid),

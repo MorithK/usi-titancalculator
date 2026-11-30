@@ -1,94 +1,63 @@
 # Bonus Snapshot Inventory
 
-**Snapshot date:** 2026-11-26. **Purpose:** Track which user-supplied in-game stat breakdowns are recorded and which still need source/formula work.
+**Last reviewed:** 2026-11-29. **Snapshots:** primarily supplied 2026-11-26 and subsequently expanded. **Purpose:** Index observed in-game bonus breakdowns and track which mathematical rules still need verification.
 
-This inventory describes **snapshot coverage**, *not* formula verification. `Observed` means the player supplied a game breakdown; even a snapshot marked “Missing: None” does **not** mean we have reconstructed its equations. `Placeholder` means no complete stat breakdown is present.
+> **Important:** The previous inventory listed only six categories and 35 statistic files; it was generated before the later bonus documentation was added. Those counts and its completed/placeholder totals are **obsolete**. This revised index lists every category independently verified by GitHub file search; it is **not yet a certified full-file census**. The project owner reports **13 top-level bonus folders**; the search results currently confirm the 12 categories below. Reconcile the remaining folder and regenerate counts from the complete repository tree before claiming the inventory is exhaustive.
 
-| Category | Files | With breakdown | Placeholder | With missing-source notes |
-|---|---:|---:|---:|---:|
-| Research | 14 | 8 | 6 | 1 |
-| Resource | 4 | 4 | 0 | 3 |
-| Synth | 8 | 5 | 3 | 2 |
-| Titan Array | 1 | 1 | 0 | 0 |
-| Veil Shift | 3 | 3 | 0 | 0 |
-| Warp | 5 | 5 | 0 | 1 |
+## Verified bonus categories
 
-## Snapshot register
+| Category | Scope |
+| --- | --- |
+| [Base](./Base/) | Base production and building bonuses |
+| [Battle](./Battle/) | Titan combat stats and survivability |
+| [Compute](./Compute/) | Throughput, Strata and iteration-related stats |
+| [Cores](./Cores/) | Titan weapons, shields and other equipped Core stats |
+| [Crew](./Crew/) | Global and specialist-specific stats, splicing and mastery |
+| [Research](./Research/) | Applied/Fundamental/Specimen research and gains |
+| [Resource](./Resource/) | Capital, Veil, Antum and Penum resources |
+| [Synth](./Synth/) | Synth, Alien Synth, fixtures and modules |
+| [Titan Array](./Titan%20Array/) | Titan Array capacity |
+| [Veil Shift](./Veil%20Shift/) | Alignment and sector scaling |
+| [Void Device](./Void%20Device/) | Shard links, drops and dissonance |
+| [Warp](./Warp/) | Warp charge/discharge, Residuum and Skein |
 
-### Research
+The folder names above follow existing repository paths. Some categories have deeper subdirectories, notably **Cores** (individual equipment) and **Crew** (All and individual specialists). A folder under `bonuses/` is a **source of observed statistics**, not automatically a separate UI tab or PlayerWorkspace domain.
 
-| Statistic | Displayed value | Snapshot coverage | Missing source entries |
-|---|---:|---|---:|
-| [Bonus to Applied Research](./Research/bonus-to-applied-research.md) | 1.46e115 | Observed | 0 |
-| [Bonus to Fundamental Research](./Research/bonus-to-fundamental-research.md) | 1.47e115 | Observed | 0 |
-| [Bonus to Specimen Research](./Research/bonus-to-specimen-research.md) | 1.13e43 | Observed; incomplete | 4 |
-| [Bonus to Verdanix Specimen Research](./Research/bonus-to-verdanix-specimen-research.md) | 4.91e6 | Observed | 0 |
-| [Bonus to Wraithtex Specimen Research](./Research/bonus-to-wraithtex-specimen-research.md) | 4.91e6 | Observed | 0 |
-| [Bonus to Xyloquant Specimen Research](./Research/bonus-to-xyloquant-specimen-research.md) | 4.91e6 | Observed | 0 |
-| [Bonus to Yttaldar Specimen Research](./Research/bonus-to-yttaldar-specimen-research.md) | 4.91e6 | Observed | 0 |
-| [Bonus to Zephyrion Specimen Research](./Research/bonus-to-zephyrion-specimen-research.md) | 4.91e6 | Observed | 0 |
-| [specimen gain bonus](./Research/specimen-gain-bonus.md) | — | Placeholder | 0 |
-| [verdanix specimen gain bonus](./Research/verdanix-specimen-gain-bonus.md) | — | Placeholder | 0 |
-| [wraithtex specimen gain bonus](./Research/wraithtex-specimen-gain-bonus.md) | — | Placeholder | 0 |
-| [xyloquant specimen gain bonus](./Research/xyloquant-specimen-gain-bonus.md) | — | Placeholder | 0 |
-| [yttaldar specimen gain bonus](./Research/yttaldar-specimen-gain-bonus.md) | — | Placeholder | 0 |
-| [zephyrion specimen gain bonus](./Research/zephyrion-specimen-gain-bonus.md) | — | Placeholder | 0 |
+### Documentation completeness
 
-### Resource
+- The previous `35 tracked statistics` statement, category counts, and placeholder counts should no longer be used as project progress metrics.
+- **Files containing in-game stat breakdowns:** Observed values represent one save's effective stat, not a proven cost/bonus formula. Even `Missing: None` means only that the *in-game source list* appeared complete, not that every source has been mapped or validated.
+- **Empty or incomplete files:** Some still exist. For example, `Research/specimen-gain-bonus.md` was empty at the time of this review; do not mark the whole collection complete without checking file contents.
+- **Newer observed breakdowns:** Crew, Battle, Cores, Compute, Base and Void Device now have files that were absent from the old index. For example, `Compute/compute-throughput.md` and `Battle/titan-damage.md` record multiple modifier sources.
+- **Source dependencies:** Observations should be mapped to save keys, ownership/equipment/active conditions, operations (flat, additive multiplier, multiplicative), and regression tests before feeding a calculator.
 
-| Statistic | Displayed value | Snapshot coverage | Missing source entries |
-|---|---:|---|---:|
-| [Antum Fragment Gain](./Resource/antum-fragment-gain.md) | 5302.17 | Observed; incomplete | 1 |
-| [Capital Resource Gain](./Resource/capital-resource-gain.md) | 9.60e61 | Observed; incomplete | 2 |
-| [Penum Fragment Gain](./Resource/penum-fragment-gain.md) | 5302.17 | Observed; incomplete | 1 |
-| [Veil Fragment Gain](./Resource/veil-fragment-gain.md) | 1.87e5 | Observed | 0 |
+## Fleet: tracked progression, not a full Fleet calculator
 
-### Synth
+Fleet is a **cross-system modifier source**. The calculator must track Galaxy completion/clear progression and relevant artifact upgrade ownership/levels to compute the bonuses Fleet supplies to other systems, analogously to how Warp node progression is tracked.
 
-| Statistic | Displayed value | Snapshot coverage | Missing source entries |
-|---|---:|---|---:|
-| [Active Module Slots](./Synth/active-module-slots.md) | 7 | Observed | 0 |
-| [Alien Synth Speed Multiplier](./Synth/alien-synth-speed-multiplier.md) | 155.25 | Observed; incomplete | 1 |
-| [Fixture Creation Speed](./Synth/fixture-creation-speed.md) | 3.04e33 | Observed; incomplete | 2 |
-| [Synth Base Output](./Synth/synth-base-output.md) | 1 | Observed | 0 |
-| [synth output multplier](./Synth/synth-output-multplier.md) | — | Placeholder | 0 |
-| [synth smarter craft](./Synth/synth-smarter-craft.md) | — | Placeholder | 0 |
-| [synth sp multiplier](./Synth/synth-sp-multiplier.md) | — | Placeholder | 0 |
-| [synth speed](./Synth/synth-speed.md) | — | Observed | 0 |
+Do **not** assume that the application needs a full Fleet stats or battle simulator merely because Fleet bonuses appear in Core, Synth, Compute and other breakdowns. None of the currently scoped calculator actions need to increase Fleet performance; for now Fleet is an imported/read-only progression-and-bonus source.
 
-### Titan Array
+- Track Galaxy identifiers, completion and artifact upgrade state at sufficient granularity to reproduce activation and persistent effects.
+- Preserve whether a value is current-run or persists across reintegration; do not infer persistence from an unlocked tab flag.
+- Implement each verified bonus independently, rather than treating Fleet as one generic multiplier.
+- The full set of artifact upgrade keys and formulas remains to be established from saves, game references and observed stat breakdowns.
 
-| Statistic | Displayed value | Snapshot coverage | Missing source entries |
-|---|---:|---|---:|
-| [Titan Array Capacity](./Titan%20Array/titan-array-capacity.md) | 25 | Observed | 0 |
+See [Fleet system notes](../systems/fleet.md) and [Modifier Map](../modifier-map.md).
 
-### Veil Shift
+## Documentation workflow
 
-| Statistic | Displayed value | Snapshot coverage | Missing source entries |
-|---|---:|---|---:|
-| [Alignment Gain Multiplier](./Veil%20Shift/alignment-gain-multiplier.md) | 9.13 | Observed | 0 |
-| [Alignment Normal Sector Scaling Coefficient](./Veil%20Shift/alignment-normal-sector-scaling-coefficient.md) | 4 | Observed | 0 |
-| [Alignment Shifted Sector Scaling Coefficient](./Veil%20Shift/alignment-shifted-sector-scaling-coefficient.md) | 4 | Observed | 0 |
+1. Capture the complete visible stat breakdown without changing the source numbers or labels.
+2. Identify its contributing upgrade, artifact, Crew, Fleet, Veil, Compute, Synth or other save key.
+3. Record whether the source is owned, equipped, unlocked, active or only planned.
+4. Identify operation and progression scaling from primary game evidence.
+5. Validate candidate formulas against snapshots at multiple levels.
+6. Link verified calculations and regression tests to the statistic.
 
-### Warp
+**Verification terms:**
+- **Observed:** the in-game value / list was recorded.
+- **Candidate:** a plausible formula or save mapping, not proven.
+- **Verified:** matched against appropriate in-game checkpoints.
+- **Unknown:** information is missing. An empty file means unknown, not a zero effect.
 
-| Statistic | Displayed value | Snapshot coverage | Missing source entries |
-|---|---:|---|---:|
-| [Residuum Upgrade Persist](./Warp/residiuum-upgrade-persist.md) | 7 | Observed | 0 |
-| [Warp Core Charge Speed](./Warp/warp-core-charge-speed.md) | 2.35e8 | Observed; incomplete | 3 |
-| [Warp Discharge Speed](./Warp/warp-discharge-speed.md) | 48.66 | Observed | 0 |
-| [Warp Residuum Gain Multiplier](./Warp/warp-residiuum-gain-multiplier.md) | 43.75 | Observed | 0 |
-| [Warp Skein Gain](./Warp/warp-skein-gain.md) | 5.31 | Observed | 0 |
+Read [Game Docs index](../README.md) and [Shared Workspace Architecture](../../Code%20Design/guest-first-architecture.md) for the separation between game documentation, state domains and UI.
 
-## Priorities
-
-1. **Warp:** Finish Residuum and timer mechanics; bonus rates must be reconciled with the bound Apps Script and game snapshots.
-2. **Synth:** Keep Synth Speed, Alien Synth Speed and Fixture Creation Speed separate; the Synth Shard was unequipped in the Alien Synth snapshot.
-3. **Research and Resource:** Resolve listed “Missing” sources without silently treating unlisted effects as zero.
-4. **Model validation:** Map each observed source to its save key, active condition, formula and a regression test.
-
-## Source limitations
-
-The index was generated from the original two documentation commits; **no data was inferred for placeholders**. See [Modifier Map](../modifier-map.md) and [Documentation Index](../README.md).
-
-**Last generated:** 2026-11-26.

@@ -176,6 +176,32 @@ export interface WorkspaceSource {
 }
 
 /**
+ * One upgrade included in an accepted simulated purchase.
+ */
+export interface WorkspacePurchasedUpgrade {
+  id: number;
+  name: string;
+  upgradeId: number;
+  beforeLevel: number;
+  afterLevel: number;
+  levelsBought: number;
+}
+
+/**
+ * An accepted simulated purchase.
+ *
+ * Spending is recorded independently of resource production.
+ * This is a calculator history, not a game transaction record.
+ */
+export interface WorkspacePurchaseTransaction {
+  sequence: number;
+  purchaseType: "titan" | "crew";
+  atMs: number;
+  upgrades: WorkspacePurchasedUpgrade[];
+  spent: Record<number, string>;
+}
+
+/**
  * Holds the player's active calculator workspace.
  *
  * This is the central data structure for our
@@ -235,4 +261,11 @@ export interface PlayerWorkspace {
    * has been saved to Supabase.
    */
   hasUnsavedChanges: boolean;
+
+  /**
+   * Accepted simulated purchases since the last import/reset.
+   * Resource generation and preview operations do not
+   * produce ledger entries.
+   */
+  purchaseLedger: WorkspacePurchaseTransaction[];
 }

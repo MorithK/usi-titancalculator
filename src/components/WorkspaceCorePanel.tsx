@@ -14,6 +14,7 @@ import { setTitanComponentLevel, setTitanEquipment } from "@/lib/workspace/titan
 import { setFarmingRegion } from "@/lib/workspace/regionActions";
 import WorkspaceCrewPanel from "@/components/WorkspaceCrewPanel";
 import { settleResourceCheckpoint } from "@/lib/workspace/resourceCheckpointActions";
+import WorkspaceChangesPanel from "@/components/WorkspaceChangesPanel";
 
 /**
  * Records the preview and the exact simulated snapshot
@@ -669,7 +670,7 @@ export default function WorkspaceCorePanel() {
         definitions={definitions}
         displaySnapshot={displaySnapshot ?? snapshot}
        />
-      
+      <WorkspaceChangesPanel />
       {error && (
         <p role="alert" className="text-sm text-red-400">
           {error}

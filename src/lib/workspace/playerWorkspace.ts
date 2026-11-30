@@ -35,7 +35,8 @@ export function createPlayerWorkspace(
     source: { ...source },
     importedBaseline,
     simulatedState,
-    hasUnsavedChanges: false
+    hasUnsavedChanges: false,
+    purchaseLedger: []
   };
 }
 
@@ -63,7 +64,8 @@ export function resetSimulation(
   return {
     ...workspace,
     simulatedState,
-    hasUnsavedChanges: false
+    hasUnsavedChanges: false,
+    purchaseLedger: []
   };
 }
 

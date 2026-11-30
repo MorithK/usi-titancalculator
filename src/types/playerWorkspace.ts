@@ -76,7 +76,16 @@ export interface PlayerSnapshot {
 
   /** Resource balances and production rates. */
   resources: WorkspaceResource[];
-  
+
+  /**
+  * Time at which resource balances were calculated,
+  * expressed as milliseconds since the Unix epoch.
+  *
+  * Null or undefined means the resources are a static
+  * snapshot and must not accumulate automatically.
+  */
+  resourcesAsOfMs?: number | null;
+
   /**
    * Region selected for calculator simulations.
    *

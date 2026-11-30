@@ -1,4 +1,5 @@
 
+import { describe, expect, it } from "vitest";
 import { calculateWarpMax } from "./warpMaxPlanner";
 import type { WarpNode } from "./warpPlanner";
 
@@ -9,7 +10,7 @@ const nodes: WarpNode[] = [
     level: 1,
     maxLevel: 10,
     cost: "128",
-    prerequisites: [],
+    prerequisites: []
   },
   {
     id: 2,
@@ -17,49 +18,51 @@ const nodes: WarpNode[] = [
     level: 3,
     maxLevel: 10,
     cost: "256",
-    prerequisites: [1],
-  },
+    prerequisites: [1]
+  }
 ];
 
-function check(
-  name: string,
-  targetId: number,
-  data: WarpNode[],
-  expectedStatus: string,
-  expectedCost: string | null
-) {
-  const result = calculateWarpMax(targetId, data, "228");
+describe("Warp maximum-level calculations", () => {
+  it("calculates seven remaining levels", () => {
+    const result = calculateWarpMax(2, nodes, "228");
 
-  if (
-    result.status !== expectedStatus ||
-    result.totalCost !== expectedCost
-  ) {
-    throw new Error(`${name}: ${JSON.stringify(result)}`);
-  }
+    expect(result.status).toBe("available");
+    expect(result.levelsRemaining).toBe(7);
+    expect(result.totalCost).toBe("1792");
+  });
 
-  console.log(`✓ ${name}`, result);
-}
+  it("identifies a locked upgrade", () => {
+    const lockedNodes = nodes.map(node =>
+      node.id === 1
+        ? { ...node, level: 0 }
+        : node
+    );
 
-check("Seven levels remaining", 2, nodes, "available", "1792");
+    const result = calculateWarpMax(
+      2,
+      lockedNodes,
+      "228"
+    );
 
-check(
-  "Locked upgrade",
-  2,
-  nodes.map(node =>
-    node.id === 1 ? { ...node, level: 0 } : node
-  ),
-  "locked",
-  null
-);
+    expect(result.status).toBe("locked");
+    expect(result.totalCost).toBeNull();
+  });
 
-check(
-  "Already maxed",
-  2,
-  nodes.map(node =>
-    node.id === 2 ? { ...node, level: 10 } : node
-  ),
-  "maxed",
-  "0"
-);
+  it("identifies an already maxed upgrade", () => {
+    const maxedNodes = nodes.map(node =>
+      node.id === 2
+        ? { ...node, level: 10 }
+        : node
+    );
 
-console.log("All Warp max-level tests passed!");
+    const result = calculateWarpMax(
+      2,
+      maxedNodes,
+      "228"
+    );
+
+    expect(result.status).toBe("maxed");
+    expect(result.levelsRemaining).toBe(0);
+    expect(result.totalCost).toBe("0");
+  });
+});

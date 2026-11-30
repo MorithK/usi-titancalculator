@@ -4,11 +4,8 @@ import { usePlayerWorkspace } from "@/hooks/usePlayerWorkspace";
 import type { PlayerSnapshot } from "@/types/playerWorkspace";
 import { formatScientific } from "@/utils/resourceMath";
 import type { PurchaseSimulation } from "@/utils/purchaseMath";
-import {
-  loadPublicPurchaseDefinitions,
-  buildWorkspacePurchasePreview,
-  type WorkspacePurchaseDefinitions
-} from "@/lib/workspace/workspacePurchasePreview";
+import { loadPublicPurchaseDefinitions, type WorkspacePurchaseDefinitions } from "@/lib/workspace/workspacePurchasePreview";
+import { prepareWorkspacePurchasePreview } from "@/lib/workspace/timedPurchasePreview";
 import { applyWorkspacePurchase } from "@/lib/workspace/applyWorkspacePurchase";
 import { buildTitanPanelModel } from "@/lib/workspace/titanPanelModel";
 import TitanComponentsPanel from "@/components/TitanComponentsPanel";
@@ -292,48 +289,59 @@ export default function GuestPurchasePanel() {
   *
   * No resources are deducted during preview.
   */
+  
   function handleWorkspacePurchasePreview(
-    selectedSlotNumbers: number[]
+    selectedSlotNumbers: number[],
+    atMs: number
   ) {
     if (!snapshot || !definitions) return;
-
+  
     setPurchasePreview(null);
     setPendingPurchase(null);
     setError(null);
     setMessage(null);
-
+  
     try {
-      /**
-      * Request up to the maximum supported number of
-      * levels for every selected component.
-      *
-      * The existing simulator determines how many are
-      * actually affordable.
-      */
-      const result = buildWorkspacePurchasePreview(
+      const prepared = prepareWorkspacePurchasePreview(
         snapshot,
         definitions,
         "titan",
         selectedSlotNumbers,
+        atMs,
         1000
       );
-
+  
       /**
-      * Store the exact snapshot used to calculate
-      * the result, allowing stale previews to be
-      * rejected after another workspace operation.
-      */
+       * Update the workspace to the exact checkpoint
+       * used to calculate the purchase preview.
+       *
+       * Reject the update if another operation has
+       * already changed the simulated snapshot.
+       */
+      applySimulation(current =>
+        current === snapshot
+          ? prepared.snapshot
+          : current
+      );
+  
+      /**
+       * Save the preview against the prepared snapshot,
+       * NOT the original snapshot.
+       *
+       * activePreview will become valid only when
+       * React exposes the matching workspace state.
+       */
       setPurchasePreview({
-        source: snapshot,
-        result
+        source: prepared.snapshot,
+        result: prepared.preview
       });
-
-      if (result.totalLevelsBought === 0) {
+  
+      if (prepared.preview.totalLevelsBought === 0) {
         setMessage(
           "Insufficient resources for the selected upgrades."
         );
       }
-
+  
     } catch (err) {
       setError(
         err instanceof Error
@@ -342,7 +350,7 @@ export default function GuestPurchasePanel() {
       );
     }
   }
-
+  
   /**
    * Requests a simulated Titan purchase.
    *
@@ -595,6 +603,7 @@ export default function GuestPurchasePanel() {
           onWorkspaceClosePreview={handleWorkspaceClosePreview}
           workspaceStatusMessage={workspaceStatusMessage}
           workspaceErrorMessage={workspaceErrorMessage}
+          onWorkspaceSelectionChange={handleWorkspaceClosePreview}
         />
       )}
       

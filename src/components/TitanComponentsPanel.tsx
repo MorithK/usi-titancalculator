@@ -77,6 +77,7 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
     workspacePurchasePreview,
     onWorkspaceApplyPurchase,
     onWorkspaceClosePreview,
+    onWorkspaceSelectionChange,
     workspaceStatusMessage,
     workspaceErrorMessage,
   }: {
@@ -120,7 +121,8 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
     * This callback performs no database writes.
     */
     onWorkspacePreviewPurchases?: (
-      selectedSlotNumbers: number[]
+      selectedSlotNumbers: number[],
+      atMs: number
     ) => void
 
     /**
@@ -136,6 +138,12 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
 
     /** Close and invalidate the current guest preview. */
     onWorkspaceClosePreview?: () => void
+    
+    /**
+     * Invalidates the current workspace purchase preview
+     * when the selected Titan components change.
+     */
+    onWorkspaceSelectionChange?: () => void
     workspaceStatusMessage?: string | null
     workspaceErrorMessage?: string | null
 
@@ -313,6 +321,9 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
       });
 
       setPurchasePreview(null);
+      if (workspaceReadOnly) {
+        onWorkspaceSelectionChange?.();
+      }
     }
       
     /**
@@ -1317,8 +1328,11 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
           onClick={() => {
             if (workspaceReadOnly) {
               // Guest previews use the simulated workspace.
-              onWorkspacePreviewPurchases?.(selectedSlots);
-            } else {
+              onWorkspacePreviewPurchases?.(
+                selectedSlots,
+                Date.now()
+              );
+              } else {
               // Preserve existing authenticated calculations.
               previewPurchases();
             }

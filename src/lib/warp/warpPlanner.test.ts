@@ -1,38 +1,10 @@
 
+import { describe, expect, it } from "vitest";
+
 import {
   calculateWarpObjective,
-  type WarpNode,
+  type WarpNode
 } from "./warpPlanner";
-
-function test(
-  name: string,
-  nodes: WarpNode[],
-  selected: number[],
-  targetId: number,
-  skein: string,
-  expectedStatus: string,
-  expectedRemaining: string | null
-) {
-  const result = calculateWarpObjective(
-    targetId,
-    nodes,
-    new Set(selected),
-    skein
-  );
-
-  const passed =
-    result.status === expectedStatus &&
-    result.remainingSkein === expectedRemaining;
-
-  console.log(
-    `${passed ? "✓" : "✗"} ${name}`,
-    result
-  );
-
-  if (!passed) {
-    throw new Error(`Test failed: ${name}`);
-  }
-}
 
 const nodes: WarpNode[] = [
   {
@@ -41,7 +13,7 @@ const nodes: WarpNode[] = [
     level: 10,
     maxLevel: 10,
     cost: "64",
-    prerequisites: [],
+    prerequisites: []
   },
   {
     id: 6,
@@ -49,7 +21,7 @@ const nodes: WarpNode[] = [
     level: 0,
     maxLevel: 10,
     cost: "128",
-    prerequisites: [1],
+    prerequisites: [1]
   },
   {
     id: 7,
@@ -57,7 +29,7 @@ const nodes: WarpNode[] = [
     level: 0,
     maxLevel: 10,
     cost: "256",
-    prerequisites: [6],
+    prerequisites: [6]
   },
   {
     id: 8,
@@ -65,60 +37,94 @@ const nodes: WarpNode[] = [
     level: 0,
     maxLevel: 10,
     cost: "512",
-    prerequisites: [6, 7],
-  },
+    prerequisites: [6, 7]
+  }
 ];
 
-// Test 1: Selected prerequisite
-test(
-  "Titan Battle with Specimen Gain selected",
-  nodes, [6, 7], 7, "11.94",
-  "planned", "372.06"
-);
+describe("Warp objective calculations", () => {
+  const cases: {
+    name: string;
+    nodes: WarpNode[];
+    selected: number[];
+    targetId: number;
+    expectedStatus: string;
+    expectedRemaining: string | null;
+  }[] = [
+    {
+      name: "Titan Battle with Specimen Gain selected",
+      nodes,
+      selected: [6, 7],
+      targetId: 7,
+      expectedStatus: "planned",
+      expectedRemaining: "372.06"
+    },
+    {
+      name: "Titan Battle without Specimen Gain selected",
+      nodes,
+      selected: [7],
+      targetId: 7,
+      expectedStatus: "locked",
+      expectedRemaining: null
+    },
+    {
+      name: "Titan Battle with Specimen Gain purchased",
+      nodes: nodes.map(node =>
+        node.id === 6 ? { ...node, level: 1 } : node
+      ),
+      selected: [7],
+      targetId: 7,
+      expectedStatus: "unlocked",
+      expectedRemaining: "244.06"
+    },
+    {
+      name: "Upgrade requiring Specimen Gain and Titan Battle",
+      nodes,
+      selected: [6, 7, 8],
+      targetId: 8,
+      expectedStatus: "planned",
+      expectedRemaining: "884.06"
+    },
+    {
+      name: "Titan Battle level 3 to 4",
+      nodes: nodes.map(node =>
+        node.id === 7
+          ? { ...node, level: 3 }
+          : node.id === 6
+            ? { ...node, level: 1 }
+            : node
+      ),
+      selected: [7],
+      targetId: 7,
+      expectedStatus: "unlocked",
+      expectedRemaining: "244.06"
+    },
+    {
+      name: "Maxed Titan Battle",
+      nodes: nodes.map(node =>
+        node.id === 7
+          ? { ...node, level: 10 }
+          : node
+      ),
+      selected: [7],
+      targetId: 7,
+      expectedStatus: "maxed",
+      expectedRemaining: null
+    }
+  ];
 
-// Test 2: Missing prerequisite selection
-test(
-  "Titan Battle without Specimen Gain selected",
-  nodes, [7], 7, "11.94",
-  "locked", null
-);
+  for (const scenario of cases) {
+    it(scenario.name, () => {
+      const result = calculateWarpObjective(
+        scenario.targetId,
+        scenario.nodes,
+        new Set(scenario.selected),
+        "11.94"
+      );
 
-// Test 3: Already purchased prerequisite
-test(
-  "Titan Battle with Specimen Gain purchased",
-  nodes.map(n =>
-    n.id === 6 ? { ...n, level: 1 } : n
-  ),
-  [7], 7, "11.94",
-  "unlocked", "244.06"
-);
-
-// Test 4: Multi-level dependencies
-test(
-  "Upgrade requiring Specimen Gain and Titan Battle",
-  nodes, [6, 7, 8], 8, "11.94",
-  "planned", "884.06"
-);
-
-// Test 5: Existing target level
-test(
-  "Titan Battle level 3 to 4",
-  nodes.map(n =>
-    n.id === 7 ? { ...n, level: 3 } :
-    n.id === 6 ? { ...n, level: 1 } : n
-  ),
-  [7], 7, "11.94",
-  "unlocked", "244.06"
-);
-
-// Test 6: Maximum level
-test(
-  "Maxed Titan Battle",
-  nodes.map(n =>
-    n.id === 7 ? { ...n, level: 10 } : n
-  ),
-  [7], 7, "11.94",
-  "maxed", null
-);
-
-console.log("\nAll Warp planner tests passed!");
+      expect(result.status).toBe(scenario.expectedStatus);
+      expect(result.remainingSkein).toBe(
+        scenario.expectedRemaining
+      );
+    });
+  }
+});

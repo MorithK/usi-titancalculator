@@ -5,7 +5,7 @@
 ## How to use these documents
 
 - **[System documents](systems/)** describe how each mechanic works, what game state it needs, what it produces, and how other systems affect it.
-- **[Bonus snapshot inventory](bonuses/README.md)** indexes the 35 tracked statistics, including placeholders and known missing sources.
+- **[Bonus snapshot inventory](bonuses/README.md)** indexes the expanded set of recorded stat breakdowns by source category; the earlier 35-file count is obsolete and a full-file census is pending.
 - **[Bonus snapshots](bonuses/)** preserve the *observed* in-game stat breakdowns from **26 November 2026**. The listed multipliers are observations at a particular progression state, **not** automatically reusable formulas.
 - **[Modifier map](modifier-map.md)** tracks sources, effects, operations, activation conditions, candidate save keys, and verification.
 - **[Warp system](systems/warp.md)** is the current implementation focus.
@@ -17,14 +17,24 @@
 
 ### Bonus categories
 
+The bonus snapshot folders are **observed stat groups**, not necessarily calculator UI modules. Twelve categories are confirmed in GitHub file search; the owner reports thirteen folders, so the remaining folder still needs reconciliation. Refer to the [live bonus inventory](bonuses/README.md) instead of the old six-category / 35-file summary.
+
 | Category | Scope |
 |---|---|
-| [Resource](bonuses/Resource/) | Capital resources, Veil, Antum and Penum fragments |
-| [Synth](bonuses/Synth/) | Synth Speed, Alien Synth Speed, Fixture Creation Speed, output and active slots |
-| [Warp](bonuses/Warp/) | Charge, discharge, Skein, Residuum and persistence |
-| [Research](bonuses/Research/) | Applied, Fundamental, Specimen and specimen-type research/gain |
-| [Titan Array](bonuses/Titan%20Array/) | Titan capacity |
+| [Base](bonuses/Base/) | Base and building production |
+| [Battle](bonuses/Battle/) | Titan combat and defensive statistics |
+| [Compute](bonuses/Compute/) | Throughput, Strata and growth |
+| [Cores](bonuses/Cores/) | Equipped Titan weapon/shield Core stats |
+| [Crew](bonuses/Crew/) | Splicing, mastery and specialist stats |
+| [Research](bonuses/Research/) | Applied, Fundamental and specimen research |
+| [Resource](bonuses/Resource/) | Resource and fragment gains |
+| [Synth](bonuses/Synth/) | Synth, alien synth, modules and fixtures |
+| [Titan Array](bonuses/Titan%20Array/) | Titan Array capacity |
 | [Veil Shift](bonuses/Veil%20Shift/) | Alignment and scaling |
+| [Void Device](bonuses/Void%20Device/) | Shard-related statistics |
+| [Warp](bonuses/Warp/) | Charge/discharge, Skein and Residuum |
+
+**Fleet:** Galaxy completion and artifact upgrades must be tracked as state that supplies bonuses to other systems; no independent Fleet performance calculator is currently planned. See [Fleet system notes](systems/fleet.md).
 
 **Status convention:** `Observed` = copied from the game; `Candidate` = plausible mapping/formula; `Verified` = checked against game at relevant progression levels; `Unknown` = not enough evidence. Empty stat files are intentional placeholders, **not zero bonuses**.
 

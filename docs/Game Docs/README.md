@@ -17,7 +17,7 @@
 
 ### Bonus categories
 
-The bonus snapshot folders are **observed stat groups**, not necessarily calculator UI modules. Twelve categories are confirmed in GitHub file search; the owner reports thirteen folders, so the remaining folder still needs reconciliation. Refer to the [live bonus inventory](bonuses/README.md) instead of the old six-category / 35-file summary.
+The bonus snapshot folders are **observed stat groups**, not necessarily calculator UI modules. All **thirteen** top-level bonus categories have now been identified, including Reactor. Refer to the [live bonus inventory](bonuses/README.md) instead of the old six-category / 35-file summary.
 
 | Category | Scope |
 |---|---|
@@ -26,6 +26,7 @@ The bonus snapshot folders are **observed stat groups**, not necessarily calcula
 | [Compute](bonuses/Compute/) | Throughput, Strata and growth |
 | [Cores](bonuses/Cores/) | Equipped Titan weapon/shield Core stats |
 | [Crew](bonuses/Crew/) | Splicing, mastery and specialist stats |
+| [Reactor](bonuses/Reactor/) | Overdrive charge speed and Reactor stats |
 | [Research](bonuses/Research/) | Applied, Fundamental and specimen research |
 | [Resource](bonuses/Resource/) | Resource and fragment gains |
 | [Synth](bonuses/Synth/) | Synth, alien synth, modules and fixtures |

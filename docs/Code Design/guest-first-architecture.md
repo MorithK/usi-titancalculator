@@ -55,6 +55,7 @@ A core purchase must update the **same** simulated resource balance that Researc
 - **Core**: Fragments, Specimens, Titan components, and **Crew Upgrades under Core**, assembled by `CorePanel.tsx`.
 - **Crew**: The separate **Crew spreadsheet tab/system**; it is *not* the Crew Upgrades section within Core.
 - **Warp**: Warp state, tether, nodes, Skein and planning.
+- **Fleet (bonus-source state, not currently a calculator UI)**: import individual Galaxy completion/progression and artifact upgrade ownership/levels to derive modifiers consumed by other domains. Fleet's observed stats do not imply a separate Fleet simulation; current calculator actions do not feed back into Fleet. See [Fleet mechanics](../Game%20Docs/systems/fleet.md).
 - **Synth, Research, Compute**: Independent typed state, rules, actions and UI; dependencies (e.g. production bonuses) flow through shared calculation services and workspace state.
 - **Progression / Overview**: Current vs historical sector, variants, clears, region and reintegration boundaries.
 - Other systems may be introduced as separate domains. Avoid a monolithic `PlayerWorkspace` implementation: organize its snapshot into typed domain state, preserving compatibility with the current snapshot during migration.
@@ -68,6 +69,7 @@ interface PlayerSnapshot {
   core: CoreState;      // Titan + Core Crew upgrades
   crew: CrewState;      // independent Crew spreadsheet system
   warp: WarpState;
+  fleet: FleetProgressionState; // Galaxy / artifact bonus sources, no required Fleet UI
   synth: SynthState;
   research: ResearchState;
   compute: ComputeState;
@@ -108,7 +110,7 @@ Keep domain-level actions and pure functions outside the React panel. Do not mak
 5. Remove remaining guest-only calculation defaults, duplicate UI and mode-specific purchase implementations. Keep the same farming-region selector location and checkbox semantics for both modes.
 
 ### Phase B: Other calculator domains
-6. Extend typed workspace state and pure domain modules incrementally for **Crew (separate spreadsheet tab)**, Warp, Synth, Research and Compute. Add panels that read from shared view models/actions. Account for cross-system bonuses and resource interactions.
+6. Extend typed workspace state and pure domain modules incrementally for **Crew (separate spreadsheet tab)**, Warp, Synth, Research and Compute. Track Fleet Galaxy completion and artifact upgrades as a cross-domain **bonus source**, without assuming a Fleet calculator interface. Add panels that read from shared view models/actions. Account for cross-system bonuses and resource interactions.
 7. Move Overview/progression/veil state to workspace selectors. Preserve run-specific vs historical progression and reintegration rules.
 
 ### Phase C: Optional cloud persistence and product completeness
@@ -129,6 +131,7 @@ This is an incremental migration order, not a promise that existing unfinished d
 - Guest use generates no private player-table queries or writes; signed-in cloud save/restore obeys RLS, one-save-per-user policy and conflict warnings.
 - Guest work is not silently replaced when signing in; refresh warnings reflect whether state is only in memory.
 - The separate Crew spreadsheet system is not collapsed into Core Crew Upgrades.
+- Fleet Galaxy progression and artifact-upgrade modifiers can be imported and applied to other domains without an independent Fleet simulator.
 - Prior authenticated UI behaviour remains intact until explicit parity tests succeed.
 
 ## Related work tracking

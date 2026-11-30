@@ -42,3 +42,13 @@ Prefixes: `VS` Veil Shift; `AC` Antumbra Clear; `PC` Penumbra Clear; `UC` Umbra 
 The observed 167A clear raised all three saved progression counters from 17 to 18. **Assuming Titan Battle multiplies both Titan Damage and Titan Shields** (as indicated by the matching saved combat-stat change), this predicts a one-depth jump in each of `1.1 × 1.2 = 1.32`. The paired saves record exactly ×1.32 changes in Titan Array base damage and Titan Shield max shields. This validates the **combined change for that checkpoint**, not necessarily the complete formula for every component or every sector. Reverse post-clear stats only after identifying all relevant intervening changes and the exact target metric; never treat all post-clear values as pre-clear by default.
 
 See [Sector Clear Library paired-save evidence](../../Code%20Design/sector-clear-library-architecture.md).
+
+## Post-reintegration region boundary and current end of content (player clarification, 2026-11-29)
+
+On the player's **current post-reintegration run**, sectors **151–168** are merged Umbra regions. Clearing one of these sectors advances Antumbra, Penumbra and Umbra clear-depth counters together. The observed 167A → 168 transition therefore raised all three from depth 17 to 18 and produced the combined Titan combat-stat ×1.32 jump described above.
+
+Starting with **sector 169**, progression returns to separate **Surface, Antumbra and Penumbra** regions. Those clear-depth bonuses **do not necessarily increase at the same time**; track each regional clear and depth independently, and do not apply a universal ×1.32 correction to 169+ clears. The player does **not** expect another Umbra clear-depth increase until a future major game update, and reports that no reintegration bonuses remain to acquire on this run.
+
+For the **current content update as reported by the player**, **sector 173** is considered **end of content (EOC)**. This is a content/progression milestone, **not the end of gameplay**: players can continue upgrading and maximizing other systems in preparation for later content. The EOC boundary and available reintegration rewards are **version-dependent**, not hardcoded lifetime caps.
+
+**Implementation implications:** retain per-region progress, merged-vs-separated region state, game version/content boundary and post-EOC upgrade activity as distinct concepts. The save data and the associated game version should determine which rules apply; the examples above describe the reported current run and content update, not every past or future patch.

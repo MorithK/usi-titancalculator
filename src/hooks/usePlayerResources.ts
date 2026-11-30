@@ -1,16 +1,9 @@
 
 import { useEffect, useState } from 'react'
 import { supabase } from '../utils/supabase'
+import type { CoreResourceRow } from "@/lib/workspace/coreResourceModel";
 
-export type Resource = {
-  resource_type_id: number
-  resource_type: string
-  resource_name: string
-  resource_amt: string
-  resource_gain_rate: string
-  last_update: string | null
-  gain_active: boolean
-}
+export type Resource = CoreResourceRow;
 
 export function usePlayerResources(userId: string, resourceRevision: number) {
   const [resources, setResources] = useState<Resource[]>([])

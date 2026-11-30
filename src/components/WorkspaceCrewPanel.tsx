@@ -169,7 +169,7 @@ export default function WorkspaceCrewPanel({
               const affordability = getCrewAffordability(
                 snapshot,
                 definition
-              );
+              );             
 
               const remainingValues = Object.values(
                 affordability.remaining

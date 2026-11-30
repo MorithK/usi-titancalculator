@@ -141,6 +141,8 @@ export default function WorkspaceCorePanel() {
 
   // Read the current simulated snapshot.
   const snapshot = workspace?.simulatedState ?? null;
+  const [observedSnapshot, setObservedSnapshot] = useState<PlayerSnapshot | null>(snapshot);
+
   // A display-only clock. It never changes PlayerWorkspace.
   const [displayNowMs, setDisplayNowMs] = useState(
     () => Date.now()
@@ -292,6 +294,30 @@ export default function WorkspaceCorePanel() {
         : snapshot === pendingPurchase.source
           ? "pending"
           : "rejected";
+  
+  if (snapshot !== observedSnapshot) {
+    setObservedSnapshot(snapshot);
+
+    if (
+      pendingPurchase &&
+      snapshot === pendingPurchase.target
+    ) {
+      setMessage(
+        `${pendingPurchase.levelsBought} Titan level(s) ` +
+        "simulated successfully. No database changes made."
+      );
+      setPendingPurchase(null);
+    } else if (
+      pendingPurchase &&
+      snapshot !== pendingPurchase.source
+    ) {
+      setError(
+        "The workspace changed before the purchase was applied. " +
+        "Generate a new purchase preview."
+      );
+      setPendingPurchase(null);
+    }
+  }
   
   /**
   * Derive purchase feedback from the observed workspace.

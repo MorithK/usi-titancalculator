@@ -38,6 +38,9 @@ export default function WorkspaceCrewPanel({
   const [requestedLevels, setRequestedLevels] = useState(1000);
   const [error, setError] = useState<string | null>(null);
   const snapshot = workspace?.simulatedState ?? null;
+  const [observedSnapshot, setObservedSnapshot] = useState<PlayerSnapshot | null>(snapshot);
+  const [resultMessage, setResultMessage] = useState<string | null>(null);
+
   const activePreview =
     preview?.source === snapshot
       ? preview.result
@@ -52,6 +55,27 @@ export default function WorkspaceCrewPanel({
           ? "pending"
           : "rejected";
 
+  // Finalize a purchase when the authoritative snapshot changes.
+  if (snapshot !== observedSnapshot) {
+    setObservedSnapshot(snapshot);
+  
+    if (pending && snapshot === pending.target) {
+      setResultMessage(
+        "Crew purchase applied to the simulation. " +
+        "No database changes made."
+      );
+      setPending(null);
+    } else if (
+      pending &&
+      snapshot !== pending.source
+    ) {
+      setError(
+        "Workspace changed before the Crew purchase was applied."
+      );
+      setPending(null);
+    }
+  }
+
   function toggle(id: number) {
     setSelectedIds(current =>
       current.includes(id)
@@ -62,6 +86,7 @@ export default function WorkspaceCrewPanel({
     setPreview(null);
     setPending(null);
     setError(null);
+    setResultMessage(null);
   }
 
   function previewPurchases() {
@@ -87,10 +112,12 @@ export default function WorkspaceCrewPanel({
           : current
       );
 
+      setResultMessage(null);
       setPreview({
         source: prepared.snapshot,
         result: prepared.preview
       });
+
     } catch (cause) {
       setError(
         cause instanceof Error
@@ -131,7 +158,9 @@ export default function WorkspaceCrewPanel({
           : current
       );
 
+      setResultMessage(null);
       setPreview(null);
+
     } catch (cause) {
       setError(
         cause instanceof Error
@@ -283,6 +312,7 @@ export default function WorkspaceCrewPanel({
               setPreview(null);
               setPending(null);
               setError(null);
+              setResultMessage(null);
             }}
             className="w-32 rounded border border-slate-700
               bg-slate-900 px-3 py-2"
@@ -383,8 +413,8 @@ export default function WorkspaceCrewPanel({
         </div>
       )}
 
-      {purchaseStatus === "accepted" && (
-        <p role="status" className="text-green-400">
+      {(purchaseStatus === "accepted" || resultMessage) && (
+          <p role="status" className="text-green-400">
           Crew purchase applied to the simulation.
           No database changes made.
         </p>

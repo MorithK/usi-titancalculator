@@ -14,6 +14,7 @@ import PlayerOverview from "./components/PlayerOverview";
 import WarpPanel from "./components/WarpPanel";
 import { usePlayerWorkspace } from '@/hooks/usePlayerWorkspace'
 import WorkspaceCorePanel from '@/components/WorkspaceCorePanel'
+import { loadCloudPlayerSnapshot } from '@/lib/workspace/loadCloudPlayerSnapshot'
 
 export default function App() {
   const [user, setUser] = useState<User | null>(null)
@@ -24,10 +25,12 @@ export default function App() {
   const [highestSector, setHighestSector] = useState(150)
   const [region, setRegion] = useState(1)
   const [savedRegion, setSavedRegion] = useState(1)
-  
   const [saveMessage, setSaveMessage] = useState('')
   const [resourceRevision, setResourceRevision] = useState(0)
   const [progressionRevision, setProgressionRevision] = useState(0)
+  const [loadingCloud, setLoadingCloud] = useState(false)
+  const [cloudMessage, setCloudMessage] = useState('')
+  const [showLegacyCore, setShowLegacyCore] = useState(false)
   
   const writeLock = useRef(false)
   const [writing, setWriting] = useState(false)
@@ -272,7 +275,52 @@ export default function App() {
     *
     * Authentication remains separate from simulation state.
     */
-    const { workspace } = usePlayerWorkspace()
+    const {
+      workspace,
+      loadSnapshot
+    } = usePlayerWorkspace()
+    
+    async function handleLoadCloudWorkspace() {
+      if (!user || loadingCloud) return
+    
+      setLoadingCloud(true)
+      setCloudMessage('Loading cloud snapshot...')
+    
+      try {
+        const snapshot = await loadCloudPlayerSnapshot()
+    
+        if (workspace) {
+          const confirmed = window.confirm(
+            'Loading cloud data will replace the current ' +
+            'calculator workspace and discard simulated changes.\n\n' +
+            'Continue?'
+          )
+    
+          if (!confirmed) {
+            setCloudMessage('Cloud load cancelled.')
+            return
+          }
+        }
+    
+        loadSnapshot(snapshot, {
+          gameVersion: 'cloud',
+          compatibilityVersion: 0,
+          gameSaveTimestamp: null,
+          importedAt: new Date().toISOString()
+        })
+    
+        setShowLegacyCore(false)
+        setCloudMessage('Cloud workspace loaded successfully.')
+      } catch (error) {
+        setCloudMessage(
+          error instanceof Error
+            ? `Cloud load failed: ${error.message}`
+            : 'Unable to load cloud workspace.'
+        )
+      } finally {
+        setLoadingCloud(false)
+      }
+    }
 
     if (loading) return <p>Loading...</p>
     
@@ -366,43 +414,99 @@ export default function App() {
         
         core: (
           <div className="min-w-0 space-y-6">
-            <fieldset
-              disabled={writing}
-              className="min-w-0 space-y-6 border-0 p-0"
-            >
-              <PlayerSettings
-                region={region}
-                saveMessage={saveMessage}
-                onRegionChange={setRegion}
-                onSave={() => void savePlayerData()}
-              />
         
-              <CorePanel
-                userId={user.id}
-                highestSector={highestSector}
-                resourceRevision={resourceRevision}
-                writeGuard={writeGuard}
-                onApplyPurchases={applyPurchases}
-              />
-            </fieldset>
+            <section className="rounded-xl border
+              border-slate-700 bg-[#111827] p-4">
         
-            {import.meta.env.DEV && workspace && (
-              <section className="space-y-4 border-t border-cyan-800 pt-6">
+              <div className="flex flex-wrap items-center
+                justify-between gap-4">
+        
                 <div>
-                  <h3 className="text-lg font-semibold text-cyan-300">
-                    Shared Workspace Core (Development Comparison)
+                  <h3 className="font-semibold text-white">
+                    Calculator Workspace
                   </h3>
+        
                   <p className="mt-1 text-sm text-slate-400">
-                    This calculator uses the in-memory PlayerWorkspace.
-                    Simulated changes do not write to Supabase.
+                    {workspace
+                      ? 'A calculator workspace is loaded.'
+                      : 'Load your cloud data to begin using the shared calculator.'}
                   </p>
                 </div>
         
-                <WorkspaceCorePanel />
-              </section>
+                <button
+                  type="button"
+                  disabled={loadingCloud || writing}
+                  onClick={() => void handleLoadCloudWorkspace()}
+                  className="rounded bg-cyan-600 px-4 py-2
+                    text-white disabled:opacity-40"
+                >
+                  {loadingCloud
+                    ? 'Loading...'
+                    : 'Load Cloud Workspace'}
+                </button>
+              </div>
+        
+              {cloudMessage && (
+                <p role="status" className="mt-3 text-sm
+                  text-cyan-300">
+                  {cloudMessage}
+                </p>
+              )}
+        
+              {workspace && (
+                <p className="mt-3 text-sm text-slate-400">
+                  Simulated changes:
+                  {' '}
+                  {workspace.hasUnsavedChanges ? 'Yes' : 'No'}
+                </p>
+              )}
+        
+              {import.meta.env.DEV && workspace && (
+                <button
+                  type="button"
+                  onClick={() => setShowLegacyCore(current => !current)}
+                  className="mt-4 rounded border border-slate-600
+                    px-3 py-2 text-sm"
+                >
+                  {showLegacyCore
+                    ? 'Show Shared Core'
+                    : 'Show Legacy Core'}
+                </button>
+              )}
+            </section>
+        
+            {workspace && !showLegacyCore ? (
+              <WorkspaceCorePanel />
+            ) : (
+              <fieldset
+                disabled={writing}
+                className="min-w-0 space-y-6 border-0 p-0"
+              >
+                <PlayerSettings
+                  region={region}
+                  saveMessage={saveMessage}
+                  onRegionChange={setRegion}
+                  onSave={() => void savePlayerData()}
+                />
+        
+                <CorePanel
+                  userId={user.id}
+                  highestSector={highestSector}
+                  resourceRevision={resourceRevision}
+                  writeGuard={writeGuard}
+                  onApplyPurchases={applyPurchases}
+                />
+              </fieldset>
+            )}
+        
+            {workspace && !showLegacyCore && (
+              <p className="text-xs text-amber-300">
+                Shared workspace changes are simulations only.
+                They are not currently saved to Supabase.
+              </p>
             )}
           </div>
-        ),
+        ),      
                 
         saveImport: (
           <fieldset

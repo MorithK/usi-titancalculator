@@ -37,6 +37,6 @@ The following saved upgrade keys correspond to regional Veil Shift clear progres
 | `VSPCTitanShields` | Penumbra | Titan Shields | ×5.5599 |
 | `VSUCTitanBattle` | Umbra | Titan Battle | ×26.6233 |
 
-Prefixes: `VS` Veil Shift; `AC` Antumbra Clear; `PC` Penumbra Clear; `UC` Umbra Clear. The reported Penumbra description contains a copy/paste `TitanDamage` label, but the save key and stated target both designate **Titan Shields**. These values are one observed state at depth 18, not verified per-level progression formulas. A 167A clear increased these upgrade counters from 17 to 18, correlated with a ×1.32 change to saved Titan Array base damage and Titan max shields; do **not** infer the individual formula or subtract post-clear bonuses without verification.
+Prefixes: `VS` Veil Shift; `AC` Antumbra Clear; `PC` Penumbra Clear; `UC` Umbra Clear. These values are one observed state at depth 18, not verified per-level progression formulas. A 167A clear increased these upgrade counters from 17 to 18, correlated with a ×1.32 change to saved Titan Array base damage and Titan max shields; do **not** infer the individual formula or subtract post-clear bonuses without verification.
 
 See [Sector Clear Library paired-save evidence](../../Code%20Design/sector-clear-library-architecture.md).

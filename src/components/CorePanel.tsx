@@ -7,6 +7,7 @@ import { type WriteGuard } from '../utils/writeGuard'
 import { type ApplyPurchases } from '../utils/purchaseApi'
 import { useState } from 'react'
 import { loadCloudPlayerSnapshot } from '@/lib/workspace/loadCloudPlayerSnapshot'
+import { usePlayerWorkspace } from '@/hooks/usePlayerWorkspace'
 
 export default function CorePanel({
   userId,
@@ -25,50 +26,79 @@ export default function CorePanel({
     userId,
     resourceRevision
   )
+  const {
+    workspace,
+    loadSnapshot,
+    applySimulation
+  } = usePlayerWorkspace()
+
+  const [cloudDiagnostic, setCloudDiagnostic] = useState('')
+  const [checkingCloud, setCheckingCloud] = useState(false)
+
+  async function loadCloudWorkspace() {
+    if (checkingCloud) return
   
-const [cloudDiagnostic, setCloudDiagnostic] =
-  useState('')
-
-const [checkingCloud, setCheckingCloud] =
-  useState(false)
-
-async function checkCloudSnapshot() {
-  if (checkingCloud) return
-
-  setCheckingCloud(true)
-  setCloudDiagnostic('Loading cloud snapshot...')
-
-  try {
-    const snapshot = await loadCloudPlayerSnapshot()
-
-    const summary = {
-      resources: snapshot.resources.length,
-      titanComponents: snapshot.titanComponents.length,
-      crewUpgrades: snapshot.crewUpgrades.length,
-      warps: snapshot.warps.warps.length,
-      warpNodes: snapshot.warps.nodes.length,
-      farmingRegion: snapshot.farmingRegionId,
-      recordedRegion: snapshot.progression.currentRegionId,
-      warpTether: snapshot.warps.tetheredWarpName
+    setCheckingCloud(true)
+    setCloudDiagnostic('Reading cloud snapshot...')
+  
+    try {
+      const snapshot = await loadCloudPlayerSnapshot()
+  
+      // Confirm replacement only after the new snapshot
+      // has been successfully retrieved and validated.
+      if (workspace) {
+        const confirmed = window.confirm(
+          'A calculator workspace is already loaded.\n\n' +
+          'Loading your cloud save will replace its baseline ' +
+          'and discard its current simulated changes.\n\n' +
+          'Continue?'
+        )
+  
+        if (!confirmed) {
+          setCloudDiagnostic('Cloud load cancelled.')
+          return
+        }
+      }
+  
+      loadSnapshot(snapshot, {
+        gameVersion: 'cloud',
+        compatibilityVersion: 0,
+        gameSaveTimestamp: null,
+        importedAt: new Date().toISOString()
+      })
+  
+      setCloudDiagnostic(
+        'Cloud snapshot loaded into PlayerWorkspace.'
+      )
+    } catch (error) {
+      setCloudDiagnostic(
+        error instanceof Error
+          ? `Cloud load failed: ${error.message}`
+          : 'Cloud load failed.'
+      )
+    } finally {
+      setCheckingCloud(false)
     }
-
-    console.table(summary)
-
-    setCloudDiagnostic(
-      `Cloud snapshot loaded: ${JSON.stringify(summary)}`
-    )
-  } catch (error) {
-    setCloudDiagnostic(
-      error instanceof Error
-        ? `Cloud load failed: ${error.message}`
-        : 'Cloud load failed.'
-    )
-  } finally {
-    setCheckingCloud(false)
   }
-}
-
-
+  function testWorkspaceSimulation() {
+    applySimulation(current => {
+      const first = current.titanComponents[0]
+  
+      if (!first || first.level >= 2147483647) {
+        return current
+      }
+  
+      return {
+        ...current,
+        titanComponents: current.titanComponents.map(
+          (component, index) =>
+            index === 0
+              ? { ...component, level: component.level + 1 }
+              : component
+        )
+      }
+    })
+  }
   return (
     <>
   
@@ -77,13 +107,13 @@ async function checkCloudSnapshot() {
           <button
             type="button"
             disabled={checkingCloud}
-            onClick={() => void checkCloudSnapshot()}
+            onClick={() => void loadCloudWorkspace()}
             className="rounded bg-slate-700 px-4 py-2 text-white
               disabled:opacity-50"
           >
-            {checkingCloud
-              ? 'Checking Cloud...'
-              : 'Test Cloud Snapshot'}
+          {checkingCloud
+            ? 'Loading Cloud...'
+            : 'Load Cloud Workspace'}
           </button>
 
           {cloudDiagnostic && (
@@ -91,7 +121,29 @@ async function checkCloudSnapshot() {
               {cloudDiagnostic}
             </p>
           )}
+          {workspace && (
+            <p className="mt-2 text-sm text-cyan-300">
+              Workspace active:
+              {' '}
+              {workspace.simulatedState.resources.length} resources,
+              {' '}
+              {workspace.simulatedState.titanComponents.length} Titan components
+              {' | '}
+              Unsaved changes:
+              {' '}
+              {workspace.hasUnsavedChanges ? 'Yes' : 'No'}
+            </p>
+          )}
         </div>
+      )}
+      {import.meta.env.DEV && workspace && (
+        <button
+          type="button"
+          onClick={testWorkspaceSimulation}
+          className="ml-2 rounded bg-amber-700 px-4 py-2 text-white"
+        >
+          Test Simulation Change
+        </button>
       )}
 
       <div className="grid grid-cols-1 xl:grid-cols-2 gap-4">

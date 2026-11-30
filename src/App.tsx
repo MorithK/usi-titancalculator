@@ -13,7 +13,7 @@ import SaveImportPanel from "@/components/SaveImportPanel";
 import PlayerOverview from "./components/PlayerOverview";
 import WarpPanel from "./components/WarpPanel";
 import { usePlayerWorkspace } from '@/hooks/usePlayerWorkspace'
-import GuestPurchasePanel from '@/components/GuestPurchasePanel'
+import WorkspaceCorePanel from '@/components/WorkspaceCorePanel'
 
 export default function App() {
   const [user, setUser] = useState<User | null>(null)
@@ -319,7 +319,7 @@ export default function App() {
             * No authenticated purchase callback is supplied.
             */
             core: workspace ? (
-              <GuestPurchasePanel />
+              <WorkspaceCorePanel />
             ) : (
               <div className="rounded-xl border border-slate-800
                 bg-[#111827] p-6">
@@ -365,27 +365,45 @@ export default function App() {
         ),
         
         core: (
-          <fieldset
-            disabled={writing}
-            className="min-w-0 space-y-6 border-0 p-0"
-          >
-            <PlayerSettings
-              region={region}
-              saveMessage={saveMessage}
-              onRegionChange={setRegion}
-              onSave={() => void savePlayerData()}
-            />
+          <div className="min-w-0 space-y-6">
+            <fieldset
+              disabled={writing}
+              className="min-w-0 space-y-6 border-0 p-0"
+            >
+              <PlayerSettings
+                region={region}
+                saveMessage={saveMessage}
+                onRegionChange={setRegion}
+                onSave={() => void savePlayerData()}
+              />
         
-            <CorePanel
-              userId={user.id}
-              highestSector={highestSector}
-              resourceRevision={resourceRevision}
-              writeGuard={writeGuard}
-              onApplyPurchases={applyPurchases}
-            />
-          </fieldset>
+              <CorePanel
+                userId={user.id}
+                highestSector={highestSector}
+                resourceRevision={resourceRevision}
+                writeGuard={writeGuard}
+                onApplyPurchases={applyPurchases}
+              />
+            </fieldset>
+        
+            {import.meta.env.DEV && workspace && (
+              <section className="space-y-4 border-t border-cyan-800 pt-6">
+                <div>
+                  <h3 className="text-lg font-semibold text-cyan-300">
+                    Shared Workspace Core (Development Comparison)
+                  </h3>
+                  <p className="mt-1 text-sm text-slate-400">
+                    This calculator uses the in-memory PlayerWorkspace.
+                    Simulated changes do not write to Supabase.
+                  </p>
+                </div>
+        
+                <WorkspaceCorePanel />
+              </section>
+            )}
+          </div>
         ),
-        
+                
         saveImport: (
           <fieldset
             disabled={writing}

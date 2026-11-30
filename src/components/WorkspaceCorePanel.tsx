@@ -12,6 +12,7 @@ import TitanComponentsPanel from "@/components/TitanComponentsPanel";
 import { getResourceImageSrc } from '../utils/resourceImages'
 import { setTitanComponentLevel, setTitanEquipment } from "@/lib/workspace/titanActions";
 import { setFarmingRegion } from "@/lib/workspace/regionActions";
+import WorkspaceCrewPanel from "@/components/WorkspaceCrewPanel";
 
 /**
  * Records the preview and the exact simulated snapshot
@@ -48,7 +49,7 @@ interface PendingGuestPurchase {
  *
  * No authenticated data or database writes are used.
  */
-export default function GuestPurchasePanel() {
+export default function WorkspaceCorePanel() {
 
   const {
     workspace,
@@ -606,6 +607,7 @@ export default function GuestPurchasePanel() {
           onWorkspaceSelectionChange={handleWorkspaceClosePreview}
         />
       )}
+      <WorkspaceCrewPanel definitions={definitions} />
       
       {message && (
         <p role="status" className="text-sm text-green-400">

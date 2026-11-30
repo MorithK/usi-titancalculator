@@ -2,7 +2,7 @@
 
 **Last reviewed:** 2026-11-29. **Snapshots:** primarily supplied 2026-11-26 and subsequently expanded. **Purpose:** Index observed in-game bonus breakdowns and track which mathematical rules still need verification.
 
-> **Important:** The previous inventory listed only six categories and 35 statistic files; it was generated before the later bonus documentation was added. Those counts and its completed/placeholder totals are **obsolete**. This revised index lists every category independently verified by GitHub file search; it is **not yet a certified full-file census**. The project owner reports **13 top-level bonus folders**; the search results currently confirm the 12 categories below. Reconcile the remaining folder and regenerate counts from the complete repository tree before claiming the inventory is exhaustive.
+> **Important:** The previous inventory listed only six categories and 35 statistic files; it was generated before the later bonus documentation was added. Those counts and its completed/placeholder totals are **obsolete**. This revised index lists every category independently verified by GitHub file search; it is **not yet a certified full-file census**. All **13 top-level bonus categories** are now identified, including **Reactor**. Counts of individual files and formula-verification statuses still need a complete repository-tree audit before claiming they are exhaustive.
 
 ## Verified bonus categories
 
@@ -13,6 +13,7 @@
 | [Compute](./Compute/) | Throughput, Strata and iteration-related stats |
 | [Cores](./Cores/) | Titan weapons, shields and other equipped Core stats |
 | [Crew](./Crew/) | Global and specialist-specific stats, splicing and mastery |
+| [Reactor](./Reactor/) | Overdrive charge speed and Reactor-related stats |
 | [Research](./Research/) | Applied/Fundamental/Specimen research and gains |
 | [Resource](./Resource/) | Capital, Veil, Antum and Penum resources |
 | [Synth](./Synth/) | Synth, Alien Synth, fixtures and modules |
@@ -27,8 +28,8 @@ The folder names above follow existing repository paths. Some categories have de
 
 - The previous `35 tracked statistics` statement, category counts, and placeholder counts should no longer be used as project progress metrics.
 - **Files containing in-game stat breakdowns:** Observed values represent one save's effective stat, not a proven cost/bonus formula. Even `Missing: None` means only that the *in-game source list* appeared complete, not that every source has been mapped or validated.
-- **Empty or incomplete files:** Some still exist. For example, `Research/specimen-gain-bonus.md` was empty at the time of this review; do not mark the whole collection complete without checking file contents.
-- **Newer observed breakdowns:** Crew, Battle, Cores, Compute, Base and Void Device now have files that were absent from the old index. For example, `Compute/compute-throughput.md` and `Battle/titan-damage.md` record multiple modifier sources.
+- **Recently completed snapshots:** `Research/specimen-gain-bonus.md` and `Reactor/overdrive-speed.md` now contain in-game breakdowns. Both explicitly list missing modifier-source entries, so their snapshots are **observed but incomplete**, not fully verified formulas. Other files may still be empty or incomplete and require a full audit.
+- **Newer observed breakdowns:** Crew, Battle, Cores, Compute, Base, Reactor and Void Device now have files that were absent from the old index. For example, `Compute/compute-throughput.md` and `Battle/titan-damage.md` record multiple modifier sources.
 - **Source dependencies:** Observations should be mapped to save keys, ownership/equipment/active conditions, operations (flat, additive multiplier, multiplicative), and regression tests before feeding a calculator.
 
 ## Fleet: tracked progression, not a full Fleet calculator

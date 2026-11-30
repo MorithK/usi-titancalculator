@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { usePlayerWorkspace } from "@/hooks/usePlayerWorkspace";
 import type { PlayerSnapshot } from "@/types/playerWorkspace";
 import { formatScientific } from "@/utils/resourceMath";
@@ -13,6 +13,7 @@ import { getResourceImageSrc } from '../utils/resourceImages'
 import { setTitanComponentLevel, setTitanEquipment } from "@/lib/workspace/titanActions";
 import { setFarmingRegion } from "@/lib/workspace/regionActions";
 import WorkspaceCrewPanel from "@/components/WorkspaceCrewPanel";
+import { settleResourceCheckpoint } from "@/lib/workspace/resourceCheckpointActions";
 
 /**
  * Records the preview and the exact simulated snapshot
@@ -140,6 +141,37 @@ export default function WorkspaceCorePanel() {
 
   // Read the current simulated snapshot.
   const snapshot = workspace?.simulatedState ?? null;
+  // A display-only clock. It never changes PlayerWorkspace.
+  const [displayNowMs, setDisplayNowMs] = useState(
+    () => Date.now()
+  );
+
+  useEffect(() => {
+    const intervalId = window.setInterval(() => {
+      setDisplayNowMs(Date.now());
+    }, 1000);
+
+    return () => window.clearInterval(intervalId);
+  }, []);
+
+  /**
+   * Project balances for display without moving the
+   * workspace checkpoint or invalidating purchase previews.
+   */
+  const displaySnapshot = useMemo(() => {
+    if (!snapshot) return null;
+
+    const asOfMs = snapshot.resourcesAsOfMs;
+
+    if (asOfMs === null || asOfMs === undefined) {
+      return snapshot;
+    }
+
+    return settleResourceCheckpoint(
+      snapshot,
+      Math.max(displayNowMs, asOfMs)
+    );
+  }, [snapshot, displayNowMs]);
 
   /**
    * The guest Titan model combines:
@@ -511,10 +543,10 @@ export default function WorkspaceCorePanel() {
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         {(["Fragment", "Specimen"] as const).map(resourceType => {
 
-          const resources = snapshot.resources.filter(
+          const resources = (displaySnapshot?.resources ?? []).filter(
             resource =>
-              resource.resourceType === resourceType &&
-              resource.resourceTypeId !== 10
+            resource.resourceType === resourceType &&
+            resource.resourceTypeId !== 10
           );
 
           return (
@@ -607,7 +639,10 @@ export default function WorkspaceCorePanel() {
           onWorkspaceSelectionChange={handleWorkspaceClosePreview}
         />
       )}
-      <WorkspaceCrewPanel definitions={definitions} />
+      <WorkspaceCrewPanel 
+        definitions={definitions}
+        displaySnapshot={displaySnapshot ?? snapshot}
+       />
       
       {message && (
         <p role="status" className="text-sm text-green-400">

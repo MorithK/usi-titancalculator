@@ -12,6 +12,7 @@ import { formatTimeToAfford } from "@/utils/timeToAfford";
 
 interface Props {
   definitions: WorkspacePurchaseDefinitions;
+  displaySnapshot: PlayerSnapshot;
 }
 
 interface CrewPreview {
@@ -27,7 +28,8 @@ interface PendingPurchase {
 const GROUPS = ["Crew", "Compute", "Reactor"];
 
 export default function WorkspaceCrewPanel({
-  definitions
+  definitions,
+  displaySnapshot
 }: Props) {
   const { workspace, applySimulation } = usePlayerWorkspace();
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
@@ -167,7 +169,7 @@ export default function WorkspaceCrewPanel({
               const id = definition.crew_upgrade_id;
               const selected = selectedIds.includes(id);
               const affordability = getCrewAffordability(
-                snapshot,
+                displaySnapshot,
                 definition
               );             
 

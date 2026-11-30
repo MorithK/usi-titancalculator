@@ -115,6 +115,33 @@ Prefer a small set of explicitly separate storage concerns:
 
 The stages can overlap, but **do not publicly accept reports before moderation and abuse controls are operational**.
 
+## Verified paired-save regression: Umbra 167A (2026-11-29)
+
+**Evidence:** owner provided private export strings taken immediately before 167A boss and after the clear, with matching game version `0.90.0.8` / compatibility `41`. Both exports decoded as 3,258 newline-delimited records; 203 leaf values differed. **Raw save strings are private and must not be checked into GitHub or published as library reports without explicit consent.** This section preserves only derived findings.
+
+| Evidence | Pre-boss export | Post-boss export |
+| --- | --- | --- |
+| Current sector ID | `onehundred_sixtyseven_a` | `onehundred_sixtyeight` |
+| `VeilController.highest_sector_this_reinforce` | `[167,167,167,167]` | `[168,168,168,168]` |
+| `VeilController.sectors_cleared_this_run` | 167A absent from regional cleared lists | `onehundred_sixtyseven_a` appended to all four lists |
+| `PlayerInfo.cores[4].stats[0].max_shields` | `4.577230687729901e21` | `6.04194450780347e21` |
+| `PlayerInfo.cores[3].stats[0].damage` | `3.2144457019693754e21` | `4.243068326599576e21` |
+| Player-reported displayed Titan Array Damage | `1.13e22` | `1.49e22` |
+| Export timestamp difference | | 105.977 seconds |
+
+Both saved Core damage and max-shield values increase by **exactly ×1.32** upon clearing 167A, despite no detected Titan component replacement. Saved Veil upgrade `amount_purchased` changes coincide, including `VSACTitanDamage` 17→18, `VSPCTitanShields` 17→18, `VSUCTitanBattle` 17→18, plus other Veil upgrades. These are **correlated** observations, not proof of the individual multiplier formula. Automatic progress changes should be investigated before reconstructing bonuses.
+
+**Critical discovery:** the decoded game save contains **effective calculated Core stats**, not only levels. The pre-boss `max_shields` exactly matches the owner's displayed `4.58e21` after rounding. However, the saved Titan Array `stats[0].damage` is **not equal** to the owner's displayed Titan Array Damage, suggesting an additional metric or modifier that must be mapped; do not conflate Titan Array base weapon damage and displayed Kinetic Shot/Array damage.
+
+### Consequences for report design
+
+1. Prefer a **pre-boss** save for pre-clear winning-build statistics when voluntarily available. A standard automatic `Sector<N+1>_Reached_` checkpoint **cannot** be assumed to preserve pre-clear effective stats.
+2. A **post-clear** checkpoint reliably corroborates the clear here, but its stats reflect post-clear rewards. Label such effective values **post-clear checkpoint** until a verified undo/normalization exists; **never silently reverse the 32% for arbitrary sectors**.
+3. A single pre-boss save may not prove that the player subsequently won; support an optional **two-snapshot report** (pre-boss stats + post-clear proof). If only a checkpoint is submitted, preserve its authenticity and label post-clear stats rather than presenting as pre-boss.
+4. Investigate saved effective Core stat paths and separate displayed Kinetic Shot/Array metric extraction; this may remove manual stat entry without building full calculators.
+5. Historical saves may change progression and other values automatically, including Veil, Crew growth, Synth progress, resources and timers. Do not infer the exact winning configuration from all post-clear fields.
+6. Store `stat_observation_phase` per statistic/report section, e.g. `pre_clear`, `post_clear`, or `unknown`, and explicit save timestamps / claim-evidence links. Do not label pre-boss snapshots as verified clears in isolation.
+
 ## MVP definition of done
 
 - Fresh guest browser can open library and browse approved reports without authentication or private DB access.

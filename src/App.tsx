@@ -15,6 +15,7 @@ import WarpPanel from "./components/WarpPanel";
 import { usePlayerWorkspace } from '@/hooks/usePlayerWorkspace'
 import WorkspaceCorePanel from '@/components/WorkspaceCorePanel'
 import { loadCloudPlayerSnapshot } from '@/lib/workspace/loadCloudPlayerSnapshot'
+import { currentImportTimestamp } from "@/lib/workspace/workspaceSource";
 
 export default function App() {
   const [user, setUser] = useState<User | null>(null)
@@ -221,9 +222,8 @@ export default function App() {
             gameVersion: "cloud",
             compatibilityVersion: 0,
             gameSaveTimestamp: null,
-            importedAt: new Date().toISOString()
+            importedAt: currentImportTimestamp()          
           });
-
           setShowLegacyCore(false);
           setCloudMessage(
             "Game save imported and calculator workspace refreshed."
@@ -243,7 +243,7 @@ export default function App() {
         }
 
         return result;
-        
+
       } finally {
         writeGuard.end();
       }

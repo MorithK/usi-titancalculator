@@ -181,9 +181,9 @@ export default function WorkspaceCorePanel() {
    * No private player tables are queried.
    */
   const titanModel =
-    snapshot && definitions
+    displaySnapshot  && definitions
       ? buildTitanPanelModel(
-          snapshot,
+          displaySnapshot,
           definitions.titanSlots
         )
       : null;

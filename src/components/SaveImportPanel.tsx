@@ -366,9 +366,13 @@ async function handleApplyImport() {
        * excluded from workspace resources.
        */
       const snapshot: PlayerSnapshot = {
+        // Begin accumulating from the moment the save is imported.
+        resourcesAsOfMs: Date.now(),
+
         // Begin simulations in the region recorded by the save.
         farmingRegionId: progression.currentRegionId,
-        resources: mapping.mapped.map(resource => ({
+
+        resources: mapping.mapped.map(resource => ({          
           resourceTypeId: resource.resourceTypeId,
           gameResourceKey: resource.gameResourceKey,
           resourceName: resource.resourceName,

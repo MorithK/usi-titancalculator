@@ -37,6 +37,8 @@ The following saved upgrade keys correspond to regional Veil Shift clear progres
 | `VSPCTitanShields` | Penumbra | Titan Shields | ×5.5599 |
 | `VSUCTitanBattle` | Umbra | Titan Battle | ×26.6233 |
 
-Prefixes: `VS` Veil Shift; `AC` Antumbra Clear; `PC` Penumbra Clear; `UC` Umbra Clear. These values are one observed state at depth 18, not verified per-level progression formulas. A 167A clear increased these upgrade counters from 17 to 18, correlated with a ×1.32 change to saved Titan Array base damage and Titan max shields; do **not** infer the individual formula or subtract post-clear bonuses without verification.
+Prefixes: `VS` Veil Shift; `AC` Antumbra Clear; `PC` Penumbra Clear; `UC` Umbra Clear. The game explicitly states **×1.1 per Antumbra depth** for Titan Damage, **×1.1 per Penumbra depth** for Titan Shields, and **×1.2 per Umbra depth** for Titan Battle. Therefore their separate depth formulas are `1.1 ^ antumbraDepth`, `1.1 ^ penumbraDepth`, and `1.2 ^ umbraDepth`. At depth 18 these yield approximately ×5.5599, ×5.5599, and ×26.6233, matching the owner's observations. Keep the three depths independent when they diverge.
+
+The observed 167A clear raised all three saved progression counters from 17 to 18. **Assuming Titan Battle multiplies both Titan Damage and Titan Shields** (as indicated by the matching saved combat-stat change), this predicts a one-depth jump in each of `1.1 × 1.2 = 1.32`. The paired saves record exactly ×1.32 changes in Titan Array base damage and Titan Shield max shields. This validates the **combined change for that checkpoint**, not necessarily the complete formula for every component or every sector. Reverse post-clear stats only after identifying all relevant intervening changes and the exact target metric; never treat all post-clear values as pre-clear by default.
 
 See [Sector Clear Library paired-save evidence](../../Code%20Design/sector-clear-library-architecture.md).

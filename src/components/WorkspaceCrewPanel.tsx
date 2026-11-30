@@ -1,26 +1,14 @@
 
 import { useState } from "react";
-
-import { usePlayerWorkspace } from
-  "@/hooks/usePlayerWorkspace";
-
-import type { PlayerSnapshot } from
-  "@/types/playerWorkspace";
-
-import type { PurchaseSimulation } from
-  "@/utils/purchaseMath";
-
-import type { WorkspacePurchaseDefinitions } from
-  "@/lib/workspace/workspacePurchasePreview";
-
-import { prepareWorkspacePurchasePreview } from
-  "@/lib/workspace/timedPurchasePreview";
-
-import { applyWorkspacePurchase } from
-  "@/lib/workspace/applyWorkspacePurchase";
-
-import { formatScientific } from
-  "@/utils/resourceMath";
+import { usePlayerWorkspace } from "@/hooks/usePlayerWorkspace";
+import type { PlayerSnapshot } from "@/types/playerWorkspace";
+import type { PurchaseSimulation } from "@/utils/purchaseMath";
+import type { WorkspacePurchaseDefinitions } from "@/lib/workspace/workspacePurchasePreview";
+import { prepareWorkspacePurchasePreview } from "@/lib/workspace/timedPurchasePreview";
+import { applyWorkspacePurchase } from "@/lib/workspace/applyWorkspacePurchase";
+import { formatScientific } from "@/utils/resourceMath";
+import { getCrewAffordability } from "@/lib/workspace/crewAffordability";
+import { formatTimeToAfford } from "@/utils/timeToAfford";
 
 interface Props {
   definitions: WorkspacePurchaseDefinitions;
@@ -41,26 +29,13 @@ const GROUPS = ["Crew", "Compute", "Reactor"];
 export default function WorkspaceCrewPanel({
   definitions
 }: Props) {
-  const { workspace, applySimulation } =
-    usePlayerWorkspace();
-
-  const [selectedIds, setSelectedIds] =
-    useState<number[]>([]);
-
-  const [preview, setPreview] =
-    useState<CrewPreview | null>(null);
-
-  const [pending, setPending] =
-    useState<PendingPurchase | null>(null);
-
-  const [requestedLevels, setRequestedLevels] =
-    useState(1000);
-
-  const [error, setError] =
-    useState<string | null>(null);
-
+  const { workspace, applySimulation } = usePlayerWorkspace();
+  const [selectedIds, setSelectedIds] = useState<number[]>([]);
+  const [preview, setPreview] = useState<CrewPreview | null>(null);
+  const [pending, setPending] = useState<PendingPurchase | null>(null);
+  const [requestedLevels, setRequestedLevels] = useState(1000);
+  const [error, setError] = useState<string | null>(null);
   const snapshot = workspace?.simulatedState ?? null;
-
   const activePreview =
     preview?.source === snapshot
       ? preview.result
@@ -190,34 +165,98 @@ export default function WorkspaceCrewPanel({
             .filter(item => item.upgrade_group === group)
             .map(definition => {
               const id = definition.crew_upgrade_id;
-
-              const upgrade = snapshot.crewUpgrades.find(
-                item => item.crewUpgradeId === id
+              const selected = selectedIds.includes(id);
+              const affordability = getCrewAffordability(
+                snapshot,
+                definition
               );
 
-              const selected = selectedIds.includes(id);
+              const remainingValues = Object.values(
+                affordability.remaining
+              );
+
+              const remainingLabel =
+                affordability.status !== "priced"
+                  ? "—"
+                  : remainingValues.length === 1
+                    ? formatScientific(remainingValues[0])
+                    : remainingValues
+                      .map(value => formatScientific(value))
+                      .join(" / ");
+
+              const timeLabel =
+                affordability.status === "locked"
+                  ? "Locked"
+                  : affordability.status === "maxed"
+                    ? "Max level"
+                    : formatTimeToAfford(affordability.time);
 
               return (
-                <label
+                <div
                   key={id}
-                  className="flex items-center justify-between
-                    gap-4 rounded border border-slate-700
-                    p-3"
+                  className="grid gap-3 rounded-lg border
+                    border-slate-700 p-3
+                    lg:grid-cols-[minmax(12rem,2fr)_repeat(4,minmax(0,1fr))]
+                    lg:items-center"
                 >
-                  <span className="flex items-center gap-3">
+                  <label className="flex items-center gap-3">
                     <input
                       type="checkbox"
                       checked={selected}
+                      disabled={affordability.status !== "priced"}
                       onChange={() => toggle(id)}
                     />
 
-                    <span>{definition.crew_upgrade_name}</span>
-                  </span>
+                    <span className="font-medium">
+                      {definition.crew_upgrade_name}
+                    </span>
+                  </label>
 
-                  <span className="font-mono text-cyan-300">
-                    Level {upgrade?.level ?? 0}
-                  </span>
-                </label>
+                  <div>
+                    <div className="text-xs text-slate-500">
+                      Level
+                    </div>
+                    <div className="font-mono text-cyan-300">
+                      {affordability.level}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="text-xs text-slate-500">
+                      Next Cost
+                    </div>
+                    <div className="font-mono">
+                      {affordability.nextCost === null
+                        ? "—"
+                        : formatScientific(affordability.nextCost)}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="text-xs text-slate-500">
+                      Remaining
+                    </div>
+                    <div
+                      className="wrap-break-word font-mono text-sm"
+                      title={remainingLabel}
+                    >
+                      {remainingLabel}
+                    </div>
+                  </div>
+
+                  <div>
+                    <div className="text-xs text-slate-500">
+                      Time to Afford
+                    </div>
+                    <div className={
+                      affordability.time.status === "ready"
+                        ? "text-green-400"
+                        : "text-slate-300"
+                    }>
+                      {timeLabel}
+                    </div>
+                  </div>
+                </div>
               );
             })}
         </div>
@@ -237,9 +276,12 @@ export default function WorkspaceCrewPanel({
             max={1000}
             step={1}
             value={requestedLevels}
-            onChange={event =>
-              setRequestedLevels(Number(event.target.value))
-            }
+            onChange={event => {
+              setRequestedLevels(Number(event.target.value));
+              setPreview(null);
+              setPending(null);
+              setError(null);
+            }}
             className="w-32 rounded border border-slate-700
               bg-slate-900 px-3 py-2"
           />
@@ -292,10 +334,10 @@ export default function WorkspaceCrewPanel({
             {snapshot.resources
               .filter(resource =>
                 activePreview.spent[
-                  resource.resourceTypeId
+                resource.resourceTypeId
                 ] !== "0" &&
                 activePreview.spent[
-                  resource.resourceTypeId
+                resource.resourceTypeId
                 ] !== undefined
               )
               .map(resource => (
@@ -308,7 +350,7 @@ export default function WorkspaceCrewPanel({
                   <span className="font-mono text-orange-400">
                     {formatScientific(
                       activePreview.spent[
-                        resource.resourceTypeId
+                      resource.resourceTypeId
                       ]
                     )}
                   </span>

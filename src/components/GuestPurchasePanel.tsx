@@ -3,16 +3,12 @@ import { useEffect, useState } from "react";
 import { usePlayerWorkspace } from "@/hooks/usePlayerWorkspace";
 import type { PlayerSnapshot } from "@/types/playerWorkspace";
 import { formatScientific } from "@/utils/resourceMath";
-
-import type { PurchaseSimulation } from
-  "@/utils/purchaseMath";
-
+import type { PurchaseSimulation } from "@/utils/purchaseMath";
 import {
   loadPublicPurchaseDefinitions,
   buildWorkspacePurchasePreview,
   type WorkspacePurchaseDefinitions
 } from "@/lib/workspace/workspacePurchasePreview";
-
 import { applyWorkspacePurchase } from "@/lib/workspace/applyWorkspacePurchase";
 import { buildTitanPanelModel } from "@/lib/workspace/titanPanelModel";
 import TitanComponentsPanel from "@/components/TitanComponentsPanel";

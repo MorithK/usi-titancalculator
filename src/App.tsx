@@ -179,6 +179,18 @@ export default function App() {
       titanComponents, 
       warps, 
       crewUpgrades) => {
+
+      if (
+        workspace?.hasUnsavedChanges &&
+        !window.confirm(
+          "Importing this game save will replace your current " +
+          "calculator simulation and discard unsaved changes.\n\n" +
+          "Continue?"
+        )
+      ) {
+        throw new Error("Import cancelled.");
+      } 
+
       if (!writeGuard.begin()) {
         throw new Error("Another save is in progress.");
       }
@@ -199,8 +211,39 @@ export default function App() {
   
         setResourceRevision(previous => previous + 1);
         setProgressionRevision(previous => previous + 1);
-  
+
+        // The database import has succeeded.
+        // Refresh the shared calculator's imported baseline.
+        try {
+          const snapshot = await loadCloudPlayerSnapshot();
+
+          loadSnapshot(snapshot, {
+            gameVersion: "cloud",
+            compatibilityVersion: 0,
+            gameSaveTimestamp: null,
+            importedAt: new Date().toISOString()
+          });
+
+          setShowLegacyCore(false);
+          setCloudMessage(
+            "Game save imported and calculator workspace refreshed."
+          );
+        } catch (cause) {
+          // The import has already succeeded in Supabase.
+          // A workspace refresh failure must not be reported
+          // as a failed database import.
+          setCloudMessage(
+            "Game save saved to Supabase, but the calculator " +
+            "workspace could not be refreshed. " +
+            (cause instanceof Error ? cause.message : "")
+          );
+
+          // Fall back to the existing database-backed interface.
+          setShowLegacyCore(true);
+        }
+
         return result;
+        
       } finally {
         writeGuard.end();
       }

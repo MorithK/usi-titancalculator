@@ -670,12 +670,6 @@ export default function WorkspaceCorePanel() {
         displaySnapshot={displaySnapshot ?? snapshot}
        />
       
-      {message && (
-        <p role="status" className="text-sm text-green-400">
-          {message}
-        </p>
-      )}
-
       {error && (
         <p role="alert" className="text-sm text-red-400">
           {error}

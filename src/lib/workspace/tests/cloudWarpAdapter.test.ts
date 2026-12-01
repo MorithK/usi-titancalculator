@@ -9,7 +9,7 @@ import type {
 import {
   mapCloudWarps,
   type CloudWarpData
-} from "./cloudWarpAdapter";
+} from "../cloudWarpAdapter";
 
 const definitions: WarpDefinition[] = [{
   warp_id: 3,

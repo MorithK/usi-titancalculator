@@ -7,7 +7,7 @@ import type { CoreDefinition } from
 import {
   mapCloudTitanComponents,
   type CloudTitanComponent
-} from "./cloudTitanAdapter";
+} from "../cloudTitanAdapter";
 
 const definitions: CoreDefinition[] = [
   {

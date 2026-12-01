@@ -76,6 +76,9 @@ export default function WorkspaceChangesPanel() {
 
         <div className="text-sm text-cyan-300">
           {diff.changes.length} change(s)
+          <p className="text-sm text-slate-400">
+            Recorded purchases: {workspace.purchaseLedger.length}
+          </p>
         </div>
       </div>
 
@@ -107,7 +110,7 @@ export default function WorkspaceChangesPanel() {
                 <div className="overflow-x-auto rounded-lg
                   border border-slate-800">
 
-                  <table className="w-full min-w-[480px]
+                  <table className="w-full min-w-120
                     text-sm">
 
                     <thead className="bg-slate-900

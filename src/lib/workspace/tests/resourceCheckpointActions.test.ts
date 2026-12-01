@@ -5,22 +5,22 @@ import type { PlayerSnapshot } from
   "@/types/playerWorkspace";
 
 import { settleResourceCheckpoint } from
-  "./resourceCheckpointActions";
+  "../resourceCheckpointActions";
 
 import { setFarmingRegion } from
-  "./regionActions";
+  "../regionActions";
   
   import {
     prepareWorkspacePurchasePreview
-  } from "./timedPurchasePreview";
+  } from "../timedPurchasePreview";
   
   import {
     applyWorkspacePurchase
-  } from "./applyWorkspacePurchase";
+  } from "../applyWorkspacePurchase";
   
   import type {
     WorkspacePurchaseDefinitions
-  } from "./workspacePurchasePreview";
+  } from "../workspacePurchasePreview";
   
 const start = 1_000_000;
 

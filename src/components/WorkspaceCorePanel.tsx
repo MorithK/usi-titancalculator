@@ -6,7 +6,6 @@ import { formatScientific } from "@/utils/resourceMath";
 import type { PurchaseSimulation } from "@/utils/purchaseMath";
 import { loadPublicPurchaseDefinitions, type WorkspacePurchaseDefinitions } from "@/lib/workspace/workspacePurchasePreview";
 import { prepareWorkspacePurchasePreview } from "@/lib/workspace/timedPurchasePreview";
-import { applyWorkspacePurchase } from "@/lib/workspace/applyWorkspacePurchase";
 import { buildTitanPanelModel } from "@/lib/workspace/titanPanelModel";
 import TitanComponentsPanel from "@/components/TitanComponentsPanel";
 import { getResourceImageSrc } from '../utils/resourceImages'
@@ -15,7 +14,7 @@ import { setFarmingRegion } from "@/lib/workspace/regionActions";
 import WorkspaceCrewPanel from "@/components/WorkspaceCrewPanel";
 import { settleResourceCheckpoint } from "@/lib/workspace/resourceCheckpointActions";
 import WorkspaceChangesPanel from "@/components/WorkspaceChangesPanel";
-
+import { applyRecordedPurchase } from "@/lib/workspace/workspacePurchaseLedger";
 /**
  * Records the preview and the exact simulated snapshot
  * from which the preview was calculated.
@@ -55,9 +54,10 @@ export default function WorkspaceCorePanel() {
 
   const {
     workspace,
-    applySimulation
-  } = usePlayerWorkspace();
-  
+    applySimulation,
+    commitPreparedPurchase
+  } = usePlayerWorkspace();  
+
   /**
   * Changes the active farming region for guest simulations.
   *
@@ -439,53 +439,49 @@ export default function WorkspaceCorePanel() {
     setMessage(null);
   
     try {
-  
-      // Calculate and validate the purchase result.
-      const updatedSnapshot = applyWorkspacePurchase(
-        workspace.simulatedState,
-        "titan",
-        activePreview
-      );
-  
-      // Remember exactly which state was used.
+      const sourceWorkspace = workspace;
       const sourceSnapshot = purchasePreview.source;
-  
-      /*
-       * Record the intended result before asking React
-       * to update the shared workspace.
-       *
-       * This lets the UI confirm the actual outcome.
-       */
+    
+      // Prepare the purchase AND its ledger entry together.
+      const preparedWorkspace = applyRecordedPurchase(
+        sourceWorkspace,
+        sourceSnapshot,
+        "titan",
+        activePreview,
+        Date.now()
+      );
+    
+      if (preparedWorkspace === sourceWorkspace) {
+        throw new Error(
+          "The workspace changed. Generate a new purchase preview."
+        );
+      }
+    
+      // This exact object becomes our expected result.
+      const targetSnapshot = preparedWorkspace.simulatedState;
+    
       setPendingPurchase({
         source: sourceSnapshot,
-        target: updatedSnapshot,
+        target: targetSnapshot,
         levelsBought: activePreview.totalLevelsBought
       });
-  
-      /*
-       * Apply only if the active snapshot still matches
-       * the snapshot used to calculate this preview.
-       *
-       * If not, return the current snapshot unchanged.
-       * updateSimulation() now treats that as a no-op.
-       */
-      applySimulation(current =>
-        current === sourceSnapshot
-          ? updatedSnapshot
-          : current
+    
+      // Commit both the purchase and ledger entry atomically.
+      // Reject if another operation has modified the workspace.
+      commitPreparedPurchase(
+        sourceWorkspace,
+        preparedWorkspace
       );
-  
-      // The submitted preview can no longer be reused.
+    
       setPurchasePreview(null);
-  
+    
     } catch (err) {
-  
       setError(
         err instanceof Error
           ? err.message
           : "Unable to apply simulated purchase."
       );
-    }
+    }     
   }
   
   if (!snapshot) return null;

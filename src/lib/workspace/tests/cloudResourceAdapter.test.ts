@@ -1,17 +1,17 @@
 
 import { describe, expect, it } from "vitest";
 
-import type { CoreResourceRow } from "./coreResourceModel";
+import type { CoreResourceRow } from "../coreResourceModel";
 import type { ResourceDefinition } from
   "@/lib/saveImport/resourceMapping";
 
 import {
   mapCloudResourcesToWorkspace
-} from "./cloudResourceAdapter";
+} from "../cloudResourceAdapter";
 
 import {
   projectResourceBalances
-} from "./resourceProjection";
+} from "../resourceProjection";
 
 const start = Date.parse("2026-11-30T00:00:00.000Z");
 

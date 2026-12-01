@@ -27,6 +27,17 @@ export interface WorkspaceContextValue {
     updater: (snapshot: PlayerSnapshot) => PlayerSnapshot
   ) => void;
 
+  /**
+   * Atomically commits a previously validated purchase.
+   *
+   * The operation succeeds only if the expected workspace
+   * is still current. Otherwise it is discarded.
+   */
+  commitPreparedPurchase: (
+    expectedWorkspace: PlayerWorkspace,
+    preparedWorkspace: PlayerWorkspace
+  ) => void;
+  
   /** Restores the imported baseline. */
   reset: () => void;
 

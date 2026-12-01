@@ -5,7 +5,7 @@ import {
   mapCloudProgression,
   type CloudRegionalProgression,
   type CloudVeilState
-} from "./cloudProgressionAdapter";
+} from "../cloudProgressionAdapter";
 
 const regions: CloudRegionalProgression[] = [
   {

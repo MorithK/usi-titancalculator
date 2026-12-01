@@ -9,17 +9,17 @@ import type {
 import {
   createPlayerWorkspace,
   resetSimulation
-} from "./playerWorkspace";
+} from "../playerWorkspace";
 
 import {
   buildWorkspacePurchasePreview,
   type WorkspacePurchaseDefinitions
-} from "./workspacePurchasePreview";
+} from "../workspacePurchasePreview";
 
 import {
   applyRecordedPurchase,
   summarizeRecordedSpending
-} from "./workspacePurchaseLedger";
+} from "../workspacePurchaseLedger";
 
 const source: WorkspaceSource = {
   gameVersion: "test",

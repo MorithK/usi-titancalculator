@@ -4,15 +4,15 @@ import { describe, expect, it } from "vitest";
 import type { PlayerSnapshot } from "@/types/playerWorkspace";
 import type {
   WorkspacePurchaseDefinitions
-} from "./workspacePurchasePreview";
+} from "../workspacePurchasePreview";
 
 import {
   buildWorkspacePurchasePreview
-} from "./workspacePurchasePreview";
+} from "../workspacePurchasePreview";
 
 import {
   applyWorkspacePurchase
-} from "./applyWorkspacePurchase";
+} from "../applyWorkspacePurchase";
 
 const definitions: WorkspacePurchaseDefinitions = {
   titan: [],

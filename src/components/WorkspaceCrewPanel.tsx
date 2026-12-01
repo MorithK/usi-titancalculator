@@ -5,10 +5,10 @@ import type { PlayerSnapshot } from "@/types/playerWorkspace";
 import type { PurchaseSimulation } from "@/utils/purchaseMath";
 import type { WorkspacePurchaseDefinitions } from "@/lib/workspace/workspacePurchasePreview";
 import { prepareWorkspacePurchasePreview } from "@/lib/workspace/timedPurchasePreview";
-import { applyWorkspacePurchase } from "@/lib/workspace/applyWorkspacePurchase";
 import { formatScientific } from "@/utils/resourceMath";
 import { getCrewAffordability } from "@/lib/workspace/crewAffordability";
 import { formatTimeToAfford } from "@/utils/timeToAfford";
+import { applyRecordedPurchase } from "@/lib/workspace/workspacePurchaseLedger";
 
 interface Props {
   definitions: WorkspacePurchaseDefinitions;
@@ -31,7 +31,12 @@ export default function WorkspaceCrewPanel({
   definitions,
   displaySnapshot
 }: Props) {
-  const { workspace, applySimulation } = usePlayerWorkspace();
+  const { 
+    workspace, 
+    applySimulation, 
+    commitPreparedPurchase 
+  } = usePlayerWorkspace();
+
   const [selectedIds, setSelectedIds] = useState<number[]>([]);
   const [preview, setPreview] = useState<CrewPreview | null>(null);
   const [pending, setPending] = useState<PendingPurchase | null>(null);
@@ -129,6 +134,7 @@ export default function WorkspaceCrewPanel({
 
   function applyPurchases() {
     if (
+      !workspace ||
       !snapshot ||
       !activePreview ||
       !preview ||
@@ -141,21 +147,33 @@ export default function WorkspaceCrewPanel({
     setError(null);
 
     try {
-      const target = applyWorkspacePurchase(
-        snapshot,
+      const sourceWorkspace = workspace;
+      const sourceSnapshot = preview.source;
+
+      const preparedWorkspace = applyRecordedPurchase(
+        sourceWorkspace,
+        sourceSnapshot,
         "crew",
-        activePreview
+        activePreview,
+        Date.now()
       );
 
+      if (preparedWorkspace === sourceWorkspace) {
+        throw new Error(
+          "The workspace changed. Refresh the Crew preview."
+        );
+      }
+
+      const targetSnapshot = preparedWorkspace.simulatedState;
+
       setPending({
-        source: preview.source,
-        target
+        source: sourceSnapshot,
+        target: targetSnapshot
       });
 
-      applySimulation(current =>
-        current === preview.source
-          ? target
-          : current
+      commitPreparedPurchase(
+        sourceWorkspace,
+        preparedWorkspace
       );
 
       setResultMessage(null);

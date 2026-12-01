@@ -4,8 +4,8 @@ import type {
   PlayerSnapshot,
   WorkspaceSource
 } from "@/types/playerWorkspace";
-import { createPlayerWorkspace } from "./playerWorkspace";
-import { compareWorkspace } from "./workspaceDiff";
+import { createPlayerWorkspace } from "../playerWorkspace";
+import { compareWorkspace } from "../workspaceDiff";
 
 const source: WorkspaceSource = {
   gameVersion: "test",

@@ -6,7 +6,7 @@ import type { CrewDefinition } from
 
 import {
   mapCloudCrewUpgrades
-} from "./cloudCrewAdapter";
+} from "../cloudCrewAdapter";
 
 const definitions: CrewDefinition[] = [
   {

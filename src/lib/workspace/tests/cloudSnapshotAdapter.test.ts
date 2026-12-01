@@ -4,15 +4,15 @@ import { describe, expect, it } from "vitest";
 import {
   buildCloudPlayerSnapshot,
   type CloudSnapshotInput
-} from "./cloudSnapshotAdapter";
+} from "../cloudSnapshotAdapter";
 
 import {
   createPlayerWorkspace,
   updateSimulation
-} from "./playerWorkspace";
+} from "../playerWorkspace";
 
-import { setFarmingRegion } from "./regionActions";
-import { settleResourceCheckpoint } from "./resourceCheckpointActions";
+import { setFarmingRegion } from "../regionActions";
+import { settleResourceCheckpoint } from "../resourceCheckpointActions";
 
 import type { WorkspaceSource } from "@/types/playerWorkspace";
 

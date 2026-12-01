@@ -79,6 +79,17 @@ export function WorkspaceProvider({
     );
   }
 
+  function commitPreparedPurchase(
+    expectedWorkspace: PlayerWorkspace,
+    preparedWorkspace: PlayerWorkspace
+  ) {
+    setWorkspace(current =>
+      current === expectedWorkspace
+        ? preparedWorkspace
+        : current
+    );
+  }
+
   /**
    * Resets the simulated state to the original import.
    *
@@ -112,6 +123,7 @@ export function WorkspaceProvider({
     workspace,
     loadSnapshot,
     applySimulation,
+    commitPreparedPurchase,
     reset,
     clear
   };

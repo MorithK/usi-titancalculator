@@ -19,12 +19,22 @@ export interface SnapshotImportResult {
   crew_upgrades_imported: number;
 }
 
+export interface SaveArchiveMetadata {
+  importString: string;
+  gameVersion: string;
+  compatibilityVersion: number;
+  gameTimestamp: number | null;
+  saveName: string;
+  reintegrations: number | null;
+}
+
 export type ApplyResourceImport = (
   resources: MappedResource[],
   progression: ImportedProgression,
   titanComponents: ImportedTitanComponent[],
   warps: ImportedWarps,
-  crewUpgrades: ImportedCrewUpgrade[]
+  crewUpgrades: ImportedCrewUpgrade[],
+  archive: SaveArchiveMetadata
 ) => Promise<SnapshotImportResult>;
 
 export async function importPlayerSnapshot(
@@ -32,7 +42,8 @@ export async function importPlayerSnapshot(
   progression: ImportedProgression,
   titanComponents: ImportedTitanComponent[],
   warps: ImportedWarps,
-  crewUpgrades: ImportedCrewUpgrade[]
+  crewUpgrades: ImportedCrewUpgrade[],
+  archive: SaveArchiveMetadata
 ): Promise<SnapshotImportResult> {
   if (resources.length === 0) {
     throw new Error("No mapped resources to import.");
@@ -77,7 +88,7 @@ export async function importPlayerSnapshot(
   };
 
   const { data, error } = await supabase.rpc(
-    "import_player_snapshot",
+    "import_player_snapshot_with_history",
     {
       p_resources: payload,
       p_progression: progressionPayload,
@@ -92,6 +103,12 @@ export async function importPlayerSnapshot(
         saveName: item.saveName,
         level: item.level,
       })),
+      p_import_string: archive.importString,
+      p_game_version: archive.gameVersion,
+      p_compatibility_version: archive.compatibilityVersion,
+      p_game_timestamp: archive.gameTimestamp,
+      p_save_name: archive.saveName,
+      p_reintegrations: archive.reintegrations
     }
   );
 

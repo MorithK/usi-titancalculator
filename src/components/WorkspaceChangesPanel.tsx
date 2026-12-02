@@ -6,6 +6,7 @@ import {
   type WorkspaceChange
 } from "@/lib/workspace/workspaceDiff";
 import { formatScientific } from "@/utils/resourceMath";
+import { summarizeRecordedSpending } from "@/lib/workspace/workspacePurchaseLedger";
 
 const GROUPS = [
   { category: "region", label: "Farming Region" },
@@ -34,6 +35,13 @@ export default function WorkspaceChangesPanel() {
 
   const diff = useMemo(
     () => workspace ? compareWorkspace(workspace) : null,
+    [workspace]
+  );
+
+  const spending = useMemo(
+    () => workspace
+      ? summarizeRecordedSpending(workspace.purchaseLedger)
+      : {},
     [workspace]
   );
 
@@ -173,6 +181,51 @@ export default function WorkspaceChangesPanel() {
           They may include accumulated production as well
           as simulated spending. They are not a purchase ledger.
         </p>
+      )}
+      
+      {workspace.purchaseLedger.length > 0 && (
+        <section className="mt-6 rounded-lg border
+          border-slate-700 bg-slate-900 p-4">
+
+          <h4 className="font-semibold text-cyan-300">
+            Simulated Purchase Accounting
+          </h4>
+
+          <p className="mt-1 text-sm text-slate-400">
+            {workspace.purchaseLedger.length} recorded
+            purchase transaction(s).
+          </p>
+
+          <div className="mt-4 space-y-2">
+            {Object.entries(spending).map(([id, amount]) => {
+              const resource = workspace.simulatedState.resources.find(
+                item => item.resourceTypeId === Number(id)
+              );
+
+              return (
+                <div
+                  key={id}
+                  className="flex items-center justify-between
+                    gap-4 border-b border-slate-800 pb-2"
+                >
+                  <span className="text-sm text-slate-300">
+                    {resource?.resourceName ?? `Resource ${id}`}
+                  </span>
+
+                  <span className="font-mono text-sm text-orange-400">
+                    −{formatScientific(amount)}
+                  </span>
+                </div>
+              );
+            })}
+          </div>
+
+          <p className="mt-4 text-xs text-slate-500">
+            These amounts represent recorded simulated
+            purchases only. Passive resource generation
+            is excluded.
+          </p>
+        </section>
       )}
 
       <div className="mt-5 flex flex-wrap items-center

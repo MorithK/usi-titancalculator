@@ -18,6 +18,7 @@ import { buildImportChanges, type ImportChange, } from "@/lib/saveImport/buildIm
 import SnapshotDiffPreview from "@/components/saveImport/SnapshotDiffPreview";
 import { usePlayerWorkspace } from "@/hooks/usePlayerWorkspace";
 import type { PlayerSnapshot, WorkspaceSource } from "@/types/playerWorkspace";
+import { extractReintegrations, suggestSaveHistoryName } from "@/lib/saveImport/saveHistoryMetadata";
 
 /**
  * Displays the game-save decoder and import preview.
@@ -33,6 +34,7 @@ export default function SaveImportPanel({
 }: {
   onApplyResourceImport?: ApplyResourceImport;
 }) {
+
 
   // Access the shared in-memory player workspace.
   const {
@@ -55,7 +57,9 @@ export default function SaveImportPanel({
   const [crewUpgrades, setCrewUpgrades] = useState<ImportedCrewUpgrade[]>([]);
   const [changes, setChanges] = useState<ImportChange[]>([]);
   const [playerLastUpdated, setPlayerLastUpdated] = useState<string | null>(null);
-  
+  const [saveName, setSaveName] = useState("");
+  const [reintegrationCount, setReintegrationCount] = useState<number | null>(null);
+
   /**
    * Changes the calculator's simulated farming region.
    *
@@ -229,7 +233,7 @@ export default function SaveImportPanel({
         extractCrewUpgrades(
           decoded,
           definitions.crew
-        );
+        );    
   
       /*
        * Build account comparison records only when
@@ -251,6 +255,17 @@ export default function SaveImportPanel({
   
         setPlayerLastUpdated(
           authenticatedDefinitions.current.playerUpdatedAt
+        );
+
+        const reintegrations = extractReintegrations(decoded);
+        setReintegrationCount(reintegrations);
+        
+        setSaveName(
+          suggestSaveHistoryName(
+            decoded,
+            extractedProgression,
+            reintegrations
+          )
         );
       }
   
@@ -319,6 +334,11 @@ async function handleApplyImport() {
     return;
   }
 
+  if (onApplyResourceImport && !saveName.trim()) {
+    setError("Please enter a save history name.");
+    return;
+  }
+
   // Prevent duplicate imports and clear old messages.
   setImporting(true);
   setError(null);
@@ -341,7 +361,15 @@ async function handleApplyImport() {
         progression,
         titanComponents,
         warps,
-        crewUpgrades
+        crewUpgrades,
+        {
+          importString: exportString,
+          gameVersion: save.version,
+          compatibilityVersion: save.compatibilityVersion,
+          gameTimestamp: save.timestamp,
+          saveName: saveName,
+          reintegrations: reintegrationCount
+        } 
       );
 
       setImportMessage(
@@ -436,6 +464,8 @@ async function handleApplyImport() {
     setCrewUpgrades([]);
     setChanges([]);
     setPlayerLastUpdated(null);
+    setSaveName("");
+    setReintegrationCount(null);
 
   } catch (err) {
 
@@ -499,6 +529,9 @@ async function handleApplyImport() {
             setCrewUpgrades([]);
             setChanges([]);
             setPlayerLastUpdated(null);
+            setSaveName("");
+            setReintegrationCount(null);
+        
           }}          
           placeholder="Paste your exported save string here (H4sIA...)"
           rows={5}
@@ -527,6 +560,9 @@ async function handleApplyImport() {
             setCrewUpgrades([]);
             setChanges([]);
             setPlayerLastUpdated(null);
+            setSaveName("");
+            setReintegrationCount(null);
+        
           }}
         >
           Clear
@@ -680,6 +716,36 @@ async function handleApplyImport() {
             </span>
           </div>
 
+          {onApplyResourceImport && (
+            <div className="space-y-2 rounded-lg border
+              border-slate-700 p-4">
+
+              <label
+                htmlFor="save-history-name"
+                className="block text-sm font-medium"
+              >
+                Save History Name
+              </label>
+
+              <input
+                id="save-history-name"
+                type="text"
+                value={saveName}
+                maxLength={120}
+                onChange={event => setSaveName(event.target.value)}
+                className="w-full rounded-lg border
+                  border-slate-700 bg-slate-900
+                  px-3 py-2 text-white"
+              />
+
+              <p className="text-xs text-slate-400">
+                A name was suggested from your sector,
+                region, reintegration count and save timestamp.
+                You can change it before importing.
+              </p>
+            </div>
+          )}
+
           {progression && (
             <ProgressionImportPreview progression={progression} />
           )}
@@ -800,7 +866,10 @@ async function handleApplyImport() {
               setImportMessage(null);      
               setCrewUpgrades([]);
               setChanges([]);
-              setPlayerLastUpdated(null);          
+              setPlayerLastUpdated(null);
+              setSaveName("");
+              setReintegrationCount(null);
+                    
             }}
           >
             Cancel

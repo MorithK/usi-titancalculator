@@ -179,7 +179,8 @@ export default function App() {
       progression, 
       titanComponents, 
       warps, 
-      crewUpgrades) => {
+      crewUpgrades,
+      archive) => {
 
       if (
         workspace?.hasUnsavedChanges &&
@@ -202,7 +203,8 @@ export default function App() {
           progression,
           titanComponents,
           warps,
-          crewUpgrades
+          crewUpgrades,
+          archive
         );
 
         setHighestSector(result.highest_sector);

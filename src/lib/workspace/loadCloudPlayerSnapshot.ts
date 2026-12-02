@@ -20,7 +20,7 @@ import {
   buildCloudPlayerSnapshot
 } from "./cloudSnapshotAdapter";
 
-import { isResourceActive } from "./resourceActivity";
+import { isResourceActive } from "./core/resourceActivity";
 
 /**
  * Loads an authenticated player's current cloud state

@@ -1,6 +1,6 @@
 
 import type { TitanPanelModel } from "@/lib/workspace/core/titanPanelModel";
-import { isResourceActive } from "@/lib/workspace/resourceActivity";
+import { isResourceActive } from "@/lib/workspace/core/resourceActivity";
 
 /**
  * Common resource shape consumed by Core calculations.

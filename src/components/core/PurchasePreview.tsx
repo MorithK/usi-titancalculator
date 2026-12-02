@@ -1,7 +1,7 @@
 
-import { type PurchaseSimulation } from '../utils/purchaseMath'
-import { type Resource } from '../hooks/usePlayerResources'
-import { formatScientific } from '../utils/resourceMath'
+import { type PurchaseSimulation } from '../../utils/purchaseMath'
+import { type Resource } from '../../hooks/usePlayerResources'
+import { formatScientific } from '../../utils/resourceMath'
 
 type PurchasePreviewProps = {
   preview: PurchaseSimulation

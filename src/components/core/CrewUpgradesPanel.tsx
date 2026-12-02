@@ -1,16 +1,16 @@
 
 import { Fragment, useEffect, useState } from 'react'
-import { supabase } from '../utils/supabase'
-import { type usePlayerResources } from '../hooks/usePlayerResources'
-import AffordabilityProgress from './AffordabilityProgress'
-import { formatScientific, calculateCurrentAmountExact, getEffectiveGainRate } from '../utils/resourceMath'
-import { calculateNextLevelCost, calculateAffordableLevels, AFFORDABLE_LEVEL_LIMIT} from '../utils/upgradeMath'
-import { calculateTimeToAfford, formatTimeToAfford, combineAffordability } from '../utils/timeToAfford'
-import PurchasePreview from './PurchasePreview'
-import { simulatePurchases, type PurchaseItem, type PurchaseSimulation} from '../utils/purchaseMath'
-import { type WriteGuard } from '../utils/writeGuard'
-import { type ApplyPurchases } from '../utils/purchaseApi'
-import { getResourceImageSrc } from '../utils/resourceImages'
+import { supabase } from '../../utils/supabase'
+import { type usePlayerResources } from '../../hooks/usePlayerResources'
+import AffordabilityProgress from '../AffordabilityProgress'
+import { formatScientific, calculateCurrentAmountExact, getEffectiveGainRate } from '../../utils/resourceMath'
+import { calculateNextLevelCost, calculateAffordableLevels, AFFORDABLE_LEVEL_LIMIT} from '../../utils/upgradeMath'
+import { calculateTimeToAfford, formatTimeToAfford, combineAffordability } from '../../utils/timeToAfford'
+import PurchasePreview from '../core/PurchasePreview'
+import { simulatePurchases, type PurchaseItem, type PurchaseSimulation} from '../../utils/purchaseMath'
+import { type WriteGuard } from '../../utils/writeGuard'
+import { type ApplyPurchases } from '../../utils/purchaseApi'
+import { getResourceImageSrc } from '../../utils/resourceImages'
 
 
 type UpgradeDefinition = {

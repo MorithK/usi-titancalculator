@@ -1,16 +1,16 @@
 
 import { useEffect, useState } from 'react'
-import { supabase } from '../utils/supabase'
-import { formatScientific, calculateCurrentAmountExact, getEffectiveGainRate } from '../utils/resourceMath'
-import { calculateNextLevelCost, calculateAffordableLevels, AFFORDABLE_LEVEL_LIMIT,  calculateNextMilestone,  calculateCostToLevel } from '../utils/upgradeMath'
-import { type usePlayerResources } from '../hooks/usePlayerResources'
-import { calculateTimeToAfford, formatTimeToAfford } from '../utils/timeToAfford'
-import AffordabilityProgress from './AffordabilityProgress'
-import { simulatePurchases, type PurchaseItem, type PurchaseSimulation } from '../utils/purchaseMath'
+import { supabase } from '../../utils/supabase'
+import { formatScientific, calculateCurrentAmountExact, getEffectiveGainRate } from '../../utils/resourceMath'
+import { calculateNextLevelCost, calculateAffordableLevels, AFFORDABLE_LEVEL_LIMIT,  calculateNextMilestone,  calculateCostToLevel } from '../../utils/upgradeMath'
+import { type usePlayerResources } from '../../hooks/usePlayerResources'
+import { calculateTimeToAfford, formatTimeToAfford } from '../../utils/timeToAfford'
+import AffordabilityProgress from '../AffordabilityProgress'
+import { simulatePurchases, type PurchaseItem, type PurchaseSimulation } from '../../utils/purchaseMath'
 import PurchasePreview from './PurchasePreview'
-import { type WriteGuard } from '../utils/writeGuard'
-import { getResourceImageSrc } from '../utils/resourceImages'
-import { type ApplyPurchases } from '../utils/purchaseApi'
+import { type WriteGuard } from '../../utils/writeGuard'
+import { getResourceImageSrc } from '../../utils/resourceImages'
+import { type ApplyPurchases } from '../../utils/purchaseApi'
 import type { TitanPanelModel } from "@/lib/workspace/core/titanPanelModel";
 import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspace/core/coreResourceModel";
 

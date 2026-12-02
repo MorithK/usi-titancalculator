@@ -1,10 +1,10 @@
 
 import { useState } from 'react'
-import { supabase } from '../utils/supabase'
-import { calculateCurrentAmount, calculateCurrentAmountExact, formatScientific, getEffectiveGainRate} from '../utils/resourceMath'
-import { type Resource, type usePlayerResources} from '../hooks/usePlayerResources'
-import { type WriteGuard } from '../utils/writeGuard'
-import { getResourceImageSrc } from '../utils/resourceImages'
+import { supabase } from '../../utils/supabase'
+import { calculateCurrentAmount, calculateCurrentAmountExact, formatScientific, getEffectiveGainRate} from '../../utils/resourceMath'
+import { type Resource, type usePlayerResources} from '../../hooks/usePlayerResources'
+import { type WriteGuard } from '../../utils/writeGuard'
+import { getResourceImageSrc } from '../../utils/resourceImages'
 
 
   export default function ResourcePanel({

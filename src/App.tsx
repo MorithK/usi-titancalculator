@@ -2,15 +2,15 @@
 import type { User } from '@supabase/supabase-js'
 import { supabase } from './utils/supabase'
 import AppShell from './components/AppShell'
-import Login from './components/PlayerLogin'
+import Login from './components/overview/PlayerLogin'
 import { useEffect, useState, useRef  } from 'react'
 import { type WriteGuard } from './utils/writeGuard'
 import { importPlayerSnapshot, type ApplyResourceImport } from "@/lib/saveImport/importApi";
-import SaveImportPanel from "@/components/SaveImportPanel";
-import PlayerOverview from "./components/PlayerOverview";
-import WarpPanel from "./components/WarpPanel";
+import SaveImportPanel from "@/components/saveImport/SaveImportPanel";
+import PlayerOverview from "./components/overview/PlayerOverview";
+import WarpPanel from "./components/warp/WarpPanel";
 import { usePlayerWorkspace } from '@/hooks/usePlayerWorkspace'
-import WorkspaceCorePanel from '@/components/WorkspaceCorePanel'
+import WorkspaceCorePanel from '@/components/core/WorkspaceCorePanel'
 import { loadCloudPlayerSnapshot } from '@/lib/workspace/loadCloudPlayerSnapshot'
 import { currentImportTimestamp } from "@/lib/workspace/workspaceSource";
 

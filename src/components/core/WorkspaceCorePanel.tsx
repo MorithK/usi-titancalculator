@@ -7,13 +7,13 @@ import type { PurchaseSimulation } from "@/utils/purchaseMath";
 import { loadPublicPurchaseDefinitions, type WorkspacePurchaseDefinitions } from "@/lib/workspace/core/workspacePurchasePreview";
 import { prepareWorkspacePurchasePreview } from "@/lib/workspace/core/timedPurchasePreview";
 import { buildTitanPanelModel } from "@/lib/workspace/core/titanPanelModel";
-import TitanComponentsPanel from "@/components/TitanComponentsPanel";
-import { getResourceImageSrc } from '../utils/resourceImages'
+import TitanComponentsPanel from "@/components/core/TitanComponentsPanel";
+import { getResourceImageSrc } from '../../utils/resourceImages'
 import { setTitanComponentLevel, setTitanEquipment } from "@/lib/workspace/core/titanActions";
 import { setFarmingRegion } from "@/lib/workspace/core/regionActions";
-import WorkspaceCrewPanel from "@/components/WorkspaceCrewPanel";
+import WorkspaceCrewPanel from "@/components/core/WorkspaceCrewPanel";
 import { settleResourceCheckpoint } from "@/lib/workspace/core/resourceCheckpointActions";
-import WorkspaceChangesPanel from "@/components/WorkspaceChangesPanel";
+import WorkspaceChangesPanel from "@/components/core/WorkspaceChangesPanel";
 import { applyRecordedPurchase } from "@/lib/workspace/core/workspacePurchaseLedger";
 /**
  * Records the preview and the exact simulated snapshot

@@ -11,7 +11,7 @@ import {
 
 import {
   projectResourceBalances
-} from "../resourceProjection";
+} from "../core/resourceProjection";
 
 const start = Date.parse("2026-11-30T00:00:00.000Z");
 

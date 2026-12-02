@@ -1,6 +1,6 @@
 
 import type { PlayerSnapshot } from "@/types/playerWorkspace";
-import { projectResourceBalances } from "@/lib/workspace/resourceProjection";
+import { projectResourceBalances } from "@/lib/workspace/core/resourceProjection";
 
 /**
  * Advances a simulated snapshot's resource balances

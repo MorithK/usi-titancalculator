@@ -1,6 +1,6 @@
 
 import type { WorkspaceResource } from "@/types/playerWorkspace";
-import { isResourceActive } from "@/lib/workspace/resourceActivity";
+import { isResourceActive } from "@/lib/workspace/core/resourceActivity";
 import { calculateCurrentAmountExact } from "@/utils/resourceMath";
 
 /**

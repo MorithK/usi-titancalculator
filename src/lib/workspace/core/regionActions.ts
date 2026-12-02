@@ -1,6 +1,6 @@
 
 import type { PlayerSnapshot } from "@/types/playerWorkspace";
-import { settleResourceCheckpoint } from "@/lib/workspace/resourceCheckpointActions";
+import { settleResourceCheckpoint } from "@/lib/workspace/core/resourceCheckpointActions";
 
 /**
  * Changes the simulated farming region.

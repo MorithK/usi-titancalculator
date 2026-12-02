@@ -12,7 +12,7 @@ import {
 } from "@/lib/workspace/core/workspacePurchasePreview";
 
 import { settleResourceCheckpoint } from
-  "@/lib/workspace/resourceCheckpointActions";
+  "@/lib/workspace/core/resourceCheckpointActions";
 
 /**
  * A purchase preview calculated from a specific

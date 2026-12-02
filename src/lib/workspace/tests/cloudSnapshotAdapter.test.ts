@@ -12,7 +12,7 @@ import {
 } from "../playerWorkspace";
 
 import { setFarmingRegion } from "../core/regionActions";
-import { settleResourceCheckpoint } from "../resourceCheckpointActions";
+import { settleResourceCheckpoint } from "../core/resourceCheckpointActions";
 
 import type { WorkspaceSource } from "@/types/playerWorkspace";
 

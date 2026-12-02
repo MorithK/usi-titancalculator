@@ -5,14 +5,14 @@ import type { PlayerSnapshot } from
   "@/types/playerWorkspace";
 
 import { settleResourceCheckpoint } from
-  "../resourceCheckpointActions";
+  "../core/resourceCheckpointActions";
 
 import { setFarmingRegion } from
   "../core/regionActions";
   
   import {
     prepareWorkspacePurchasePreview
-  } from "../timedPurchasePreview";
+  } from "../core/timedPurchasePreview";
   
   import {
     applyWorkspacePurchase

@@ -19,6 +19,7 @@ import SnapshotDiffPreview from "@/components/saveImport/SnapshotDiffPreview";
 import { usePlayerWorkspace } from "@/hooks/usePlayerWorkspace";
 import type { PlayerSnapshot, WorkspaceSource } from "@/types/playerWorkspace";
 import { extractReintegrations, suggestSaveHistoryName } from "@/lib/saveImport/saveHistoryMetadata";
+import SaveHistoryPanel from "@/components/saveImport/SaveHistoryPanel";
 
 /**
  * Displays the game-save decoder and import preview.
@@ -59,6 +60,7 @@ export default function SaveImportPanel({
   const [playerLastUpdated, setPlayerLastUpdated] = useState<string | null>(null);
   const [saveName, setSaveName] = useState("");
   const [reintegrationCount, setReintegrationCount] = useState<number | null>(null);
+  const [historyRefresh, setHistoryRefresh] = useState(0);
 
   /**
    * Changes the calculator's simulated farming region.
@@ -111,6 +113,44 @@ export default function SaveImportPanel({
    */
   function handleResetSimulation() {
     reset();
+  }
+  
+  
+  function handleSelectArchivedSave(archivedString: string) {
+  
+    // Avoid silently replacing the current pasted string
+    // or a decoded preview.
+    if (
+      (exportString.trim() || save !== null) &&
+      !window.confirm(
+        "Replace the current import text and preview " +
+        "with this archived save?\n\n" +
+        "Your calculator workspace and cloud save " +
+        "will remain unchanged."
+      )
+    ) {
+      return;
+    }
+  
+    // Place the archived string into the normal import field.
+    setExportString(archivedString);
+  
+    // Discard the previous preview and its derived metadata.
+    setSave(null);
+    setMapping(null);
+    setProgression(null);
+    setTitanComponents([]);
+    setWarps(null);
+    setCrewUpgrades([]);
+    setChanges([]);
+    setPlayerLastUpdated(null);
+    setSaveName("");
+    setReintegrationCount(null);
+    setError(null);
+    setImportMessage(
+      "Archived save loaded. Select Decode & Preview " +
+      "to inspect it before applying."
+    );
   }
   
   
@@ -382,6 +422,8 @@ async function handleApplyImport() {
         `${result.warp_nodes_imported} Warp nodes updated.`
       );
 
+      setHistoryRefresh(previous => previous + 1);
+
     } else {
 
       /*
@@ -498,6 +540,13 @@ async function handleApplyImport() {
       <h2 className="text-lg font-semibold">
           Import Game Save
       </h2>
+
+      {onApplyResourceImport && (
+        <SaveHistoryPanel
+          refreshKey={historyRefresh}
+          onSelect={handleSelectArchivedSave}
+        />
+      )}
       
       {!onApplyResourceImport && (
         <p className="text-sm text-muted-foreground">
@@ -745,6 +794,65 @@ async function handleApplyImport() {
               </p>
             </div>
           )}
+
+            <div className="flex items-center justify-end gap-2">
+
+            <Button
+              variant="outline"
+              disabled={importing}
+              onClick={() => {
+                setSave(null);
+                setMapping(null);
+                setProgression(null);
+                setTitanComponents([]);
+                setWarps(null);
+                setError(null);
+                setImportMessage(null);      
+                setCrewUpgrades([]);
+                setChanges([]);
+                setPlayerLastUpdated(null);
+                setSaveName("");
+                setReintegrationCount(null);
+                      
+              }}
+            >
+              Cancel
+            </Button>
+                      
+            {/* Apply to account or load into guest workspace. */}
+            <Button
+            disabled={
+              importing ||
+              !mapping ||
+              !progression ||
+              mapping.mapped.length === 0 ||
+
+              /**
+               * Titan saves contain five permanent components
+               * and up to two optional utilities.
+               *
+               * The Sector 151 save legitimately contains only
+               * five equipped components.
+               *
+               * Detailed slot validation has already been
+               * performed by extractTitanComponents().
+               */
+              titanComponents.length < 5 ||
+              titanComponents.length > 7 ||
+
+              !warps ||
+              crewUpgrades.length === 0
+            }
+              onClick={() => void handleApplyImport()}
+            >
+              {importing
+                ? "Importing..."
+                : onApplyResourceImport
+                  ? "Apply Game Save Import"
+                  : "Load Into Guest Workspace"}
+            </Button>
+
+            </div>
 
           {progression && (
             <ProgressionImportPreview progression={progression} />

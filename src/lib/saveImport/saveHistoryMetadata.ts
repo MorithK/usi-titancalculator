@@ -72,7 +72,7 @@ export function suggestSaveHistoryName(
 
   const gameDate = save.timestamp === null
     ? null
-    : new Date(save.timestamp);
+    : new Date(save.timestamp * 1000);
 
   const date =
     gameDate && !Number.isNaN(gameDate.getTime())

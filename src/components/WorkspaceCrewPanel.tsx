@@ -9,6 +9,11 @@ import { formatScientific } from "@/utils/resourceMath";
 import { getCrewAffordability } from "@/lib/workspace/crewAffordability";
 import { formatTimeToAfford } from "@/utils/timeToAfford";
 import { applyRecordedPurchase } from "@/lib/workspace/workspacePurchaseLedger";
+import { Fragment } from "react";
+import AffordabilityProgress from "@/components/AffordabilityProgress";
+import { getResourceImageSrc } from "@/utils/resourceImages";
+import { calculateAffordableLevels, AFFORDABLE_LEVEL_LIMIT } from "@/utils/upgradeMath";
+import { isResourceActive } from "@/lib/workspace/resourceActivity";
 
 interface Props {
   definitions: WorkspacePurchaseDefinitions;

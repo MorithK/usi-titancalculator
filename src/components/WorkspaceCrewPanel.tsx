@@ -42,12 +42,65 @@ export default function WorkspaceCrewPanel({
     commitPreparedPurchase 
   } = usePlayerWorkspace();
 
-  const [selectedIds, setSelectedIds] = useState<number[]>([]);
+  const [selection, setSelection] = useState<{
+    regionId: number | null;
+    baseline: PlayerSnapshot | null;
+    overrides: Record<number, boolean>;
+  }>({
+    regionId: null,
+    baseline: null,
+    overrides: {}
+  });  
   const [preview, setPreview] = useState<CrewPreview | null>(null);
   const [pending, setPending] = useState<PendingPurchase | null>(null);
   const [requestedLevels, setRequestedLevels] = useState(1000);
   const [error, setError] = useState<string | null>(null);
   const snapshot = workspace?.simulatedState ?? null;
+  const regionId = snapshot?.farmingRegionId ?? null;
+  const baseline = workspace?.importedBaseline ?? null;
+
+  const currentOverrides =
+    selection.regionId === regionId &&
+    selection.baseline === baseline
+      ? selection.overrides
+      : {};
+
+  const selectedIds = snapshot
+    ? definitions.crew
+        .filter(definition => {
+          const affordability = getCrewAffordability(
+            snapshot,
+            definition
+          );
+
+          if (affordability.status !== "priced") {
+            return false;
+          }
+
+          const resourceIds =
+            definition.resource_type_id === 10
+              ? [5, 6, 7, 8, 9]
+              : [definition.resource_type_id];
+
+          const defaultSelected = resourceIds.every(id => {
+            const resource = snapshot.resources.find(
+              item => item.resourceTypeId === id
+            );
+
+            return resource !== undefined &&
+              isResourceActive(
+                resource.resourceTypeId,
+                resource.resourceType,
+                regionId!
+              );
+          });
+
+          return currentOverrides[
+            definition.crew_upgrade_id
+          ] ?? defaultSelected;
+        })
+        .map(definition => definition.crew_upgrade_id)
+    : [];
   const [observedSnapshot, setObservedSnapshot] = useState<PlayerSnapshot | null>(snapshot);
   const [resultMessage, setResultMessage] = useState<string | null>(null);
 
@@ -87,18 +140,25 @@ export default function WorkspaceCrewPanel({
   }
 
   function toggle(id: number) {
-    setSelectedIds(current =>
-      current.includes(id)
-        ? current.filter(value => value !== id)
-        : [...current, id]
-    );
-
+    if (!snapshot || !baseline) return;
+  
+    const currentlySelected = selectedIds.includes(id);
+  
+    setSelection({
+      regionId: snapshot.farmingRegionId,
+      baseline,
+      overrides: {
+        ...currentOverrides,
+        [id]: !currentlySelected
+      }
+    });
+  
     setPreview(null);
     setPending(null);
     setError(null);
     setResultMessage(null);
   }
-
+  
   function previewPurchases() {
     if (!snapshot || selectedIds.length === 0) return;
 
@@ -208,113 +268,260 @@ export default function WorkspaceCrewPanel({
           Shared workspace simulation. No database writes.
         </p>
       </div>
+      
+      <div className="overflow-x-auto rounded-lg border border-slate-700">
+        <table className="w-full min-w-237.5 text-sm">
+          <thead className="bg-slate-900 text-slate-400">
+            <tr>
+              <th className="p-3 text-center">Select</th>
+              <th className="p-3 text-left">Upgrade</th>
+              <th className="p-3 text-left">Level / Available</th>
+              <th className="p-3 text-right">Next Cost</th>
+              <th className="p-3 text-right">Remaining</th>
+              <th className="p-3 text-right">Time to Afford</th>
+              <th className="p-3 text-right">Action</th>
+            </tr>
+          </thead>
 
-      {GROUPS.map(group => (
-        <div key={group} className="space-y-2">
-          <h4 className="font-semibold text-cyan-400">
-            {group}
-          </h4>
+          <tbody>
+            {GROUPS.map(group => (
+              <Fragment key={group}>
+                <tr className="bg-slate-800/50">
+                  <td
+                    colSpan={7}
+                    className="px-3 py-2 font-semibold text-cyan-400"
+                  >
+                    {group}
+                  </td>
+                </tr>
 
-          {definitions.crew
-            .filter(item => item.upgrade_group === group)
-            .map(definition => {
-              const id = definition.crew_upgrade_id;
-              const selected = selectedIds.includes(id);
-              const affordability = getCrewAffordability(
-                displaySnapshot,
-                definition
-              );             
+                {definitions.crew
+                  .filter(def => def.upgrade_group === group)
+                  .map(definition => {
+                    const id = definition.crew_upgrade_id;
+                    const affordability = getCrewAffordability(
+                      displaySnapshot,
+                      definition
+                    );
 
-              const remainingValues = Object.values(
-                affordability.remaining
-              );
+                    const selected = selectedIds.includes(id);
+                    const locked = affordability.status === "locked";
+                    const maxed = affordability.status === "maxed";
+                    const nextCost = affordability.nextCost;
 
-              const remainingLabel =
-                affordability.status !== "priced"
-                  ? "—"
-                  : remainingValues.length === 1
-                    ? formatScientific(remainingValues[0])
-                    : remainingValues
-                      .map(value => formatScientific(value))
-                      .join(" / ");
+                    const resourceIds =
+                      definition.resource_type_id === 10
+                        ? [5, 6, 7, 8, 9]
+                        : [definition.resource_type_id];
 
-              const timeLabel =
-                affordability.status === "locked"
-                  ? "Locked"
-                  : affordability.status === "maxed"
-                    ? "Max level"
-                    : formatTimeToAfford(affordability.time);
+                    const resources = resourceIds.map(resourceId =>
+                      displaySnapshot.resources.find(
+                        resource => resource.resourceTypeId === resourceId
+                      )
+                    );
 
-              return (
-                <div
-                  key={id}
-                  className="grid gap-3 rounded-lg border
-                    border-slate-700 p-3
-                    lg:grid-cols-[minmax(12rem,2fr)_repeat(4,minmax(0,1fr))]
-                    lg:items-center"
-                >
-                  <label className="flex items-center gap-3">
-                    <input
-                      type="checkbox"
-                      checked={selected}
-                      disabled={affordability.status !== "priced"}
-                      onChange={() => toggle(id)}
-                    />
+                    const availableLevels =
+                      nextCost === null ||
+                      resources.some(resource => !resource)
+                        ? null
+                        : Math.min(
+                            ...resources.map(resource =>
+                              calculateAffordableLevels(
+                                definition.base_cost,
+                                definition.scale,
+                                affordability.level,
+                                resource!.amount
+                              )
+                            )
+                          );
 
-                    <span className="font-medium">
-                      {definition.crew_upgrade_name}
-                    </span>
-                  </label>
+                    const timeLabel =
+                      locked
+                        ? "Locked"
+                        : maxed
+                          ? "Max level"
+                          : formatTimeToAfford(affordability.time);
 
-                  <div>
-                    <div className="text-xs text-slate-500">
-                      Level
-                    </div>
-                    <div className="font-mono text-cyan-300">
-                      {affordability.level}
-                    </div>
-                  </div>
+                    return (
+                      <Fragment key={id}>
+                        <tr className="border-t border-slate-800">
+                          <td className="p-3 text-center">
+                            <input
+                              type="checkbox"
+                              checked={selected}
+                              disabled={locked || maxed}
+                              onChange={() => toggle(id)}
+                              aria-label={`Select ${definition.crew_upgrade_name}`}
+                              className="h-4 w-4 accent-cyan-500"
+                            />
+                          </td>
 
-                  <div>
-                    <div className="text-xs text-slate-500">
-                      Next Cost
-                    </div>
-                    <div className="font-mono">
-                      {affordability.nextCost === null
-                        ? "—"
-                        : formatScientific(affordability.nextCost)}
-                    </div>
-                  </div>
+                          <td className="p-3 font-medium text-white">
+                            {definition.crew_upgrade_name}
+                          </td>
 
-                  <div>
-                    <div className="text-xs text-slate-500">
-                      Remaining
-                    </div>
-                    <div
-                      className="wrap-break-word font-mono text-sm"
-                      title={remainingLabel}
-                    >
-                      {remainingLabel}
-                    </div>
-                  </div>
+                          <td className="p-3">
+                            <div className="flex items-center gap-2">
+                              <span className="font-mono text-cyan-300">
+                                {affordability.level}
+                              </span>
 
-                  <div>
-                    <div className="text-xs text-slate-500">
-                      Time to Afford
-                    </div>
-                    <div className={
-                      affordability.time.status === "ready"
-                        ? "text-green-400"
-                        : "text-slate-300"
-                    }>
-                      {timeLabel}
-                    </div>
-                  </div>
-                </div>
-              );
-            })}
-        </div>
-      ))}
+                              {availableLevels !== null && (
+                                <span className={
+                                  availableLevels > 0
+                                    ? "font-mono text-green-400"
+                                    : "font-mono text-slate-500"
+                                }>
+                                  +{availableLevels >= AFFORDABLE_LEVEL_LIMIT
+                                    ? `${AFFORDABLE_LEVEL_LIMIT}+`
+                                    : availableLevels}
+                                </span>
+                              )}
+                            </div>
+                          </td>
+
+                          <td className="p-3 text-right font-mono text-cyan-400">
+                            {nextCost === null
+                              ? "—"
+                              : (
+                                <span className="inline-flex items-center gap-2">
+                                  {formatScientific(nextCost)}
+
+                                  {resources[0] &&
+                                    getResourceImageSrc(
+                                      resources[0].resourceName
+                                    ) && (
+                                      <img
+                                        src={getResourceImageSrc(
+                                          resources[0].resourceName
+                                        )}
+                                        alt=""
+                                        className="h-5 w-5 object-contain"
+                                      />
+                                    )}
+                                </span>
+                              )}
+                          </td>
+
+                          <td className="p-3">
+                            {resourceIds.length === 1 && resources[0] ? (
+                              <AffordabilityProgress
+                                currentAmount={resources[0].amount}
+                                targetCost={nextCost}
+                                resourceName={resources[0].resourceName}
+                                gainActive={isResourceActive(
+                                  resources[0].resourceTypeId,
+                                  resources[0].resourceType,
+                                  displaySnapshot.farmingRegionId
+                                )}
+                              />
+                            ) : resourceIds.length > 1 ? (
+                              <span className="text-slate-400">
+                                See specimens below
+                              </span>
+                            ) : (
+                              <span>—</span>
+                            )}
+                          </td>
+
+                          <td className={
+                            `p-3 text-right font-mono ${
+                              affordability.time.status === "ready"
+                                ? "text-green-400"
+                                : "text-slate-300"
+                            }`
+                          }>
+                            {timeLabel}
+                          </td>
+
+                          <td className="p-3 text-right">
+                            <input
+                              type="number"
+                              min={0}
+                              max={2147483647}
+                              step={1}
+                              value={affordability.level}
+                              disabled={locked}
+                              aria-label={`Level for ${definition.crew_upgrade_name}`}
+                              onChange={event => {
+                                const level = Number(event.target.value);
+
+                                if (
+                                  !Number.isSafeInteger(level) ||
+                                  level < 0 ||
+                                  level > 2147483647
+                                ) {
+                                  return;
+                                }
+
+                                setPreview(null);
+                                setPending(null);
+                                setError(null);
+                                setResultMessage(null);
+
+                                applySimulation(current => ({
+                                  ...current,
+                                  crewUpgrades: current.crewUpgrades.map(
+                                    upgrade =>
+                                      upgrade.crewUpgradeId === id
+                                        ? { ...upgrade, level }
+                                        : upgrade
+                                  )
+                                }));
+                              }}
+                              className="w-24 rounded border border-slate-700
+                                bg-slate-900 px-2 py-1 text-white"
+                            />
+                          </td>
+                        </tr>
+
+                        {resourceIds.length > 1 &&
+                          nextCost !== null &&
+                          resources.map((resource, index) => (
+                            <tr
+                              key={`${id}-${resourceIds[index]}`}
+                              className="border-t border-slate-800
+                                bg-slate-900/40 text-xs"
+                            >
+                              <td></td>
+
+                              <td className="p-2 pl-8 text-slate-400">
+                                {resource?.resourceName ?? "Unknown specimen"}
+                              </td>
+
+                              <td></td>
+
+                              <td className="p-2 text-right font-mono">
+                                {formatScientific(nextCost)}
+                              </td>
+
+                              <td className="p-2">
+                                {resource ? (
+                                  <AffordabilityProgress
+                                    currentAmount={resource.amount}
+                                    targetCost={nextCost}
+                                    resourceName={resource.resourceName}
+                                    gainActive={isResourceActive(
+                                      resource.resourceTypeId,
+                                      resource.resourceType,
+                                      displaySnapshot.farmingRegionId
+                                    )}
+                                  />
+                                ) : "—"}
+                              </td>
+
+                              <td></td>
+                              <td></td>
+                            </tr>
+                          ))}
+                      </Fragment>
+                    );
+                  })}
+              </Fragment>
+            ))}
+          </tbody>
+        </table>
+      </div>
 
       <div className="flex flex-wrap items-end gap-4
         border-t border-slate-700 pt-4">

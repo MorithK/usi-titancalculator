@@ -8,7 +8,6 @@ import { getResourceImageSrc } from '../utils/resourceImages'
 
 
   export default function ResourcePanel({
-    userId,
     resourceState,
     resourceType = 'Fragment',
     writeGuard

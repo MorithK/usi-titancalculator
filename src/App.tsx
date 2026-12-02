@@ -2,11 +2,8 @@
 import type { User } from '@supabase/supabase-js'
 import { supabase } from './utils/supabase'
 import AppShell from './components/AppShell'
-import PlayerSettings from './components/PlayerSettings'
 import Login from './components/PlayerLogin'
 import { useEffect, useState, useRef  } from 'react'
-import CorePanel from './components/CorePanel'
-import { applyPurchasePreview, type ApplyPurchases } from './utils/purchaseApi'
 import { type WriteGuard } from './utils/writeGuard'
 import { importPlayerSnapshot, type ApplyResourceImport } from "@/lib/saveImport/importApi";
 import SaveImportPanel from "@/components/SaveImportPanel";
@@ -24,14 +21,11 @@ export default function App() {
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
   const [highestSector, setHighestSector] = useState(150)
-  const [region, setRegion] = useState(1)
   const [savedRegion, setSavedRegion] = useState(1)
-  const [saveMessage, setSaveMessage] = useState('')
   const [resourceRevision, setResourceRevision] = useState(0)
   const [progressionRevision, setProgressionRevision] = useState(0)
   const [loadingCloud, setLoadingCloud] = useState(false)
   const [cloudMessage, setCloudMessage] = useState('')
-  const [showLegacyCore, setShowLegacyCore] = useState(false)
   
   const writeLock = useRef(false)
   const [writing, setWriting] = useState(false)
@@ -50,126 +44,7 @@ export default function App() {
       setWriting(false)
     }
   }
-  
-  async function savePlayerData() {
-    if (!user || !writeGuard.begin()) return
-  
-    try {
-      const { error } = await supabase.rpc(
-        'save_player_settings',
-        {
-          p_highest_sector: highestSector,
-          p_region_id: region
-        }
-      )
-  
-      if (error) {
-        setSaveMessage(`Error: ${error.message}`)
-      } else {
-        setSaveMessage('Player data saved successfully!')
-        setResourceRevision(previous => previous + 1)
-        setSavedRegion(region);
-      }
-    } catch (error) {
-      setSaveMessage(
-        error instanceof Error
-          ? error.message
-          : 'Unable to save settings.'
-      )
-    } finally {
-      writeGuard.end()
-    }
-  }
-  
-  /**
-   * Coordinates purchase operations through the shared write guard.
-   *
-   * Titan purchases first persist the current component configuration.
-   * This allows the player to change equipment and purchase upgrades
-   * without manually saving every modified slot.
-   *
-   * Crew purchases retain their existing behaviour.
-   *
-   * The write guard covers both requests to prevent another
-   * application-level save from interrupting the workflow.
-   *
-   * IMPORTANT:
-   * Saving the layout and applying purchases are separate database
-   * transactions. A failed purchase does not undo a successful
-   * layout save.
-   */
-  const applyPurchases: ApplyPurchases = async (
-    purchaseType,
-    preview,
-    titanLayout
-  ) => {
-    if (!user || !writeGuard.begin()) {
-      throw new Error(
-        'Authentication required or another save is in progress.'
-      )
-    }
-    
-    try {
-      /**
-      * Titan purchases must use the current component layout.
-      *
-      * Persist the layout before applying the purchase so the
-      * database configuration matches the preview's component IDs.
-      *
-      * Empty utility slots are preserved using NULL values.
-      */
-      if (purchaseType === 'titan') {
-        if (!titanLayout || titanLayout.length === 0) {
-          throw new Error('Titan layout is required.')
-        }
       
-        const { error: saveError } = await supabase.rpc(
-          "save_player_titan_layout_with_revision",
-          {
-            p_slots: titanLayout.map(slot => ({
-              slot_number: slot.slot_number,
-              core_upgrade_id: slot.core_upgrade_id,
-              current_level: slot.current_level
-            }))
-          }
-        );
-              
-        /**
-        * Never execute a purchase when the layout save fails.
-        * The database must agree with the preview's starting state.
-        */
-        if (saveError) {
-          throw new Error(
-            `Unable to save Titan layout: ${saveError.message}`
-          )
-        }
-      }
-      
-      /**
-      * Execute the existing server-side purchase calculation.
-      * Supabase validates component IDs, levels, unlocks,
-      * and resource availability before deducting resources.
-      */
-      const result = await applyPurchasePreview(
-        purchaseType,
-        preview
-      )
-      
-      /**
-      * Notify resource consumers that database balances changed.
-      * This also invalidates purchase selections and previews
-      * associated with the previous resource revision.
-      */
-      setResourceRevision(previous => previous + 1)
-    
-        return result
-    
-    } finally {
-      // Always release the lock, including when either request fails.
-      writeGuard.end()
-      }
-  }
-  
   const applyResourceImport: ApplyResourceImport =
     async (
       resources, 
@@ -205,9 +80,7 @@ export default function App() {
         );
 
         setHighestSector(result.highest_sector);
-        setRegion(result.region_id);
         setSavedRegion(result.region_id);
-        setSaveMessage("");
   
         setResourceRevision(previous => previous + 1);
         setProgressionRevision(previous => previous + 1);
@@ -223,7 +96,6 @@ export default function App() {
             gameSaveTimestamp: null,
             importedAt: currentImportTimestamp()          
           });
-          setShowLegacyCore(false);
           setCloudMessage(
             "Game save imported and calculator workspace refreshed."
           );
@@ -236,9 +108,6 @@ export default function App() {
             "workspace could not be refreshed. " +
             (cause instanceof Error ? cause.message : "")
           );
-
-          // Fall back to the existing database-backed interface.
-          setShowLegacyCore(true);
         }
 
         return result;
@@ -285,7 +154,6 @@ export default function App() {
 
           if (data) {
             setHighestSector(data.highest_sector)
-            setRegion(data.region_id)
             setSavedRegion(data.region_id)
           }
         })
@@ -351,7 +219,6 @@ export default function App() {
           importedAt: new Date().toISOString()
         })
     
-        setShowLegacyCore(false)
         setCloudMessage('Cloud workspace loaded successfully.')
       } catch (error) {
         setCloudMessage(
@@ -503,45 +370,22 @@ export default function App() {
                 </p>
               )}
         
-              {import.meta.env.DEV && workspace && (
-                <button
-                  type="button"
-                  onClick={() => setShowLegacyCore(current => !current)}
-                  className="mt-4 rounded border border-slate-600
-                    px-3 py-2 text-sm"
-                >
-                  {showLegacyCore
-                    ? 'Show Shared Core'
-                    : 'Show Legacy Core'}
-                </button>
-              )}
-            </section>
+            </section>        
+
+          {workspace ? (
+            <WorkspaceCorePanel />
+          ) : (
+            <div className="rounded-lg border border-slate-700 p-6">
+              <h3 className="font-semibold text-white">
+                No calculator workspace loaded
+              </h3>
+              <p className="mt-2 text-sm text-slate-400">
+                Load your cloud data to begin using the calculator.
+              </p>
+            </div>
+          )}
         
-            {workspace && !showLegacyCore ? (
-              <WorkspaceCorePanel />
-            ) : (
-              <fieldset
-                disabled={writing}
-                className="min-w-0 space-y-6 border-0 p-0"
-              >
-                <PlayerSettings
-                  region={region}
-                  saveMessage={saveMessage}
-                  onRegionChange={setRegion}
-                  onSave={() => void savePlayerData()}
-                />
-        
-                <CorePanel
-                  userId={user.id}
-                  highestSector={highestSector}
-                  resourceRevision={resourceRevision}
-                  writeGuard={writeGuard}
-                  onApplyPurchases={applyPurchases}
-                />
-              </fieldset>
-            )}
-        
-            {workspace && !showLegacyCore && (
+            {workspace && (
               <p className="text-xs text-amber-300">
                 Shared workspace changes are simulations only.
                 They are not currently saved to Supabase.

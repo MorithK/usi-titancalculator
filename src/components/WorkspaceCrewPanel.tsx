@@ -158,8 +158,8 @@ export default function WorkspaceCrewPanel({
     setError(null);
     setResultMessage(null);
   }
-  
-  function previewPurchases() {
+
+  function previewPurchases(atMs: number) {
     if (!snapshot || selectedIds.length === 0) return;
 
     setPreview(null);
@@ -172,7 +172,7 @@ export default function WorkspaceCrewPanel({
         definitions,
         "crew",
         selectedIds,
-        Date.now(),
+        atMs,
         requestedLevels
       );
 
@@ -552,7 +552,7 @@ export default function WorkspaceCrewPanel({
         <button
           type="button"
           disabled={selectedIds.length === 0}
-          onClick={previewPurchases}
+          onClick={() => previewPurchases(Date.now())}
           className="rounded bg-cyan-600 px-4 py-2
             text-white disabled:opacity-40"
         >

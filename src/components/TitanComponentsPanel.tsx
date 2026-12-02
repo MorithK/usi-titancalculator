@@ -650,17 +650,18 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
     setMessage('')
 
     try {
-      const { error } = await supabase
-        .from('player_titan_components')
-        .upsert({
-          user_id: userId,
-          slot_number: slot.slot_number,
-          core_upgrade_id: slot.core_upgrade_id,
-          current_level: slot.current_level
-        }, {
-          onConflict: 'user_id,slot_number'
-        })
-
+      const { error } = await supabase.rpc(
+        "save_player_titan_layout_with_revision",
+        {
+          p_slots: [
+            {
+              slot_number: slot.slot_number,
+              core_upgrade_id: slot.core_upgrade_id,
+              current_level: slot.current_level
+            }
+          ]
+        }
+      );
       setMessage(
         error
           ? `Save failed: ${error.message}`

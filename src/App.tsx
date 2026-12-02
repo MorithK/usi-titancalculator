@@ -123,20 +123,17 @@ export default function App() {
           throw new Error('Titan layout is required.')
         }
       
-        const { error: saveError } = await supabase
-          .from('player_titan_components')
-          .upsert(
-            titanLayout.map(slot => ({
-              user_id: user.id,
+        const { error: saveError } = await supabase.rpc(
+          "save_player_titan_layout_with_revision",
+          {
+            p_slots: titanLayout.map(slot => ({
               slot_number: slot.slot_number,
               core_upgrade_id: slot.core_upgrade_id,
-            current_level: slot.current_level
-            })),
-            {
-              onConflict: 'user_id,slot_number'
-            }
-          )
-      
+              current_level: slot.current_level
+            }))
+          }
+        );
+              
         /**
         * Never execute a purchase when the layout save fails.
         * The database must agree with the preview's starting state.

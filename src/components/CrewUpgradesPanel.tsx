@@ -240,16 +240,13 @@ export default function CrewUpgradesPanel({
     setMessage('')
 
     try {
-      const { error } = await supabase
-        .from('player_crew_upgrades')
-        .upsert({
-          user_id: userId,
-          crew_upgrade_id: definition.crew_upgrade_id,
-          current_level: level
-        }, {
-          onConflict: 'user_id,crew_upgrade_id'
-        })
-
+      const { error } = await supabase.rpc(
+        "save_player_crew_upgrade_with_revision",
+        {
+          p_crew_upgrade_id: definition.crew_upgrade_id,
+          p_current_level: level
+        }
+      );
       setMessage(
         error
           ? `Save failed: ${error.message}`

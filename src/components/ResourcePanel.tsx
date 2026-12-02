@@ -54,17 +54,15 @@ import { getResourceImageSrc } from '../utils/resourceImages'
     setMessage('')
 
     try {
-      const { error } = await supabase
-        .from('player_resources')
-        .upsert({
-          user_id: userId,
-          resource_type_id: resource.resource_type_id,
-          resource_amt: newAmount,
-          resource_gain_rate: newRate,
-          last_update: savedAt
-        }, {
-          onConflict: 'user_id,resource_type_id'
-        })
+      const { error } = await supabase.rpc(
+        "save_player_resource_with_revision",
+        {
+          p_resource_type_id: resource.resource_type_id,
+          p_resource_amt: newAmount,
+          p_resource_gain_rate: newRate,
+          p_last_update: savedAt
+        }
+      );
 
       if (error) {
         setMessage(`Save failed: ${error.message}`)

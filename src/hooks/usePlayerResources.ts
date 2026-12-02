@@ -1,7 +1,7 @@
 
 import { useEffect, useState } from 'react'
 import { supabase } from '../utils/supabase'
-import type { CoreResourceRow } from "@/lib/workspace/coreResourceModel";
+import type { CoreResourceRow } from "@/lib/workspace/core/coreResourceModel";
 
 export type Resource = CoreResourceRow;
 

@@ -1,6 +1,6 @@
 
 import { describe, expect, it } from "vitest";
-import { projectResourceBalances } from "../resourceProjection";
+import { projectResourceBalances } from "@/lib/workspace/core/resourceProjection";
 import type { WorkspaceResource } from "@/types/playerWorkspace";
 
 function resource(

@@ -1,5 +1,5 @@
 
-import type { CoreResourceRow } from "@/lib/workspace/coreResourceModel";
+import type { CoreResourceRow } from "@/lib/workspace/core/coreResourceModel";
 import type { WorkspaceResource } from "@/types/playerWorkspace"; 
 import type { ResourceDefinition } from "@/lib/saveImport/resourceMapping";
 import { calculateCurrentAmountExact, getEffectiveGainRate } from "@/utils/resourceMath";

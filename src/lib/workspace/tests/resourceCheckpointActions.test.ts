@@ -8,7 +8,7 @@ import { settleResourceCheckpoint } from
   "../resourceCheckpointActions";
 
 import { setFarmingRegion } from
-  "../regionActions";
+  "../core/regionActions";
   
   import {
     prepareWorkspacePurchasePreview
@@ -16,11 +16,11 @@ import { setFarmingRegion } from
   
   import {
     applyWorkspacePurchase
-  } from "../applyWorkspacePurchase";
+  } from "../core/applyWorkspacePurchase";
   
   import type {
     WorkspacePurchaseDefinitions
-  } from "../workspacePurchasePreview";
+  } from "../core/workspacePurchasePreview";
   
 const start = 1_000_000;
 

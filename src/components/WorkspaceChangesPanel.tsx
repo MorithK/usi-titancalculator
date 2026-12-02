@@ -6,7 +6,7 @@ import {
   type WorkspaceChange
 } from "@/lib/workspace/workspaceDiff";
 import { formatScientific } from "@/utils/resourceMath";
-import { summarizeRecordedSpending } from "@/lib/workspace/workspacePurchaseLedger";
+import { summarizeRecordedSpending } from "@/lib/workspace/core/workspacePurchaseLedger";
 
 const GROUPS = [
   { category: "region", label: "Farming Region" },

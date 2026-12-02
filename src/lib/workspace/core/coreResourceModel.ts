@@ -1,5 +1,5 @@
 
-import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
+import type { TitanPanelModel } from "@/lib/workspace/core/titanPanelModel";
 import { isResourceActive } from "@/lib/workspace/resourceActivity";
 
 /**

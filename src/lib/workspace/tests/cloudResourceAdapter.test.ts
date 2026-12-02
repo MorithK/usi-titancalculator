@@ -1,7 +1,7 @@
 
 import { describe, expect, it } from "vitest";
 
-import type { CoreResourceRow } from "../coreResourceModel";
+import type { CoreResourceRow } from "../core/coreResourceModel";
 import type { ResourceDefinition } from
   "@/lib/saveImport/resourceMapping";
 

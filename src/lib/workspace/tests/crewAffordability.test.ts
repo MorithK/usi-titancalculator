@@ -5,10 +5,10 @@ import type { PlayerSnapshot } from
   "@/types/playerWorkspace";
 
 import type { CrewPurchaseDefinition } from
-  "../workspacePurchasePreview";
+  "../core/workspacePurchasePreview";
 
 import { getCrewAffordability } from
-  "../crewAffordability";
+  "../core/crewAffordability";
 
 const definition: CrewPurchaseDefinition = {
   crew_upgrade_id: 1,

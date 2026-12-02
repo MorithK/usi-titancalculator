@@ -10,7 +10,7 @@ import {
 } from "@/lib/saveImport/resourceMapping";
 
 import type { PlayerSnapshot } from "@/types/playerWorkspace";
-import type { CoreResourceRow } from "./coreResourceModel";
+import type { CoreResourceRow } from "./core/coreResourceModel";
 
 import type {
   CloudSnapshotInput

@@ -9,7 +9,7 @@ import {
   buildWorkspacePurchasePreview,
   type WorkspacePurchaseDefinitions,
   type WorkspacePurchaseType
-} from "@/lib/workspace/workspacePurchasePreview";
+} from "@/lib/workspace/core/workspacePurchasePreview";
 
 import { settleResourceCheckpoint } from
   "@/lib/workspace/resourceCheckpointActions";

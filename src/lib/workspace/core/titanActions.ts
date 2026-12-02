@@ -1,6 +1,6 @@
 
 import type { PlayerSnapshot } from "@/types/playerWorkspace";
-import type { WorkspacePurchaseDefinitions } from "@/lib/workspace/workspacePurchasePreview";
+import type { WorkspacePurchaseDefinitions } from "@/lib/workspace/core/workspacePurchasePreview";
 
 /**
  * Changes the simulated level of an equipped Titan component.

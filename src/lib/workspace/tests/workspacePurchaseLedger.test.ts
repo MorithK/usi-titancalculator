@@ -14,12 +14,12 @@ import {
 import {
   buildWorkspacePurchasePreview,
   type WorkspacePurchaseDefinitions
-} from "../workspacePurchasePreview";
+} from "../core/workspacePurchasePreview";
 
 import {
   applyRecordedPurchase,
   summarizeRecordedSpending
-} from "../workspacePurchaseLedger";
+} from "../core/workspacePurchaseLedger";
 
 const source: WorkspaceSource = {
   gameVersion: "test",

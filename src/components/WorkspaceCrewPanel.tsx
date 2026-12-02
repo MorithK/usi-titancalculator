@@ -3,17 +3,17 @@ import { useState } from "react";
 import { usePlayerWorkspace } from "@/hooks/usePlayerWorkspace";
 import type { PlayerSnapshot } from "@/types/playerWorkspace";
 import type { PurchaseSimulation } from "@/utils/purchaseMath";
-import type { WorkspacePurchaseDefinitions } from "@/lib/workspace/workspacePurchasePreview";
-import { prepareWorkspacePurchasePreview } from "@/lib/workspace/timedPurchasePreview";
+import type { WorkspacePurchaseDefinitions } from "@/lib/workspace/core/workspacePurchasePreview";
+import { prepareWorkspacePurchasePreview } from "@/lib/workspace/core/timedPurchasePreview";
 import { formatScientific } from "@/utils/resourceMath";
-import { getCrewAffordability } from "@/lib/workspace/crewAffordability";
+import { getCrewAffordability } from "@/lib/workspace/core/crewAffordability";
 import { formatTimeToAfford } from "@/utils/timeToAfford";
-import { applyRecordedPurchase } from "@/lib/workspace/workspacePurchaseLedger";
+import { applyRecordedPurchase } from "@/lib/workspace/core/workspacePurchaseLedger";
 import { Fragment } from "react";
 import AffordabilityProgress from "@/components/AffordabilityProgress";
 import { getResourceImageSrc } from "@/utils/resourceImages";
 import { calculateAffordableLevels, AFFORDABLE_LEVEL_LIMIT } from "@/utils/upgradeMath";
-import { isResourceActive } from "@/lib/workspace/resourceActivity";
+import { isResourceActive } from "@/lib/workspace/core/resourceActivity";
 
 interface Props {
   definitions: WorkspacePurchaseDefinitions;

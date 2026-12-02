@@ -4,7 +4,7 @@ import { supabase } from "@/utils/supabase";
 import type { PlayerSnapshot } from "@/types/playerWorkspace";
 import { simulatePurchases, type PurchaseItem, type PurchaseSimulation } from "@/utils/purchaseMath";
 import { AFFORDABLE_LEVEL_LIMIT } from "@/utils/upgradeMath";
-import type { TitanSlotReference } from "@/lib/workspace/titanPanelModel";
+import type { TitanSlotReference } from "@/lib/workspace/core/titanPanelModel";
 
 /**
  * Purchase definition stored in the Titan reference table.

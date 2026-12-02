@@ -11,8 +11,8 @@ import PurchasePreview from './PurchasePreview'
 import { type WriteGuard } from '../utils/writeGuard'
 import { getResourceImageSrc } from '../utils/resourceImages'
 import { type ApplyPurchases } from '../utils/purchaseApi'
-import type { TitanPanelModel } from "@/lib/workspace/titanPanelModel";
-import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspace/coreResourceModel";
+import type { TitanPanelModel } from "@/lib/workspace/core/titanPanelModel";
+import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspace/core/coreResourceModel";
 
   type UpgradeDefinition = {
     core_upgrade_id: number

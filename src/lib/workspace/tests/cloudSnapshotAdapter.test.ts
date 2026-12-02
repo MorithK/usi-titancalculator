@@ -11,7 +11,7 @@ import {
   updateSimulation
 } from "../playerWorkspace";
 
-import { setFarmingRegion } from "../regionActions";
+import { setFarmingRegion } from "../core/regionActions";
 import { settleResourceCheckpoint } from "../resourceCheckpointActions";
 
 import type { WorkspaceSource } from "@/types/playerWorkspace";

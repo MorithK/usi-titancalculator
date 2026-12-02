@@ -8,7 +8,7 @@ import type {
   WarpDefinition,
   WarpNodeDefinition
 } from "@/lib/saveImport/importDefinitions";
-import type { CoreResourceRow } from "./coreResourceModel";
+import type { CoreResourceRow } from "./core/coreResourceModel";
 
 import {
   mapCloudResourcesToWorkspace
@@ -23,17 +23,17 @@ import {
 import {
   mapCloudTitanComponents,
   type CloudTitanComponent
-} from "./cloudTitanAdapter";
+} from "./core/cloudTitanAdapter";
 
 import {
   mapCloudCrewUpgrades,
   type CloudCrewUpgrade
-} from "./cloudCrewAdapter";
+} from "./core/cloudCrewAdapter";
 
 import {
   mapCloudWarps,
   type CloudWarpData
-} from "./cloudWarpAdapter";
+} from "./warp/cloudWarpAdapter";
 
 export interface CloudSnapshotInput {
   resources: CoreResourceRow[];

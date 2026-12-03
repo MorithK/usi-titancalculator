@@ -28,10 +28,11 @@ Map saved keys and numeric formulas, verify against at least one game snapshot, 
 **Last reviewed:** 2026-11-26.
 
 
-## Mode terminology and progression (confirmed 2026-12-03)
+## Mode and Skill terminology (confirmed 2026-12-03)
 
 - **Cleanse mode** (`crew_save.<member>.active = false`): Crew gains **Adaptation levels** through the selected Adaptation. This mode is the state captured in the first of the two December 3 exports.
 - **Splice mode** (`crew_save.<member>.active = true`): Crew gains **Aspect levels**, which generate **rank points** via Alien Aspect ranks. This mode is the state captured in the second export, with 90 unallocated Phenomenologist rank points.
+- **Skills**: the rank-point purchases associated with Alien Aspects (e.g. Throughput Study and Throughput Corruption). Each Skill holds up to 50 allocated rank points; a Corruption Skill requires at least 20 points in its corresponding Study/standard Skill. **Do not refer to Skills as 'Aspect upgrades' in user-facing language.** The game save still stores Skill allocations in `aspects.*.upgrade_levels` and allocation history in `upgrade_order`.
 - Keep the mode names distinct from the action of cleansing/resetting Aspects. A saved Adaptation record's own `active` boolean identifies its selection; it does not override the Crew member's current mode.
 
 ## Adaptation tiers: evidence from game saves (2026-12-02)
@@ -84,7 +85,7 @@ Compared `savegames/usi_spliced_crew_full.json` with a player-provided game v0.9
 
 - `crew_save.splice_fourth.active` changed from `true` to `false`: corroborates `true` = Splice mode, `false` = Cleanse mode.
 - All four current `aspects.*.level` values reset to **0** (Discipline 141, Verdanix 87, Xyloquant 504, Yttaldar 429 in earlier snapshot). The respective `highest_level` values were **unchanged** (325, 87, 504, 429).
-- All eight `aspects.*.upgrade_levels` were zeroed, including `S4YMastery` and `S4YMastery2`, previously 48 points each. The new `upgrade_order` is an empty array. Previous order is retained/changed in `prev_upgrade_order`; do not assume its semantics without further tests.
+- All eight Skill allocations (`aspects.*.upgrade_levels`) were zeroed, including `S4YMastery` and `S4YMastery2`, previously 48 points each. The new `upgrade_order` is an empty array. Previous order is retained/changed in `prev_upgrade_order`; do not assume its semantics without further tests.
 - Alien Aspect `resistance_level` values were unchanged (Verdanix 26, Xyloquant 176, Yttaldar 138), and `resistance_upgrade_level` (Infusion levels) unchanged (23, 85, 83).
 - The large decimal `resistance` amounts were **not reset**; all increased between the two snapshots. Xyloquant `mastery` dropped to zero. Preserve exact-decimal resistance and its progress rather than resetting it on cleanse.
 - Every Adaptation level persists, notably Tier-1/Tier-2 Alien Potency 18/8 and Tier-2 Mastery Gain 283. Tier-2 `AAcclimationRate2` progressed 66→67.
@@ -104,7 +105,7 @@ A second player-supplied v0.90.2.3 export was captured **after switching from Cl
 | Verdanix current level | 0 | 47 |
 | Xyloquant current level | 0 | 458 |
 | Yttaldar current level | 0 | 389 |
-| All eight allocated rank upgrades | 0 | 0 |
+| All eight allocated Skills | 0 | 0 |
 | Highest Aspect levels | 325/87/504/429 | unchanged |
 | Alien resistance levels (V/X/Y) | 26/176/138 | unchanged |
 | Alien Infusion levels (V/X/Y) | 23/85/83 | unchanged |
@@ -113,7 +114,7 @@ A second player-supplied v0.90.2.3 export was captured **after switching from Cl
 
 In-game reported **90 available rank points**, with none allocated. Using triangular rank boundaries (rank `r` earned at level `r(r+1)/2`), the current Verdanix level 47 is rank 9, Xyloquant 458 is rank 29, Yttaldar 389 is rank 27. These contribute **65 points**, implying **25 Starting Rank Points** if no other point sources exist. This exactly reconciles the player's 90-point in-game total. The 25 starting bonus is inferred from the reconciliation, not independently decoded from a bonus record.
 
-**Important:** Current levels, rather than preserved `highest_level`, explain current spendable ranks; historical highest levels remain for catch-up progression. Points are pooled per Crew member and stay unspent until allocated; saved individual `upgrade_levels` can all be zero while the unallocated rank pool is nonzero. Do not infer unspent points solely from `upgrade_levels` or historical levels.
+**Important:** Current levels, rather than preserved `highest_level`, explain current spendable ranks; historical highest levels remain for catch-up progression. Points are pooled per Crew member and stay unspent until allocated; saved individual Skill allocations (`upgrade_levels`) can all be zero while the unallocated rank pool is nonzero. Do not infer unspent points solely from `upgrade_levels` or historical levels.
 
 Adaptation levels had also progressed between captures (Tier 2 `AAcclimationRate2` 67→68, `ACombatSupport2` 35→36, `ACorruptionCap2` 56→58, `AMasteryGain2` 283→290, `S4AWarpChargeSpeed2` 26→27). Selected Adaptation switched to `AMasteryGain2`. **These are elapsed gameplay changes and should not be attributed automatically to switching to Splice mode.**
 

@@ -72,26 +72,26 @@ An exact arithmetic pattern exists: the Splicing factors are `1.36 × 1.09`, `1.
 **Open verification:** find the Tier 1 and Tier 2 base formulas and whether the global and Crew-specific multipliers act on Alien Aspect rank-point coefficients, Aspect-level coefficients, or both. Do not treat earlier spreadsheet `LevelBonus` coefficients as unmodified base values. Store verified static definitions in Supabase, not Google Sheets. Reference table `public.crew_alien_aspect_upgrade_reference` stores observed coefficients separately from unknown base coefficients.
 
 
-## Cleanse and Adaptation-mode save comparison (2026-12-03)
+## Cleanse mode save comparison (2026-12-03)
 
-Compared `savegames/usi_spliced_crew_full.json` with a player-provided game v0.90.2.3 export while the Phenomenologist was cleansed and running Adaptations (both Splice `adaptation_tier = 2`). **These are snapshots at different times, not an isolated controlled before/after cleanse test.**
+Compared `savegames/usi_spliced_crew_full.json` with a player-provided game v0.90.2.3 export while the Phenomenologist was in Cleanse mode (both Splice `adaptation_tier = 2`). **These are snapshots at different times, not an isolated controlled before/after cleanse test.**
 
-- `crew_save.splice_fourth.active` changed from `true` to `false`: corroborates `true` = training Aspects, `false` = training Adaptations.
+- `crew_save.splice_fourth.active` changed from `true` to `false`: corroborates `true` = Splice mode, `false` = Cleanse mode.
 - All four current `aspects.*.level` values reset to **0** (Discipline 141, Verdanix 87, Xyloquant 504, Yttaldar 429 in earlier snapshot). The respective `highest_level` values were **unchanged** (325, 87, 504, 429).
 - All eight `aspects.*.upgrade_levels` were zeroed, including `S4YMastery` and `S4YMastery2`, previously 48 points each. The new `upgrade_order` is an empty array. Previous order is retained/changed in `prev_upgrade_order`; do not assume its semantics without further tests.
 - Alien Aspect `resistance_level` values were unchanged (Verdanix 26, Xyloquant 176, Yttaldar 138), and `resistance_upgrade_level` (Infusion levels) unchanged (23, 85, 83).
 - The large decimal `resistance` amounts were **not reset**; all increased between the two snapshots. Xyloquant `mastery` dropped to zero. Preserve exact-decimal resistance and its progress rather than resetting it on cleanse.
 - Every Adaptation level persists, notably Tier-1/Tier-2 Alien Potency 18/8 and Tier-2 Mastery Gain 283. Tier-2 `AAcclimationRate2` progressed 66→67.
-- Tier-2 selected Adaptation changed: `AAcclimationRate2.active` true→false, `ACorruptionCap2.active` false→true. New Corruption Cap Adaptation `progress` is nonzero, consistent with active Adaptation training. Note `active: true` in an Adaptation record can still appear when the entire Crew member is in Aspect mode, so differentiate selected from currently running.
+- Tier-2 selected Adaptation changed: `AAcclimationRate2.active` true→false, `ACorruptionCap2.active` false→true. New Corruption Cap Adaptation `progress` is nonzero, consistent with active Adaptation training. Note `active: true` in an Adaptation record can still appear when the Crew member is in Splice mode, so differentiate selected from currently running.
 
-**Simulation implications:** cleanse is a state transition that clears current levels and rank allocations but retains historical highest levels, Infusions, Resistance levels/progress and both Adaptation tiers. Avoid implementing cleanse as an unconditional reset of all Crew fields. Verify whether `highest_corruption` and other automation settings change on cleanse with a more controlled capture.
+**Simulation implications:** entering Cleanse mode is associated with a state transition that clears current levels and rank allocations but retains historical highest levels, Infusions, Resistance levels/progress and both Adaptation tiers. Avoid implementing cleanse as an unconditional reset of all Crew fields. Verify whether `highest_corruption` and other automation settings change on cleanse with a more controlled capture.
 
 
-## Phenomenologist return-to-Splicing snapshot (2026-12-03)
+## Phenomenologist return to Splice mode (2026-12-03)
 
-A second player-supplied v0.90.2.3 export was captured **after re-entering Splicing/Aspect training**, before allocating any newly earned rank points. Compared with the immediately preceding cleanse/Adaptation-mode export:
+A second player-supplied v0.90.2.3 export was captured **after switching from Cleanse mode back into Splice mode**, before allocating any newly earned rank points. Compared with the immediately preceding Cleanse mode export:
 
-| Field | Cleanse/Adaptations | Re-entered Splicing |
+| Field | Cleanse mode | Splice mode |
 | --- | ---: | ---: |
 | `splice_fourth.active` | `false` | `true` |
 | Discipline current level | 0 | 8 |
@@ -109,6 +109,6 @@ In-game reported **90 available rank points**, with none allocated. Using triang
 
 **Important:** Current levels, rather than preserved `highest_level`, explain current spendable ranks; historical highest levels remain for catch-up progression. Points are pooled per Crew member and stay unspent until allocated; saved individual `upgrade_levels` can all be zero while the unallocated rank pool is nonzero. Do not infer unspent points solely from `upgrade_levels` or historical levels.
 
-Adaptation levels had also progressed between captures (Tier 2 `AAcclimationRate2` 67→68, `ACombatSupport2` 35→36, `ACorruptionCap2` 56→58, `AMasteryGain2` 283→290, `S4AWarpChargeSpeed2` 26→27). Selected Adaptation switched to `AMasteryGain2`. **These are elapsed gameplay changes and should not be attributed automatically to the Splicing button.**
+Adaptation levels had also progressed between captures (Tier 2 `AAcclimationRate2` 67→68, `ACombatSupport2` 35→36, `ACorruptionCap2` 56→58, `AMasteryGain2` 283→290, `S4AWarpChargeSpeed2` 26→27). Selected Adaptation switched to `AMasteryGain2`. **These are elapsed gameplay changes and should not be attributed automatically to switching to Splice mode.**
 
-The saved `selected_aspect` changed from Xyloquant to Yttaldar; this and the mode flag indicate user/game selection changed but do not establish what the Splicing button itself automatically selects.
+The saved `selected_aspect` changed from Xyloquant to Yttaldar; this and the mode flag indicate user/game selection changed but do not establish what the Splice button itself automatically selects.

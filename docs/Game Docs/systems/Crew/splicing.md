@@ -202,3 +202,29 @@ In this snapshot `splice_fourth.active = true`, `automation_mode = 0`, `selected
 **Important distinction:** When None is selected, current Alien Aspect levels are **not automatically raised to or retained at Resistance level**. Previous Humanity focus snapshot's equality between current Alien Aspect levels and Resistance levels must not be generalized to all focus modes. The exact mechanics that cause those values under Humanity automation remain unverified.
 
 **Implementation:** Store and expose automation focus as an independent per-Crew-member enum (0 None, 1 Humanity, 2 Discipline, 3 Corruption). During Cleanse mode, ignore automation for progression without deleting the saved preference. During Splice mode, None must not programmatically change the selected Aspect; allow manual selection. Do not auto-switch just because `aspects_order` or `automation_aspect_priority` fields have persisted values.
+
+
+## Aspect Prioritization: Level versus Rank (confirmed 2026-12-03)
+
+The Phenomenologist's in-game Splice automation settings show a distinct choice **"Prioritize fastest Aspect to: Level / Rank"**. A player-provided snapshot taken after changing the control from Level to Rank (`Pasted text(20261203-181321).txt`, game v0.90.2.3) establishes:
+
+| `crew_save.<member>.automation_aspect_priority` | Game UI choice |
+| ---: | --- |
+| `0` | **Rank** |
+| `1` | **Level** |
+
+The new snapshot stores `splice_fourth.automation_mode = 3` (**Corruption** focus), `splice_fourth.automation_aspect_priority = 0` (**Rank** prioritization), `splice_fourth.active = true` (**Splice** mode), `selected_aspect = "Verdanix"`, and `aspects_order = ["Xyloquant","Yttaldar","Verdanix"]`. The other three Crew members retain `automation_aspect_priority = 1`, confirming this is **per-member**. The earlier Phenomenologist Corruption/Level snapshot had `automation_aspect_priority = 1`.
+
+**Independent settings:** `automation_mode` selects the Splice automation **focus** (0 None, 1 Humanity, 2 Discipline, 3 Corruption); `automation_aspect_priority` selects **Level vs Rank** when automatically prioritizing which Aspect to level. The save proves the UI-to-ID mapping, **not** the exact algorithm for "fastest" or which future target the game uses. Do not use Rank prioritization to infer the player's rank-point allocations.
+
+The same UI also has **Aspect Level Settings** for each Alien Aspect: **Max**, **Resistance**, or **Specific**, with the current `L` and Resistance `R` displayed. These are a *separate* control from prioritization. In the Rank-prioritization export the Phenomenologist's per-Aspect fields are:
+
+| Aspect | `aspects.<name>.automation_mode` | `automation_specific` | Current Aspect `level` | `resistance_level` |
+| --- | ---: | ---: | ---: | ---: |
+| Verdanix | 0 | 0 | 39 | 26 |
+| Xyloquant | 0 | 351 | 435 | 176 |
+| Yttaldar | 0 | 300 | 378 | 138 |
+
+The screenshot displays **Max** selected for all three Aspects. The stored numeric `automation_specific` values for Xyloquant and Yttaldar persist even though **Specific** is not selected, so do not treat the numeric value as an active cap unless the per-Aspect `automation_mode` selects it. **The per-Aspect `automation_mode` field is distinct from the Crew-level `automation_mode`.** The screenshot's displayed L/R numbers and the save's live levels are not an exact match; treat the image as a control reference rather than assuming both were captured at precisely the same instant.
+
+The two priority enum values and per-Aspect mode values need separate typed mappings in the calculator; do not combine them into one automation enum. The behavioral effects of Rank vs Level and the remaining per-Aspect `automation_mode` enum IDs require further verification before implementing simulation logic.

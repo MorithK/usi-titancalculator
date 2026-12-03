@@ -32,7 +32,7 @@ Map saved keys and numeric formulas, verify against at least one game snapshot, 
 
 - **Cleanse mode** (`crew_save.<member>.active = false`): Crew gains **Adaptation levels** through the selected Adaptation. This mode is the state captured in the first of the two December 3 exports.
 - **Splice mode** (`crew_save.<member>.active = true`): Crew gains **Aspect levels**, which generate **rank points** via Alien Aspect ranks. This mode is the state captured in the second export, with 90 unallocated Phenomenologist rank points.
-- **Skills**: the rank-point purchases associated with Alien Aspects (e.g. Throughput Study and Throughput Corruption). Each Skill holds up to 50 allocated rank points; Corruption Skills become available once at least 20 points have been allocated across the Crew member's **standard Skills in total**; those points can be split among several Skills. **Do not refer to Skills as 'Aspect upgrades' in user-facing language.** The game save still stores Skill allocations in `aspects.*.upgrade_levels` and allocation history in `upgrade_order`.
+- **Skills**: the rank-point purchases associated with Alien Aspects (e.g. Throughput Study and Throughput Corruption). Each Skill holds up to 50 allocated rank points; Corruption Skills become available once at least 20 points have been allocated across the Crew member's **standard Skills in total**; those points can be split among several Skills. **Terminology update (2026-12-03): The in-game Crew Help explicitly calls these purchases `Upgrades`; prefer `Upgrades` in player-facing language, with `Skills` recorded as an alternate term used elsewhere in the game.** The game save still stores Skill allocations in `aspects.*.upgrade_levels` and allocation history in `upgrade_order`.
 - Keep the mode names distinct from the action of cleansing/resetting Aspects. A saved Adaptation record's own `active` boolean identifies its selection; it does not override the Crew member's current mode.
 
 ## Adaptation tiers: evidence from game saves (2026-12-02)
@@ -255,3 +255,19 @@ For Xyloquant and Yttaldar, `automation_specific` values 351 and 300 persisted e
 The same save reports Crew-wide `automation_mode=3` (Corruption focus), `automation_aspect_priority=1` (Level), and `active=true` (Splice mode). These are three independent layers of settings, and Cleanse mode does not apply Splice automation.
 
 **Implementation note:** Each Crew member needs one progression-mode flag, its own Automation Focus and Aspect Prioritization settings, plus a per-Aspect leveling-mode enum and `automation_specific` number. Save import should preserve all of them, including dormant Specific values.
+
+
+## In-game Crew Help screens: terminology and mechanics (2026-12-03)
+
+Player-provided screenshots of Crew Help pages 1–3 are primary evidence for the following game-facing terminology; these screens clarify behavior but do **not** independently validate numeric formula coefficients.
+
+- **Focus categories:** Discipline (levels only) and Alien Aspects (levels, Resistance, and Rank Points spent on **Upgrades**).
+- **Spliced / Cleansed:** Spliced is active; the selected focus earns Mastery through capital-ship kills. Cleansing sets current levels to zero and removes purchased Upgrades, while Adaptations can progress. The screens state that Crew progression is not reset on Prestige.
+- **Resistance:** Each Alien Aspect has it. While Spliced, Resistance progresses over time based on that Aspect's level, requiring at least level 1. Resistance affects Adaptation speed and Corruption; Discipline also reduces Corruption. Reaching the Corruption maximum prevents further Alien Aspect leveling until Discipline rises or the member is cleansed.
+- **Adaptations:** Progress while Cleansed; Adaptation Speed depends on the member's total Resistance level.
+- **Automation Focus:** None (no automated Aspect switching), Humanity (keep Humanity as high as possible), Discipline (maximize Discipline Upgrades), Corruption (maximize Corruption Upgrades). Available after purchasing Splice Aspect Automation.
+- **Per-Aspect automatic level target:** Max (progress toward cap, gaining Discipline as needed), Resistance (level only to current Resistance, yielding no Corruption from that Aspect), Specific (limit by configured Level or Rank). These are separate from Crew-wide focus and Level/Rank prioritization.
+- **Upgrade modifier scope:** In-game help defines [Discipline] and [Corruption] as this member's values, while [Discipline Total] and [Verdanix Total] (similarly the other named Alien Aspects) are sums **across active Crew members**. These distinctions are essential when computing cross-Crew bonuses.
+- **Game tip:** Upgrades are multiplicative; distributing Rank Points across Upgrades may produce better effects than maxing a single one. This is strategy guidance, not a verified universal optimization formula.
+
+**Terminology convention for the calculator:** Use **Upgrades** for Rank-Point purchases, **Rank Points** for their currency, **Alien Aspects** for their source of progression, and **Adaptations** for Cleansed progression. Preserve literal JSON field names such as `upgrade_levels` and `automation_mode`. Older research notes using **Skills** mean the same Rank-Point purchases, not a second mechanic.

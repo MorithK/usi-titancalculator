@@ -138,7 +138,7 @@ Controlled comparison of Phenomenologist Splice-mode saves:
 
 ## Splice automation mode IDs: Corruption and Discipline (confirmed 2026-12-03)
 
-**Different concepts:** The Crew member's `active` flag identifies **Cleanse** (`false`, gains Adaptations) versus **Splice** (`true`, gains Aspect levels/rank points). Within Splice, `crew_save.<member>.automation_mode` identifies the **automation strategy**, independently of that flag.
+**Different concepts:** The Crew member's `active` flag identifies **Cleanse** (`false`, gains Adaptations) versus **Splice** (`true`, gains Aspect levels/rank points). **Automation controls Splice progression only; it has no effect in Cleanse mode.** **Automation applies only while in Splice mode.** Within Splice, `crew_save.<member>.automation_mode` identifies the strategy. In Cleanse mode, the stored automation setting may be retained but is not active.
 
 Player-controlled Phenomenologist snapshots (v0.90.2.3) confirm:
 

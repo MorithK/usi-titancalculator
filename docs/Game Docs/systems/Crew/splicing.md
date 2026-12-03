@@ -159,3 +159,26 @@ Player-controlled Phenomenologist snapshots (v0.90.2.3) confirm:
 **Established mapping:** `automation_mode = 3` means **Corruption automation**; `automation_mode = 2` means **Discipline automation**. These are supported by direct player identification of the selected modes and save fields. Other Crew members retained `automation_mode = 3` in the new save, corroborating that automation setting is **per member**. The `discipline_auto_buying` and `corruption_auto_buying` global settings both stayed `true` in all compared saves; neither stores the member's selected automation strategy.
 
 **Caution:** the user cleansed and re-entered Splice between the two captures; they are **not** a controlled mode-only test. Higher Discipline level in the Discipline automation snapshot is consistent with its name but does not establish its detailed prioritization algorithm. `selected_aspect` is not the automation mode. No Skill allocations in the new save means current available rank points should be derived from current Alien Aspect levels plus starting bonuses, without assuming historical `highest_level` is spendable.
+
+
+## Splice automation focus: Humanity (confirmed 2026-12-03)
+
+A further player-provided v0.90.2.3 save (`Pasted text(10).txt`) confirms the third Splice automation value: **`automation_mode = 1` is Humanity**. Existing snapshots establish `2` = Discipline and `3` = Corruption. These automation modes apply **only while the member is in Splice mode** (`active = true`), not during Cleanse mode.
+
+Comparing Phenomenologist Splice snapshots:
+
+| Field | Corruption focus (save 8) | Discipline focus (save 9) | Humanity focus (save 10) |
+| --- | ---: | ---: | ---: |
+| `automation_mode` | 3 | 2 | 1 |
+| `active` | true | true | true |
+| `selected_aspect` | Yttaldar | Xyloquant | Discipline |
+| Discipline level | 36 | 317 | 320 |
+| Verdanix level | 56 | 38 | 26 |
+| Xyloquant level | 468 | 447 | 176 |
+| Yttaldar level | 398 | 381 | 138 |
+| Standard/Corruption Skill allocations | 20 / 0 | 0 / 0 | 0 / 0 |
+| `upgrade_order` length | 20 | 0 | 0 |
+
+In Humanity focus, all three Alien Aspect levels exactly match **their persisted Resistance levels**: Verdanix `level = resistance_level = 26`, Xyloquant `176`, Yttaldar `138`; Discipline is selected and at level 320. **This is an observation, not enough evidence to prove the automation's target formula.** Rank points from these three current levels are 6 + 18 + 16 = 40, implying 65 unspent with the previously inferred +25 starting points, if unchanged; no separate unspent-points field was identified.
+
+Other Crew members remained `automation_mode = 3` (Corruption) in the Humanity-focus save, indicating per-member selection. `automation_aspect_priority=1`, `aspects_order=['Xyloquant','Yttaldar','Verdanix']`, `highest_corruption=580`, the global `discipline_auto_buying` / `corruption_auto_buying` switches, and `highest_humanity_cutoff=1407` were unchanged between the three captures. Do not mistake those fields for the selected focus. As the saves were captured following different user actions and elapsed gameplay, the level differences are not a controlled proof of focus-specific leveling mechanics.

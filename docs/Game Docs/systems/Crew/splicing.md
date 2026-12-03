@@ -85,3 +85,30 @@ Compared `savegames/usi_spliced_crew_full.json` with a player-provided game v0.9
 - Tier-2 selected Adaptation changed: `AAcclimationRate2.active` true→false, `ACorruptionCap2.active` false→true. New Corruption Cap Adaptation `progress` is nonzero, consistent with active Adaptation training. Note `active: true` in an Adaptation record can still appear when the entire Crew member is in Aspect mode, so differentiate selected from currently running.
 
 **Simulation implications:** cleanse is a state transition that clears current levels and rank allocations but retains historical highest levels, Infusions, Resistance levels/progress and both Adaptation tiers. Avoid implementing cleanse as an unconditional reset of all Crew fields. Verify whether `highest_corruption` and other automation settings change on cleanse with a more controlled capture.
+
+
+## Phenomenologist return-to-Splicing snapshot (2026-12-03)
+
+A second player-supplied v0.90.2.3 export was captured **after re-entering Splicing/Aspect training**, before allocating any newly earned rank points. Compared with the immediately preceding cleanse/Adaptation-mode export:
+
+| Field | Cleanse/Adaptations | Re-entered Splicing |
+| --- | ---: | ---: |
+| `splice_fourth.active` | `false` | `true` |
+| Discipline current level | 0 | 8 |
+| Verdanix current level | 0 | 47 |
+| Xyloquant current level | 0 | 458 |
+| Yttaldar current level | 0 | 389 |
+| All eight allocated rank upgrades | 0 | 0 |
+| Highest Aspect levels | 325/87/504/429 | unchanged |
+| Alien resistance levels (V/X/Y) | 26/176/138 | unchanged |
+| Alien Infusion levels (V/X/Y) | 23/85/83 | unchanged |
+| `upgrade_order` length | 0 | 0 |
+| `prev_upgrade_order` length | 96 | 96 |
+
+In-game reported **90 available rank points**, with none allocated. Using triangular rank boundaries (rank `r` earned at level `r(r+1)/2`), the current Verdanix level 47 is rank 9, Xyloquant 458 is rank 29, Yttaldar 389 is rank 27. These contribute **65 points**, implying **25 Starting Rank Points** if no other point sources exist. This exactly reconciles the player's 90-point in-game total. The 25 starting bonus is inferred from the reconciliation, not independently decoded from a bonus record.
+
+**Important:** Current levels, rather than preserved `highest_level`, explain current spendable ranks; historical highest levels remain for catch-up progression. Points are pooled per Crew member and stay unspent until allocated; saved individual `upgrade_levels` can all be zero while the unallocated rank pool is nonzero. Do not infer unspent points solely from `upgrade_levels` or historical levels.
+
+Adaptation levels had also progressed between captures (Tier 2 `AAcclimationRate2` 67→68, `ACombatSupport2` 35→36, `ACorruptionCap2` 56→58, `AMasteryGain2` 283→290, `S4AWarpChargeSpeed2` 26→27). Selected Adaptation switched to `AMasteryGain2`. **These are elapsed gameplay changes and should not be attributed automatically to the Splicing button.**
+
+The saved `selected_aspect` changed from Xyloquant to Yttaldar; this and the mode flag indicate user/game selection changed but do not establish what the Splicing button itself automatically selects.

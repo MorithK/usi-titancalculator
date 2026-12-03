@@ -134,3 +134,28 @@ Controlled comparison of Phenomenologist Splice-mode saves:
 **Simulation rule:** For each Crew member independently, `canAllocateCorruptionSkill = sum(allocations to all non-corrupted Skills of member) >= 20`. Each Skill remains separately capped at 50. Do not count Corruption Skill allocations toward the 20-point prerequisite. If reallocations/reset occur, recompute the condition rather than persist a redundant lock-state value.
 
 **Supabase reference data:** `public.crew_alien_aspect_upgrade_reference.prerequisite_rank_points = 20` on Corruption Skills refers to the **Crew-wide sum** of standard Skill allocations. `prerequisite_scope = 'crew_standard_skills'` explicitly encodes this scope. Standard Skills have no prerequisite scope and zero prerequisite points.
+
+
+## Splice automation mode IDs: Corruption and Discipline (confirmed 2026-12-03)
+
+**Different concepts:** The Crew member's `active` flag identifies **Cleanse** (`false`, gains Adaptations) versus **Splice** (`true`, gains Aspect levels/rank points). Within Splice, `crew_save.<member>.automation_mode` identifies the **automation strategy**, independently of that flag.
+
+Player-controlled Phenomenologist snapshots (v0.90.2.3) confirm:
+
+| JSON | Corruption automation (save 8) | Discipline automation (save 9) |
+| --- | --- | --- |
+| `splice_fourth.automation_mode` | `3` | `2` |
+| `splice_fourth.active` | `true` | `true` |
+| `splice_fourth.selected_aspect` | `Yttaldar` | `Xyloquant` |
+| `splice_fourth.highest_corruption` | 580 | 580 |
+| Discipline current level | 36 | 317 |
+| Discipline `highest_level` | 325 | 326 |
+| Verdanix current level | 56 | 38 |
+| Xyloquant current level | 468 | 447 |
+| Yttaldar current level | 398 | 381 |
+| Allocated Skill points | 20 (10 `S4YMastery`, 10 `S4VAlignmentGain`) | 0 (all eight) |
+| `upgrade_order` | 20 entries | empty |
+
+**Established mapping:** `automation_mode = 3` means **Corruption automation**; `automation_mode = 2` means **Discipline automation**. These are supported by direct player identification of the selected modes and save fields. Other Crew members retained `automation_mode = 3` in the new save, corroborating that automation setting is **per member**. The `discipline_auto_buying` and `corruption_auto_buying` global settings both stayed `true` in all compared saves; neither stores the member's selected automation strategy.
+
+**Caution:** the user cleansed and re-entered Splice between the two captures; they are **not** a controlled mode-only test. Higher Discipline level in the Discipline automation snapshot is consistent with its name but does not establish its detailed prioritization algorithm. `selected_aspect` is not the automation mode. No Skill allocations in the new save means current available rank points should be derived from current Alien Aspect levels plus starting bonuses, without assuming historical `highest_level` is spendable.

@@ -182,3 +182,23 @@ Comparing Phenomenologist Splice snapshots:
 In Humanity focus, all three Alien Aspect levels exactly match **their persisted Resistance levels**: Verdanix `level = resistance_level = 26`, Xyloquant `176`, Yttaldar `138`; Discipline is selected and at level 320. **This is an observation, not enough evidence to prove the automation's target formula.** Rank points from these three current levels are 6 + 18 + 16 = 40, implying 65 unspent with the previously inferred +25 starting points, if unchanged; no separate unspent-points field was identified.
 
 Other Crew members remained `automation_mode = 3` (Corruption) in the Humanity-focus save, indicating per-member selection. `automation_aspect_priority=1`, `aspects_order=['Xyloquant','Yttaldar','Verdanix']`, `highest_corruption=580`, the global `discipline_auto_buying` / `corruption_auto_buying` switches, and `highest_humanity_cutoff=1407` were unchanged between the three captures. Do not mistake those fields for the selected focus. As the saves were captured following different user actions and elapsed gameplay, the level differences are not a controlled proof of focus-specific leveling mechanics.
+
+
+## Splice automation focus: None (confirmed 2026-12-03)
+
+A player-provided game v0.90.2.3 save (`Pasted text(20261203-181016).txt`) captured **Automation Focus: None** for the Phenomenologist. This establishes the fourth focus value:
+
+| `crew_save.<member>.automation_mode` | In-game Automation Focus | Function |
+| ---: | --- | --- |
+| `0` | **None** | Disables automatic switching of Aspects for leveling; selected Aspect is controlled manually |
+| `1` | **Humanity** | Humanity automation focus |
+| `2` | **Discipline** | Discipline automation focus |
+| `3` | **Corruption** | Corruption automation focus |
+
+Automation focus is **per Crew member** and **applies only during Splice mode** (`active = true`). `automation_mode = 0` **does not** mean Cleanse mode, disabled Aspect leveling, or no selected Aspect. It means Splice continues without automatic Aspect switching.
+
+In this snapshot `splice_fourth.active = true`, `automation_mode = 0`, `selected_aspect = "Discipline"`, Discipline level 321 (highest 326), and each Alien Aspect's **current level is zero** (Verdanix 0, Xyloquant 0, Yttaldar 0) while Resistance levels persist (26, 176, 138). All eight Skills have zero allocated points and `upgrade_order = []`. The other Crew members remain on Corruption focus (mode 3).
+
+**Important distinction:** When None is selected, current Alien Aspect levels are **not automatically raised to or retained at Resistance level**. Previous Humanity focus snapshot's equality between current Alien Aspect levels and Resistance levels must not be generalized to all focus modes. The exact mechanics that cause those values under Humanity automation remain unverified.
+
+**Implementation:** Store and expose automation focus as an independent per-Crew-member enum (0 None, 1 Humanity, 2 Discipline, 3 Corruption). During Cleanse mode, ignore automation for progression without deleting the saved preference. During Splice mode, None must not programmatically change the selected Aspect; allow manual selection. Do not auto-switch just because `aspects_order` or `automation_aspect_priority` fields have persisted values.

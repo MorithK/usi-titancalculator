@@ -271,3 +271,29 @@ Player-provided screenshots of Crew Help pages 1–3 are primary evidence for th
 - **Game tip:** Upgrades are multiplicative; distributing Rank Points across Upgrades may produce better effects than maxing a single one. This is strategy guidance, not a verified universal optimization formula.
 
 **Terminology convention for the calculator:** Use **Upgrades** for Rank-Point purchases, **Rank Points** for their currency, **Alien Aspects** for their source of progression, and **Adaptations** for Cleansed progression. Preserve literal JSON field names such as `upgrade_levels` and `automation_mode`. Older research notes using **Skills** mean the same Rank-Point purchases, not a second mechanic.
+
+
+## Tier-1 Alien Potency controlled tooltip comparisons (2026-12-03)
+
+The player loaded historical saves with **no Alien Potency**, and **Tier-1 Alien Potency level 1** with **no global modifier**, and transcribed Upgrade `LevelBonus` values for Aspect levels 1–6. Two screenshots confirm in-game **Alien Potency +0.02 per Adaptation level**, a baseline effect ×1 at level 0, and an observed ×1.02 at level 1 (Researcher and Technician).
+
+**Tier-1 hypothesis supported by tooltip and controlled pairs:** `tier_1_alien_potency_multiplier = 1 + (0.02 * tier_1_adaptation_level)`. At 18 levels this predicts ×1.36, matching the earlier numerical factorization. This is a **Tier-1 local effect**; it does not independently establish the Tier-2 formula or global modifier placement.
+
+| Crew / Upgrade | No Potency, user-transcribed levels 1–6 | Tier-1 Potency 1, no global modifiers, levels 1–6 |
+| --- | --- | --- |
+| Researcher Alien Study | 0.001, 0.002, 0.003, 0.004, 0.005, 0.006 | 0.00204, 0.00306, 0.00408, 0.0051, 0.00612, 0.00714 |
+| Researcher Warp Study | 0.0005, 0.001, 0.0015, 0.002, 0.0025, 0.003 | 0.00051, 0.00102, 0.00153, 0.00204, 0.00255, 0.00306 |
+| Engineer Enhanced Synth | 0.0005, 0.001, 0.0015, 0.002, 0.0025, 0.003 | 0.00051, 0.00102, 0.00153, 0.00204, 0.00255, 0.00306 |
+| Engineer Enhanced Specimen Gain | 0.001, 0.002, 0.003, 0.0004, 0.005, 0.006 | 0.00102, 0.00204, 0.00306, 0.000408, 0.0051, 0.00612 |
+| Technician Enhanced Overdrive | 0.0005, 0.001, 0.0015, 0.002, 0.0025 | Not supplied |
+| Technician Enhanced Fixtures | 0.0016, 0.0232, 0.024, 0.0248, 0.0256 | Not supplied |
+
+**Directly supported baseline coefficient patterns (pending rechecks):** Researcher Alien Study 0.001 per Aspect level, Warp Study 0.0005; Engineer Enhanced Synth 0.0005 and Enhanced Specimen Gain 0.001; Technician Enhanced Overdrive 0.0005. For these, `LevelBonus = base_coefficient * AspectLevel * (1 + 0.02 * Tier1PotencyLevel)` fits the consistent controlled comparisons. This describes observed LevelBonus values, **not** necessarily the full final Upgrade multiplier.
+
+**Do not normalize unexplained transcription anomalies without verification:**
+- Researcher Alien Study's first level-1-Potency observation is 0.00204 and its entire sequence is offset by one compared to the no-Potency sequence (expected for levels 1–6: 0.00102–0.00612). Could be different Aspect-level indexing or a copied/missing first reading.
+- Engineer Enhanced Specimen Gain fourth values were supplied as 0.0004 and 0.000408, although the neighboring values predict 0.004 and 0.00408.
+- Technician Enhanced Fixtures values are not linear from level 1 to 2. Values from levels 2–5 differ by +0.0008 (0.0232, 0.024, 0.0248, 0.0256), while the first is 0.0016. Do not infer a coefficient or offset yet.
+- Technician has no level-1-Potency controlled sequence in this dataset, and Tier-2 Alien Potency and remaining Crew upgrades are not yet measured.
+
+**Next verification:** Recheck the three anomalies against the original game UI; capture level-0 and level-1 Tier-1 Potency snapshots at an identical Aspect level; compare final effect in the tooltip with Rank-Point Upgrade level and any global modifier. Only write independently validated per-Upgrade coefficients to Supabase source-of-record.

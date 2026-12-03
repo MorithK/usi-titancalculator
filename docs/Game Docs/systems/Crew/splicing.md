@@ -28,6 +28,12 @@ Map saved keys and numeric formulas, verify against at least one game snapshot, 
 **Last reviewed:** 2026-11-26.
 
 
+## Mode terminology and progression (confirmed 2026-12-03)
+
+- **Cleanse mode** (`crew_save.<member>.active = false`): Crew gains **Adaptation levels** through the selected Adaptation. This mode is the state captured in the first of the two December 3 exports.
+- **Splice mode** (`crew_save.<member>.active = true`): Crew gains **Aspect levels**, which generate **rank points** via Alien Aspect ranks. This mode is the state captured in the second export, with 90 unallocated Phenomenologist rank points.
+- Keep the mode names distinct from the action of cleansing/resetting Aspects. A saved Adaptation record's own `active` boolean identifies its selection; it does not override the Crew member's current mode.
+
 ## Adaptation tiers: evidence from game saves (2026-12-02)
 
 The historical save `savegames/preTitanSave.txt` (game v0.90.0.8, compatibility 41) has `Splice.adaptation_tier = 1`. It already contains both `AAlienpotency` and `AAlienpotency2` for each of the four Crew members, with levels:

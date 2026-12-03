@@ -20,6 +20,7 @@ import { usePlayerWorkspace } from "@/hooks/usePlayerWorkspace";
 import type { PlayerSnapshot, WorkspaceSource } from "@/types/playerWorkspace";
 import { extractReintegrations, suggestSaveHistoryName } from "@/lib/saveImport/saveHistoryMetadata";
 import SaveHistoryPanel from "@/components/saveImport/SaveHistoryPanel";
+import { extractSplicedCrew } from "@/lib/saveImport/extractors/splicedCrew";
 
 /**
  * Displays the game-save decoder and import preview.
@@ -191,7 +192,83 @@ export default function SaveImportPanel({
   
       // Decode the exported game save.
       const decoded = await decodeUSISave(exportString);
-  
+      
+      // Validate the Spliced Crew structure during decoding.
+      extractSplicedCrew(decoded);
+
+      const spliceRecord = decoded.data["Splice"];
+
+      const crewSave = spliceRecord?.crew_save as
+        Record<string, unknown> | undefined;
+      
+      const researcher = crewSave?.splice_first as
+        Record<string, unknown> | undefined;
+      
+      if (researcher) {
+        for (const field of [
+          "aspects",
+          "adaptation_upgrades"
+        ]) {
+          const value = researcher[field];
+      
+          console.log(`${field} structure:`, {
+            type: Array.isArray(value)
+              ? "array"
+              : typeof value,
+      
+            keys:
+              value !== null && typeof value === "object"
+                ? Object.keys(value)
+                : []
+          });
+          
+        }
+        const adaptations = researcher?.adaptation_upgrades as
+  Record<string, unknown> | undefined;
+
+if (adaptations) {
+  console.table(
+    Object.entries(adaptations).map(([key, value]) => {
+      const item = value as Record<string, unknown>;
+
+      const level = item.amount_have as
+        { value?: string } | undefined;
+
+      const progress = item.progress as
+        { value?: string } | undefined;
+
+      return {
+        key,
+        active: item.active,
+        level: level?.value ?? "Unknown",
+        hasProgress:
+          progress?.value !== undefined &&
+          Number(progress.value) > 0
+      };
+    })
+  );
+  const aspects = researcher?.aspects as
+  Record<string, unknown> | undefined;
+
+if (aspects) {
+  console.log("Discipline:", aspects.Discipline);
+  console.log("Verdanix:", aspects.Verdanix);
+}
+
+const verdanix = aspects?.Verdanix as
+  Record<string, unknown> | undefined;
+
+const upgrades = verdanix?.upgrade_levels as
+  Record<string, unknown> | undefined;
+
+if (upgrades) {
+  console.log(
+    "Verdanix upgrade allocations:",
+    upgrades
+  );
+}
+}
+      }      
       // Reject saves that have not reached the Titan stage.
       requireTitanStage(decoded);
   
@@ -379,6 +456,8 @@ async function handleApplyImport() {
     return;
   }
 
+  const splicedCrew = extractSplicedCrew(save);
+
   // Prevent duplicate imports and clear old messages.
   setImporting(true);
   setError(null);
@@ -402,6 +481,7 @@ async function handleApplyImport() {
         titanComponents,
         warps,
         crewUpgrades,
+        splicedCrew,
         {
           importString: exportString,
           gameVersion: save.version,
@@ -449,13 +529,14 @@ async function handleApplyImport() {
           resourceType: resource.resourceType,
           amount: resource.amount,
           perSecond: resource.perSecond,
-          rawPerSecond: resource.rawPerSecond
+          rawPerSecond: resource.rawPerSecond          
         })),
 
         progression,
         titanComponents,
         crewUpgrades,
-        warps
+        warps,
+        splicedCrew
       };
 
       /*

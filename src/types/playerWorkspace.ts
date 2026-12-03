@@ -3,7 +3,7 @@ import type { ImportedProgression } from "../lib/saveImport/extractors/progressi
 import type { ImportedTitanComponent } from "../lib/saveImport/extractors/titanComponents";
 import type { ImportedCrewUpgrade } from "../lib/saveImport/extractors/crewUpgrades";
 import type { ImportedWarps } from "../lib/saveImport/extractors/warps";
-
+import type { SplicedCrewMember } from "../lib/saveImport/extractors/splicedCrew";
 /**
  * Represents a single resource available to the player.
  *
@@ -126,6 +126,14 @@ export interface PlayerSnapshot {
    */
   crewUpgrades: ImportedCrewUpgrade[];
 
+  /**
+   * Individual Spliced Crew progression.
+   *
+   * Separate from Crew/Compute/Reactor purchases.
+   * Null means the source has not supplied this data.
+   */
+  splicedCrew: SplicedCrewMember[] | null;
+  
   /**
    * Warp progression, Skein balances, Residuum,
    * tethering information and purchased Warp nodes.

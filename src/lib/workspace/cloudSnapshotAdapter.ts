@@ -36,8 +36,7 @@ import {
 } from "./warp/cloudWarpAdapter";
 
 export interface CloudSnapshotInput {
-  resources: CoreResourceRow[];
-  resourceDefinitions: ResourceDefinition[];
+  resources: CoreResourceRow[];  resourceDefinitions: ResourceDefinition[];
 
   regions: CloudRegionalProgression[];
   veil: CloudVeilState;
@@ -86,6 +85,7 @@ export function buildCloudPlayerSnapshot(
       input.resources,
       input.resourceDefinitions,
       input.atMs
+      
     ),
 
     resourcesAsOfMs: input.atMs,
@@ -106,6 +106,8 @@ export function buildCloudPlayerSnapshot(
       input.crewUpgrades,
       input.crewDefinitions
     ),
+
+    splicedCrew: null,
 
     warps: mapCloudWarps(
       input.warpData,

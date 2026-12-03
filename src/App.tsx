@@ -13,6 +13,7 @@ import { usePlayerWorkspace } from '@/hooks/usePlayerWorkspace'
 import WorkspaceCorePanel from '@/components/core/WorkspaceCorePanel'
 import { loadCloudPlayerSnapshot } from '@/lib/workspace/loadCloudPlayerSnapshot'
 import { currentImportTimestamp } from "@/lib/workspace/workspaceSource";
+import SplicedCrewPanel from "@/components/crew/SplicedCrewPanel";
 
 export default function App() {
   const [user, setUser] = useState<User | null>(null)
@@ -52,6 +53,7 @@ export default function App() {
       titanComponents, 
       warps, 
       crewUpgrades,
+      splicedCrew,
       archive) => {
 
       if (
@@ -90,7 +92,10 @@ export default function App() {
         try {
           const snapshot = await loadCloudPlayerSnapshot();
 
-          loadSnapshot(snapshot, {
+          loadSnapshot({
+            ...snapshot,
+            splicedCrew
+          }, {            
             gameVersion: "cloud",
             compatibilityVersion: 0,
             gameSaveTimestamp: null,
@@ -290,6 +295,8 @@ export default function App() {
                 </p>
               </div>
             ),
+
+            crew: <SplicedCrewPanel />,
     
             /**
             * Guest imports initialize the local workspace.
@@ -411,6 +418,7 @@ export default function App() {
             revision={resourceRevision}
           />
         ),
+        crew: <SplicedCrewPanel />,
       }}
     />
   )

@@ -5,6 +5,7 @@ import type { ImportedProgression } from "./extractors/progression";
 import type { ImportedTitanComponent } from "./extractors/titanComponents";
 import type { ImportedWarps } from "./extractors/warps";
 import type { ImportedCrewUpgrade } from "./extractors/crewUpgrades";
+import type { SplicedCrewMember } from "./extractors/splicedCrew";
 
 export interface SnapshotImportResult {
   success: boolean;
@@ -34,6 +35,7 @@ export type ApplyResourceImport = (
   titanComponents: ImportedTitanComponent[],
   warps: ImportedWarps,
   crewUpgrades: ImportedCrewUpgrade[],
+  splicedCrew: SplicedCrewMember[],
   archive: SaveArchiveMetadata
 ) => Promise<SnapshotImportResult>;
 

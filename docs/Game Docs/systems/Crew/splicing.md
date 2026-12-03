@@ -32,7 +32,7 @@ Map saved keys and numeric formulas, verify against at least one game snapshot, 
 
 - **Cleanse mode** (`crew_save.<member>.active = false`): Crew gains **Adaptation levels** through the selected Adaptation. This mode is the state captured in the first of the two December 3 exports.
 - **Splice mode** (`crew_save.<member>.active = true`): Crew gains **Aspect levels**, which generate **rank points** via Alien Aspect ranks. This mode is the state captured in the second export, with 90 unallocated Phenomenologist rank points.
-- **Skills**: the rank-point purchases associated with Alien Aspects (e.g. Throughput Study and Throughput Corruption). Each Skill holds up to 50 allocated rank points; a Corruption Skill requires at least 20 points in its corresponding Study/standard Skill. **Do not refer to Skills as 'Aspect upgrades' in user-facing language.** The game save still stores Skill allocations in `aspects.*.upgrade_levels` and allocation history in `upgrade_order`.
+- **Skills**: the rank-point purchases associated with Alien Aspects (e.g. Throughput Study and Throughput Corruption). Each Skill holds up to 50 allocated rank points; Corruption Skills become available once at least 20 points have been allocated across the Crew member's **standard Skills in total**; those points can be split among several Skills. **Do not refer to Skills as 'Aspect upgrades' in user-facing language.** The game save still stores Skill allocations in `aspects.*.upgrade_levels` and allocation history in `upgrade_order`.
 - Keep the mode names distinct from the action of cleansing/resetting Aspects. A saved Adaptation record's own `active` boolean identifies its selection; it does not override the Crew member's current mode.
 
 ## Adaptation tiers: evidence from game saves (2026-12-02)
@@ -119,3 +119,18 @@ In-game reported **90 available rank points**, with none allocated. Using triang
 Adaptation levels had also progressed between captures (Tier 2 `AAcclimationRate2` 67→68, `ACombatSupport2` 35→36, `ACorruptionCap2` 56→58, `AMasteryGain2` 283→290, `S4AWarpChargeSpeed2` 26→27). Selected Adaptation switched to `AMasteryGain2`. **These are elapsed gameplay changes and should not be attributed automatically to switching to Splice mode.**
 
 The saved `selected_aspect` changed from Xyloquant to Yttaldar; this and the mode flag indicate user/game selection changed but do not establish what the Splice button itself automatically selects.
+
+
+## Corruption Skill unlocking: Crew-wide standard Skill threshold (confirmed 2026-12-03)
+
+**Player-observed rule:** A Crew member's Corruption Skills unlock when **20 rank points have been allocated in total across that member's standard Skills**. No individual standard Skill needs 20 points. The previous assumption requiring 20 points in the corresponding Skill was **incorrect**.
+
+Controlled comparison of Phenomenologist Splice-mode saves:
+- Prior export: all eight Skill allocation values zero; `upgrade_order = []`; Corruption Skills displayed locked in game.
+- New export: `S4YMastery = 10` (Enhanced Mastery) and `S4VAlignmentGain = 10` (Alignment Study). All Corruption allocations remain zero. `upgrade_order` contains ten `Y0` followed by ten `V0`. Player observed Corruption Skills becoming available upon reaching combined 20 standard points.
+- `splice_fourth.locked` stays `false`; Aspect `locked` flags remain Discipline `true`, Verdanix/Xyloquant/Yttaldar `false`. These flags do **not** store per-Skill lock status.
+- No explicit Skill-level lock flag is found within the compared Phenomenologist Splice records. The game likely derives availability from current Skill allocations. Do not conflate absence of a serialized flag with direct proof of game engine implementation.
+
+**Simulation rule:** For each Crew member independently, `canAllocateCorruptionSkill = sum(allocations to all non-corrupted Skills of member) >= 20`. Each Skill remains separately capped at 50. Do not count Corruption Skill allocations toward the 20-point prerequisite. If reallocations/reset occur, recompute the condition rather than persist a redundant lock-state value.
+
+**Supabase reference data:** `public.crew_alien_aspect_upgrade_reference.prerequisite_rank_points = 20` on Corruption Skills refers to the **Crew-wide sum** of standard Skill allocations. `prerequisite_scope = 'crew_standard_skills'` explicitly encodes this scope. Standard Skills have no prerequisite scope and zero prerequisite points.

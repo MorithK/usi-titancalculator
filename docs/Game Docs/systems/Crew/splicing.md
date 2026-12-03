@@ -228,3 +228,30 @@ The same UI also has **Aspect Level Settings** for each Alien Aspect: **Max**, *
 The screenshot displays **Max** selected for all three Aspects. The stored numeric `automation_specific` values for Xyloquant and Yttaldar persist even though **Specific** is not selected, so do not treat the numeric value as an active cap unless the per-Aspect `automation_mode` selects it. **The per-Aspect `automation_mode` field is distinct from the Crew-level `automation_mode`.** The screenshot's displayed L/R numbers and the save's live levels are not an exact match; treat the image as a control reference rather than assuming both were captured at precisely the same instant.
 
 The two priority enum values and per-Aspect mode values need separate typed mappings in the calculator; do not combine them into one automation enum. The behavioral effects of Rank vs Level and the remaining per-Aspect `automation_mode` enum IDs require further verification before implementing simulation logic.
+
+
+## Per-Aspect level settings: Max, Specific, Resistance (confirmed 2026-12-03)
+
+The Phenomenologist's Aspect Level Settings UI and a player-provided save `Pasted text(20261203-181757).txt` establish the **per-Aspect** `aspects.<aspect_name>.automation_mode` mapping. This is separate from the Crew-wide `automation_mode` and `automation_aspect_priority`.
+
+| Per-Aspect `automation_mode` | Game UI | Meaning |
+| ---: | --- | --- |
+| `0` | **Max** | Level up to the game's maximum permitted by this setting |
+| `1` | **Specific** | Use the per-Aspect configured `automation_specific` level |
+| `2` | **Resistance** | Use that Aspect's Resistance level as its leveling limit |
+
+Controlled setting comparison (Phenomenologist):
+
+| Aspect | UI setting | `aspects.*.automation_mode` | `automation_specific` in new save | `level` in new save | `resistance_level` in new save |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Xyloquant | Max | 0 | 351 | 452 | 176 |
+| Yttaldar | Resistance | 2 | 300 | 138 | 138 |
+| Verdanix | Specific | 1 | 1275 | 42 | 26 |
+
+**Important:** The screenshot shows **L** and **R** fields beside each Aspect, e.g. Verdanix L=127 and R=50, but these **do not match** the save's current `level=42` and `resistance_level=26` or its `automation_specific=1275`. Do **not** interpret the on-screen L value as the configured Specific limit. The screenshot and exported save need not describe exactly the same runtime instant.
+
+For Xyloquant and Yttaldar, `automation_specific` values 351 and 300 persisted even though Specific was not selected. **Preserve dormant Specific values, but only apply them when the Aspect's mode is 1.** The Yttaldar save's level equals resistance (138), consistent with the Resistance setting's intended meaning, although it is not a controlled test of limit enforcement.
+
+The same save reports Crew-wide `automation_mode=3` (Corruption focus), `automation_aspect_priority=1` (Level), and `active=true` (Splice mode). These are three independent layers of settings, and Cleanse mode does not apply Splice automation.
+
+**Implementation note:** Each Crew member needs one progression-mode flag, its own Automation Focus and Aspect Prioritization settings, plus a per-Aspect leveling-mode enum and `automation_specific` number. Save import should preserve all of them, including dormant Specific values.

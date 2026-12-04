@@ -284,15 +284,15 @@ The player loaded historical saves with **no Alien Potency**, and **Tier-1 Alien
 | Researcher Alien Study | 0.001, 0.002, 0.003, 0.004, 0.005, 0.006 | 0.00204, 0.00306, 0.00408, 0.0051, 0.00612, 0.00714 |
 | Researcher Warp Study | 0.0005, 0.001, 0.0015, 0.002, 0.0025, 0.003 | 0.00051, 0.00102, 0.00153, 0.00204, 0.00255, 0.00306 |
 | Engineer Enhanced Synth | 0.0005, 0.001, 0.0015, 0.002, 0.0025, 0.003 | 0.00051, 0.00102, 0.00153, 0.00204, 0.00255, 0.00306 |
-| Engineer Enhanced Specimen Gain | 0.001, 0.002, 0.003, 0.0004, 0.005, 0.006 | 0.00102, 0.00204, 0.00306, 0.000408, 0.0051, 0.00612 |
+| Engineer Enhanced Specimen Gain | 0.001, 0.002, 0.003, 0.004, 0.005, 0.006 | 0.00102, 0.00204, 0.00306, 0.00408, 0.0051, 0.00612 |
 | Technician Enhanced Overdrive | 0.0005, 0.001, 0.0015, 0.002, 0.0025 | Not supplied |
 | Technician Enhanced Fixtures | 0.0016, 0.0232, 0.024, 0.0248, 0.0256 | Not supplied |
 
 **Directly supported baseline coefficient patterns (pending rechecks):** Researcher Alien Study 0.001 per Aspect level, Warp Study 0.0005; Engineer Enhanced Synth 0.0005 and Enhanced Specimen Gain 0.001; Technician Enhanced Overdrive 0.0005. For these, `LevelBonus = base_coefficient * AspectLevel * (1 + 0.02 * Tier1PotencyLevel)` fits the consistent controlled comparisons. This describes observed LevelBonus values, **not** necessarily the full final Upgrade multiplier.
 
-**Do not normalize unexplained transcription anomalies without verification:**
+**Remaining anomalies and confirmed transcription correction:**
 - Researcher Alien Study's first level-1-Potency observation is 0.00204 and its entire sequence is offset by one compared to the no-Potency sequence (expected for levels 1–6: 0.00102–0.00612). Could be different Aspect-level indexing or a copied/missing first reading.
-- Engineer Enhanced Specimen Gain fourth values were supplied as 0.0004 and 0.000408, although the neighboring values predict 0.004 and 0.00408.
+- Engineer Enhanced Specimen Gain fourth values were corrected by the player from transcription errors 0.0004 / 0.000408 to **0.004 / 0.00408**. This series now matches the linear baseline with ×1.02 Tier-1 Potency throughout.
 - Technician Enhanced Fixtures values are not linear from level 1 to 2. Values from levels 2–5 differ by +0.0008 (0.0232, 0.024, 0.0248, 0.0256), while the first is 0.0016. Do not infer a coefficient or offset yet.
 - Technician has no level-1-Potency controlled sequence in this dataset, and Tier-2 Alien Potency and remaining Crew upgrades are not yet measured.
 

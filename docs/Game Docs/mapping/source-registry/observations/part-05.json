@@ -1,0 +1,197 @@
+{
+  "source": "original Game Docs/bonuses files",
+  "offset": 56,
+  "count": 14,
+  "stats": [
+    {
+      "stat": "Crew/Phenomenologist/phenomenologist-yttaldar-resistance-rate-multiplier.md",
+      "entries": [
+        {
+          "label": "Splicing: Yttaldar Infusion",
+          "operation": "multiply",
+          "value": "x6.37"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Researcher/researcher-base-corruption-cap.md",
+      "entries": [
+        {
+          "label": "Tiberinus: Researcher Corruption Cap",
+          "operation": "flat_add",
+          "value": "+10"
+        },
+        {
+          "label": "2x Splicing: Corruption Tolerance",
+          "operation": "flat_add",
+          "value": "+165"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Researcher/researcher-mastery-gain-multiplier.md",
+      "entries": [
+        {
+          "label": "Tiberinus: Researcher Mastery Gain",
+          "operation": "multiply",
+          "value": "x6"
+        },
+        {
+          "label": "2x Splicing: Mastery Gain",
+          "operation": "multiply",
+          "value": "x1112.4"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Researcher/researcher-researcher-alien-potency.md",
+      "entries": [
+        {
+          "label": "Tiberinus: Researcher Alien Potency",
+          "operation": "multiply",
+          "value": "x1.1"
+        },
+        {
+          "label": "2x Splicing: Alien Potency",
+          "operation": "multiply",
+          "value": "x1.4824"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Researcher/researcher-resistance-rate-multiplier.md",
+      "entries": [
+        {
+          "label": "Tiberinus: Researcher Resistance Rate",
+          "operation": "multiply",
+          "value": "x5"
+        },
+        {
+          "label": "2x Splicing: Resistance Rate",
+          "operation": "multiply",
+          "value": "x158.13"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Researcher/researcher-splice-slots.md",
+      "entries": [
+        {
+          "label": "Splicing: Zephyrion Aspect",
+          "operation": "flat_add",
+          "value": "+1"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Researcher/researcher-starting-rank-points.md",
+      "entries": [
+        {
+          "label": "Tiberinus: Researcher Rank Points",
+          "operation": "flat_add",
+          "value": "+10"
+        },
+        {
+          "label": "Splicing Humanity: Starting Rank Points",
+          "operation": "flat_add",
+          "value": "+5"
+        },
+        {
+          "label": "Fleet: Starting Rank Points",
+          "operation": "flat_add",
+          "value": "+5"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Researcher/researcher-verdanix-resistance-rate-multiplier.md",
+      "entries": [
+        {
+          "label": "Splicing: Verdanix Infusion",
+          "operation": "multiply",
+          "value": "x10.97"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Researcher/researcher-xyloquant-resistance-rate-multiplier.md",
+      "entries": [
+        {
+          "label": "Splicing: Xyloquant Infusion",
+          "operation": "multiply",
+          "value": "x10.97"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Researcher/researcher-zephyrion-resistance-rate-multiplier.md",
+      "entries": [
+        {
+          "label": "Splicing: Zephyrion Infusion",
+          "operation": "multiply",
+          "value": "x1.9965"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Technician/technician-alien-potency.md",
+      "entries": [
+        {
+          "label": "Tiberinus: Technician Alien Potency",
+          "operation": "multiply",
+          "value": "x1.1"
+        },
+        {
+          "label": "2x Splicing: Alien Potency",
+          "operation": "multiply",
+          "value": "x1.4552"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Technician/technician-base-corruption-cap.md",
+      "entries": [
+        {
+          "label": "Tiberinus: Technician Corruption Cap",
+          "operation": "flat_add",
+          "value": "+10"
+        },
+        {
+          "label": "2x Splicing: Corruption Tolerance",
+          "operation": "flat_add",
+          "value": "+155"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Technician/technician-mastery-gain-multiplier.md",
+      "entries": [
+        {
+          "label": "Tiberinus: Technician Mastery Gain",
+          "operation": "multiply",
+          "value": "x6"
+        },
+        {
+          "label": "2x Splicing: Mastery Gain",
+          "operation": "multiply",
+          "value": "x946.8"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Technician/technician-resistance-rate-multiplier.md",
+      "entries": [
+        {
+          "label": "Tiberinus: Technician Mastery Gain",
+          "operation": "multiply",
+          "value": "x6"
+        },
+        {
+          "label": "2x Splicing: Mastery Gain",
+          "operation": "multiply",
+          "value": "x946.8"
+        }
+      ]
+    }
+  ]
+}

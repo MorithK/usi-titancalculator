@@ -1,0 +1,835 @@
+{
+  "source": "original Game Docs/bonuses files",
+  "offset": 0,
+  "count": 14,
+  "stats": [
+    {
+      "stat": "Base/base-7-production-multiplier.md",
+      "entries": [
+        {
+          "label": "Spliced Technician: Enhanced Base Production",
+          "operation": "multiply",
+          "value": "x3.06"
+        },
+        {
+          "label": "Spliced Technician: Corrupt Base Production",
+          "operation": "multiply",
+          "value": "x2.98"
+        },
+        {
+          "label": "Fleet: Base 7 Production",
+          "operation": "multiply",
+          "value": "x2"
+        }
+      ]
+    },
+    {
+      "stat": "Battle/titan-armor-damage.md",
+      "entries": []
+    },
+    {
+      "stat": "Battle/titan-damage.md",
+      "entries": [
+        {
+          "label": "Compute Strata: Strata Nodes",
+          "operation": "multiply",
+          "value": "x93.55"
+        },
+        {
+          "label": "Compute Iteration: Titan Damage",
+          "operation": "multiply",
+          "value": "x1.5"
+        },
+        {
+          "label": "Module: Titan Damage Amplifier",
+          "operation": "multiply",
+          "value": "x36"
+        },
+        {
+          "label": "Fixture 4: Titan Damage",
+          "operation": "multiply",
+          "value": "x15.41"
+        },
+        {
+          "label": "2x Shard: Titan Shard XIV",
+          "operation": "multiply",
+          "value": "x6"
+        },
+        {
+          "label": "Powercell: Battle",
+          "operation": "multiply",
+          "value": "x18.19"
+        },
+        {
+          "label": "3x Research: Titan Damage",
+          "operation": "multiply",
+          "value": "x2.81"
+        },
+        {
+          "label": "5x Research: Battle Tech",
+          "operation": "multiply",
+          "value": "x8.93"
+        },
+        {
+          "label": "2x Residuum: Titan Battle",
+          "operation": "multiply",
+          "value": "x6.2"
+        },
+        {
+          "label": "2x Senectus: Titan Damage",
+          "operation": "multiply",
+          "value": "x9"
+        },
+        {
+          "label": "2x Tiberinus: Titan Damage",
+          "operation": "multiply",
+          "value": "x6.25"
+        },
+        {
+          "label": "Ullr: Titan Damage",
+          "operation": "multiply",
+          "value": "x1.5"
+        },
+        {
+          "label": "4x Splicing: Combat Adaptation",
+          "operation": "multiply",
+          "value": "x10.75"
+        },
+        {
+          "label": "5x Splicing Corruption: Titan Battle",
+          "operation": "multiply",
+          "value": "x7.59"
+        },
+        {
+          "label": "Reintegration: Reintegration",
+          "operation": "multiply",
+          "value": "x4"
+        },
+        {
+          "label": "Reintegration: Titan Combat",
+          "operation": "multiply",
+          "value": "x6"
+        },
+        {
+          "label": "3x Fleet: Titan Damage",
+          "operation": "multiply",
+          "value": "x8"
+        },
+        {
+          "label": "Fleet: Titan Battle",
+          "operation": "multiply",
+          "value": "x2"
+        },
+        {
+          "label": "Veil Antumbra: Titan Damage",
+          "operation": "multiply",
+          "value": "x5.05"
+        },
+        {
+          "label": "Veil Umbra: Titan Battle",
+          "operation": "multiply",
+          "value": "x22.19"
+        }
+      ]
+    },
+    {
+      "stat": "Battle/titan-max-shields.md",
+      "entries": [
+        {
+          "label": "Compute Strata: Strata Nodes",
+          "operation": "multiply",
+          "value": "x93.75"
+        },
+        {
+          "label": "Compute Iteration: Titan Max Shields",
+          "operation": "multiply",
+          "value": "x1.5"
+        },
+        {
+          "label": "Module: Titan Shield Amplifier",
+          "operation": "multiply",
+          "value": "x36"
+        },
+        {
+          "label": "Fixture 4: Titan Defense",
+          "operation": "multiply",
+          "value": "x15.41"
+        },
+        {
+          "label": "2x Shard: Titan Shard XIV",
+          "operation": "multiply",
+          "value": "x6"
+        },
+        {
+          "label": "Powercell: Battle",
+          "operation": "multiply",
+          "value": "x18.19"
+        },
+        {
+          "label": "4x Research: Titan Shields",
+          "operation": "multiply",
+          "value": "x4.22"
+        },
+        {
+          "label": "5x Research: Battle Tech",
+          "operation": "multiply",
+          "value": "x8.93"
+        },
+        {
+          "label": "2x Residuum: Titan Battle",
+          "operation": "multiply",
+          "value": "x6.2"
+        },
+        {
+          "label": "2x Senectus: Titan Shield",
+          "operation": "multiply",
+          "value": "x9"
+        },
+        {
+          "label": "2x Tiberinus: Titan Shield",
+          "operation": "multiply",
+          "value": "x6.25"
+        },
+        {
+          "label": "Ullr: Titan Shield",
+          "operation": "multiply",
+          "value": "x1.5"
+        },
+        {
+          "label": "4x Splicing: Combat Adaptation",
+          "operation": "multiply",
+          "value": "x10.75"
+        },
+        {
+          "label": "5x Splicing Corruption: Titan Battle",
+          "operation": "multiply",
+          "value": "x7.59"
+        },
+        {
+          "label": "Reintegration: Reintegration",
+          "operation": "multiply",
+          "value": "x4"
+        },
+        {
+          "label": "Reintegration: Titan Combat",
+          "operation": "multiply",
+          "value": "x6"
+        },
+        {
+          "label": "3x Fleet: Titan Max Shields",
+          "operation": "multiply",
+          "value": "x8"
+        },
+        {
+          "label": "Fleet: Titan Battle",
+          "operation": "multiply",
+          "value": "x2"
+        },
+        {
+          "label": "Veil Penumbra: Titan Shield",
+          "operation": "multiply",
+          "value": "x5.05"
+        },
+        {
+          "label": "Veil Umbra: Titan Battle",
+          "operation": "multiply",
+          "value": "x22.19"
+        }
+      ]
+    },
+    {
+      "stat": "Battle/titan-shield-damage.md",
+      "entries": []
+    },
+    {
+      "stat": "Battle/titan-shield-regen.md",
+      "entries": [
+        {
+          "label": "Ability: Shield Bolster",
+          "operation": "flat_add",
+          "value": "+0.05"
+        }
+      ]
+    },
+    {
+      "stat": "Compute/compute-throughput.md",
+      "entries": [
+        {
+          "label": "Compute Strata: Compute Throughput",
+          "operation": "flat_add",
+          "value": "+11.75"
+        },
+        {
+          "label": "Compute Enhancer Core: C. TPut + 0.03",
+          "operation": "multiply",
+          "value": "x3.07"
+        },
+        {
+          "label": "3x Compute Enhancer Core: Compute Throughput",
+          "operation": "multiply",
+          "value": "x6"
+        },
+        {
+          "label": "Compute Iteration: Growth Tradeoff",
+          "operation": "multiply",
+          "value": "x0.64"
+        },
+        {
+          "label": "Alien Synth: Antum Oil",
+          "operation": "multiply",
+          "value": "x2.49"
+        },
+        {
+          "label": "Module: Compute Throughputter",
+          "operation": "multiply",
+          "value": "x36"
+        },
+        {
+          "label": "Shard: Versatile Shard XIV",
+          "operation": "multiply",
+          "value": "x2"
+        },
+        {
+          "label": "Shard: Strata Shard XIV",
+          "operation": "multiply",
+          "value": "x6.5"
+        },
+        {
+          "label": "Powercell: Compute Throughput",
+          "operation": "multiply",
+          "value": "x86.5"
+        },
+        {
+          "label": "4x Research: Compute Throughput",
+          "operation": "multiply",
+          "value": "x3.4"
+        },
+        {
+          "label": "Research: Throughput Tech",
+          "operation": "multiply",
+          "value": "x4.05"
+        },
+        {
+          "label": "2x Residuum: Compute Throughput",
+          "operation": "multiply",
+          "value": "x10.54"
+        },
+        {
+          "label": "2x Senectus: Compute Throughput",
+          "operation": "multiply",
+          "value": "x6.25"
+        },
+        {
+          "label": "Ullr: Compute Throughput",
+          "operation": "multiply",
+          "value": "x4"
+        },
+        {
+          "label": "Spliced Researcher: Throughput Study",
+          "operation": "multiply",
+          "value": "x1.97569"
+        },
+        {
+          "label": "Spliced Researcher: Throughput Corruption",
+          "operation": "multiply",
+          "value": "x2.71"
+        },
+        {
+          "label": "2x Splicing Corruption: Compute Throughput",
+          "operation": "multiply",
+          "value": "x2.25"
+        },
+        {
+          "label": "Reintegration: Compute Throughput",
+          "operation": "multiply",
+          "value": "x4"
+        },
+        {
+          "label": "Fleet: Battle Clear Bonus",
+          "operation": "multiply",
+          "value": "x13.55"
+        },
+        {
+          "label": "Fleet: Compute Throughput",
+          "operation": "multiply",
+          "value": "x2.75"
+        }
+      ]
+    },
+    {
+      "stat": "Compute/strata-expertise-gain.md",
+      "entries": [
+        {
+          "label": "Compute Strata: Strata Expertise Gain",
+          "operation": "multiply",
+          "value": "x3.23"
+        },
+        {
+          "label": "Compute Iteration: Growth Tradeoff",
+          "operation": "multiply",
+          "value": "x0.64"
+        },
+        {
+          "label": "Fixture 4: Strata Expertise",
+          "operation": "multiply",
+          "value": "x2.08"
+        },
+        {
+          "label": "2x Shard: Strata Shard XIV",
+          "operation": "multiply",
+          "value": "x3"
+        },
+        {
+          "label": "Powercell: Strata Expertise Gain",
+          "operation": "multiply",
+          "value": "x2.31"
+        },
+        {
+          "label": "3x Research: Strata Expertise Gain",
+          "operation": "multiply",
+          "value": "x1.728"
+        },
+        {
+          "label": "Residuum: Strata Expertise Gain",
+          "operation": "multiply",
+          "value": "x1.27628"
+        },
+        {
+          "label": "Ullr: Strata Expertise",
+          "operation": "multiply",
+          "value": "x1.5"
+        },
+        {
+          "label": "Splicing Humanity: Strata Expertise Gain",
+          "operation": "multiply",
+          "value": "x1.25"
+        },
+        {
+          "label": "3x Achievement: Iterations Achievement",
+          "operation": "multiply",
+          "value": "x1.0303"
+        },
+        {
+          "label": "Fleet: Strata Expertise",
+          "operation": "multiply",
+          "value": "x3"
+        },
+        {
+          "label": "Veil Umbra: Strata Expertise Gain",
+          "operation": "multiply",
+          "value": "x44.41"
+        }
+      ]
+    },
+    {
+      "stat": "Compute/strata-growth-cap-per-completion.md",
+      "entries": [
+        {
+          "label": "Reintegration: Strata Growth Cap",
+          "operation": "multiply",
+          "value": "x2"
+        },
+        {
+          "label": "Fleet: New Growth",
+          "operation": "multiply",
+          "value": "x1.2"
+        }
+      ]
+    },
+    {
+      "stat": "Compute/strata-growth-multiplier.md",
+      "entries": [
+        {
+          "label": "Compute Iteration: Growth Tradeoff",
+          "operation": "multiply",
+          "value": "x1.2"
+        },
+        {
+          "label": "Compute Strata: Strata Growth Multiplier",
+          "operation": "multiply",
+          "value": "x1.55133"
+        },
+        {
+          "label": "Shard: Strata Shard XIV",
+          "operation": "multiply",
+          "value": "x1.15"
+        },
+        {
+          "label": "Fleet: New Growth",
+          "operation": "multiply",
+          "value": "x1.1"
+        },
+        {
+          "label": "Fleet: Strata Growth Multiplier",
+          "operation": "multiply",
+          "value": "x2"
+        }
+      ]
+    },
+    {
+      "stat": "Compute/strata-tick-time.md",
+      "entries": [
+        {
+          "label": "Splicing Corruption: Strata Tick Reduction",
+          "operation": "flat_add",
+          "value": "-1"
+        }
+      ]
+    },
+    {
+      "stat": "Cores/Titan Array/damage.md",
+      "entries": [
+        {
+          "label": "Titan Array Core: Dmg + 100",
+          "operation": "flat_add",
+          "value": "+5200"
+        },
+        {
+          "label": "Titan Array Core: Titan Damage",
+          "operation": "multiply",
+          "value": "x1.25"
+        },
+        {
+          "label": "Compute Strata: Strata Nodes",
+          "operation": "multiply",
+          "value": "x93.75"
+        },
+        {
+          "label": "Compute Iteration: Titan Damage",
+          "operation": "multiply",
+          "value": "x1.5"
+        },
+        {
+          "label": "Module: Titan Damage Amplifier",
+          "operation": "multiply",
+          "value": "x36"
+        },
+        {
+          "label": "Fixture 4: Titan Damage",
+          "operation": "multiply",
+          "value": "x15.41"
+        },
+        {
+          "label": "2x Shard: Titan Shard XIV",
+          "operation": "multiply",
+          "value": "x6"
+        },
+        {
+          "label": "Powercell: Battle",
+          "operation": "multiply",
+          "value": "x18.19"
+        },
+        {
+          "label": "3x Research: Titan Damage",
+          "operation": "multiply",
+          "value": "x2.81"
+        },
+        {
+          "label": "5x Research: Battle Tech",
+          "operation": "multiply",
+          "value": "x8.93"
+        },
+        {
+          "label": "2x Residuum: Titan Battle",
+          "operation": "multiply",
+          "value": "x6.2"
+        },
+        {
+          "label": "2x Senectus: Titan Damage",
+          "operation": "multiply",
+          "value": "x9"
+        },
+        {
+          "label": "2x Tiberinus: Titan Damage",
+          "operation": "multiply",
+          "value": "x6.25"
+        },
+        {
+          "label": "Ullr: Titan Damage",
+          "operation": "multiply",
+          "value": "x1.5"
+        },
+        {
+          "label": "4x Splicing: Combat Adaptation",
+          "operation": "multiply",
+          "value": "x10.75"
+        },
+        {
+          "label": "5x Splicing Corruption: Titan Battle",
+          "operation": "multiply",
+          "value": "x7.59"
+        },
+        {
+          "label": "4x Achievement: Colossal Destruction Achievement",
+          "operation": "multiply",
+          "value": "x1.0406"
+        },
+        {
+          "label": "4x Achievement: Titan Array Shots Achievement",
+          "operation": "multiply",
+          "value": "x1.0406"
+        },
+        {
+          "label": "Reintegration: Reintegration",
+          "operation": "multiply",
+          "value": "x4"
+        },
+        {
+          "label": "Reintegration: Titan Combat",
+          "operation": "multiply",
+          "value": "x6"
+        },
+        {
+          "label": "3x Fleet: Titan Damage",
+          "operation": "multiply",
+          "value": "x8"
+        },
+        {
+          "label": "Fleet: Titan Battle",
+          "operation": "multiply",
+          "value": "x2"
+        },
+        {
+          "label": "Veil Antumbra: Titan Damage",
+          "operation": "multiply",
+          "value": "x5.05"
+        },
+        {
+          "label": "Veil Umbra: Titan Battle",
+          "operation": "multiply",
+          "value": "x22.19"
+        }
+      ]
+    },
+    {
+      "stat": "Cores/Titan Cannon/damage.md",
+      "entries": [
+        {
+          "label": "Titan Cannon Core: Dmg + 3",
+          "operation": "flat_add",
+          "value": "+210"
+        },
+        {
+          "label": "3x Titan Cannon Core: Titan Damage",
+          "operation": "multiply",
+          "value": "x1.95312"
+        },
+        {
+          "label": "Compute Strata: Strata Nodes",
+          "operation": "multiply",
+          "value": "x93.75"
+        },
+        {
+          "label": "Compute Iteration: Titan Damage",
+          "operation": "multiply",
+          "value": "x1.5"
+        },
+        {
+          "label": "Module: Titan Damage Amplifier",
+          "operation": "multiply",
+          "value": "x36"
+        },
+        {
+          "label": "Fixture 4: Titan Damage",
+          "operation": "multiply",
+          "value": "x15.41"
+        },
+        {
+          "label": "2x Shard: Titan Shard XIV",
+          "operation": "multiply",
+          "value": "x6"
+        },
+        {
+          "label": "Powercell: Battle",
+          "operation": "multiply",
+          "value": "x18.19"
+        },
+        {
+          "label": "3x Research: Titan Damage",
+          "operation": "multiply",
+          "value": "x2.81"
+        },
+        {
+          "label": "5x Research: Battle Tech",
+          "operation": "multiply",
+          "value": "x8.93"
+        },
+        {
+          "label": "2x Residuum: Titan Battle",
+          "operation": "multiply",
+          "value": "x6.2"
+        },
+        {
+          "label": "2x Senectus: Titan Damage",
+          "operation": "multiply",
+          "value": "x9"
+        },
+        {
+          "label": "2x Tiberinus: Titan Damage",
+          "operation": "multiply",
+          "value": "x6.25"
+        },
+        {
+          "label": "Ullr: Titan Damage",
+          "operation": "multiply",
+          "value": "x1.5"
+        },
+        {
+          "label": "4x Splicing: Combat Adaptation",
+          "operation": "multiply",
+          "value": "x10.75"
+        },
+        {
+          "label": "5x Splicing Corruption: Titan Battle",
+          "operation": "multiply",
+          "value": "x7.59"
+        },
+        {
+          "label": "Reintegration: Reintegration",
+          "operation": "multiply",
+          "value": "x4"
+        },
+        {
+          "label": "Reintegration: Titan Combat",
+          "operation": "multiply",
+          "value": "x6"
+        },
+        {
+          "label": "3x Fleet: Titan Damage",
+          "operation": "multiply",
+          "value": "x8"
+        },
+        {
+          "label": "Fleet: Titan Battle",
+          "operation": "multiply",
+          "value": "x2"
+        },
+        {
+          "label": "Veil Antumbra: Titan Damage",
+          "operation": "multiply",
+          "value": "x5.05"
+        },
+        {
+          "label": "Veil Umbra: Titan Battle",
+          "operation": "multiply",
+          "value": "x22.19"
+        }
+      ]
+    },
+    {
+      "stat": "Cores/Titan Laser/damage.md",
+      "entries": [
+        {
+          "label": "Titan Laser Core: Dmg + 3",
+          "operation": "flat_add",
+          "value": "+210"
+        },
+        {
+          "label": "4x Titan Laser Core: Titan Damage",
+          "operation": "multiply",
+          "value": "x2.44"
+        },
+        {
+          "label": "Compute Strata: Strata Nodes",
+          "operation": "multiply",
+          "value": "x93.75"
+        },
+        {
+          "label": "Compute Iteration: Titan Damage",
+          "operation": "multiply",
+          "value": "x1.5"
+        },
+        {
+          "label": "Module: Titan Damage Amplifier",
+          "operation": "multiply",
+          "value": "x36"
+        },
+        {
+          "label": "Fixture 4: Titan Damage",
+          "operation": "multiply",
+          "value": "x15.41"
+        },
+        {
+          "label": "2x Shard: Titan Shard XIV",
+          "operation": "multiply",
+          "value": "x6"
+        },
+        {
+          "label": "Powercell: Battle",
+          "operation": "multiply",
+          "value": "x18.19"
+        },
+        {
+          "label": "3x Research: Titan Damage",
+          "operation": "multiply",
+          "value": "x2.81"
+        },
+        {
+          "label": "5x Research: Battle Tech",
+          "operation": "multiply",
+          "value": "x8.93"
+        },
+        {
+          "label": "2x Residuum: Titan Battle",
+          "operation": "multiply",
+          "value": "x6.2"
+        },
+        {
+          "label": "2x Senectus: Titan Damage",
+          "operation": "multiply",
+          "value": "x9"
+        },
+        {
+          "label": "2x Tiberinus: Titan Damage",
+          "operation": "multiply",
+          "value": "x6.25"
+        },
+        {
+          "label": "Ullr: Titan Damage",
+          "operation": "multiply",
+          "value": "x1.5"
+        },
+        {
+          "label": "4x Splicing: Combat Adaptation",
+          "operation": "multiply",
+          "value": "x10.75"
+        },
+        {
+          "label": "5x Splicing Corruption: Titan Battle",
+          "operation": "multiply",
+          "value": "x7.59"
+        },
+        {
+          "label": "Reintegration: Reintegration",
+          "operation": "multiply",
+          "value": "x4"
+        },
+        {
+          "label": "Reintegration: Titan Combat",
+          "operation": "multiply",
+          "value": "x6"
+        },
+        {
+          "label": "3x Fleet: Titan Damage",
+          "operation": "multiply",
+          "value": "x8"
+        },
+        {
+          "label": "Fleet: Titan Battle",
+          "operation": "multiply",
+          "value": "x2"
+        },
+        {
+          "label": "Veil Antumbra: Titan Damage",
+          "operation": "multiply",
+          "value": "x5.05"
+        },
+        {
+          "label": "Veil Umbra: Titan Battle",
+          "operation": "multiply",
+          "value": "x22.19"
+        }
+      ]
+    }
+  ]
+}

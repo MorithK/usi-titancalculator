@@ -1,0 +1,647 @@
+{
+  "source": "original Game Docs/bonuses files",
+  "offset": 98,
+  "count": 14,
+  "stats": [
+    {
+      "stat": "Synth/synth-output-multplier.md",
+      "entries": [
+        {
+          "label": "Titan Synth: Titan Modules",
+          "operation": "multiply",
+          "value": "x0.00781"
+        },
+        {
+          "label": "Challenge: Synth Purity",
+          "operation": "multiply",
+          "value": "x32"
+        },
+        {
+          "label": "Overdrive: Synth Active",
+          "operation": "multiply",
+          "value": "x2"
+        },
+        {
+          "label": "Materials Engineer: Warp Core Siphoning",
+          "operation": "multiply",
+          "value": "x2"
+        }
+      ]
+    },
+    {
+      "stat": "Synth/synth-smarter-craft.md",
+      "entries": [
+        {
+          "label": "Reinforce: Smarter Craft",
+          "operation": "flat_add",
+          "value": "+1"
+        }
+      ]
+    },
+    {
+      "stat": "Synth/synth-speed.md",
+      "entries": [
+        {
+          "label": "Synth Enhancer Core: S. Speed + 0.04",
+          "operation": "flat_add",
+          "value": "+1.76"
+        },
+        {
+          "label": "2x Synth Enhancer Core: Synth Speed",
+          "operation": "multiply",
+          "value": "x4"
+        },
+        {
+          "label": "Compute Strata: Growth Upgrades",
+          "operation": "multiply",
+          "value": "x20.2"
+        },
+        {
+          "label": "Alien Synth: Alien Integration",
+          "operation": "multiply",
+          "value": "x8"
+        },
+        {
+          "label": "Alien Synth: Antum Concentrate",
+          "operation": "multiply",
+          "value": "x1.94872"
+        },
+        {
+          "label": "Module: Synth Speeder",
+          "operation": "multiply",
+          "value": "x9"
+        },
+        {
+          "label": "9x Synth: Synth Synth Speed",
+          "operation": "multiply",
+          "value": "x30.9"
+        },
+        {
+          "label": "Fixture: Synth Speed Fixture",
+          "operation": "multiply",
+          "value": "x590.67"
+        },
+        {
+          "label": "Fixture 2: Synth Speed Fixture",
+          "operation": "multiply",
+          "value": "x3657.26"
+        },
+        {
+          "label": "Fixture 3: Synth Speed Fixture",
+          "operation": "multiply",
+          "value": "x95.4"
+        },
+        {
+          "label": "Fixture 4: Synth Speed Fixture",
+          "operation": "multiply",
+          "value": "x410.19"
+        },
+        {
+          "label": "Shard: Manifest Shard X",
+          "operation": "multiply",
+          "value": "x6.65"
+        },
+        {
+          "label": "Shard: Flex Shard XI",
+          "operation": "multiply",
+          "value": "x160"
+        },
+        {
+          "label": "2x Shard: Synth Shard XIV",
+          "operation": "multiply",
+          "value": "x2.400e4"
+        },
+        {
+          "label": "Reinforce: Task List Upgrade",
+          "operation": "multiply",
+          "value": "x4"
+        },
+        {
+          "label": "Ship: Titan Utilities",
+          "operation": "multiply",
+          "value": "x5.40e7"
+        },
+        {
+          "label": "2x Powercell: Synth Speed",
+          "operation": "multiply",
+          "value": "x430.78"
+        },
+        {
+          "label": "Overdrive: Synth Active",
+          "operation": "multiply",
+          "value": "x2"
+        },
+        {
+          "label": "Overdrive: Synth Passive",
+          "operation": "multiply",
+          "value": "x2.22e19"
+        },
+        {
+          "label": "Overdrive: Synth Tier Bonus",
+          "operation": "multiply",
+          "value": "x1.05e6"
+        },
+        {
+          "label": "Reactor: Massive Reactor",
+          "operation": "multiply",
+          "value": "x7.25e8"
+        },
+        {
+          "label": "6x Research: Improved Synthing",
+          "operation": "multiply",
+          "value": "x7.12"
+        },
+        {
+          "label": "31x Research: Synth Speed",
+          "operation": "multiply",
+          "value": "x1009.74"
+        },
+        {
+          "label": "Research: Normal Research Mastered",
+          "operation": "multiply",
+          "value": "x3.95e9"
+        },
+        {
+          "label": "2x Warp: Materials Improvement",
+          "operation": "multiply",
+          "value": "x10.13"
+        },
+        {
+          "label": "Warp: Synth Improvement MK 1",
+          "operation": "multiply",
+          "value": "x2.59"
+        },
+        {
+          "label": "Warp: Synth Improvement MK 2",
+          "operation": "multiply",
+          "value": "x3.39"
+        },
+        {
+          "label": "Warp: Synth Improvement MK 3",
+          "operation": "multiply",
+          "value": "x11.47"
+        },
+        {
+          "label": "Warp: Synth Improvement MK 4",
+          "operation": "multiply",
+          "value": "x6.19"
+        },
+        {
+          "label": "Warp: Synth Improvement MK 5",
+          "operation": "multiply",
+          "value": "x131.5"
+        },
+        {
+          "label": "Warp: Synth Improvement MK 6",
+          "operation": "multiply",
+          "value": "x95.4"
+        },
+        {
+          "label": "Warp: Synth Improvement MK 7",
+          "operation": "multiply",
+          "value": "x97.66"
+        },
+        {
+          "label": "Warp: Synth Systems",
+          "operation": "multiply",
+          "value": "x1.05"
+        },
+        {
+          "label": "5x Warp: Synth Improvement",
+          "operation": "multiply",
+          "value": "x1.404e4"
+        },
+        {
+          "label": "3x Residuum: Synth Speed",
+          "operation": "multiply",
+          "value": "x151.69"
+        },
+        {
+          "label": "2x Oizys: Synth Speed",
+          "operation": "multiply",
+          "value": "x36"
+        },
+        {
+          "label": "2x Quirinus: Synth Speed",
+          "operation": "multiply",
+          "value": "x36"
+        },
+        {
+          "label": "2x Rumina: Synth Speed",
+          "operation": "multiply",
+          "value": "x81"
+        },
+        {
+          "label": "2x Senectus: Synth Speed",
+          "operation": "multiply",
+          "value": "x6.25"
+        },
+        {
+          "label": "2x Ullr: Synth Speed",
+          "operation": "multiply",
+          "value": "x9"
+        },
+        {
+          "label": "Cyber Specialist: Mathematical Materials",
+          "operation": "multiply",
+          "value": "x2229.43"
+        },
+        {
+          "label": "Cyber Specialist: Synth Enjoyer",
+          "operation": "multiply",
+          "value": "x1.34e4"
+        },
+        {
+          "label": "Materials Engineer: Steady Hand",
+          "operation": "multiply",
+          "value": "x3343.64"
+        },
+        {
+          "label": "Materials Engineer: Coordinated Synthing",
+          "operation": "multiply",
+          "value": "x3343.64"
+        },
+        {
+          "label": "Materials Engineer: Masterful Synthing",
+          "operation": "multiply",
+          "value": "x4457.86"
+        },
+        {
+          "label": "Crew Mastery: Synth Mastery",
+          "operation": "multiply",
+          "value": "x5"
+        },
+        {
+          "label": "Crew Mastery 2: Synth Mastery",
+          "operation": "multiply",
+          "value": "x5"
+        },
+        {
+          "label": "15x Ingenuity: Ingenuity Synth Speed",
+          "operation": "multiply",
+          "value": "x15.41"
+        },
+        {
+          "label": "4x Ingenuity: Ingenuity Savant",
+          "operation": "multiply",
+          "value": "x2.86"
+        },
+        {
+          "label": "Spliced Materials Engineer: Enhanced Synthing",
+          "operation": "multiply",
+          "value": "x49.37"
+        },
+        {
+          "label": "Spliced Materials Engineer: Corrupt Synthing",
+          "operation": "multiply",
+          "value": "x62.18"
+        },
+        {
+          "label": "2x Splicing: Synth Adaptation",
+          "operation": "multiply",
+          "value": "x3.6"
+        },
+        {
+          "label": "3x Splicing Humanity: Synth Support",
+          "operation": "multiply",
+          "value": "x15.63"
+        },
+        {
+          "label": "19x Achievement: Synth Infinite Achievement",
+          "operation": "multiply",
+          "value": "x6.12"
+        },
+        {
+          "label": "AI: AI Synth",
+          "operation": "multiply",
+          "value": "x1.1"
+        },
+        {
+          "label": "AI Fleet: AI Synth",
+          "operation": "multiply",
+          "value": "x1.1"
+        },
+        {
+          "label": "3x Reinforce: Reinforce Bonus",
+          "operation": "multiply",
+          "value": "x2500"
+        },
+        {
+          "label": "4x Reinforce: Synth Speed",
+          "operation": "multiply",
+          "value": "x2.000e4"
+        },
+        {
+          "label": "Reinforce: Titan Building",
+          "operation": "multiply",
+          "value": "x4"
+        },
+        {
+          "label": "Reintegration: Reintegration",
+          "operation": "multiply",
+          "value": "x2"
+        },
+        {
+          "label": "Fleet: Battle Clear Bonus",
+          "operation": "multiply",
+          "value": "x10.83"
+        },
+        {
+          "label": "Fleet Unstable: Unstable Synth Speed",
+          "operation": "multiply",
+          "value": "x2006.67"
+        },
+        {
+          "label": "9x Fleet: Synth Speed",
+          "operation": "multiply",
+          "value": "x8139.55"
+        },
+        {
+          "label": "Fleet: Void Energy Replacement",
+          "operation": "multiply",
+          "value": "x2"
+        },
+        {
+          "label": "Fleet: Synth Plans",
+          "operation": "multiply",
+          "value": "x10"
+        }
+      ]
+    },
+    {
+      "stat": "Synth/synth-xp-multiplier.md",
+      "entries": [
+        {
+          "label": "Warp: Synth XP Gain MK 1",
+          "operation": "flat_add",
+          "value": "+1"
+        },
+        {
+          "label": "Titan Synth: Titan Modules",
+          "operation": "multiply",
+          "value": "x0.00781"
+        },
+        {
+          "label": "Challenge: Synth Purity",
+          "operation": "multiply",
+          "value": "x32"
+        },
+        {
+          "label": "Materials Engineer: Warp Core Siphoning",
+          "operation": "multiply",
+          "value": "x2"
+        }
+      ]
+    },
+    {
+      "stat": "Titan Array/titan-array-capacity.md",
+      "entries": [
+        {
+          "label": "3x Titan Array Core: Titan Array Capacity",
+          "operation": "flat_add",
+          "value": "+4"
+        },
+        {
+          "label": "Compute Iteration: Titan Array Capacity",
+          "operation": "flat_add",
+          "value": "+1"
+        },
+        {
+          "label": "Alien Synth: Veil Concentrate",
+          "operation": "flat_add",
+          "value": "+3"
+        },
+        {
+          "label": "Shard: Titan Shard XV",
+          "operation": "flat_add",
+          "value": "+1"
+        },
+        {
+          "label": "2x Research: Titan Array Capacity",
+          "operation": "flat_add",
+          "value": "+2"
+        },
+        {
+          "label": "2x Residuum: Titan Array Capacity",
+          "operation": "flat_add",
+          "value": "+2"
+        },
+        {
+          "label": "Senectus: Titan Array Capacity",
+          "operation": "flat_add",
+          "value": "+1"
+        },
+        {
+          "label": "Tiberinus: Titan Array Capacity",
+          "operation": "flat_add",
+          "value": "+1"
+        },
+        {
+          "label": "Ullr: Titan Array Capacity",
+          "operation": "flat_add",
+          "value": "+1"
+        },
+        {
+          "label": "2x Splicing Humanity: Titan Array Capacity",
+          "operation": "flat_add",
+          "value": "+2"
+        }
+      ]
+    },
+    {
+      "stat": "Veil Shift/alignment-gain-multiplier.md",
+      "entries": [
+        {
+          "label": "2x Research: Alignment Gain Multiplier",
+          "operation": "multiply",
+          "value": "x1.21"
+        },
+        {
+          "label": "Ullr: Alignment Gain",
+          "operation": "multiply",
+          "value": "x1.15"
+        },
+        {
+          "label": "Splicing Humanity: Alignment Gain",
+          "operation": "multiply",
+          "value": "x1.5"
+        },
+        {
+          "label": "2x Fleet: Alignment Gain",
+          "operation": "multiply",
+          "value": "x4.38"
+        }
+      ]
+    },
+    {
+      "stat": "Veil Shift/alignment-normal-sector-scaling-coefficient.md",
+      "entries": [
+        {
+          "label": "Reintegration: Alignment Improvement",
+          "operation": "flat_add",
+          "value": "+1"
+        }
+      ]
+    },
+    {
+      "stat": "Veil Shift/alignment-shifted-sector-scaling-coefficient.md",
+      "entries": [
+        {
+          "label": "Reintegration: Alignment Improvement",
+          "operation": "flat_add",
+          "value": "+1"
+        }
+      ]
+    },
+    {
+      "stat": "Void Device/max-shard-links.md",
+      "entries": [
+        {
+          "label": "Xeno Phenomenologist: Creative Shard Utilization",
+          "operation": "flat_add",
+          "value": "+1"
+        },
+        {
+          "label": "Crew Mastery: Shard Link Mastery",
+          "operation": "flat_add",
+          "value": "+1"
+        },
+        {
+          "label": "Crew Mastery 2: Shard Link Mastery",
+          "operation": "flat_add",
+          "value": "+1"
+        },
+        {
+          "label": "2x Fleet: Shard Link",
+          "operation": "flat_add",
+          "value": "+2"
+        }
+      ]
+    },
+    {
+      "stat": "Void Device/previously-completed-shard-drop-amount.md",
+      "entries": [
+        {
+          "label": "3x Reinforce: Reinforce Bonus",
+          "operation": "multiply",
+          "value": "x180"
+        },
+        {
+          "label": "Reinforce: Completed Shard Bonus",
+          "operation": "multiply",
+          "value": "x69"
+        },
+        {
+          "label": "Reinforce: Titan Building",
+          "operation": "multiply",
+          "value": "x10"
+        }
+      ]
+    },
+    {
+      "stat": "Void Device/shard-dissonance-gain-multiplier.md",
+      "entries": [
+        {
+          "label": "Achievement: Shard Dissonance Achievement",
+          "operation": "multiply",
+          "value": "x1.1"
+        },
+        {
+          "label": "Fleet: Dissonance Gain",
+          "operation": "multiply",
+          "value": "x1.5"
+        }
+      ]
+    },
+    {
+      "stat": "Void Device/shard-drop-amount.md",
+      "entries": [
+        {
+          "label": "2x Research: Shard Resonance",
+          "operation": "flat_add",
+          "value": "+2"
+        },
+        {
+          "label": "Xeno Phenomenologist: Creative Shard Utilization",
+          "operation": "flat_add",
+          "value": "+1"
+        },
+        {
+          "label": "Alien Synth: Alien Integration",
+          "operation": "multiply",
+          "value": "x5"
+        },
+        {
+          "label": "Shard: Manifest Shard X",
+          "operation": "multiply",
+          "value": "x5"
+        },
+        {
+          "label": "Ship: Titan Utilities",
+          "operation": "multiply",
+          "value": "x3"
+        },
+        {
+          "label": "Research: Shard Gain Tech",
+          "operation": "multiply",
+          "value": "x2.59"
+        },
+        {
+          "label": "Oizys: Shard Drop Amount",
+          "operation": "multiply",
+          "value": "x2"
+        },
+        {
+          "label": "5x Achievement: V. Device Achievement",
+          "operation": "multiply",
+          "value": "x1.61051"
+        },
+        {
+          "label": "2x Reinforce: Reinforce Bonus",
+          "operation": "multiply",
+          "value": "x3"
+        },
+        {
+          "label": "2x Reinforce: Shard Drop Amount",
+          "operation": "multiply",
+          "value": "x4"
+        },
+        {
+          "label": "Fleet: Shard Drop Amount",
+          "operation": "multiply",
+          "value": "x2"
+        }
+      ]
+    },
+    {
+      "stat": "Void Device/veil-shard-drop-amount.md",
+      "entries": [
+        {
+          "label": "Phonoi: Veil Piercer Amp",
+          "operation": "multiply",
+          "value": "x5"
+        }
+      ]
+    },
+    {
+      "stat": "Warp/residiuum-upgrade-persist.md",
+      "entries": [
+        {
+          "label": "Reinforce: Titan Transition",
+          "operation": "flat_add",
+          "value": "+1"
+        },
+        {
+          "label": "Fleet: Warp Residuum",
+          "operation": "flat_add",
+          "value": "+1"
+        },
+        {
+          "label": "3x Fleet: Warp Residuum Keep",
+          "operation": "flat_add",
+          "value": "+4"
+        }
+      ]
+    }
+  ]
+}

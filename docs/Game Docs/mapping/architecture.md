@@ -17,7 +17,21 @@ The game snapshot is **evidence**, not a static bonus definition. Do not store i
 | Verification | unmapped, identified, candidate, verified, conflicted |
 | System responsibility | producer domain, target stat owner, one or more calculator consumers |
 
-**Pre-Titan is not synonymous with immutable.** A Fleet/Base/Warp bonus may be from old gameplay and read-only in the current Titan Calculator, but still change when the user imports new progression. Prefer importing a source's levels and calculating the effect from a verified formula. Snapshot fallback values require a real available imported value and must be marked partial otherwise.
+**Correction: mandatory Titan Task List completion makes specified pre-Titan progression static at Titan entry.** Treat its completed levels/unlocks as fixed reference baseline, not sources that need growth tracking in Titan calculators. The gate alone does **not** prove that every pre-existing system or every subsequently added upgrade is capped, nor that owned Shards are currently equipped. Post-Titan extensions and active configuration remain separate player state.
+
+### Mandatory Titan entry completion (player-confirmed, 2026-12-06)
+
+| Source system | Required gate completion |
+|---|---|
+| Synth | Infinite all regular Synth materials through Tier 17 (T17), all Tier 1 (T1) Alien Synth materials, and complete Fixtures Rows 1–3 |
+| Reactor | Reach Baseline Loop 12 |
+| Research | Max all Research to 1.00e99 and all Specimen Research |
+| Warp | Purchase all Warp upgrades through Rumina |
+| V Device / Shards | Unlock all Key Shards |
+| Fleet | Clear all galaxies and purchase all artifact upgrades through Galaxy 10 |
+| Combat | Beat Sector 149 |
+
+These requirements define the **fixed Titan-entry completion baseline** for the specified content, not every unlock/level introduced later in a system. Do not model growth past those pre-Titan caps unless a Titan-era extension specifically exists. A permanent unlocked Shard and its currently equipped/active state are different dimensions.
 
 ## Proposed Supabase lookup tables
 
@@ -36,6 +50,12 @@ Use suitable `numeric` precision/scale or exact-decimal text where necessary. La
 
 **Existing Supabase:** `crew_alien_aspect_upgrade_reference`, `warp_nodes`, `crew_upgrade_cost_reference`, `core_upgrade_cost_reference`, `titan_slot_reference`, `player_crew_upgrades`, `player_warp_nodes`, etc. Link new effects to their owning definitions and player records without copying levels and costs into another mutable structure.
 
+## Shards / Void Device ownership and cross-calculator display
+
+**Void Device (Shards) is an independent calculator domain, not part of Warp.** Canonical Shard reference definitions and player-specific unlock, configuration, linked/equipped and active state belong to the shared Shard domain/PlayerWorkspace. Shard-to-stat effects link through `game_bonus_effect_reference` with explicit activation conditions. Synth must display shard data/effects relevant to Synth, Crew those relevant to Crew, and similarly for any other consumer. These are shared projections, not separate persisted shard records or duplicate business logic.
+
+Analogous precedent: Crew Infusions are managed/displayed in Core in relation to Specimens and consumed by Crew. The site of progression/configuration and the calculators that show its effects are separate decisions. Support an explicit `game_calculator_stat_reference` or equivalent consumption mapping if a target stat is needed on multiple pages; do not infer UI ownership only from bonus folder names.
+
 ## Runtime calculation
 
 ```text
@@ -53,7 +73,7 @@ Stat aggregation stages (different profiles per stat)
         ↓
 Effective stat + contributed sources + unresolved-source diagnostics
         ↓
-Core / Synth / Warp / Crew / Research / Compute / Reactor consumers
+Core / Synth / Warp / Shards / Crew / Research / Compute / Reactor consumers
 ```
 
 Guest/authenticated behavior is identical except cloud storage; simulation actions update the workspace scenario, never the baseline. Never merge different systems' advancement logic into one target-stat calculator.
@@ -71,9 +91,16 @@ Guest/authenticated behavior is identical except cloud storage; simulation actio
 
 1. Review all generated stat mapping pages against raw files for parsing exceptions and ambiguous names.
 2. Establish canonical stat IDs and deduplicated source IDs across all bonus category files, then stable source-to-stat effect records.
-3. For each source, verify era, progression table/save path, player-specific activation and calculator mutability.
+3. For each source, identify Task-List-completed pre-Titan baseline vs Titan-era extensions, progression table/save path and player-specific conditional activation.
 4. Populate static Supabase references, preserving evidence and version ranges. Do not create duplicate sources per output stat.
 5. Verify the Synth Speed vertical slice, then Warp charge/discharge, Battle/Core, Reactor, Crew and other systems.
 6. Add exact decimal regression tests against matched saves with source-level and final-stat evidence.
 
 **No SQL executed in this task.**
+
+
+## Titan-entry Synth completion terminology (2026-12-06)
+
+**Player-confirmed Titan Task List prerequisite:** Complete regular Synth materials **through Tier 17 (T17)** to Infinite, **all Tier 1 (T1) Alien Synth materials**, and **Fixtures Rows 1–3**. Regular Synth materials are organized in **tiers**; Fixtures are organized in **rows**. Do not say “Fixtures through T17”, and do not imply Tier 2 Alien Synth is a prerequisite.
+
+**Wiki cross-check:** [Synth](https://spaceidle.game-vault.net/wiki/Synth) separates regular recipes from Alien Synth recipes and identifies Fixture Rows 1–3 separately from Row 4. The wiki says Fixture Row 4 unlocks at sector 150 upon completing the second task list, consistent with Rows 1–3 being the relevant pre-Titan set. The exact Task List requirements above were supplied by the player, not independently transcribed from a Task List page.

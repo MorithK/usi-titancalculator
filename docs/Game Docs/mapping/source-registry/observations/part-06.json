@@ -1,0 +1,887 @@
+{
+  "source": "original Game Docs/bonuses files",
+  "offset": 70,
+  "count": 14,
+  "stats": [
+    {
+      "stat": "Crew/Technician/technician-splice-slots.md",
+      "entries": [
+        {
+          "label": "Reintegration: Additional Splice Aspects",
+          "operation": "flat_add",
+          "value": "+1"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Technician/technician-starting-rank-points.md",
+      "entries": [
+        {
+          "label": "Tiberinus: Technician Rank Points",
+          "operation": "flat_add",
+          "value": "+10"
+        },
+        {
+          "label": "Splicing Humanity: Starting Rank Points",
+          "operation": "flat_add",
+          "value": "+5"
+        },
+        {
+          "label": "Fleet: Starting Rank Points",
+          "operation": "flat_add",
+          "value": "+5"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Technician/technician-verdanix-resistance-rate-multiplier.md",
+      "entries": [
+        {
+          "label": "Splicing: Verdanix Infusion",
+          "operation": "multiply",
+          "value": "x8.57"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Technician/technician-wraithtex-resistance-rate-multiplier.md",
+      "entries": [
+        {
+          "label": "Splicing: Wraithtex Infusion",
+          "operation": "multiply",
+          "value": "x9.23"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Technician/technician-xyloquant-resistance-rate-multiplier.md",
+      "entries": [
+        {
+          "label": "Splicing: Xyloquant Infusion",
+          "operation": "multiply",
+          "value": "x1.4483"
+        }
+      ]
+    },
+    {
+      "stat": "Reactor/overdrive-speed.md",
+      "entries": [
+        {
+          "label": "Compute Strata: Growth Upgrades",
+          "operation": "multiply",
+          "value": "x1.84544"
+        },
+        {
+          "label": "Titan Synth: Titan Modules",
+          "operation": "multiply",
+          "value": "x1.95"
+        },
+        {
+          "label": "Alien Synth: Antum Extract",
+          "operation": "multiply",
+          "value": "x1.2"
+        },
+        {
+          "label": "Module: Overdrive Booster",
+          "operation": "multiply",
+          "value": "x26"
+        },
+        {
+          "label": "Synth: Synth Overdrive Speed",
+          "operation": "multiply",
+          "value": "x1.5"
+        },
+        {
+          "label": "Fixture 3: Overdrive Speed",
+          "operation": "multiply",
+          "value": "x95.4"
+        },
+        {
+          "label": "Fixture 4: Overdrive Speed",
+          "operation": "multiply",
+          "value": "x15.41"
+        },
+        {
+          "label": "Shard: Overdrive Shard XI",
+          "operation": "multiply",
+          "value": "x7.5"
+        },
+        {
+          "label": "Shard: Versatile Shard XIV",
+          "operation": "multiply",
+          "value": "x6"
+        },
+        {
+          "label": "Reinforce: Task List Upgrade",
+          "operation": "multiply",
+          "value": "x1.6"
+        },
+        {
+          "label": "Ship: Titan Utilities",
+          "operation": "multiply",
+          "value": "x5.31e4"
+        },
+        {
+          "label": "Powercell: Overdrive Speed",
+          "operation": "multiply",
+          "value": "x5.52"
+        },
+        {
+          "label": "8x Research: Overdrive Charge Speed",
+          "operation": "multiply",
+          "value": "x34.88"
+        },
+        {
+          "label": "2x Research: OD Charge Tech",
+          "operation": "multiply",
+          "value": "x9035.56"
+        },
+        {
+          "label": "Warp: Overdrive Charge Speed",
+          "operation": "multiply",
+          "value": "x1.61051"
+        },
+        {
+          "label": "4x Residuum: Overdrive Speed",
+          "operation": "multiply",
+          "value": "x15.89"
+        },
+        {
+          "label": "2x Oizys: Overdrive Charge Speed",
+          "operation": "multiply",
+          "value": "x1.3225"
+        },
+        {
+          "label": "Quirinus: Overdrive Charge Speed",
+          "operation": "multiply",
+          "value": "x2"
+        },
+        {
+          "label": "Rumina: Overdrive Charge Speed",
+          "operation": "multiply",
+          "value": "x2"
+        },
+        {
+          "label": "2x Senectus: Overdrive Charge Speed",
+          "operation": "multiply",
+          "value": "x9"
+        },
+        {
+          "label": "Ullr: Overdrive Charge Speed",
+          "operation": "multiply",
+          "value": "x2"
+        },
+        {
+          "label": "2x Splicing: Overdrive Adaptation",
+          "operation": "multiply",
+          "value": "x1.6359"
+        },
+        {
+          "label": "2x Splicing Humanity: Overdrive Support",
+          "operation": "multiply",
+          "value": "x5"
+        },
+        {
+          "label": "2x Splicing Corruption: Overdrive Support",
+          "operation": "multiply",
+          "value": "x4"
+        },
+        {
+          "label": "9x Achievement: Overdrive Tier Achievement",
+          "operation": "multiply",
+          "value": "x1.55133"
+        },
+        {
+          "label": "2x Reinforce: Reinforce Bonus",
+          "operation": "multiply",
+          "value": "x3"
+        },
+        {
+          "label": "2x Reinforce: Overdrive Charge Speed",
+          "operation": "multiply",
+          "value": "x5.63"
+        },
+        {
+          "label": "Reinforce: Overdrive Improvement",
+          "operation": "multiply",
+          "value": "x3"
+        },
+        {
+          "label": "Reinforce: Titan Building",
+          "operation": "multiply",
+          "value": "x2"
+        },
+        {
+          "label": "Reintegration: Reintegration",
+          "operation": "multiply",
+          "value": "x2"
+        },
+        {
+          "label": "Reintegration: Overdrive",
+          "operation": "multiply",
+          "value": "x10"
+        },
+        {
+          "label": "Fleet: Battle Clear Bonus",
+          "operation": "multiply",
+          "value": "x2.03"
+        },
+        {
+          "label": "Fleet Unstable: Unstable Overdrive",
+          "operation": "multiply",
+          "value": "x4.82"
+        },
+        {
+          "label": "4x Fleet: Overdrive Charge Speed",
+          "operation": "multiply",
+          "value": "x11.81"
+        },
+        {
+          "label": "Veil Antumbra: Overdrive Speed",
+          "operation": "multiply",
+          "value": "x10.7"
+        }
+      ]
+    },
+    {
+      "stat": "Research/bonus-to-applied-research.md",
+      "entries": [
+        {
+          "label": "Titan Synth: Titan Modules",
+          "operation": "multiply",
+          "value": "x1.10e7"
+        },
+        {
+          "label": "Module: Research Assistor",
+          "operation": "multiply",
+          "value": "x111"
+        },
+        {
+          "label": "Synth: Synth AF Research",
+          "operation": "multiply",
+          "value": "x3.5"
+        },
+        {
+          "label": "Shard: Research Shard VIII",
+          "operation": "multiply",
+          "value": "x7"
+        },
+        {
+          "label": "Shard: Capital Research Shard XIV",
+          "operation": "multiply",
+          "value": "x5069"
+        },
+        {
+          "label": "Reinforce: Task List Upgrade",
+          "operation": "multiply",
+          "value": "x7"
+        },
+        {
+          "label": "Ship: Titan Systems",
+          "operation": "multiply",
+          "value": "x2.00e16"
+        },
+        {
+          "label": "Ship: Titan Utilities",
+          "operation": "multiply",
+          "value": "x1429"
+        },
+        {
+          "label": "Powercell: AF Research Bonus",
+          "operation": "multiply",
+          "value": "x3.38"
+        },
+        {
+          "label": "Overdrive: Research Active",
+          "operation": "multiply",
+          "value": "x5"
+        },
+        {
+          "label": "Overdrive: Research Passive",
+          "operation": "multiply",
+          "value": "x5.56e19"
+        },
+        {
+          "label": "Overdrive: Research Tier Bonus",
+          "operation": "multiply",
+          "value": "x9.09e7"
+        },
+        {
+          "label": "13x Research: Applied Research Gain",
+          "operation": "multiply",
+          "value": "x8192"
+        },
+        {
+          "label": "5x Warp: Applied Research Bonus",
+          "operation": "multiply",
+          "value": "x6.854e6"
+        },
+        {
+          "label": "2x Warp: AF Research Bonus",
+          "operation": "multiply",
+          "value": "x4365.7"
+        },
+        {
+          "label": "Residuum: AF Research",
+          "operation": "multiply",
+          "value": "x97.66"
+        },
+        {
+          "label": "2x Oizys: AF Research Bonus",
+          "operation": "multiply",
+          "value": "x121"
+        },
+        {
+          "label": "2x Quirinus: AF Research Bonus",
+          "operation": "multiply",
+          "value": "x72.25"
+        },
+        {
+          "label": "Rumina: AF Research",
+          "operation": "multiply",
+          "value": "x8.5"
+        },
+        {
+          "label": "Senectus: AF Research",
+          "operation": "multiply",
+          "value": "x7"
+        },
+        {
+          "label": "Ullr: AF Research",
+          "operation": "multiply",
+          "value": "x1.6"
+        },
+        {
+          "label": "Spliced Researcher: Research Discipline",
+          "operation": "multiply",
+          "value": "x108.54"
+        },
+        {
+          "label": "Spliced Researcher: Research Enlightenment",
+          "operation": "multiply",
+          "value": "x71.42"
+        },
+        {
+          "label": "2x Splicing: Research Adaptation",
+          "operation": "multiply",
+          "value": "x7.16"
+        },
+        {
+          "label": "Spliced Materials Engineer: Enhanced Research",
+          "operation": "multiply",
+          "value": "x4.03"
+        },
+        {
+          "label": "Spliced Materials Engineer: Corrupt Research",
+          "operation": "multiply",
+          "value": "x6.47"
+        },
+        {
+          "label": "3x Splicing Humanity: Research Support",
+          "operation": "multiply",
+          "value": "x64"
+        },
+        {
+          "label": "8x Achievement: Capital Research Achievement",
+          "operation": "multiply",
+          "value": "x1.47746"
+        },
+        {
+          "label": "2x Reinforce: Reinforce Bonus",
+          "operation": "multiply",
+          "value": "x250"
+        },
+        {
+          "label": "Reinforce: Applied and Fundamental Research",
+          "operation": "multiply",
+          "value": "x30"
+        },
+        {
+          "label": "Reinforce: Research Improvement",
+          "operation": "multiply",
+          "value": "x20"
+        },
+        {
+          "label": "Reinforce: Titan Building",
+          "operation": "multiply",
+          "value": "x5"
+        },
+        {
+          "label": "Reintegration: AF Research",
+          "operation": "multiply",
+          "value": "x50"
+        },
+        {
+          "label": "Fleet Unstable: Unstable AF Research",
+          "operation": "multiply",
+          "value": "x6912.35"
+        },
+        {
+          "label": "2x Fleet: Applied Research",
+          "operation": "multiply",
+          "value": "x38.5"
+        },
+        {
+          "label": "Fleet: Applied and Fundamental Research",
+          "operation": "multiply",
+          "value": "x11"
+        },
+        {
+          "label": "2x Fleet: AF Research",
+          "operation": "multiply",
+          "value": "x72.25"
+        },
+        {
+          "label": "Veil Antumbra: Applied Research",
+          "operation": "multiply",
+          "value": "x2.62e5"
+        }
+      ]
+    },
+    {
+      "stat": "Research/bonus-to-fundamental-research.md",
+      "entries": [
+        {
+          "label": "Titan Synth: Titan Modules",
+          "operation": "multiply",
+          "value": "x1.10e7"
+        },
+        {
+          "label": "Module: Research Assistor",
+          "operation": "multiply",
+          "value": "x111"
+        },
+        {
+          "label": "Synth: Synth AF Research",
+          "operation": "multiply",
+          "value": "x3.5"
+        },
+        {
+          "label": "Shard: Research Shard VIII",
+          "operation": "multiply",
+          "value": "x7"
+        },
+        {
+          "label": "Shard: Capital Research Shard XIV",
+          "operation": "multiply",
+          "value": "x5069"
+        },
+        {
+          "label": "Reinforce: Task List Upgrade",
+          "operation": "multiply",
+          "value": "x7"
+        },
+        {
+          "label": "Ship: Titan Systems",
+          "operation": "multiply",
+          "value": "x2.00e16"
+        },
+        {
+          "label": "Ship: Titan Utilities",
+          "operation": "multiply",
+          "value": "x1429"
+        },
+        {
+          "label": "Powercell: AF Research Bonus",
+          "operation": "multiply",
+          "value": "x3.38"
+        },
+        {
+          "label": "Overdrive: Research Active",
+          "operation": "multiply",
+          "value": "x5"
+        },
+        {
+          "label": "Overdrive: Research Passive",
+          "operation": "multiply",
+          "value": "x5.56e19"
+        },
+        {
+          "label": "Overdrive: Research Tier Bonus",
+          "operation": "multiply",
+          "value": "x9.09e7"
+        },
+        {
+          "label": "13x Research: Fundamental Research Gain",
+          "operation": "multiply",
+          "value": "x8192"
+        },
+        {
+          "label": "5x Warp: Fundamental Research Bonus",
+          "operation": "multiply",
+          "value": "x6.854e6"
+        },
+        {
+          "label": "2x Warp: AF Research Bonus",
+          "operation": "multiply",
+          "value": "x4365.7"
+        },
+        {
+          "label": "Residuum: AF Research",
+          "operation": "multiply",
+          "value": "x97.66"
+        },
+        {
+          "label": "2x Oizys: AF Research Bonus",
+          "operation": "multiply",
+          "value": "x121"
+        },
+        {
+          "label": "2x Quirinus: AF Research Bonus",
+          "operation": "multiply",
+          "value": "x72.25"
+        },
+        {
+          "label": "Rumina: AF Research",
+          "operation": "multiply",
+          "value": "x8.5"
+        },
+        {
+          "label": "Senectus: AF Research",
+          "operation": "multiply",
+          "value": "x7"
+        },
+        {
+          "label": "Ullr: AF Research",
+          "operation": "multiply",
+          "value": "x1.6"
+        },
+        {
+          "label": "Spliced Researcher: Research Discipline",
+          "operation": "multiply",
+          "value": "x108.54"
+        },
+        {
+          "label": "Spliced Researcher: Research Enlightenment",
+          "operation": "multiply",
+          "value": "x71.57"
+        },
+        {
+          "label": "2x Splicing: Research Adaptation",
+          "operation": "multiply",
+          "value": "x7.16"
+        },
+        {
+          "label": "Spliced Materials Engineer: Enhanced Research",
+          "operation": "multiply",
+          "value": "x4.04"
+        },
+        {
+          "label": "Spliced Materials Engineer: Corrupt Research",
+          "operation": "multiply",
+          "value": "x6.47"
+        },
+        {
+          "label": "3x Splicing Humanity: Research Support",
+          "operation": "multiply",
+          "value": "x64"
+        },
+        {
+          "label": "8x Achievement: Capital Research Achievement",
+          "operation": "multiply",
+          "value": "x1.47746"
+        },
+        {
+          "label": "2x Reinforce: Reinforce Bonus",
+          "operation": "multiply",
+          "value": "x250"
+        },
+        {
+          "label": "Reinforce: Applied and Fundamental Research",
+          "operation": "multiply",
+          "value": "x30"
+        },
+        {
+          "label": "Reinforce: Research Improvement",
+          "operation": "multiply",
+          "value": "x20"
+        },
+        {
+          "label": "Reinforce: Titan Building",
+          "operation": "multiply",
+          "value": "x5"
+        },
+        {
+          "label": "Reintegration: AF Research",
+          "operation": "multiply",
+          "value": "x50"
+        },
+        {
+          "label": "Fleet Unstable: Unstable AF Research",
+          "operation": "multiply",
+          "value": "x6912.35"
+        },
+        {
+          "label": "2x Fleet: Fundamental Research",
+          "operation": "multiply",
+          "value": "x38.5"
+        },
+        {
+          "label": "Fleet: Applied and Fundamental Research",
+          "operation": "multiply",
+          "value": "x11"
+        },
+        {
+          "label": "2x Fleet: AF Research",
+          "operation": "multiply",
+          "value": "x72.25"
+        },
+        {
+          "label": "Veil Penumbra: Fundamental Research",
+          "operation": "multiply",
+          "value": "x2.62e5"
+        }
+      ]
+    },
+    {
+      "stat": "Research/bonus-to-specimen-research.md",
+      "entries": [
+        {
+          "label": "Alien Synth: Alien Integration",
+          "operation": "multiply",
+          "value": "x41"
+        },
+        {
+          "label": "Fixture 2: Specimen Research",
+          "operation": "multiply",
+          "value": "x8.40e7"
+        },
+        {
+          "label": "Shard: Capital Research Shard XIV",
+          "operation": "multiply",
+          "value": "x2"
+        },
+        {
+          "label": "Reinforce: Task List Upgrade",
+          "operation": "multiply",
+          "value": "x4"
+        },
+        {
+          "label": "Ship: Titan Utilities",
+          "operation": "multiply",
+          "value": "x8"
+        },
+        {
+          "label": "Powercell: Specimen Research",
+          "operation": "multiply",
+          "value": "x14.55"
+        },
+        {
+          "label": "8x Research: Specimen Research",
+          "operation": "multiply",
+          "value": "x253.24"
+        },
+        {
+          "label": "Research: Specimen Research Tech",
+          "operation": "multiply",
+          "value": "x4.91e9"
+        },
+        {
+          "label": "3x Warp: Specimen Research Bonus",
+          "operation": "multiply",
+          "value": "x1.698e5"
+        },
+        {
+          "label": "2x Residuum: Specimen Research",
+          "operation": "multiply",
+          "value": "x13.12"
+        },
+        {
+          "label": "Oizys: Specimen Research",
+          "operation": "multiply",
+          "value": "x3"
+        },
+        {
+          "label": "Phonoi: Specimen Research",
+          "operation": "multiply",
+          "value": "x3.5"
+        },
+        {
+          "label": "2x Rumina: Specimen Research",
+          "operation": "multiply",
+          "value": "x9"
+        },
+        {
+          "label": "Senectus: Specimen Research",
+          "operation": "multiply",
+          "value": "x2"
+        },
+        {
+          "label": "Ullr: Specimen Research",
+          "operation": "multiply",
+          "value": "x3.5"
+        },
+        {
+          "label": "5x Splicing Corruption: Specimen Research Support",
+          "operation": "multiply",
+          "value": "x243"
+        },
+        {
+          "label": "7x Achievement: Specimen Research Achievement",
+          "operation": "multiply",
+          "value": "x1.4071"
+        },
+        {
+          "label": "AI Fleet: AI Specimen Research",
+          "operation": "multiply",
+          "value": "x1.25"
+        },
+        {
+          "label": "Reinforce: Reinforce Bonus",
+          "operation": "multiply",
+          "value": "x2"
+        },
+        {
+          "label": "2x Reinforce: Specimen",
+          "operation": "multiply",
+          "value": "x12"
+        },
+        {
+          "label": "Reinforce: Research Improvement",
+          "operation": "multiply",
+          "value": "x8"
+        },
+        {
+          "label": "Reinforce: Titan Building",
+          "operation": "multiply",
+          "value": "x4"
+        },
+        {
+          "label": "Reintegration: Specimen Research",
+          "operation": "multiply",
+          "value": "x5"
+        },
+        {
+          "label": "5x Fleet: Specimen Research",
+          "operation": "multiply",
+          "value": "x1168.75"
+        }
+      ]
+    },
+    {
+      "stat": "Research/bonus-to-verdanix-specimen-research.md",
+      "entries": [
+        {
+          "label": "Shard: Capital Research Shard XIV",
+          "operation": "multiply",
+          "value": "x474"
+        },
+        {
+          "label": "7x Research: Verdanix Research",
+          "operation": "multiply",
+          "value": "x128"
+        },
+        {
+          "label": "Warp: Verdanix Specimen Research Bonus",
+          "operation": "multiply",
+          "value": "x13.5"
+        },
+        {
+          "label": "Phonoi: Verdanix Research Bonus",
+          "operation": "multiply",
+          "value": "x6"
+        }
+      ]
+    },
+    {
+      "stat": "Research/bonus-to-wraithtex-specimen-research.md",
+      "entries": [
+        {
+          "label": "Shard: Capital Research Shard XIV",
+          "operation": "multiply",
+          "value": "x474"
+        },
+        {
+          "label": "7x Research: Wraithtex Research",
+          "operation": "multiply",
+          "value": "x128"
+        },
+        {
+          "label": "Warp: Wraithtex Specimen Research Bonus",
+          "operation": "multiply",
+          "value": "x13.5"
+        },
+        {
+          "label": "Phonoi: Wraithtex Research Bonus",
+          "operation": "multiply",
+          "value": "x6"
+        }
+      ]
+    },
+    {
+      "stat": "Research/bonus-to-xyloquant-specimen-research.md",
+      "entries": [
+        {
+          "label": "Shard: Capital Research Shard XIV",
+          "operation": "multiply",
+          "value": "x474"
+        },
+        {
+          "label": "7x Research: Xyloquant Research",
+          "operation": "multiply",
+          "value": "x128"
+        },
+        {
+          "label": "Warp: Xyloquant Specimen Research Bonus",
+          "operation": "multiply",
+          "value": "x13.5"
+        },
+        {
+          "label": "Phonoi: Xyloquant Research Bonus",
+          "operation": "multiply",
+          "value": "x6"
+        }
+      ]
+    },
+    {
+      "stat": "Research/bonus-to-yttaldar-specimen-research.md",
+      "entries": [
+        {
+          "label": "Shard: Capital Research Shard XIV",
+          "operation": "multiply",
+          "value": "x474"
+        },
+        {
+          "label": "7x Research: Yttaldar Research",
+          "operation": "multiply",
+          "value": "x128"
+        },
+        {
+          "label": "Warp: Yttaldar Specimen Research Bonus",
+          "operation": "multiply",
+          "value": "x13.5"
+        },
+        {
+          "label": "Phonoi: Yttaldar Research Bonus",
+          "operation": "multiply",
+          "value": "x6"
+        }
+      ]
+    },
+    {
+      "stat": "Research/bonus-to-zephyrion-specimen-research.md",
+      "entries": [
+        {
+          "label": "Shard: Capital Research Shard XIV",
+          "operation": "multiply",
+          "value": "x474"
+        },
+        {
+          "label": "7x Research: Zephyrion Research",
+          "operation": "multiply",
+          "value": "x128"
+        },
+        {
+          "label": "Warp: Zephyrion Specimen Research Bonus",
+          "operation": "multiply",
+          "value": "x13.5"
+        },
+        {
+          "label": "Phonoi: Zephyrion Research Bonus",
+          "operation": "multiply",
+          "value": "x6"
+        }
+      ]
+    }
+  ]
+}

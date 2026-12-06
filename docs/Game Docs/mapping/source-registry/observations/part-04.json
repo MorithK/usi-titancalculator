@@ -1,0 +1,207 @@
+{
+  "source": "original Game Docs/bonuses files",
+  "offset": 42,
+  "count": 14,
+  "stats": [
+    {
+      "stat": "Crew/Global/xyloquant-mastery-gain-multiplier.md",
+      "entries": [
+        {
+          "label": "Shard: Mastery Shard XIV",
+          "operation": "multiply",
+          "value": "x29"
+        },
+        {
+          "label": "Phonoi: Xyloquant Mastery Gain",
+          "operation": "multiply",
+          "value": "x3"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Global/xyloquant-resistance-rate-multiplier.md",
+      "entries": [
+        {
+          "label": "14x Research: Xyloquant Resistance Rate",
+          "operation": "multiply",
+          "value": "x17.14"
+        },
+        {
+          "label": "Phonoi: Xyloquant Resistance Rate",
+          "operation": "multiply",
+          "value": "x6"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Global/yttaldar-mastery-gain-multiplier.md",
+      "entries": [
+        {
+          "label": "Shard: Mastery Shard XIV",
+          "operation": "multiply",
+          "value": "x29"
+        },
+        {
+          "label": "Phonoi: Yttaldar Mastery Gain",
+          "operation": "multiply",
+          "value": "x3"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Global/yttaldar-resistance-rate-multiplier.md",
+      "entries": [
+        {
+          "label": "7x Research: Yttaldar Resistance Rate",
+          "operation": "multiply",
+          "value": "x17.09"
+        },
+        {
+          "label": "Phonoi: Yttaldar Resistance Rate",
+          "operation": "multiply",
+          "value": "x6"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Global/zephyrion-mastery-gain-multiplier.md",
+      "entries": [
+        {
+          "label": "Shard: Mastery Shard XIV",
+          "operation": "multiply",
+          "value": "x29"
+        },
+        {
+          "label": "Phonoi: Zephyrion Mastery Gain",
+          "operation": "multiply",
+          "value": "x3"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Global/zephyrion-resistance-rate-multiplier.md",
+      "entries": [
+        {
+          "label": "7x Research: Zephyrion Resistance Rate",
+          "operation": "multiply",
+          "value": "x17.09"
+        },
+        {
+          "label": "Phonoi: Zephyrion Resistance Rate",
+          "operation": "multiply",
+          "value": "x6"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Phenomenologist/phenomenologist-alien-potency.md",
+      "entries": [
+        {
+          "label": "Tiberinus: Phenomenologist Alien Potency",
+          "operation": "multiply",
+          "value": "x1.1"
+        },
+        {
+          "label": "2x Splicing: Alien Potency",
+          "operation": "multiply",
+          "value": "x1.4416"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Phenomenologist/phenomenologist-base-corruption-cap.md",
+      "entries": [
+        {
+          "label": "Tiberinus: Phenomenologist Corruption Cap",
+          "operation": "flat_add",
+          "value": "+10"
+        },
+        {
+          "label": "2x Splicing: Corruption Tolerance",
+          "operation": "flat_add",
+          "value": "+150"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Phenomenologist/phenomenologist-mastery-gain-multiplier.md",
+      "entries": [
+        {
+          "label": "Tiberinus: Phenomenologist Mastery Gain",
+          "operation": "multiply",
+          "value": "x6"
+        },
+        {
+          "label": "2x Splicing: Mastery Gain",
+          "operation": "multiply",
+          "value": "x860.4"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Phenomenologist/phenomenologist-resistance-rate-multiplier.md",
+      "entries": [
+        {
+          "label": "Tiberinus: Phenomenologist Resistance Rate",
+          "operation": "multiply",
+          "value": "x5"
+        },
+        {
+          "label": "2x Splicing: Resistance Rate",
+          "operation": "multiply",
+          "value": "x125.13"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Phenomenologist/phenomenologist-splice-slots.md",
+      "entries": [
+        {
+          "label": "Reintegration: Additional Splice Aspects",
+          "operation": "flat_add",
+          "value": "+1"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Phenomenologist/phenomenologist-starting-rank-points.md",
+      "entries": [
+        {
+          "label": "Tiberinus: Phenomenologist Rank Points",
+          "operation": "flat_add",
+          "value": "+10"
+        },
+        {
+          "label": "Splicing Humanity: Starting Rank Points",
+          "operation": "flat_add",
+          "value": "+5"
+        },
+        {
+          "label": "Fleet: Starting Rank Points",
+          "operation": "flat_add",
+          "value": "+5"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Phenomenologist/phenomenologist-verdanix-resistance-rate-multiplier.md",
+      "entries": [
+        {
+          "label": "Splicing: Verdanix Infusion",
+          "operation": "multiply",
+          "value": "x1.4483"
+        }
+      ]
+    },
+    {
+      "stat": "Crew/Phenomenologist/phenomenologist-xyloquant-resistance-rate-multiplier.md",
+      "entries": [
+        {
+          "label": "Splicing: Xyloquant Infusion",
+          "operation": "multiply",
+          "value": "x6.22"
+        }
+      ]
+    }
+  ]
+}

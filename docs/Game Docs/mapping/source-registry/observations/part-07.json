@@ -1,0 +1,622 @@
+{
+  "source": "original Game Docs/bonuses files",
+  "offset": 84,
+  "count": 14,
+  "stats": [
+    {
+      "stat": "Research/specimen-gain-bonus.md",
+      "entries": [
+        {
+          "label": "Alien Synth: Alien Integration",
+          "operation": "multiply",
+          "value": "x11"
+        },
+        {
+          "label": "Alien Synth: Penum Oil",
+          "operation": "multiply",
+          "value": "x1.61051"
+        },
+        {
+          "label": "Synth: Synth Specimen Gain",
+          "operation": "multiply",
+          "value": "x3.5"
+        },
+        {
+          "label": "Fixture 4: Specimen Gain",
+          "operation": "multiply",
+          "value": "x15.41"
+        },
+        {
+          "label": "2x Powercell: Specimen Gain",
+          "operation": "multiply",
+          "value": "x25.61"
+        },
+        {
+          "label": "Research: Specimen Gain Tech",
+          "operation": "multiply",
+          "value": "x4.91e9"
+        },
+        {
+          "label": "Warp: Specimen Gain Bonus",
+          "operation": "multiply",
+          "value": "x117.39"
+        },
+        {
+          "label": "3x Residuum: Specimen Gain",
+          "operation": "multiply",
+          "value": "x15.42"
+        },
+        {
+          "label": "Oizys: Specimen Gain",
+          "operation": "multiply",
+          "value": "x2"
+        },
+        {
+          "label": "Phonoi: Veil Piercer Amp",
+          "operation": "multiply",
+          "value": "x6"
+        },
+        {
+          "label": "Rumina: Specimen Gain",
+          "operation": "multiply",
+          "value": "x2.5"
+        },
+        {
+          "label": "3x Splicing Corruption: Specimen Support",
+          "operation": "multiply",
+          "value": "x15.63"
+        },
+        {
+          "label": "3x Reinforce: Specimen",
+          "operation": "multiply",
+          "value": "x120"
+        },
+        {
+          "label": "Reintegration: Specimen Gain",
+          "operation": "multiply",
+          "value": "x4"
+        },
+        {
+          "label": "Fleet Unstable: Unstable Specimen Gain",
+          "operation": "multiply",
+          "value": "x37.56"
+        },
+        {
+          "label": "2x Fleet: Specimen Gain Bonus",
+          "operation": "multiply",
+          "value": "x6"
+        },
+        {
+          "label": "4x Fleet: Specimen Gain",
+          "operation": "multiply",
+          "value": "x66.13"
+        }
+      ]
+    },
+    {
+      "stat": "Research/verdanix-specimen-gain-bonus.md",
+      "entries": []
+    },
+    {
+      "stat": "Research/wraithtex-specimen-gain-bonus.md",
+      "entries": []
+    },
+    {
+      "stat": "Research/xyloquant-specimen-gain-bonus.md",
+      "entries": []
+    },
+    {
+      "stat": "Research/yttaldar-specimen-gain-bonus.md",
+      "entries": []
+    },
+    {
+      "stat": "Research/zephyrion-specimen-gain-bonus.md",
+      "entries": []
+    },
+    {
+      "stat": "Resource/antum-fragment-gain.md",
+      "entries": [
+        {
+          "label": "Compute Strata: Strata Nodes",
+          "operation": "multiply",
+          "value": "x6.4"
+        },
+        {
+          "label": "Powercell: Shifted Fragment Gain",
+          "operation": "multiply",
+          "value": "x3.06"
+        },
+        {
+          "label": "Research: S. Fragment Tech",
+          "operation": "multiply",
+          "value": "x22.19"
+        },
+        {
+          "label": "Residuum: Shifted Fragment Gain",
+          "operation": "multiply",
+          "value": "x1.95312"
+        },
+        {
+          "label": "Ullr: Shifted Fragment Gain",
+          "operation": "multiply",
+          "value": "x2.5"
+        },
+        {
+          "label": "Splicing Corruption: Shifted Fragment Gain",
+          "operation": "multiply",
+          "value": "x2.5"
+        }
+      ]
+    },
+    {
+      "stat": "Resource/capital-resource-gain.md",
+      "entries": [
+        {
+          "label": "Ship: Titan Systems",
+          "operation": "flat_add",
+          "value": "+2.85e19"
+        },
+        {
+          "label": "Compute Maxed: Compute Fighters Max",
+          "operation": "multiply",
+          "value": "x3500"
+        },
+        {
+          "label": "Compute Strata: Strata Nodes",
+          "operation": "multiply",
+          "value": "x9.71"
+        },
+        {
+          "label": "Module: Parts Refiner",
+          "operation": "multiply",
+          "value": "x58.5"
+        },
+        {
+          "label": "Synth: Synth Capital Resource Gain",
+          "operation": "multiply",
+          "value": "x3"
+        },
+        {
+          "label": "Fixture 3: Capital Resource Gain Fixture",
+          "operation": "multiply",
+          "value": "x95.4"
+        },
+        {
+          "label": "Shard: Fighter Shard XII",
+          "operation": "multiply",
+          "value": "x4.5"
+        },
+        {
+          "label": "Shard: Resource Shard XIV",
+          "operation": "multiply",
+          "value": "x4"
+        },
+        {
+          "label": "2x Powercell: Capital Resource Gain",
+          "operation": "multiply",
+          "value": "x45.58"
+        },
+        {
+          "label": "Overdrive: Fighter Passive",
+          "operation": "multiply",
+          "value": "x5.56e18"
+        },
+        {
+          "label": "19x Research: Capital Resource Gain",
+          "operation": "multiply",
+          "value": "x1414.45"
+        },
+        {
+          "label": "Warp: Capital Resource Gain Improvement",
+          "operation": "multiply",
+          "value": "x1.4"
+        },
+        {
+          "label": "Residuum: Capital Resource Gain",
+          "operation": "multiply",
+          "value": "x4.48"
+        },
+        {
+          "label": "2x Oizys: Capital Resource Gain",
+          "operation": "multiply",
+          "value": "x4"
+        },
+        {
+          "label": "2x Quirinus: Capital Resource Gain",
+          "operation": "multiply",
+          "value": "x4"
+        },
+        {
+          "label": "Rumina: Capital Resource Gain",
+          "operation": "multiply",
+          "value": "x2.25"
+        },
+        {
+          "label": "Senectus: Capital Resource Gain",
+          "operation": "multiply",
+          "value": "x2.5"
+        },
+        {
+          "label": "2x Splicing Humanity: Capital Resource Gain Support",
+          "operation": "multiply",
+          "value": "x12"
+        },
+        {
+          "label": "6x Achievement: Break Achievement",
+          "operation": "multiply",
+          "value": "x1.12616"
+        },
+        {
+          "label": "AI Capital: AI Capital Resource Gain",
+          "operation": "multiply",
+          "value": "x1.15"
+        },
+        {
+          "label": "3x Reinforce: Reinforce Bonus",
+          "operation": "multiply",
+          "value": "x4.39"
+        },
+        {
+          "label": "Reinforce: Titan Building",
+          "operation": "multiply",
+          "value": "x10"
+        },
+        {
+          "label": "Fleet Unstable: Unstable Capital Resource Gain",
+          "operation": "multiply",
+          "value": "x46.78"
+        },
+        {
+          "label": "4x Fleet: Capital Resource Gain",
+          "operation": "multiply",
+          "value": "x50.91"
+        }
+      ]
+    },
+    {
+      "stat": "Resource/penum-fragment-gain.md",
+      "entries": [
+        {
+          "label": "Compute Strata: Strata Nodes",
+          "operation": "multiply",
+          "value": "x6.4"
+        },
+        {
+          "label": "Powercell: Shifted Fragment Gain",
+          "operation": "multiply",
+          "value": "x3.06"
+        },
+        {
+          "label": "Research: S. Fragment Tech",
+          "operation": "multiply",
+          "value": "x22.19"
+        },
+        {
+          "label": "Residuum: Shifted Fragment Gain",
+          "operation": "multiply",
+          "value": "x1.95312"
+        },
+        {
+          "label": "Ullr: Shifted Fragment Gain",
+          "operation": "multiply",
+          "value": "x2.5"
+        },
+        {
+          "label": "Splicing Corruption: Shifted Fragment Gain",
+          "operation": "multiply",
+          "value": "x2.5"
+        }
+      ]
+    },
+    {
+      "stat": "Resource/veil-fragment-gain.md",
+      "entries": [
+        {
+          "label": "Compute Strata: Strata Nodes",
+          "operation": "multiply",
+          "value": "x8.82"
+        },
+        {
+          "label": "Alien Synth: Penum Concentrate",
+          "operation": "multiply",
+          "value": "x1.94872"
+        },
+        {
+          "label": "2x Shard: Resource Shard XIV",
+          "operation": "multiply",
+          "value": "x6"
+        },
+        {
+          "label": "Powercell: Veil Fragment Gain",
+          "operation": "multiply",
+          "value": "x4.18"
+        },
+        {
+          "label": "4x Research: Veil Fragment Gain",
+          "operation": "multiply",
+          "value": "x5.06"
+        },
+        {
+          "label": "Residuum: Veil Fragment Gain",
+          "operation": "multiply",
+          "value": "x1.728"
+        },
+        {
+          "label": "Senectus: Veil Fragment Gain",
+          "operation": "multiply",
+          "value": "x2"
+        },
+        {
+          "label": "Ullr: Veil Fragment Gain",
+          "operation": "multiply",
+          "value": "x2"
+        },
+        {
+          "label": "Splicing Humanity: Veil Fragment Gain",
+          "operation": "multiply",
+          "value": "x3"
+        },
+        {
+          "label": "Reintegration: Reintegration",
+          "operation": "multiply",
+          "value": "x1.5"
+        },
+        {
+          "label": "Fleet: Veil Fragment Gain",
+          "operation": "multiply",
+          "value": "x2.75"
+        }
+      ]
+    },
+    {
+      "stat": "Synth/active-module-slots.md",
+      "entries": [
+        {
+          "label": "Titan Synth: Titan Modules",
+          "operation": "flat_add",
+          "value": "-14"
+        },
+        {
+          "label": "Alien Synth: Veil Concentrate",
+          "operation": "flat_add",
+          "value": "+1"
+        },
+        {
+          "label": "11x Synth: Active Module Slot",
+          "operation": "flat_add",
+          "value": "+11"
+        },
+        {
+          "label": "2x Research: Module Slot",
+          "operation": "flat_add",
+          "value": "+2"
+        },
+        {
+          "label": "Senectus: Active Module Slot",
+          "operation": "flat_add",
+          "value": "+1"
+        },
+        {
+          "label": "Tiberinus: Active Module Slot",
+          "operation": "flat_add",
+          "value": "+1"
+        },
+        {
+          "label": "Crew Mastery: Module Mastery",
+          "operation": "flat_add",
+          "value": "+1"
+        },
+        {
+          "label": "Crew Mastery 2: Module Mastery",
+          "operation": "flat_add",
+          "value": "+1"
+        },
+        {
+          "label": "Splicing Humanity: Module Slot",
+          "operation": "flat_add",
+          "value": "+1"
+        }
+      ]
+    },
+    {
+      "stat": "Synth/alien-synth-speed-multiplier.md",
+      "entries": [
+        {
+          "label": "Shard: Synth Shard XIV",
+          "operation": "multiply",
+          "value": "x1.3"
+        },
+        {
+          "label": "Ship: Titan Utilities",
+          "operation": "multiply",
+          "value": "x2.3"
+        },
+        {
+          "label": "Splicing Corruption: Alien Synth Speed",
+          "operation": "multiply",
+          "value": "x1.25"
+        },
+        {
+          "label": "2x Reinforce: Synth Speed",
+          "operation": "multiply",
+          "value": "x2.25"
+        },
+        {
+          "label": "Fleet: Alien Synth",
+          "operation": "multiply",
+          "value": "x3"
+        }
+      ]
+    },
+    {
+      "stat": "Synth/fixture-creation-speed.md",
+      "entries": [
+        {
+          "label": "Recipes: Recipe Fixture Speed",
+          "operation": "flat_add",
+          "value": "+9.96e5"
+        },
+        {
+          "label": "Synth Enhancer Core: Fixture Speed",
+          "operation": "multiply",
+          "value": "x1.5"
+        },
+        {
+          "label": "Titan Synth: Titan Modules",
+          "operation": "multiply",
+          "value": "x8"
+        },
+        {
+          "label": "Module: Fixture Fixer",
+          "operation": "multiply",
+          "value": "x3.5"
+        },
+        {
+          "label": "4x Synth: Synth Fixture Speed",
+          "operation": "multiply",
+          "value": "x16"
+        },
+        {
+          "label": "Shard: Versatile Shard XIV",
+          "operation": "multiply",
+          "value": "x3"
+        },
+        {
+          "label": "Shard: Synth Shard XIV",
+          "operation": "multiply",
+          "value": "x144"
+        },
+        {
+          "label": "Ship: Titan Utilities",
+          "operation": "multiply",
+          "value": "x2.62e4"
+        },
+        {
+          "label": "2x Powercell: Fixture Speed",
+          "operation": "multiply",
+          "value": "x21.66"
+        },
+        {
+          "label": "18x Research: Fixture Speed",
+          "operation": "multiply",
+          "value": "x114.74"
+        },
+        {
+          "label": "2x Research: Fixture Tech",
+          "operation": "multiply",
+          "value": "x1.572e6"
+        },
+        {
+          "label": "2x Warp: Fixture Speed",
+          "operation": "multiply",
+          "value": "x2.7"
+        },
+        {
+          "label": "3x Residuum: Fixture Speed",
+          "operation": "multiply",
+          "value": "x23.16"
+        },
+        {
+          "label": "2x Oizys: Fixture Speed",
+          "operation": "multiply",
+          "value": "x2.25"
+        },
+        {
+          "label": "2x Quirinus: Fixture Speed",
+          "operation": "multiply",
+          "value": "x3.06"
+        },
+        {
+          "label": "Rumina: Fixture Speed",
+          "operation": "multiply",
+          "value": "x3"
+        },
+        {
+          "label": "2x Senectus: Fixture Speed",
+          "operation": "multiply",
+          "value": "x3.06"
+        },
+        {
+          "label": "Ullr: Fixture Speed",
+          "operation": "multiply",
+          "value": "x1.5"
+        },
+        {
+          "label": "Crew Mastery 2: Fixture Mastery",
+          "operation": "multiply",
+          "value": "x4"
+        },
+        {
+          "label": "Spliced Materials Engineer: Fixture Discipline",
+          "operation": "multiply",
+          "value": "x56.14"
+        },
+        {
+          "label": "Spliced Materials Engineer: Fixture Enlightenment",
+          "operation": "multiply",
+          "value": "x45.72"
+        },
+        {
+          "label": "Spliced Technician: Enhanced Fixtures",
+          "operation": "multiply",
+          "value": "x62.92"
+        },
+        {
+          "label": "Spliced Technician: Corrupt Fixtures",
+          "operation": "multiply",
+          "value": "x84.49"
+        },
+        {
+          "label": "3x Splicing Corruption: Fixture Support",
+          "operation": "multiply",
+          "value": "x3.38"
+        },
+        {
+          "label": "3x Reinforce: Fixture Speed",
+          "operation": "multiply",
+          "value": "x67.5"
+        },
+        {
+          "label": "Reintegration: Reintegration",
+          "operation": "multiply",
+          "value": "x1.5"
+        },
+        {
+          "label": "Fleet: Battle Clear Bonus",
+          "operation": "multiply",
+          "value": "x2.93"
+        },
+        {
+          "label": "2x Fleet: Fixtures Upgrade",
+          "operation": "multiply",
+          "value": "x400"
+        },
+        {
+          "label": "3x Fleet: Fixture Speed",
+          "operation": "multiply",
+          "value": "x9.38"
+        },
+        {
+          "label": "Veil Penumbra: Fixture Speed",
+          "operation": "multiply",
+          "value": "x3.8"
+        }
+      ]
+    },
+    {
+      "stat": "Synth/synth-base-output.md",
+      "entries": [
+        {
+          "label": "Titan Synth: Titan Modules",
+          "operation": "flat_add",
+          "value": "-1"
+        },
+        {
+          "label": "Warp: Synth Output MK 1",
+          "operation": "flat_add",
+          "value": "+1"
+        }
+      ]
+    }
+  ]
+}

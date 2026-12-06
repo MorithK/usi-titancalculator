@@ -1,0 +1,20 @@
+# alien synth speed multiplier
+
+**Raw:** [Game bonus extract](../../bonuses/Synth/alien-synth-speed-multiplier.md). **Target domain:** Synth. **Verified formulas:** none asserted.
+
+Base: Discipline Mastery Renovation: x8; captured stat total: 201.83; visible entries: 6. Missing: Missing: None.
+
+## Bonus effect inventory
+
+| In-game label | Stage | Snapshot amount | Producer candidate | JSON mapping | Formula verification |
+|---|---|---:|---|---|---|
+| Shard: Synth Shard XIV | multiply | x1.3 | Shard | TBD | Unverified |
+| Base: Discipline Mastery Renovation | multiply | x8 | Base | TBD | Unverified |
+| Ship: Titan Utilities | multiply | x2.3 | Ship | TBD | Unverified |
+| Splicing Corruption: Alien Synth Speed | multiply | x1.25 | Splicing Corruption | TBD | Unverified |
+| 2x Reinforce: Synth Speed | multiply | x2.25 | Reinforce | TBD | Unverified |
+| Fleet: Alien Synth | multiply | x3 | Fleet | TBD | Unverified |
+
+## Source classification
+
+**Era:** pre-Titan/Titan unverified per source. **Simulation:** static imported baseline vs mutable progression vs equipped/active conditional unverified. Prior-era sources can change between imports even if read-only within this calculator. **Ownership:** source's producing system is separate from the calculator consuming this stat. Record provenance, activation and grouped bonuses; do not treat a snapshot amount as a formula. Store reference source/stat/effect relations in Supabase and player progression in workspace. Confirm at two aligned snapshots before verifying a formula. Preserve additive, flat and multiplicative ordering, negative values and incomplete lists.

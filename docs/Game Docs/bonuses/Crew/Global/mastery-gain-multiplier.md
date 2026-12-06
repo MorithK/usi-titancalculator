@@ -1,4 +1,4 @@
-Mastery Gain Multiplier: 4.40e21
+Mastery Gain Multiplier: 4.41e21
 Base: 1
 
 Multiplicative Multipliers
@@ -18,12 +18,12 @@ Research: Mastery Tech: x18.68
 2x Residuum: Mastery Gain: x28.93
 2x Rumina: Mastery Gain: x4
 Ullr: Mastery Gain: x3.5
-Spliced Phenomenologist: Enhanced Mastery: x20
+Spliced Phenomenologist: Enhanced Mastery: x20.04
 Spliced Phenomenologist: Corrupt Mastery: x23.7
 Splicing Humanity: Mastery Support: x2
 AI Fleet: AI Crew Mastery: x1.1
 Fleet: Battle Clear Bonus: x6.83
 Fleet Unstable: Unstable Mastery Gain: x103.17
 2x Fleet: Crew Mastery: x13.5
-Total Multiplicative Bonus: 4.40e21
-Stat Total: 4.40e21
+Total Multiplicative Bonus: 4.41e21
+Stat Total: 4.41e21

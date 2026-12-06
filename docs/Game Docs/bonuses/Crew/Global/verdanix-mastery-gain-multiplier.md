@@ -1,8 +1,8 @@
-Verdanix Mastery Gain Multiplier: 87
+Verdanix Mastery Gain Multiplier: 180
 Base: 1
 
 Multiplicative Multipliers
-Shard: Mastery Shard XIV: x29
+Shard: Mastery Shard XV: x60
 Phonoi: Verdanix Mastery Gain: x3
-Total Multiplicative Bonus: 87
-Stat Total: 87
+Total Multiplicative Bonus: 180
+Stat Total: 180

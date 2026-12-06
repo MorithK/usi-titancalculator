@@ -1,0 +1,257 @@
+{
+  "source": "original Game Docs/bonuses files",
+  "offset": 112,
+  "count": 4,
+  "stats": [
+    {
+      "stat": "Warp/warp-core-charge-speed.md",
+      "entries": [
+        {
+          "label": "3x Synth: Synth Warp Charge",
+          "operation": "flat_add",
+          "value": "+0.3"
+        },
+        {
+          "label": "Warp: Warp Core Charge Rate MK 1",
+          "operation": "flat_add",
+          "value": "+0.1"
+        },
+        {
+          "label": "Researcher: Warp Study",
+          "operation": "flat_add",
+          "value": "+222.84"
+        },
+        {
+          "label": "Xeno Phenomenologist: Warp Understanding",
+          "operation": "flat_add",
+          "value": "+1671.32"
+        },
+        {
+          "label": "Titan Synth: Titan Modules",
+          "operation": "additive_multiplier",
+          "value": "+119"
+        },
+        {
+          "label": "Shard: Warp Shard X",
+          "operation": "additive_multiplier",
+          "value": "+4"
+        },
+        {
+          "label": "Shard: Flex Shard XI",
+          "operation": "additive_multiplier",
+          "value": "+8"
+        },
+        {
+          "label": "Ship: Titan Utilities",
+          "operation": "multiply",
+          "value": "x1.05e4"
+        },
+        {
+          "label": "Overdrive: Warp Active",
+          "operation": "multiply",
+          "value": "x2.5"
+        },
+        {
+          "label": "10x Research: Warp Charge Speed",
+          "operation": "multiply",
+          "value": "x6.19"
+        },
+        {
+          "label": "Research: Warp Tech",
+          "operation": "multiply",
+          "value": "x304.48"
+        },
+        {
+          "label": "Capital: Massive Warp Drive",
+          "operation": "multiply",
+          "value": "x0.015"
+        },
+        {
+          "label": "3x Warp: Warp Size Increase",
+          "operation": "multiply",
+          "value": "x1.0e-6"
+        },
+        {
+          "label": "2x Residuum: Warp Charge Speed",
+          "operation": "multiply",
+          "value": "x2.06"
+        },
+        {
+          "label": "2x Oizys: Warp Charge Speed",
+          "operation": "multiply",
+          "value": "x1.44"
+        },
+        {
+          "label": "Quirinus: Warp Charge Speed",
+          "operation": "multiply",
+          "value": "x1.4"
+        },
+        {
+          "label": "Rumina: Warp Charge Speed",
+          "operation": "multiply",
+          "value": "x1.2"
+        },
+        {
+          "label": "Senectus: Warp Charge Speed",
+          "operation": "multiply",
+          "value": "x1.25"
+        },
+        {
+          "label": "Spliced Researcher: Warp Study",
+          "operation": "multiply",
+          "value": "x1.88416"
+        },
+        {
+          "label": "2x Splicing: Warp Adaptation",
+          "operation": "multiply",
+          "value": "x2.46"
+        },
+        {
+          "label": "2x Splicing Humanity: Warp Support",
+          "operation": "multiply",
+          "value": "x1.5625"
+        },
+        {
+          "label": "8x Achievement: Warp Achievement",
+          "operation": "multiply",
+          "value": "x1.17166"
+        },
+        {
+          "label": "Reinforce: Reinforce Bonus",
+          "operation": "multiply",
+          "value": "x2"
+        },
+        {
+          "label": "2x Fleet: Warp Charge Speed",
+          "operation": "multiply",
+          "value": "x12"
+        }
+      ]
+    },
+    {
+      "stat": "Warp/warp-discharge-speed.md",
+      "entries": [
+        {
+          "label": "Compute Strata: Growth Upgrades",
+          "operation": "multiply",
+          "value": "x1.22961"
+        },
+        {
+          "label": "Alien Synth: Alien Integration",
+          "operation": "multiply",
+          "value": "x1.3"
+        },
+        {
+          "label": "Reinforce: Task List Upgrade",
+          "operation": "multiply",
+          "value": "x1.3"
+        },
+        {
+          "label": "2x Powercell: Warp Discharge Speed",
+          "operation": "multiply",
+          "value": "x2.77"
+        },
+        {
+          "label": "Residuum: Warp Discharge Speed",
+          "operation": "multiply",
+          "value": "x1.27628"
+        },
+        {
+          "label": "Rumina: Warp Discharge Speed",
+          "operation": "multiply",
+          "value": "x1.15"
+        },
+        {
+          "label": "Senectus: Warp Discharge Speed",
+          "operation": "multiply",
+          "value": "x1.25"
+        },
+        {
+          "label": "Ullr: Warp Discharge Speed",
+          "operation": "multiply",
+          "value": "x1.25"
+        },
+        {
+          "label": "2x Splicing Corruption: Warp Discharge Support",
+          "operation": "multiply",
+          "value": "x1.15562"
+        },
+        {
+          "label": "6x Achievement: Warp Discharges",
+          "operation": "multiply",
+          "value": "x1.06152"
+        },
+        {
+          "label": "Reinforce: Titan Building",
+          "operation": "multiply",
+          "value": "x1.75"
+        },
+        {
+          "label": "Fleet: Warp Discharge Improvement",
+          "operation": "multiply",
+          "value": "x1.1"
+        },
+        {
+          "label": "2x Fleet: Warp Discharge Support",
+          "operation": "multiply",
+          "value": "x1.5625"
+        }
+      ]
+    },
+    {
+      "stat": "Warp/warp-residiuum-gain-multiplier.md",
+      "entries": [
+        {
+          "label": "8x Research: Residuum Gain",
+          "operation": "multiply",
+          "value": "x3.89"
+        },
+        {
+          "label": "Fleet: Warp Residuum",
+          "operation": "multiply",
+          "value": "x2"
+        },
+        {
+          "label": "Fleet: Warp Discharge Improvement",
+          "operation": "multiply",
+          "value": "x1.5"
+        },
+        {
+          "label": "3x Fleet: Warp Residuum Keep",
+          "operation": "multiply",
+          "value": "x3.75"
+        }
+      ]
+    },
+    {
+      "stat": "Warp/warp-skein-gain.md",
+      "entries": [
+        {
+          "label": "Ship: Titan Utilities",
+          "operation": "multiply",
+          "value": "x1.5"
+        },
+        {
+          "label": "Quirinus: Skein Gain",
+          "operation": "multiply",
+          "value": "x1.2"
+        },
+        {
+          "label": "Splicing Humanity: Skein Gain",
+          "operation": "multiply",
+          "value": "x1.5"
+        },
+        {
+          "label": "Fleet: Battle Clear Bonus",
+          "operation": "multiply",
+          "value": "x1.63862"
+        },
+        {
+          "label": "Fleet: Skein Gain",
+          "operation": "multiply",
+          "value": "x1.2"
+        }
+      ]
+    }
+  ]
+}

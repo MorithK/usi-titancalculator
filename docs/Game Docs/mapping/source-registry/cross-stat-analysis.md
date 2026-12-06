@@ -1,3 +1,5 @@
+> **Refresh notice (2026-12-06):** The original exact-label audit below used snapshots before updated Crew bonus files were committed. In particular, the current `Crew/Global/mastery-gain-multiplier.md` now includes `Compute Strata: Growth Upgrades ×20.2`; it was **absent from the older 743-row dataset**. Consequently the historical counts below are an audit of the earlier snapshot, not the latest complete repository census. The Compute source has **four target-specific growth tracks**: Synth Speed, Warp Discharge Speed, Mastery Gain and Overdrive Charge Speed. See [four growth tracks](../Compute/strata-growth-targets.md). Rebuild all nine observation batches and candidate counts after the latest Crew bonus changes before importing them as reference data.
+
 # Cross-stat Bonus Source Registry: Exact-label Matching (First Pass)
 
 **Audited:** 2026-12-06. **Inputs:** all 116 raw `Game Docs/bonuses/` stat files; see [nine observation JSON files](./observations/). **Output files:** [Exact-label occurrence registry](./exact-label-candidates.json) and this report.

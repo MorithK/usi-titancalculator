@@ -123,3 +123,8 @@ verification: observed | identified | candidate | verified
 ## Cross-stat candidate audit (2026-12-06)
 
 [Cross-stat analysis](./cross-stat-analysis.md) found **11/65** Synth Speed entries matching exact modifier labels in other stat files and **two more** with only count-prefix normalization matches. Exact reuse is *not* verified identity. The [machine-readable candidate registry](./exact-label-candidates.json) links all 743 parsed observations to 116 stat files. Confirm game save entity and formula before assigning canonical source ID. High-value reused candidates include `Ship: Titan Utilities`, `Reintegration: Reintegration`, `Alien Synth: Alien Integration`, `Reinforce: Titan Building`, and `Fleet: Battle Clear Bonus`.
+
+
+## Compute Strata Growth Upgrades: verified target structure (2026-12-06)
+
+The prior cross-stat match count was based on outdated Crew bonus snapshots. Updated `bonuses/Crew/Global/mastery-gain-multiplier.md` now has a `Compute Strata: Growth Upgrades ×20.2` row, restoring the **fourth** target: **Synth Speed, Warp Discharge Speed, Mastery Gain, Overdrive Charge Speed**. The source is a **group label for four distinct Compute Strata Growth tracks**, not a single effect multiplier that should be applied identically to every stat. Current screenshot with 8 Stratas completed shows effects ×20.2, ×1.96, ×20.2, and ×5.8 respectively. See [cross-target mapping](../Compute/strata-growth-targets.md). Historical `exact-label-candidates.json` and observations must be refreshed to capture this addition and other recent Crew changes; do not use its earlier counts as a current census.

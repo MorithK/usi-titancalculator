@@ -1,14 +1,10 @@
-**Reference:** In-game stat breakdown supplied November 26, 2026
-
-Bonus to Verdanix Specimen Research: 4.91e6
+Bonus to Verdanix Specimen Research: 1.87e7
 Base: 1
 
 Multiplicative Multipliers
-Shard: Capital Research Shard XIV: x474
+Shard: Capital Research Shard XV: x1800
 7x Research: Verdanix Research: x128
 Warp: Verdanix Specimen Research Bonus: x13.5
 Phonoi: Verdanix Research Bonus: x6
-Total Multiplicative Bonus: 4.91e6
-Stat Total: 4.91e6
-
-Missing: None
+Total Multiplicative Bonus: 1.87e7
+Stat Total: 1.87e7

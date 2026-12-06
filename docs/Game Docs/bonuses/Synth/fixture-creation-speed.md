@@ -42,11 +42,3 @@ Total Multiplicative Bonus: 1.37e38
 Stat Total: 1.36e44
 
 Missing: None
-Updated: 11/27/26
----
-
-## Mapping notes (2026-11-26)
-
-The [wiki's Fixtures section](https://spaceidle.game-vault.net/wiki/Fixtures) explicitly states that fixtures use a separate **Fixture Creation Speed** and are **not** accelerated by ordinary Synth Speed. Early fixture base creation time is **two hours**, doubling per purchased level; later tiers have distinct starting times and level caps. These are wiki rules for reference, not proof of the effective speed formula for current Titan-tier fixtures.
-
-Do not model fixture time as a Synth recipe cost. 

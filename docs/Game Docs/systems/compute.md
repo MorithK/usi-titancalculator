@@ -44,3 +44,6 @@ Player loaded two saves from 2026-11-05, game v0.90.2.3, surrounding Finalizing 
 ### Confirmed Overdrive Growth unlock threshold (2026-12-06)
 
 Two v0.90.2.3 exports bridge **Strata 7, UI iteration 6/6** to **Strata 8, UI iteration 1/6**. Before: `strata_data.seven.completed_this_time:false`, `iterations:5`, and **no `SGOverdrive` record**. After: `seven.completed_this_time:true`, `iterations:6`, `strata_data.eight` exists (`iterations:0`, `completed_this_time:false`), and **`strata_growths.SGOverdrive` exists** with `hidden:false`, `unlocked:true`, `active:false`, `level:1772.43461601217`. Hence **Strata 7 completion / entry to Strata 8**, not completion of Strata 8 or unlock of Strata 9, is the observed trigger. Do not conflate an absent record with `unlocked:false`; other growths/selection also changed between exports. See [full field-level comparison](../mapping/Compute/strata-growth-targets.md).
+
+
+**Initialization assumption (2026-12-06):** Model newly available `SGOverdrive` Growth as starting at **level 0 on Strata 8 entry**. The follow-up export's nonzero level reflects later progress, not a verified unlock-time default. The level-zero initialization is player-approved as a working assumption, not an observed value at the exact boundary.

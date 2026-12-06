@@ -41,7 +41,7 @@ The wiki (last edited 2026-11-24) describes Strata Growths but lists **Synth Spe
 
 Do not create the four as four unrelated source systems, and do not store the current effect factors as static lookup coefficients.
 
-**Next:** Identify save keys for `stratas_completed`, the four growth tracks, growth multiplier and active Growth selections. Validate against screenshots across an additional Strata completion or level purchase. Confirm whether the user interface automatically moves from one growth to the next with Auto Next enabled.
+**Next:** Identify any additional unlock rules, confirm growth formula and cap, and parse available active Growth selection data. The Overdrive save key `SGOverdrive` and its first appearance on Strata 8 entry are now verified. Validate against screenshots across an additional Strata completion or level purchase. Confirm whether the user interface automatically moves from one growth to the next with Auto Next enabled.
 
 
 ## Controlled Base 6 Finalizing Renovation comparison (2026-12-06)
@@ -57,7 +57,7 @@ Do not create the four as four unrelated source systems, and do not store the cu
 
 **Interpretation, with evidence confidence:** Finishing Base 6's **Finalizing Renovation** hides/resets **current Base Production growth** while retaining `highest_level_reached`; its `unlocked` flag remains true. Therefore `hidden` and `unlocked` are independent, and a hidden growth may still retain historical progress. This before/after pair confirms removal of Base Production from visible selectable Growth tracks, **not** the origin or unlock trigger of Overdrive.
 
-**Unverified hypothesis:** Overdrive Charge Speed Growth appears once Strata 8 is completed and Strata 9 becomes available. This is consistent with the user's newer screenshot showing 8 completed Stratas and Overdrive in place of Base Production, but **neither November 5 export contains an Overdrive growth record or crosses the 8→9 unlock boundary**. To verify, compare exports immediately before and after completing Strata 8, ideally without other unlock changes.
+**Historical hypothesis superseded by controlled evidence below:** The idea that Overdrive appears only after Strata 8 completion was incorrect. Overdrive first appears on entry to Strata 8, after completing Strata 7. This is consistent with the user's newer screenshot showing 8 completed Stratas and Overdrive in place of Base Production, but **neither November 5 export contains an Overdrive growth record or crosses the 8→9 unlock boundary**. This transition has since been verified in the controlled Strata 7 → 8 exports below.
 
 ### Implications for state mapping
 
@@ -66,3 +66,35 @@ Do not create the four as four unrelated source systems, and do not store the cu
 - Model availability rules separately from effect formulas and historical progression. Do not treat a hidden track as deleted or its stored history as current effect.
 - Preserve the old four-track screenshot and latest screenshot as **separate version/progression observations**; revise earlier statements that the Compute system necessarily has exactly four lifetime tracks.
 
+
+
+## Confirmed Strata 8 entry unlocks Overdrive Growth (2026-12-06)
+
+**Evidence:** User-supplied controlled exports, both game version `0.90.2.3`:
+- **Before:** export beginning `H4sIAAAAAAAACuy9XZPcuJEoug`; user labels this Strata 7 Iteration 6/6; no Overdrive Growth visible.
+- **After:** export beginning `H4sIAAAAAAAACuy9XZPcOJIgOA`; user labels this Strata 8 Iteration 1/6; Overdrive Growth visible.
+
+Both exports decoded by decompressing the base64-gzip save and reading newline-separated JSON records. Under `save_name: TitanComputeController`, the exact fields are:
+
+| Serialized field | Before, Strata 7 | After, Strata 8 |
+|---|---|---|
+| `strata_data.seven.completed_this_time` | `false` | `true` |
+| `strata_data.seven.iterations` | `5` | `6` |
+| `strata_data.seven.times_completed` | `0` | `1` |
+| `strata_data.eight` | Absent | Present, `completed_this_time:false`, `iterations:0` |
+| `strata_growths.SGOverdrive` | Absent | Present |
+| `strata_growths.SGOverdrive.unlocked` | — | `true` |
+| `strata_growths.SGOverdrive.hidden` | — | `false` |
+| `strata_growths.SGOverdrive.active` | — | `false` |
+| `strata_growths.SGOverdrive.level` | — | `1772.43461601217` |
+| `strata_growths.SGOverdrive.highest_level_reached` | — | `1772.43461601217` |
+| `strata_growths.SGOverdrive.progress` | — | `5` |
+| `strata_growths.SGBaseProduction.hidden` | `true` | `true` |
+
+**Conclusion:** Strata 7 completion / Strata 8 entry is the directly observed threshold for `SGOverdrive` availability. **Strata 8 does not need to be completed**, and Strata 9 is not involved in the observed unlock. Do not interpret absence of `SGOverdrive` as the same serialized state as `unlocked:false`: the record is missing altogether before the threshold.
+
+**Iteration indexing:** The UI's `6/6` Strata 7 corresponds to `iterations:5` while the UI's `1/6` Strata 8 corresponds to `iterations:0`. A display offset is indicated for in-progress iteration numbering; completed Strata 7 serializes `iterations:6`.
+
+**Caveat:** The newly observed record already contains nonzero levels, which could reflect growth accumulated in the time between exports or another effect. It is **not** proof of what the newly unlocked growth's initial level is at the exact unlock instant. The save pair also has changes to other Growth levels and active selection; this is an observed transition, not an isolated mutation of one field.
+
+**Mapping:** Canonical `SGOverdrive` track belongs to Compute, targets Reactor's `overdrive_charge_speed`. Track availability should depend on verified Strata progression/record presence and distinct `hidden`, `unlocked` and `active` fields, rather than a rule requiring Strata 8 completion. Earlier hypotheses in this document are superseded by this evidence.

@@ -301,7 +301,6 @@ Synth Calculator
 
 No implementation is considered verified until the calculated result matches the corresponding game-state reference.
 
-
 ---
 
 ## Current bonus extract reconciliation (2026-12-06)

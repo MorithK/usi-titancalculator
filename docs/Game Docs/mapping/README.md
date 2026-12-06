@@ -51,3 +51,5 @@
 3. Classify Task-List-completed pre-Titan sources as fixed Titan-entry progression; distinguish post-Titan expansions, live equipment configurations and conditional activation.
 4. Verify formulas using aligned save imports and screenshots.
 5. Apply verified reference definitions to Supabase, then build reusable stat evaluators and diagnostics.
+
+**Synth prerequisite terminology:** Regular Synth materials through **T17** Infinite; all **T1 Alien Synth** materials; **Fixture Rows 1–3**. Materials use tiers, Fixtures use rows. [Synth wiki](https://spaceidle.game-vault.net/wiki/Synth).

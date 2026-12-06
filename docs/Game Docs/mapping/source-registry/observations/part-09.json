@@ -1,257 +1,362 @@
 {
-  "source": "original Game Docs/bonuses files",
+  "source": "current raw Game Docs/bonuses files",
+  "source_commit": "2c50fa56a6d2dfb74a7712f6015ec78c21a691c4",
   "offset": 112,
   "count": 4,
   "stats": [
     {
       "stat": "Warp/warp-core-charge-speed.md",
+      "source_path": "docs/Game Docs/bonuses/Warp/warp-core-charge-speed.md",
+      "source_blob_sha": "40b48827f57691130b565a4265176310c1a3644d",
+      "heading": "Warp Core Charge Speed",
+      "reported": "2.35e8",
+      "base": "1",
+      "stat_total": "2.35e8",
       "entries": [
         {
           "label": "3x Synth: Synth Warp Charge",
+          "value": "+0.3",
           "operation": "flat_add",
-          "value": "+0.3"
+          "line": 8
         },
         {
           "label": "Warp: Warp Core Charge Rate MK 1",
+          "value": "+0.1",
           "operation": "flat_add",
-          "value": "+0.1"
+          "line": 9
         },
         {
           "label": "Researcher: Warp Study",
+          "value": "+222.84",
           "operation": "flat_add",
-          "value": "+222.84"
+          "line": 10
         },
         {
           "label": "Xeno Phenomenologist: Warp Understanding",
+          "value": "+1671.32",
           "operation": "flat_add",
-          "value": "+1671.32"
+          "line": 11
         },
         {
           "label": "Titan Synth: Titan Modules",
+          "value": "+119",
           "operation": "additive_multiplier",
-          "value": "+119"
+          "line": 16
         },
         {
           "label": "Shard: Warp Shard X",
+          "value": "+4",
           "operation": "additive_multiplier",
-          "value": "+4"
+          "line": 17
         },
         {
           "label": "Shard: Flex Shard XI",
+          "value": "+8",
           "operation": "additive_multiplier",
-          "value": "+8"
+          "line": 18
         },
         {
           "label": "Ship: Titan Utilities",
+          "value": "x1.05e4",
           "operation": "multiply",
-          "value": "x1.05e4"
+          "line": 23
         },
         {
           "label": "Overdrive: Warp Active",
+          "value": "x2.5",
           "operation": "multiply",
-          "value": "x2.5"
+          "line": 24
         },
         {
           "label": "10x Research: Warp Charge Speed",
+          "value": "x6.19",
           "operation": "multiply",
-          "value": "x6.19"
+          "line": 25
         },
         {
           "label": "Research: Warp Tech",
+          "value": "x304.48",
           "operation": "multiply",
-          "value": "x304.48"
+          "line": 26
         },
         {
           "label": "Capital: Massive Warp Drive",
+          "value": "x0.015",
           "operation": "multiply",
-          "value": "x0.015"
+          "line": 27
         },
         {
           "label": "3x Warp: Warp Size Increase",
+          "value": "x1.0e-6",
           "operation": "multiply",
-          "value": "x1.0e-6"
+          "line": 28
         },
         {
           "label": "2x Residuum: Warp Charge Speed",
+          "value": "x2.06",
           "operation": "multiply",
-          "value": "x2.06"
+          "line": 29
         },
         {
           "label": "2x Oizys: Warp Charge Speed",
+          "value": "x1.44",
           "operation": "multiply",
-          "value": "x1.44"
+          "line": 30
         },
         {
           "label": "Quirinus: Warp Charge Speed",
+          "value": "x1.4",
           "operation": "multiply",
-          "value": "x1.4"
+          "line": 31
         },
         {
           "label": "Rumina: Warp Charge Speed",
+          "value": "x1.2",
           "operation": "multiply",
-          "value": "x1.2"
+          "line": 32
         },
         {
           "label": "Senectus: Warp Charge Speed",
+          "value": "x1.25",
           "operation": "multiply",
-          "value": "x1.25"
+          "line": 33
         },
         {
           "label": "Spliced Researcher: Warp Study",
+          "value": "x1.88416",
           "operation": "multiply",
-          "value": "x1.88416"
+          "line": 34
         },
         {
           "label": "2x Splicing: Warp Adaptation",
+          "value": "x2.46",
           "operation": "multiply",
-          "value": "x2.46"
+          "line": 35
         },
         {
           "label": "2x Splicing Humanity: Warp Support",
+          "value": "x1.5625",
           "operation": "multiply",
-          "value": "x1.5625"
+          "line": 36
         },
         {
           "label": "8x Achievement: Warp Achievement",
+          "value": "x1.17166",
           "operation": "multiply",
-          "value": "x1.17166"
+          "line": 37
         },
         {
           "label": "Reinforce: Reinforce Bonus",
+          "value": "x2",
           "operation": "multiply",
-          "value": "x2"
+          "line": 38
         },
         {
           "label": "2x Fleet: Warp Charge Speed",
+          "value": "x12",
           "operation": "multiply",
-          "value": "x12"
+          "line": 39
         }
-      ]
+      ],
+      "missing": [
+        "Spliced Researcher: Warp Corruption",
+        "Spliced Phenomenologist: Warp Discipline",
+        "Spliced Phenomenologist: Warp Enlightenment",
+        "---",
+        "## Mapping notes (2026-11-26)",
+        "**Observed stat, not an equation.** This breakdown has three distinct stages: flat additions, additive multipliers and multiplicative multipliers. Preserve each stage before trying to reproduce the final charge speed.",
+        "The [wiki's Massive Warp Drive section](https://spaceidle.game-vault.net/wiki/Warp_Drive) confirms that upgrading the Massive Warp Drive includes a **×0.015** Warp Core charge-speed factor, matching the snapshot's `Capital: Massive Warp Drive: x0.015`. This confirms the **effect factor**, not the full charge-duration equation or its save key. The later Titan tether section says charge duration depends on this effective speed.",
+        "**Validation:** Determine exact additive-stage math; map active source records; test derived duration for Senectus, Tiberinus and Ullr. The listed *potentially missing* sources remain unresolved."
+      ],
+      "unparsed": []
     },
     {
       "stat": "Warp/warp-discharge-speed.md",
+      "source_path": "docs/Game Docs/bonuses/Warp/warp-discharge-speed.md",
+      "source_blob_sha": "fbc53ab8c2f3cf8a222f6d351d5de4bf2a5c8329",
+      "heading": "Warp Discharge Speed",
+      "reported": "48.66",
+      "base": "1",
+      "stat_total": "48.66",
       "entries": [
         {
           "label": "Compute Strata: Growth Upgrades",
+          "value": "x1.22961",
           "operation": "multiply",
-          "value": "x1.22961"
+          "line": 8
         },
         {
           "label": "Alien Synth: Alien Integration",
+          "value": "x1.3",
           "operation": "multiply",
-          "value": "x1.3"
+          "line": 9
         },
         {
           "label": "Reinforce: Task List Upgrade",
+          "value": "x1.3",
           "operation": "multiply",
-          "value": "x1.3"
+          "line": 10
         },
         {
           "label": "2x Powercell: Warp Discharge Speed",
+          "value": "x2.77",
           "operation": "multiply",
-          "value": "x2.77"
+          "line": 11
         },
         {
           "label": "Residuum: Warp Discharge Speed",
+          "value": "x1.27628",
           "operation": "multiply",
-          "value": "x1.27628"
+          "line": 12
         },
         {
           "label": "Rumina: Warp Discharge Speed",
+          "value": "x1.15",
           "operation": "multiply",
-          "value": "x1.15"
+          "line": 13
         },
         {
           "label": "Senectus: Warp Discharge Speed",
+          "value": "x1.25",
           "operation": "multiply",
-          "value": "x1.25"
+          "line": 14
         },
         {
           "label": "Ullr: Warp Discharge Speed",
+          "value": "x1.25",
           "operation": "multiply",
-          "value": "x1.25"
+          "line": 15
         },
         {
           "label": "2x Splicing Corruption: Warp Discharge Support",
+          "value": "x1.15562",
           "operation": "multiply",
-          "value": "x1.15562"
+          "line": 16
         },
         {
           "label": "6x Achievement: Warp Discharges",
+          "value": "x1.06152",
           "operation": "multiply",
-          "value": "x1.06152"
+          "line": 17
         },
         {
           "label": "Reinforce: Titan Building",
+          "value": "x1.75",
           "operation": "multiply",
-          "value": "x1.75"
+          "line": 18
         },
         {
           "label": "Fleet: Warp Discharge Improvement",
+          "value": "x1.1",
           "operation": "multiply",
-          "value": "x1.1"
+          "line": 19
         },
         {
           "label": "2x Fleet: Warp Discharge Support",
+          "value": "x1.5625",
           "operation": "multiply",
-          "value": "x1.5625"
+          "line": 20
         }
-      ]
+      ],
+      "missing": [
+        "None",
+        "---",
+        "## Mapping notes (2026-11-26)",
+        "According to the [wiki's tether mechanics](https://spaceidle.game-vault.net/wiki/Warp_Drive), the **Warp Discharge Speed** stat determines discharge duration; completion of a discharge grants Residuum. The observed **48.66** is a multiplier snapshot, not seconds remaining or the actual effective duration of any one Warp. Reconstruct individual discharge times using their **base durations** and the verified global bonus formula."
+      ],
+      "unparsed": []
     },
     {
       "stat": "Warp/warp-residiuum-gain-multiplier.md",
+      "source_path": "docs/Game Docs/bonuses/Warp/warp-residiuum-gain-multiplier.md",
+      "source_blob_sha": "11de25ab33fe6689dd38b61279d4b49fe9acfc3a",
+      "heading": "Warp Residuum Gain Multiplier",
+      "reported": "43.75",
+      "base": "1",
+      "stat_total": "43.75",
       "entries": [
         {
           "label": "8x Research: Residuum Gain",
+          "value": "x3.89",
           "operation": "multiply",
-          "value": "x3.89"
+          "line": 8
         },
         {
           "label": "Fleet: Warp Residuum",
+          "value": "x2",
           "operation": "multiply",
-          "value": "x2"
+          "line": 9
         },
         {
           "label": "Fleet: Warp Discharge Improvement",
+          "value": "x1.5",
           "operation": "multiply",
-          "value": "x1.5"
+          "line": 10
         },
         {
           "label": "3x Fleet: Warp Residuum Keep",
+          "value": "x3.75",
           "operation": "multiply",
-          "value": "x3.75"
+          "line": 11
         }
-      ]
+      ],
+      "missing": [
+        "None",
+        "---",
+        "## Mapping notes (2026-11-26)",
+        "The [wiki](https://spaceidle.game-vault.net/wiki/Warp_Drive) distinguishes **Residuum earned on discharge** from **Skein earned on charge**. Higher cleared Warp difficulty improves Skein but, according to the wiki, does **not** improve Residuum gain in the same way. Treat the observed **×43.75** as an aggregated modifier requiring each contributing source to be mapped before the per-discharge amount is verified.",
+        "**Terminology:** The current file path retains the user's `residiuum` spelling to preserve existing links. The wiki uses **Residuum**; do not create a second duplicate statistic accidentally."
+      ],
+      "unparsed": []
     },
     {
       "stat": "Warp/warp-skein-gain.md",
+      "source_path": "docs/Game Docs/bonuses/Warp/warp-skein-gain.md",
+      "source_blob_sha": "b70e155ba57afe64a4d4eee217ba302c5dc74d42",
+      "heading": "Warp Skein Gain",
+      "reported": "5.31",
+      "base": "1",
+      "stat_total": "5.31",
       "entries": [
         {
           "label": "Ship: Titan Utilities",
+          "value": "x1.5",
           "operation": "multiply",
-          "value": "x1.5"
+          "line": 8
         },
         {
           "label": "Quirinus: Skein Gain",
+          "value": "x1.2",
           "operation": "multiply",
-          "value": "x1.2"
+          "line": 9
         },
         {
           "label": "Splicing Humanity: Skein Gain",
+          "value": "x1.5",
           "operation": "multiply",
-          "value": "x1.5"
+          "line": 10
         },
         {
           "label": "Fleet: Battle Clear Bonus",
+          "value": "x1.63862",
           "operation": "multiply",
-          "value": "x1.63862"
+          "line": 11
         },
         {
           "label": "Fleet: Skein Gain",
+          "value": "x1.2",
           "operation": "multiply",
-          "value": "x1.2"
+          "line": 12
         }
-      ]
+      ],
+      "missing": [
+        "None",
+        "---",
+        "## Mapping notes (2026-11-26)",
+        "The [wiki's Tether Warp section](https://spaceidle.game-vault.net/wiki/Warp_Drive) states that **Skein is granted after a completed charge**, and that each cleared difficulty above the starting difficulty increases Skein gain by **×1.35**. The displayed **×5.31** is a snapshot of the named *global Warp Skein Gain* stat; it must not automatically be equated to total Skein per individual Warp cycle.",
+        "For effective Skein per cycle, investigate each Warp's base amount, cleared difficulty count, global Skein modifier and additional location-specific bonuses. Preserve the distinction from Residuum gain, which the wiki says does **not** increase through the same difficulty scaling."
+      ],
+      "unparsed": []
     }
   ]
 }

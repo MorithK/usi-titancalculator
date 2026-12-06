@@ -1,347 +1,520 @@
 {
-  "source": "original Game Docs/bonuses files",
+  "source": "current raw Game Docs/bonuses files",
+  "source_commit": "54776b066f95201310793f7ec301a5113b33bc59",
   "offset": 14,
   "count": 14,
   "stats": [
     {
       "stat": "Cores/Titan Shield/max-shields.md",
+      "source_path": "docs/Game Docs/bonuses/Cores/Titan Shield/max-shields.md",
+      "source_blob_sha": "41012dd3186235b364861f49927a873467b6ae25",
+      "heading": "Max Shields",
+      "reported": "3.41e21",
+      "base": "300",
+      "stat_total": "3.41e21",
       "entries": [
         {
           "label": "Titan Shield Core: Shld + 30",
+          "value": "+2070",
           "operation": "flat_add",
-          "value": "+2070"
+          "line": 5
         },
         {
           "label": "4x Titan Shield Core: Titan Max Shields",
+          "value": "x2.44",
           "operation": "multiply",
-          "value": "x2.44"
+          "line": 10
         },
         {
           "label": "Compute Strata: Strata Nodes",
+          "value": "x93.75",
           "operation": "multiply",
-          "value": "x93.75"
+          "line": 11
         },
         {
           "label": "Compute Iteration: Titan Max Shields",
+          "value": "x1.5",
           "operation": "multiply",
-          "value": "x1.5"
+          "line": 12
         },
         {
           "label": "Module: Titan Shield Amplifier",
+          "value": "x36",
           "operation": "multiply",
-          "value": "x36"
+          "line": 13
         },
         {
           "label": "Fixture 4: Titan Defense",
+          "value": "x15.41",
           "operation": "multiply",
-          "value": "x15.41"
+          "line": 14
         },
         {
           "label": "2x Shard: Titan Shard XIV",
+          "value": "x6",
           "operation": "multiply",
-          "value": "x6"
+          "line": 15
         },
         {
           "label": "Powercell: Battle",
+          "value": "x18.19",
           "operation": "multiply",
-          "value": "x18.19"
+          "line": 16
         },
         {
           "label": "4x Research: Titan Shields",
+          "value": "x4.22",
           "operation": "multiply",
-          "value": "x4.22"
+          "line": 17
         },
         {
           "label": "5x Research: Battle Tech",
+          "value": "x8.93",
           "operation": "multiply",
-          "value": "x8.93"
+          "line": 18
         },
         {
           "label": "2x Residuum: Titan Battle",
+          "value": "x6.2",
           "operation": "multiply",
-          "value": "x6.2"
+          "line": 19
         },
         {
           "label": "2x Senectus: Titan Shield",
+          "value": "x9",
           "operation": "multiply",
-          "value": "x9"
+          "line": 20
         },
         {
           "label": "2x Tiberinus: Titan Shield",
+          "value": "x6.25",
           "operation": "multiply",
-          "value": "x6.25"
+          "line": 21
         },
         {
           "label": "Ullr: Titan Shield",
+          "value": "x1.5",
           "operation": "multiply",
-          "value": "x1.5"
+          "line": 22
         },
         {
           "label": "4x Splicing: Combat Adaptation",
+          "value": "x10.75",
           "operation": "multiply",
-          "value": "x10.75"
+          "line": 23
         },
         {
           "label": "5x Splicing Corruption: Titan Battle",
+          "value": "x7.59",
           "operation": "multiply",
-          "value": "x7.59"
+          "line": 24
         },
         {
           "label": "Reintegration: Reintegration",
+          "value": "x4",
           "operation": "multiply",
-          "value": "x4"
+          "line": 25
         },
         {
           "label": "Reintegration: Titan Combat",
+          "value": "x6",
           "operation": "multiply",
-          "value": "x6"
+          "line": 26
         },
         {
           "label": "3x Fleet: Titan Max Shields",
+          "value": "x8",
           "operation": "multiply",
-          "value": "x8"
+          "line": 27
         },
         {
           "label": "Fleet: Titan Battle",
+          "value": "x2",
           "operation": "multiply",
-          "value": "x2"
+          "line": 28
         },
         {
           "label": "Veil Penumbra: Titan Shield",
+          "value": "x5.05",
           "operation": "multiply",
-          "value": "x5.05"
+          "line": 29
         },
         {
           "label": "Veil Umbra: Titan Battle",
+          "value": "x22.19",
           "operation": "multiply",
-          "value": "x22.19"
+          "line": 30
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Engineer/engineer-alien-potency.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Engineer/engineer-alien-potency.md",
+      "source_blob_sha": "3632c6789d5c16246b19b3b9e75f25c69d211b28",
+      "heading": "Engineer Alien Potency",
+      "reported": "1.67552",
+      "base": "1",
+      "stat_total": "1.67552",
       "entries": [
         {
           "label": "Tiberinus: Engineer Alien Potency",
+          "value": "x1.1",
           "operation": "multiply",
-          "value": "x1.1"
+          "line": 5
         },
         {
           "label": "2x Splicing: Alien Potency",
+          "value": "x1.5232",
           "operation": "multiply",
-          "value": "x1.4688"
+          "line": 6
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Engineer/engineer-base-corruption-cap.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Engineer/engineer-base-corruption-cap.md",
+      "source_blob_sha": "1c7cb97128c54520f29c2f65b21639e07bfdb27f",
+      "heading": "Engineer Base Corruption Cap",
+      "reported": "203",
+      "base": "5",
+      "stat_total": "203",
       "entries": [
         {
           "label": "Tiberinus: Engineer Corruption Cap",
+          "value": "+10",
           "operation": "flat_add",
-          "value": "+10"
+          "line": 5
         },
         {
           "label": "2x Splicing: Corruption Tolerance",
+          "value": "+188",
           "operation": "flat_add",
-          "value": "+161"
+          "line": 6
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Engineer/engineer-mastery-gain-multiplier.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Engineer/engineer-mastery-gain-multiplier.md",
+      "source_blob_sha": "058b54740479de4a78048c02f266db6ddd4d5b79",
+      "heading": "Engineer Mastery Gain Multiplier",
+      "reported": "9136.8",
+      "base": "1",
+      "stat_total": "9136.8",
       "entries": [
         {
           "label": "Tiberinus: Engineer Mastery Gain",
+          "value": "x6",
           "operation": "multiply",
-          "value": "x6"
+          "line": 5
         },
         {
           "label": "2x Splicing: Mastery Gain",
+          "value": "x1522.8",
           "operation": "multiply",
-          "value": "x1047.6"
+          "line": 6
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Engineer/engineer-resistance-rate-multiplier.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Engineer/engineer-resistance-rate-multiplier.md",
+      "source_blob_sha": "20b730a87bf184f2143b2842a3c44b4419fa4396",
+      "heading": "Engineer Resistance Rate Multiplier",
+      "reported": "1069.06",
+      "base": "1",
+      "stat_total": "1069.06",
       "entries": [
         {
           "label": "Tiberinus: Engineer Resistance Rate",
+          "value": "x5",
           "operation": "multiply",
-          "value": "x5"
+          "line": 5
         },
         {
           "label": "2x Splicing: Resistance Rate",
+          "value": "x213.81",
           "operation": "multiply",
-          "value": "x149.88"
+          "line": 6
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Engineer/engineer-splice-slots.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Engineer/engineer-splice-slots.md",
+      "source_blob_sha": "e0dd0fe5d3caca1d6be2939d6d7256e0a8fc5551",
+      "heading": "Engineer Splice Slots",
+      "reported": "3",
+      "base": "2",
+      "stat_total": "3",
       "entries": [
         {
           "label": "Splicing: Wraithtex Aspect",
+          "value": "+1",
           "operation": "flat_add",
-          "value": "+1"
+          "line": 5
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Engineer/engineer-starting-rank-points.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Engineer/engineer-starting-rank-points.md",
+      "source_blob_sha": "9d4a8be2927e24c708a811119ca19ae8936a74be",
+      "heading": "Engineer Starting Rank Points",
+      "reported": "25",
+      "base": "0",
+      "stat_total": "25",
       "entries": [
         {
           "label": "Tiberinus: Engineer Rank Points",
+          "value": "+10",
           "operation": "flat_add",
-          "value": "+10"
+          "line": 5
+        },
+        {
+          "label": "Ullr: Starting Rank Points",
+          "value": "+5",
+          "operation": "flat_add",
+          "line": 6
         },
         {
           "label": "Splicing Humanity: Starting Rank Points",
+          "value": "+5",
           "operation": "flat_add",
-          "value": "+5"
+          "line": 7
         },
         {
           "label": "Fleet: Starting Rank Points",
+          "value": "+5",
           "operation": "flat_add",
-          "value": "+5"
+          "line": 8
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Engineer/engineer-wraithtex-resistance-rate-multiplier.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Engineer/engineer-wraithtex-resistance-rate-multiplier.md",
+      "source_blob_sha": "5cd5098aa91cd25b7ee58b19c621cd9422ca2ba0",
+      "heading": "Engineer Wraithtex Resistance Rate Multiplier",
+      "reported": "3.11",
+      "base": "1",
+      "stat_total": "3.11",
       "entries": [
         {
           "label": "Splicing: Wraithtex Infusion",
+          "value": "x3.11",
           "operation": "multiply",
-          "value": "x1.9965"
+          "line": 5
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Engineer/engineer-yttaldar-resistance-rate-multiplier.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Engineer/engineer-yttaldar-resistance-rate-multiplier.md",
+      "source_blob_sha": "a29dd36b5cc75de5447d5f060db6293f4cab6b07",
+      "heading": "Engineer Yttaldar Resistance Rate Multiplier",
+      "reported": "16.29",
+      "base": "1",
+      "stat_total": "16.29",
       "entries": [
         {
           "label": "Splicing: Yttaldar Infusion",
+          "value": "x16.29",
           "operation": "multiply",
-          "value": "x10.7"
+          "line": 5
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Engineer/engineer-zephyrion-resistance-rate-multiplier.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Engineer/engineer-zephyrion-resistance-rate-multiplier.md",
+      "source_blob_sha": "d0c4e303c7d21122fdbd9ec40afeb90ff8ac45c0",
+      "heading": "Engineer Zephyrion Resistance Rate Multiplier",
+      "reported": "15.5",
+      "base": "1",
+      "stat_total": "15.5",
       "entries": [
         {
           "label": "Splicing: Zephyrion Infusion",
+          "value": "x15.5",
           "operation": "multiply",
-          "value": "x10.19"
+          "line": 5
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Global/adaptation-speed.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Global/adaptation-speed.md",
+      "source_blob_sha": "2690f39e51ea08779633d49dc5ff3a3896a8a3f6",
+      "heading": "Adaptation Speed",
+      "reported": "8.97e16",
+      "base": "1",
+      "stat_total": "8.97e16",
       "entries": [
         {
           "label": "Splicing Lab Core: Adaptation Speed",
+          "value": "x5",
           "operation": "multiply",
-          "value": "x5"
+          "line": 5
         },
         {
           "label": "Alien Synth: Alien Integration",
+          "value": "x11",
           "operation": "multiply",
-          "value": "x11"
+          "line": 6
         },
         {
           "label": "Module: Adaptation Engine",
+          "value": "x36",
           "operation": "multiply",
-          "value": "x36"
+          "line": 7
         },
         {
           "label": "Fixture 4: Adaptation Speed",
+          "value": "x5756.13",
           "operation": "multiply",
-          "value": "x51.19"
+          "line": 8
         },
         {
           "label": "Shard: Versatile Shard XIV",
+          "value": "x1.5",
           "operation": "multiply",
-          "value": "x1.5"
+          "line": 9
         },
         {
           "label": "Shard: Corruption Shard XIV",
+          "value": "x625",
           "operation": "multiply",
-          "value": "x625"
+          "line": 10
         },
         {
-          "label": "3x Research: Adaptation Speed",
+          "label": "4x Research: Adaptation Speed",
+          "value": "x56.25",
           "operation": "multiply",
-          "value": "x22.5"
+          "line": 11
         },
         {
           "label": "Phonoi: Adaptation Speed",
+          "value": "x5",
           "operation": "multiply",
-          "value": "x5"
+          "line": 12
         },
         {
           "label": "Rumina: Adaptation Speed",
+          "value": "x4.5",
           "operation": "multiply",
-          "value": "x4.5"
+          "line": 13
         },
         {
           "label": "2x Splicing Corruption: Adaptation Support",
+          "value": "x25",
           "operation": "multiply",
-          "value": "x25"
+          "line": 14
         },
         {
           "label": "7x Achievement: Adaptation Levels",
+          "value": "x1.07214",
           "operation": "multiply",
-          "value": "x1.07214"
+          "line": 15
         },
         {
           "label": "3x Fleet: Adaptation Speed",
+          "value": "x247.5",
           "operation": "multiply",
-          "value": "x247.5"
+          "line": 16
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Global/alien-potency.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Global/alien-potency.md",
+      "source_blob_sha": "3a99fcc9f95456a6365350047680cf4ac3cdc448",
+      "heading": "Alien Potency",
+      "reported": "1.12875",
+      "base": "1",
+      "stat_total": "1.12875",
       "entries": [
         {
           "label": "Rumina: Alien Potency",
+          "value": "x1.05",
           "operation": "multiply",
-          "value": "x1.05"
+          "line": 5
         },
         {
           "label": "Splicing Corruption: Alien Potency Support",
+          "value": "x1.075",
           "operation": "multiply",
-          "value": "x1.075"
+          "line": 6
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Global/aspect-highest-catchup-multiplier.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Global/aspect-highest-catchup-multiplier.md",
+      "source_blob_sha": "062ef0913062fab8704fb0452ebb08c3cd1e1ec4",
+      "heading": "Aspect Highest Catchup Multiplier",
+      "reported": "3",
+      "base": "1",
+      "stat_total": "3",
       "entries": [
         {
           "label": "Fleet: Aspect Catchup Multiplier",
+          "value": "x3",
           "operation": "multiply",
-          "value": "x3"
+          "line": 5
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Global/aspect-resistance-coefficient.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Global/aspect-resistance-coefficient.md",
+      "source_blob_sha": "ed2bc11aead869bb6ca3e262002e18398291f1b1",
+      "heading": "Aspect Resistance Coefficient",
+      "reported": "1.1175",
+      "base": "1.1",
+      "stat_total": "1.1175",
       "entries": [
         {
           "label": "Phonoi: Aspect Resistance Coefficient",
+          "value": "+0.015",
           "operation": "flat_add",
-          "value": "+0.015"
+          "line": 5
         },
         {
           "label": "Reinforce: Splice Scaling",
+          "value": "+0.0025",
           "operation": "flat_add",
-          "value": "+0.0025"
+          "line": 6
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     }
   ]
 }

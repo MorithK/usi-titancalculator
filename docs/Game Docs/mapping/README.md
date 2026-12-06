@@ -1,11 +1,11 @@
 # Game Stats and Bonus Mapping Index
 
-**Reviewed:** 2026-12-06. **Source census:** 116 individual stat files in `../bonuses/` across 13 top-level categories. Each stat has a corresponding mapping page mirroring the raw extract path.
+**Reviewed:** 2026-12-06. **Source census:** 116 individual stat files in `../bonuses/` across 13 top-level categories. Each stat has a corresponding mapping page. Paths mirror raw extracts except Synth Speed, which retains its original detailed page at `mapping/synth/synth-speed.md`.
 
 ## Document organization
 
 - [Raw stat bonus extracts](../bonuses/README.md): original game data, kept unchanged, never treated as rules.
-- `mapping/<source category>/<stat>.md`: one per-stat mapping and investigation page. Contents list exact displayed source labels and operations, with unknown save keys and formulas explicitly marked.
+- `mapping/<source category>/<stat>.md`: one per-stat mapping and investigation page (Synth Speed is kept under lowercase `synth/`). Contents list exact displayed source labels and operations, with unknown save keys and formulas explicitly marked.
 - [Architecture and Supabase schema proposal](./architecture.md): canonical source/stat relationships, player state, classification, rollout.
 - [General modifier-map rules](../modifier-map.md) and `../systems/`: domain descriptions and calculation strategy.
 

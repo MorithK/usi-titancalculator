@@ -41,8 +41,8 @@ A Shard has **independent color/linked bonuses** and a **region-specific Dissona
 ### Mastery Shard XV (observed screenshot)
 
 - **Tier 15**, slot colors **Orange, Blue**, resonance **1.00e11/1.00e11**.
-- **Five specimen Mastery Gain bonus links** shown: Zephyrion **Red Link ×60**, Yttaldar **Orange ×60**, Xyloquant **Pink Link ×60**, Wraithtex **Blue ×60**, Verdanix **Green Link ×60**. These are individually targeted effects; link activation/availability for colors not in the stated slot must be verified rather than inferred from the tooltip.
-- **Penumbra Dissonance 811.29/2000 (incomplete)** contributes to the **Global Mastery Gain Multiplier and global specimen-specific Mastery Gain Multipliers** (player-confirmed). The tooltip explicitly shows **Global Mastery Gain ×3.2169**, corresponding to **`Shard: Mastery Shard XV ×3.22`** in the rounded current global breakdown. The distinct per-specimen contribution(s) attributable specifically to Dissonance, versus the displayed five ×60 color/link bonuses, still require direct stat-breakdown or save verification; do **not** assume ×60 is the Dissonance coefficient.
+- **Five specimen Mastery Gain bonus links** shown: Zephyrion **Red Link ×60**, Yttaldar **Orange ×60**, Xyloquant **Pink Link ×60**, Wraithtex **Blue ×60**, Verdanix **Green Link ×60**. These are individually targeted effects. A later loadout export places Mastery Shard XV in the unique **White slot**, which the player confirms supplies all color bonuses, explaining all five available link effects without requiring five ordinary links.
+- **Penumbra Dissonance 811.29/2000 (incomplete)** contributes to the **Global Mastery Gain Multiplier and global specimen-specific Mastery Gain Multipliers** (player-confirmed). The tooltip explicitly shows **Global Mastery Gain ×3.2169**, corresponding to **`Shard: Mastery Shard XV ×3.22`** in the rounded current global breakdown. The player has since updated the five global specimen-specific Mastery Gain breakdowns to display the **current ×60 link bonuses**. These are supported by the Mastery Shard tooltip and the loadout's White-slot placement. **Do not equate the ×60 link effects with the separate Penumbra Dissonance value ×3.2169:** effects, activation and displayed aggregation remain distinct.
 - Tooltip also says `Not in correct Region to gain Dissonance`, so the **current region is not eligible for Penumbra progress** at capture; do not assume the existing ×3.2169 effect is inactive while progress is paused. Tooltip lists sectors `170 171 172`; exact progression meaning to verify.
 - Distinguish resonance (currently full), per-color/linked effects, Dissonance earned/current cap, **required region to gain more Dissonance**, and effects applied to global/specimen targets.
 
@@ -56,4 +56,55 @@ For each Shard, keep a unique source identity and child effects:
 5. **Display aggregation:** group multiple active contributions by Shard for tooltips, but retain separate effects for calculations. Example: Corruption XIV Resistance Rate ×31.5 and Dissonance ×1.5 become `2x Shard: Corruption Shard XIV ×47.25`.
 
 **Known formulas verified from observations:** Corruption Resistance combined multiplier ×31.5 × ×1.5 = ×47.25. No general Dissonance scaling formula has yet been verified; Mastery ×3.2169 is an observed current value, not an inferred curve.
+
+
+## Board topology and Shard layout export (user evidence, 2026-12-06)
+
+**Source:** User screenshot of the equipped/arranged board showing `Links Active: 6/6`, plus export from external community layout helper [V-Device Helper](https://usi-v-device.netlify.app/) starting `H4sIAAAAAAAACm2UzW7bMAyA...`.
+
+**Decoded file structure:** base64 → gzip → little-endian 4-byte format version **4**, 4-byte JSON byte length **1253**, the UTF-8 JSON document, and 3 trailing zero bytes. This is a **layout helper export**, *not* a complete player save, and its top-level `is_equipped:false` must not be interpreted as authoritative in-game Shard activity. JSON has `save_name:"btnLoadout9"`, `display_name:"VDH_Export"`, `use_void:true`, `loadout_void` with color-slot assignments, links, and `Perma*` entries. The `Perma*` assignments identify other fixed Shards in the helper; their gameplay rules are not yet verified.
+
+### Board slot assignments in this loadout
+
+| Slot | JSON field | Shard code |
+|---|---|---|
+| Red | `ShardSlotRed` | `capital_resource_shard_15` |
+| Orange | `ShardSlotOrange` | `versatile_shard_14` |
+| Pink | `ShardSlotPink` | `titan_shard_15` |
+| Blue | `ShardSlotBlue` | `synth_shard_14` |
+| Green | `ShardSlotGreen` | `corruption_shard_14` |
+| White | `ShardSlotWhite` | `mastery_shard_15` |
+
+### Six active links out of six allowed
+
+| Export key | Active? |
+|---|---|
+| `Red_BlueLink` | true |
+| `Red_GreenLink` | true |
+| `Red_OrangeLink` | true |
+| `Orange_BlueLink` | true |
+| `Orange_GreenLink` | true |
+| `Orange_PinkLink` | true |
+| `Red_PinkLink` | false |
+| `Pink_BlueLink` | false |
+| `Pink_GreenLink` | false |
+| `Blue_GreenLink` | false |
+
+The player confirms **at most six active links**; placing a Shard in a color node does **not** grant all its color-linked effects. An effect linked to a *different* node color requires that specific active connection (subject to other rules that remain to verify). The **White slot is unique** and grants *all bonuses of its equipped Shard* without needing that Shard's individual normal color connections. The six-link limit constrains normal board connections, not the White slot's bonus access.
+
+### Synth Shard XIV: demonstration of link gating
+
+Observed tooltip: **Tier 14**, slot **Red, Blue**, full resonance **1.00e10/1.00e10**, Red **Synth Speed ×1.60e4**, Pink Link **Fixture Creation Speed ×144**, Blue **Alien Synth Speed Multiplier ×1.3**, Antumbra Dissonance **1000/1000** granting **Synth Speed ×1.5**. The helper export places this Shard in **Blue**. `Red_BlueLink:true` permits its Red-linked Synth Speed effect; `Pink_BlueLink:false` means its Pink-linked Fixture Creation Speed effect **is not obtained in this loadout**, confirmed by the player. Its Blue Alien Synth Speed effect is native to its placement. Dissonance is **distinct** from colored-link activation; exact interplay with global enablement still needs verification.
+
+### Mastery Shard XV: the White-slot exception
+
+The export places `mastery_shard_15` in **White**; player confirms White grants all Shard color/link bonuses. This supports the five currently updated global specimen-specific Mastery Gain ×60 effects (Zephyrion, Yttaldar, Xyloquant, Wraithtex, Verdanix) even though the ordinary board has only six links total. The independent **Penumbra Dissonance ×3.2169** contributes to global Mastery Gain and player-confirmed related specimen stats. Do not apply the same ×3.2169 blindly to each specimen's reported ×60 without confirming effect composition/formula.
+
+### Architecture implications
+
+- Shard reference owns identity, link-capable color bonuses, eligible slot colors, resonance and Dissonance definitions.
+- Board layout owns slot-to-Shard placements and **ten distinct edge booleans**, with validation **active_count ≤6**. Five ordinary color slots and one special White slot.
+- Effective Shard bonus requires checking Shard state, target link color, current placement, edge activation (or White-slot bypass), and any applicable other activation rules. **Dissonance progress region** and **Dissonance effect activation** remain separate concerns.
+- Store player layout **once under the Shards workspace**; derive source-to-stat effects consumed by other calculators. Avoid hardcoding this particular arrangement, six links, or specific shard IDs as universal defaults.
+- A helper tool may support planning and exporting layouts, but cannot substitute for the game save as source of record for the player's actual in-game current configuration. Formal game save key matching is still needed.
 

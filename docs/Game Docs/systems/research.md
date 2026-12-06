@@ -40,7 +40,7 @@ Screenshots show the older completed research layout with Applied items such as 
 
 **Source:** `USI - Titan Calulator`, `ReferenceData!U141:Z158` (read 2026-12-06). This is a partially filled **lookup list**, not the game's exhaustive Research graph.
 
-| Research branch target | Level / tier | Listed bonus | Bonus operation |
+| Fundamental Research target | Level / tier | Listed bonus | Bonus operation |
 |---|---|---:|---|
 | Adaptation Speed | e106 | ×3 | multiply |
 | Adaptation Speed | e110 | ×3 | multiply |
@@ -61,6 +61,9 @@ Screenshots show the older completed research layout with Applied items such as 
 
 **Confirmed interpretation of grouped stat breakdown prefixes:** In labels such as `3x Research: Adaptation Speed` → `4x Research: Adaptation Speed` or `4x Research: Resistance Rate` → `5x Research: Resistance Rate`, the integer is a **count of individual Research contributions**. With the mapped upgrades through e120, there are four Adaptation Speed entries (106, 110, 113, 117) and five Resistance Rate entries (104, 107, 110, 113, 117). This fits the newer observed labels. The observed count is **not** an upgrade level and not a source identity: model the individual tier/branch Research upgrades and derive grouped counts for display. The next two entries for each multiplier are e121 and e125, beyond this run's reported e120 reach.
 
-**Model boundary:** Each Research upgrade has a canonical target stat, branch (Applied/Fundamental when independently verified), tier/required cost, bonus operation and value/formula. The supplied `ReferenceData!U141:Z158` maps targets and tiers **but does not specify which branch owns each upgrade**. Do not assign Applied/Fundamental branch for these Crew upgrades until matched to the in-game layout or save keys. Store player completion/progress separately from fixed upgrade definitions. A saved grouped `Nx Research` tooltip is evidence for total active contributions, not a substitute for underlying definitions.
+**Model boundary:** Each Research upgrade has a canonical target stat, branch (Applied/Fundamental when independently verified), tier/required cost, bonus operation and value/formula. **Player confirmation (2026-12-06): All 16 Crew Research upgrades in `ReferenceData!U141:Z158` belong to the Fundamental Research branch.** Treat this as confirmed branch ownership for these mapped entries only; other Research upgrades still need branch assignment. Store player completion/progress separately from fixed upgrade definitions. A saved grouped `Nx Research` tooltip is evidence for total active contributions, not a substitute for underlying definitions.
 
 **Mapping backlog:** Extend this reference for the other Research effects (not only Crew); reconcile screenshots, save field identities, tier progression e121–e126 and game-version changes. Preserve status `unmapped` for Research upgrades not yet observed.
+
+
+**Branch confirmation (2026-12-06):** The player explicitly confirmed that the entire mapped 16-upgrade Crew Research set belongs to **Fundamental**, not Applied. Other Titan Research targets must still be classified separately.

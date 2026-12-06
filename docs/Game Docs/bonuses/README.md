@@ -34,7 +34,7 @@ The folder names above follow existing repository paths. Some categories have de
 
 ## Titan Task List static baseline (confirmed 2026-12-06)
 
-To enter Titan content the player must complete: Synth all materials (including Alien) to Infinite and Fixtures through T17, Reactor Baseline Loop 12, all Research to 1.00e99 and all Specimen Research, Warp upgrades through Rumina, unlock all Key Shards, Fleet all galaxies and artifact upgrades through Galaxy 10, and beat Sector 149. These required pre-Titan progression milestones are complete/static at Titan entry and do **not** require a growth simulation in the Titan Calculator. Keep conditional equipment state, any later extensions and bonuses not proved to be fixed by the gate separate. Shards/V-Device is its own calculator; other pages show relevant Shard effects from the shared state.
+To enter Titan content the player must complete: Synth all regular materials through T17 to Infinite, all T1 Alien Synth materials, and Fixtures Rows 1–3, Reactor Baseline Loop 12, all Research to 1.00e99 and all Specimen Research, Warp upgrades through Rumina, unlock all Key Shards, Fleet all galaxies and artifact upgrades through Galaxy 10, and beat Sector 149. These required pre-Titan progression milestones are complete/static at Titan entry and do **not** require a growth simulation in the Titan Calculator. Keep conditional equipment state, any later extensions and bonuses not proved to be fixed by the gate separate. Shards/V-Device is its own calculator; other pages show relevant Shard effects from the shared state.
 
 ## Fleet: tracked progression, not a full Fleet calculator
 
@@ -66,3 +66,10 @@ See [Fleet system notes](../systems/fleet.md) and [Modifier Map](../modifier-map
 
 Read [Game Docs index](../README.md) and [Shared Workspace Architecture](../../Code%20Design/guest-first-architecture.md) for the separation between game documentation, state domains and UI.
 
+
+
+## Titan-entry Synth completion terminology (2026-12-06)
+
+**Player-confirmed Titan Task List prerequisite:** Complete regular Synth materials **through Tier 17 (T17)** to Infinite, **all Tier 1 (T1) Alien Synth materials**, and **Fixtures Rows 1–3**. Regular Synth materials are organized in **tiers**; Fixtures are organized in **rows**. Do not say “Fixtures through T17”, and do not imply Tier 2 Alien Synth is a prerequisite.
+
+**Wiki cross-check:** [Synth](https://spaceidle.game-vault.net/wiki/Synth) separates regular recipes from Alien Synth recipes and identifies Fixture Rows 1–3 separately from Row 4. The wiki says Fixture Row 4 unlocks at sector 150 upon completing the second task list, consistent with Rows 1–3 being the relevant pre-Titan set. The exact Task List requirements above were supplied by the player, not independently transcribed from a Task List page.

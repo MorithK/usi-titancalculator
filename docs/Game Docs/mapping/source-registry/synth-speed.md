@@ -120,11 +120,7 @@ verification: observed | identified | candidate | verified
 **No Supabase inserts or React changes have been made.**
 
 
-## Cross-stat candidate audit (2026-12-06)
 
-[Cross-stat analysis](./cross-stat-analysis.md) found **11/65** Synth Speed entries matching exact modifier labels in other stat files and **two more** with only count-prefix normalization matches. Exact reuse is *not* verified identity. The [machine-readable candidate registry](./exact-label-candidates.json) links all 743 parsed observations to 116 stat files. Confirm game save entity and formula before assigning canonical source ID. High-value reused candidates include `Ship: Titan Utilities`, `Reintegration: Reintegration`, `Alien Synth: Alien Integration`, `Reinforce: Titan Building`, and `Fleet: Battle Clear Bonus`.
+## Cross-stat candidate audit (refreshed 2026-12-06)
 
-
-## Compute Strata Growth Upgrades: verified target structure (2026-12-06)
-
-The prior cross-stat match count was based on outdated Crew bonus snapshots. Updated `bonuses/Crew/Global/mastery-gain-multiplier.md` now has a `Compute Strata: Growth Upgrades ×20.2` row, restoring the **fourth** target: **Synth Speed, Warp Discharge Speed, Mastery Gain, Overdrive Charge Speed**. The source is a **group label for four distinct Compute Strata Growth tracks**, not a single effect multiplier that should be applied identically to every stat. Current screenshot with 8 Stratas completed shows effects ×20.2, ×1.96, ×20.2, and ×5.8 respectively. See [cross-target mapping](../Compute/strata-growth-targets.md). Historical `exact-label-candidates.json` and observations must be refreshed to capture this addition and other recent Crew changes; do not use its earlier counts as a current census.
+[Current cross-stat analysis](./cross-stat-analysis.md) and [occurrence JSON](./exact-label-candidates.json) are rebuilt from the latest 116 raw stat extracts: **11** Synth Speed entries have exact-label matches in other stat targets and **2** additional entries have normalized-count-only candidates. The shared `Compute Strata: Growth Upgrades` label now occurs in **four** target-specific stats, including updated Crew Mastery Gain. This is a display group, **not one canonical numeric source**. Source identity still requires save keys and formula/activation verification. Historical 743-observation findings are superseded by the refreshed 755-observation registry.

@@ -54,9 +54,7 @@
 
 **Synth prerequisite terminology:** Regular Synth materials through **T17** Infinite; all **T1 Alien Synth** materials; **Fixture Rows 1–3**. Materials use tiers, Fixtures use rows. [Synth wiki](https://spaceidle.game-vault.net/wiki/Synth).
 
-## Cross-stat source identity audit (2026-12-06)
 
-See [cross-stat analysis](./source-registry/cross-stat-analysis.md) and the [exact-label candidate occurrence registry](./source-registry/exact-label-candidates.json). All 116 raw stat files were scanned: 743 parsed modifier occurrences, 496 distinct exact tooltip labels, 106 exact tooltip strings reused across multiple stat targets. These are **candidate identities only**, not verified canonical Supabase rows. Nine source files yielded no parseable modifiers; see audit list. Start verification with highest-reuse cross-domain sources and Shards; preserve aggregate Nx prefixes and player activation state.
+## Current cross-stat source registry (refreshed 2026-12-06)
 
-
-**Current data freshness warning (2026-12-06):** Several raw Crew bonus snapshots were updated *after* the 743-observation / 496-label cross-stat inventory was captured. That index is an earlier audit, **not a live current-source count**. In particular, Mastery Gain now contains Compute Strata: Growth Upgrades, the fourth track. See [Compute Growth targets](./Compute/strata-growth-targets.md); refresh the full cross-stat observations before seeding Supabase.
+[Current cross-stat analysis](./source-registry/cross-stat-analysis.md), [refresh change log](./source-registry/refresh-change-log.md), and [occurrence JSON](./source-registry/exact-label-candidates.json) cover all **116** stat files: **755** parsed modifier observations, **506** exact strings and **106** shared-label candidates. Earlier counts (743/496/106) are historical only. The registry preserves the original source text and counts as evidence rather than treating displayed values as verified equations. Note the four distinct target-specific Compute Growth effects share one display label.

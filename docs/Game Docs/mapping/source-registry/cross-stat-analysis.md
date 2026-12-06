@@ -1,24 +1,62 @@
-> **Refresh notice (2026-12-06):** The original exact-label audit below used snapshots before updated Crew bonus files were committed. In particular, the current `Crew/Global/mastery-gain-multiplier.md` now includes `Compute Strata: Growth Upgrades ×20.2`; it was **absent from the older 743-row dataset**. Consequently the historical counts below are an audit of the earlier snapshot, not the latest complete repository census. The Compute source has **four target-specific growth tracks**: Synth Speed, Warp Discharge Speed, Mastery Gain and Overdrive Charge Speed. See [four growth tracks](../Compute/strata-growth-targets.md). Rebuild all nine observation batches and candidate counts after the latest Crew bonus changes before importing them as reference data.
+# Current Cross-stat Bonus Source Audit
 
-# Cross-stat Bonus Source Registry: Exact-label Matching (First Pass)
+**Status:** Refreshed 2026-12-06 from 116 current source files. [Detailed change log](./refresh-change-log.md) · [JSON occurrence registry](./exact-label-candidates.json) · [Nine source observation batches](./observations/).
 
-**Audited:** 2026-12-06. **Inputs:** all 116 raw `Game Docs/bonuses/` stat files; see [nine observation JSON files](./observations/). **Output files:** [Exact-label occurrence registry](./exact-label-candidates.json) and this report.
+## Current counts
 
-## Coverage and caveats
+- **755 individual modifier observations**, **506 exact tooltip labels**.
+- **106 labels recur across more than one stat file**; **497 count-prefix-normalized labels**, **108 with cross-stat reuse**.
+- **8 stat files** have no parseable modifier rows (inspect raw evidence, not necessarily zero).
+- **33 source files** explicitly list missing modifiers.
+- Synth Speed: **65 observed modifiers**, **11 exact labels** matching other target stats, **2 additional count-normalization-only aliases.
 
-- **116 stats examined**; **743 parsed modifier observations**.
-- **496 distinct exact tooltip strings**, of which **106 occur in more than one target stat file**.
-- **488 strings after removing a leading `N x` display count**; **107 occur across multiple stats**. This normalized matching is **candidate alias discovery only**, not safe for automated deduplication.
-- **9 raw files have no parseable modifier entries** (see audit list below). They are *not verified empty statistics*.
-- **65 Synth Speed entries**; **11 have an exact-label match in other target files**, and **2 more have a count-prefix-normalized-only match**.
+## Highest-reuse exact tooltip labels
 
-**Crucial:** equal tooltip labels are candidates for one upstream source identity, not proof of identical formula, source record, stacking mechanism, or activation. Matching a source can generate different effect amounts and operations per target. A label with a leading count can be an aggregate of multiple upgrades.
-
-## Synth Speed: exact repeated source labels
-
-| Source label in Synth Speed | Other stat files | Other exact-match targets |
+| Exact label | Distinct stat targets | Target areas |
 |---|---:|---|
-| Compute Strata: Growth Upgrades | 2 | Reactor/overdrive-speed.md, Warp/warp-discharge-speed.md |
+| Compute Strata: Strata Nodes | 10 | Battle, Cores, Resource |
+| Reintegration: Reintegration | 10 | Battle, Cores, Reactor, Resource, Synth |
+| Ship: Titan Utilities | 10 | Reactor, Research, Synth, Void Device, Warp |
+| Titan Synth: Titan Modules | 10 | Crew, Reactor, Research, Synth, Warp |
+| Reinforce: Titan Building | 9 | Crew, Reactor, Research, Resource, Synth, Void Device, Warp |
+| Shard: Capital Research Shard XIV | 8 | Research |
+| Alien Synth: Alien Integration | 7 | Crew, Research, Synth, Void Device, Warp |
+| 2x Residuum: Titan Battle | 6 | Battle, Cores |
+| 2x Shard: Titan Shard XIV | 6 | Battle, Cores |
+| 4x Splicing: Combat Adaptation | 6 | Battle, Cores |
+| 5x Research: Battle Tech | 6 | Battle, Cores |
+| 5x Splicing Corruption: Titan Battle | 6 | Battle, Cores |
+| Fleet: Battle Clear Bonus | 6 | Compute, Crew, Reactor, Synth, Warp |
+| Fleet: Titan Battle | 6 | Battle, Cores |
+| Powercell: Battle | 6 | Battle, Cores |
+| Reinforce: Task List Upgrade | 6 | Reactor, Research, Synth, Warp |
+| Reintegration: Titan Combat | 6 | Battle, Cores |
+| Veil Umbra: Titan Battle | 6 | Battle, Cores |
+| 2x Splicing: Mastery Gain | 5 | Crew |
+| Shard: Mastery Shard XIV | 5 | Crew |
+| 2x Reinforce: Reinforce Bonus | 4 | Reactor, Research, Void Device |
+| 2x Senectus: Titan Damage | 4 | Battle, Cores |
+| 2x Splicing: Alien Potency | 4 | Crew |
+| 2x Splicing: Corruption Tolerance | 4 | Crew |
+| 2x Tiberinus: Titan Damage | 4 | Battle, Cores |
+| 3x Fleet: Titan Damage | 4 | Battle, Cores |
+| 3x Research: Titan Damage | 4 | Battle, Cores |
+| Compute Iteration: Titan Damage | 4 | Battle, Cores |
+| Compute Strata: Growth Upgrades | 4 | Crew, Reactor, Synth, Warp |
+| Fixture 4: Titan Damage | 4 | Battle, Cores |
+| Fleet: Starting Rank Points | 4 | Crew |
+| Module: Titan Damage Amplifier | 4 | Battle, Cores |
+| Reinforce: Splice Scaling | 4 | Crew |
+| Shard: Versatile Shard XIV | 4 | Compute, Crew, Reactor, Synth |
+| Splicing Humanity: Starting Rank Points | 4 | Crew |
+
+**Do not conflate labels and source identities.** `Compute Strata: Growth Upgrades` is the clearest counterexample: **4 target-specific Compute Growth tracks** share the in-game label (Synth Speed, Warp Discharge Speed, Mastery Gain and Overdrive Charge Speed). The Compute domain owns their growth levels/availability; each consumes its own effect. [Compute details](../Compute/strata-growth-targets.md).
+
+## Synth Speed: exact-label cross-stat reuse
+
+| Synth bonus label | Other stat files | Matching targets |
+|---|---:|---|
+| Compute Strata: Growth Upgrades | 3 | Crew/Global/mastery-gain-multiplier.md, Reactor/overdrive-speed.md, Warp/warp-discharge-speed.md |
 | Alien Synth: Alien Integration | 6 | Crew/Global/adaptation-speed.md, Crew/Global/resistance-rate.md, Research/bonus-to-specimen-research.md, Research/specimen-gain-bonus.md, Void Device/shard-drop-amount.md, Warp/warp-discharge-speed.md |
 | Shard: Manifest Shard X | 1 | Void Device/shard-drop-amount.md |
 | Shard: Flex Shard XI | 1 | Warp/warp-core-charge-speed.md |
@@ -30,68 +68,22 @@
 | Reintegration: Reintegration | 9 | Battle/titan-damage.md, Battle/titan-max-shields.md, Cores/Titan Array/damage.md, Cores/Titan Cannon/damage.md, Cores/Titan Laser/damage.md, Cores/Titan Shield/max-shields.md, Reactor/overdrive-speed.md, Resource/veil-fragment-gain.md, Synth/fixture-creation-speed.md |
 | Fleet: Battle Clear Bonus | 5 | Compute/compute-throughput.md, Crew/Global/mastery-gain-multiplier.md, Reactor/overdrive-speed.md, Synth/fixture-creation-speed.md, Warp/warp-skein-gain.md |
 
-## Synth Speed: normalized-only potential aliases (do not merge yet)
+## Synth Speed: count-prefix-only potential aliases
 
-| Synth Speed label | Other observed exact label(s) with different leading count | Other stat files |
+| Synth bonus label | Different count label(s) | Targets |
 |---|---|---|
 | 2x Shard: Synth Shard XIV | Shard: Synth Shard XIV | Synth/alien-synth-speed-multiplier.md, Synth/fixture-creation-speed.md |
 | 4x Reinforce: Synth Speed | 2x Reinforce: Synth Speed | Synth/alien-synth-speed-multiplier.md |
 
-**No cross-stat match found for 52 other Synth Speed labels** by these two strict methods; these are not necessarily unique game sources. See the full 65-entry [Synth Speed source inventory](./synth-speed.md) and the JSON observation files for source values.
+**52 Synth entries have no cross-stat match under these two narrow criteria.** That does not establish the absence of game dependencies.
 
-## High-reuse exact labels across the entire stat graph
+## Reference-model boundaries
 
-| Exact tooltip label | Distinct stat targets | Target areas |
-|---|---:|---|
-| Compute Strata: Strata Nodes | 10 | Battle, Cores, Resource |
-| Reintegration: Reintegration | 10 | Battle, Cores, Reactor, Resource, Synth |
-| Titan Synth: Titan Modules | 10 | Crew, Reactor, Research, Synth, Warp |
-| Ship: Titan Utilities | 10 | Reactor, Research, Synth, Void Device, Warp |
-| Reinforce: Titan Building | 9 | Crew, Reactor, Research, Resource, Synth, Void Device, Warp |
-| Shard: Capital Research Shard XIV | 8 | Research |
-| Alien Synth: Alien Integration | 7 | Crew, Research, Synth, Void Device, Warp |
-| 2x Shard: Titan Shard XIV | 6 | Battle, Cores |
-| Powercell: Battle | 6 | Battle, Cores |
-| 5x Research: Battle Tech | 6 | Battle, Cores |
-| 2x Residuum: Titan Battle | 6 | Battle, Cores |
-| 4x Splicing: Combat Adaptation | 6 | Battle, Cores |
-| 5x Splicing Corruption: Titan Battle | 6 | Battle, Cores |
-| Reintegration: Titan Combat | 6 | Battle, Cores |
-| Fleet: Titan Battle | 6 | Battle, Cores |
-| Veil Umbra: Titan Battle | 6 | Battle, Cores |
-| Fleet: Battle Clear Bonus | 6 | Compute, Crew, Reactor, Synth, Warp |
-| Shard: Mastery Shard XIV | 6 | Crew |
-| Reinforce: Task List Upgrade | 6 | Reactor, Research, Synth, Warp |
-| 2x Splicing: Mastery Gain | 5 | Crew |
-| Compute Iteration: Titan Damage | 4 | Battle, Cores |
-| Module: Titan Damage Amplifier | 4 | Battle, Cores |
+1. **Stat → effect → source** is many-to-many. Producer system, target stat and consuming UI calculator are separate.
+2. Candidate exact-label groups need save-field and existing Supabase reference reconciliation before assigning canonical IDs.
+3. **Shards/V-Device** is an independent calculator even when a Shard contributes to Synth/Crew/other stat targets; Core owns Infusion management and Crew consumes relevant effects.
+4. **Compute Strata Growths** need distinct growth track definitions, availability rules and separate effects for target stats. `SGOverdrive` appears on **entry to Strata 8** (after completing Strata 7); level-zero initial state is a documented implementation assumption, not a measured value.
+5. The Titan Task List fixes required pre-Titan progression (Synth regular materials through T17 Infinite, T1 Alien Synth, Fixture Rows 1–3; Reactor loop 12; Research to 1e99/specimen max; Warp through Rumina; Key Shards; Fleet through Galaxy 10; Sector 149). Equipment/activation and later Titan progression remain distinct.
+6. Preserve raw `Nx` group prefixes, additive/multiplicative operation stages, signed notation, unresolved missing labels and source version evidence.
 
-This list is sorted by reuse count, **not** formula confidence or implementation priority.
-
-## Proposed cross-reference rules for Supabase
-
-1. Create an independent, stable `source_code` **only after** matching the tooltip label to a specific save-state entity or immutable prerequisite. One upstream entity may have multiple source-to-stat effects.
-2. Preserve original tooltip labels and leading `Nx` prefixes as observations/aliases. Do not generate permanent DB keys solely from normalized labels.
-3. Each effect links `source_id → stat_id`, with independent operation, stage order, formula, activation, version and evidence.
-4. A source may produce **different effect values for different stats**, even when its label is the same. Do not reuse displayed rounded multipliers as reusable coefficients.
-5. **Shards / Void Device** is its own owning calculator. Shared source state is projected into Synth, Crew and other consuming calculators. **Infusions** are tracked on Core and consumed in Crew; use the same ownership/display distinction.
-6. For the fixed Titan-entry prerequisites: regular Synth materials through T17 Infinite, all T1 Alien materials, Fixtures Rows 1–3, Reactor loop 12, Research 1e99 plus specimen max, Warp through Rumina, all Key Shards unlocked, Fleet completion through Galaxy 10, and Sector 149 beaten. Later expansions and actively equipped Shards remain separate.
-7. A file with zero parsed modifiers, or a game breakdown declaring a missing modifier, requires manual investigation before claiming the calculated stat is complete.
-
-## Raw extracts with no parsed modifier rows
-
-- `Battle/titan-armor-damage.md`
-- `Battle/titan-shield-damage.md`
-- `Crew/Global/discipline-mastery-gain-multiplier.md`
-- `Crew/Global/mastery-gain-sector-start.md`
-- `Research/verdanix-specimen-gain-bonus.md`
-- `Research/wraithtex-specimen-gain-bonus.md`
-- `Research/xyloquant-specimen-gain-bonus.md`
-- `Research/yttaldar-specimen-gain-bonus.md`
-- `Research/zephyrion-specimen-gain-bonus.md`
-
-## Next verification priority
-
-Map the highest-reuse exact-label sources to save keys and already-existing Supabase tables first (`Ship: Titan Utilities`, `Reintegration: Reintegration`, `Titan Synth: Titan Modules`, `Alien Synth: Alien Integration`, and relevant Shards). Resolve Synth Speed's leading-count aliases by inspecting game source records. Only then promote exact-label candidates to verified canonical source identities.
-
-**No Supabase SQL, React or TypeScript changes performed.**
+**This document is current as of the captured raw markdown blob SHAs, but is not a verified formula registry.**

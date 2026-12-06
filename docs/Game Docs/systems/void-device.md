@@ -108,3 +108,42 @@ The export places `mastery_shard_15` in **White**; player confirms White grants 
 - Store player layout **once under the Shards workspace**; derive source-to-stat effects consumed by other calculators. Avoid hardcoding this particular arrangement, six links, or specific shard IDs as universal defaults.
 - A helper tool may support planning and exporting layouts, but cannot substitute for the game save as source of record for the player's actual in-game current configuration. Formal game save key matching is still needed.
 
+
+## Verified game save mapping: VoidDeviceArea (2026-12-06)
+
+**Evidence:** Player-uploaded complete game export dated 2026-12-06, version `0.90.2.3`, compatibility `41`; gzip+base64 compressed, 8-byte header and newline-separated JSON records (3,258 rows). Keep the raw player save private; this documentation records only V-Device structure and selected values. The helper loadout export is **not** the actual current board.
+
+### Primary live state: `save_name: "VoidDeviceArea"`
+
+The game uses **`harmony_data`** for the *currently installed* Shards, **`link_data_load`** for active links, **`inventory_data`** for spare Shards, **`locked_data_load`** for locks, **`completed_dissonance`** and **`completed_dissonance_all_time`** for region-based completion, plus UI options. Each occupied `harmony_data.ShardSlot*` object has `name`, `resonance`, optional `antumbra_dissonance` / `penumbra_dissonance`, `protect`, and nested `stats.id`. **Distinguish absent Dissonance keys from numeric 0.**
+
+| Live board slot | `harmony_data` name | Resonance | Relevant Dissonance |
+|---|---|---:|---|
+| `ShardSlotRed` | `capital_resource_shard_15` | 1e11 | Antumbra 0, Penumbra 0 |
+| `ShardSlotOrange` | `mastery_shard_15` | 1e11 | Penumbra 811.294048246078 |
+| `ShardSlotPink` | `titan_shard_15` | 1e11 | Antumbra 2000 |
+| `ShardSlotBlue` | `synth_shard_14` | 1e10 | Antumbra 1000 |
+| `ShardSlotGreen` | `corruption_shard_14` | 1e10 | Antumbra 1000 |
+| `ShardSlotWhite` | `versatile_shard_14` | 1e10 | Antumbra 1000 |
+| `ShardSlotPurple` | `null` | — | Locked and visibility-locked |
+
+**Six active in-game links** from `VoidDeviceArea.link_data_load`: `Red_Blue:true`, `Red_Green:true`, `Red_Orange:true`, `Orange_Blue:true`, `Orange_Green:true`, `Orange_Pink:true`; the other four `Blue_Green`, `Pink_Blue`, `Pink_Green`, and `Red_Pink` are `false`. **The in-game field names omit `Link`** while saved/helper loadout keys include it (e.g. `Red_Blue` vs `Red_BlueLink`).
+
+### IMPORTANT: live board differs from saved helper layout
+
+The helper export/screenshot had **Mastery XV in White** and **Versatile XIV in Orange**, with the same six active links. **The actual game export has Mastery XV in Orange and Versatile XIV in White.** Use current `harmony_data` and `link_data_load` to derive active bonuses, not whichever helper screenshot or saved loadout was last inspected. The five specimen ×60 link bonuses shown on a Shard tooltip are **possible effects**, not proof they all apply in the current board. Whether a specimen bonus is active is determined by the actual color-link connectivity and White-slot rules.
+
+The screenshot's Synth Shard XIV in Blue and missing `Pink_Blue` edge **does match** the game save, validating the absent Pink-linked Fixture Creation Speed contribution.
+
+### Saved layouts are distinct from live Shard state
+
+There are **12** `btnLoadout1`…`btnLoadout12` JSON records with `loadout_void` containing `ShardSlot*` Shard codes and `*Link` edge booleans. `btnLoadout6` has `is_equipped:true`, `display_name:"Sy,St,M,R"`, and the **same active edge topology**, but its saved tier selections include `mastery_shard_14`, `titan_shard_14`, `capital_resource_shard_14` while the live board contains tier XV replacements. Consequently **`is_equipped:true` marks the selected saved template, not an exact snapshot of every current live Shard tier**. The helper's exported layout also used `btnLoadout9` format; the actual in-game `btnLoadout9` record differs from the helper example. Do not match by button number alone.
+
+### Region and Dissonance evidence
+
+- `completed_dissonance.antumbra_dissonance` has **6 Shard codes**, including `synth_shard_14`, `corruption_shard_14` and `titan_shard_15`.
+- `completed_dissonance.penumbra_dissonance` has **6 Shard codes**, including `specimen_shard_15` but **not** `mastery_shard_15`; consistent with Mastery XV's incomplete Penumbra Dissonance at 811.294/2000.
+- Both completion collections also have corresponding `*_all_time` snapshots and an empty `umbra_dissonance` list in this save.
+- `inventory_data` stores Shard objects, including active/available resources in slots, and should not be conflated with the current `harmony_data` equip state.
+
+**Implementation rule:** Parse `VoidDeviceArea` as **live board + inventory + progress**, parse `btnLoadout*` separately as **optional templates**. The Supabase player-state design should preserve these distinctions and calculate currently effective sources from the live board only. Pending: decode and verify each color-link activation rule for Mastery XV against the updated five specimen stat breakdowns; verify if Purple slot becomes available under future unlocks. No application code or SQL changed.

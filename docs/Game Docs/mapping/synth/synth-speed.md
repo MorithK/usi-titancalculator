@@ -300,3 +300,45 @@ Synth Calculator
 ```
 
 No implementation is considered verified until the calculated result matches the corresponding game-state reference.
+
+
+---
+
+## Current bonus extract reconciliation (2026-12-06)
+
+The moved mapping above describes an **older November 25 snapshot**. The current [raw in-game Synth Speed extract](../../bonuses/Synth/synth-speed.md) is a **different later snapshot**, not a direct correction of its captured values.
+
+| Field | Older mapping snapshot | Current raw snapshot |
+| --- | ---: | ---: |
+| Base | 1 | 1 |
+| Flat addition total | +1.48 | +1.76 |
+| After flat additions | 2.48 | 2.76 |
+| Multiplicative total | ×1.04e152 | ×4.09e161 |
+| Final Synth Speed | 2.57e152 | 1.13e162 |
+
+New/changed displayed contributors include 2x Synth Enhancer Core (×4), 2x Synth Shard XIV (×2.400e4), Spliced Materials Engineer: **Corrupt Synthing** (×62.18), altered Research contributions, Synth Speed Fixture 4, and Fleet Unstable. Values are **snapshot observations**, not static bonus formula coefficients. Preserve exact source labels and game rounding.
+
+### Updated modeling decisions
+
+1. **Shared stat engine:** keep stable stat and bonus-source definitions in Supabase. A source produces effects toward one or more target stats, including stats owned by other calculators.
+2. **Two distinct classifications:** record game era (pre-Titan/Titan/unknown) **separately from** simulator behavior (immutable-in-scenario/imported read-only/simulated/conditional). An old system may still change on new imports.
+3. **Do not duplicate source ownership:** Crew, Reactor, Warp, Base, Fleet, Shards, Research and others calculate their contributions; Synth **consumes** effective Synth Speed. Fleet Galaxy and artifact progression are imported/read-only for current calculators, not inherently static game rules.
+4. **Activation:** unlocked, purchased, equipped and active are distinct. In particular an unequipped shard does not contribute; never assume an upgrade's mere ownership makes its bonus active.
+5. **Crew observations:** Crew calls rank-point purchases **Upgrades** (also inconsistent Skills); Alien Potency Tier 1 tooltip shows +0.02 per level, so observed level-1 factor is ×1.02. Spliced Crew multipliers and Tier-2 Potency must not be hardcoded from one save.
+6. **Grouped sources:** `2x`, `9x`, `30x` entries are displayed aggregate labels and may require decomposition; do not equate them with one source record without verification.
+7. **Effect precision:** calculate using exact decimal arithmetic, preserve raw scientific-notation strings and compare after display rounding. A rounded product can differ from a rounded total. The earlier `decimal.js` choice is a proposal, not a requirement.
+8. **Incomplete source treatment:** if a source cannot be mapped to an imported save field and verified formula, report the computed total as incomplete; do not silently substitute a snapshot factor in other save states.
+9. **Stage order:** Synth Speed uses flat additions then a product of active multipliers in both snapshots, but other stats (notably Warp Core Charge Speed) show an extra additive-multiplier stage. Define aggregation per stat.
+
+### Integration direction
+
+```text
+Imported baseline (+ guest/auth workspace changes)
+ → Source progression selector (Crew / Reactor / Warp / ...)
+ → Verified source-to-stat effect and activation evaluator
+ → Stat-specific aggregation stages
+ → Effective Synth Speed with detailed provenance
+ → Synth Calculator and dependent targets
+```
+
+**Remaining verification:** Current Synth Speed needs every identified source mapped to a stable source ID, save key, activation condition and versioned formula; compare against two matched exports/breakdowns before declaring it fully reproducible.

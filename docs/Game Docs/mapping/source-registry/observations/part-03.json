@@ -1,350 +1,565 @@
 {
-  "source": "original Game Docs/bonuses files",
+  "source": "current raw Game Docs/bonuses files",
+  "source_commit": "b78c99cc90b28153bc27e7d1361db115f388914e",
   "offset": 28,
   "count": 14,
   "stats": [
     {
       "stat": "Crew/Global/corruption-cap-multiplier.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Global/corruption-cap-multiplier.md",
+      "source_blob_sha": "0c7afa3e0a2c4b93a4d24237aa0f70198b38c5f4",
+      "heading": "Corruption Cap Multiplier",
+      "reported": "3.21",
+      "base": "1",
+      "stat_total": "3.21",
       "entries": [
         {
           "label": "Splicing: Corruption Cap",
+          "value": "+1.4",
           "operation": "flat_add",
-          "value": "+1.15"
+          "line": 5
         },
         {
           "label": "Synth: Synth Corruption Cap",
+          "value": "x1.025",
           "operation": "multiply",
-          "value": "x1.025"
+          "line": 10
         },
         {
           "label": "Residuum: Corruption Cap",
+          "value": "x1.05101",
           "operation": "multiply",
-          "value": "x1.05101"
+          "line": 11
         },
         {
           "label": "Phonoi: Corruption Cap",
+          "value": "x1.1",
           "operation": "multiply",
-          "value": "x1.1"
+          "line": 12
         },
         {
           "label": "Splicing Humanity: Corruption Support",
+          "value": "x1.025",
           "operation": "multiply",
-          "value": "x1.025"
+          "line": 13
         },
         {
           "label": "Reinforce: Splice Scaling",
+          "value": "x1.1",
           "operation": "multiply",
-          "value": "x1.1"
+          "line": 14
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Global/crew-splicing.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Global/crew-splicing.md",
+      "source_blob_sha": "87a72f2d498a60dc58cd41492f86b2e4b30e0345",
+      "heading": "Crew Splicing",
+      "reported": "1",
+      "base": "0",
+      "stat_total": "1",
       "entries": [
         {
           "label": "Reinforce: Crew Splicing",
+          "value": "+1",
           "operation": "flat_add",
-          "value": "+1"
+          "line": 5
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Global/discipline-cost-scaling-reduction.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Global/discipline-cost-scaling-reduction.md",
+      "source_blob_sha": "7a2531340880ab8d9a35e0c34a130965dee3bc98",
+      "heading": "Discipline Cost Scaling Reduction",
+      "reported": "0.2",
+      "base": "0",
+      "stat_total": "0.2",
       "entries": [
         {
           "label": "2x Splicing Corruption: Discipline Scaling Support",
+          "value": "+0.1",
           "operation": "flat_add",
-          "value": "+0.1"
+          "line": 5
         },
         {
           "label": "Reinforce: Splice Scaling",
+          "value": "+0.05",
           "operation": "flat_add",
-          "value": "+0.05"
+          "line": 6
         },
         {
           "label": "Reinforce: Discipline Purity",
+          "value": "+0.05",
           "operation": "flat_add",
-          "value": "+0.05"
+          "line": 7
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Global/discipline-mastery-gain-multiplier.md",
-      "entries": []
+      "source_path": "docs/Game Docs/bonuses/Crew/Global/discipline-mastery-gain-multiplier.md",
+      "source_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "heading": null,
+      "reported": null,
+      "base": null,
+      "stat_total": null,
+      "entries": [],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Global/discipline-potency.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Global/discipline-potency.md",
+      "source_blob_sha": "8db498ae3384f1b1943d8421358e81fc24c1f112",
+      "heading": "Discipline Potency",
+      "reported": "1.52749",
+      "base": "1",
+      "stat_total": "1.52749",
       "entries": [
         {
           "label": "Rumina: Discipline Potency",
+          "value": "x1.1",
           "operation": "multiply",
-          "value": "x1.1"
+          "line": 5
         },
         {
           "label": "2x Splicing Humanity: Discipline Potency Support",
+          "value": "x1.3225",
           "operation": "multiply",
-          "value": "x1.3225"
+          "line": 6
         },
         {
           "label": "Fleet: Discipline Potency",
+          "value": "x1.05",
           "operation": "multiply",
-          "value": "x1.05"
+          "line": 7
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Global/discipline-scaling-delay.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Global/discipline-scaling-delay.md",
+      "source_blob_sha": "dadbf26aaf52245223faafa1c5dcbd46e4e0b855",
+      "heading": "Discipline Scaling Delay",
+      "reported": "40",
+      "base": "0",
+      "stat_total": "40",
       "entries": [
         {
           "label": "2x Research: Discipline Scaling Delay",
+          "value": "+10",
           "operation": "flat_add",
-          "value": "+10"
+          "line": 5
+        },
+        {
+          "label": "Residuum: Discipline Scaling Delay",
+          "value": "+5",
+          "operation": "flat_add",
+          "line": 6
         },
         {
           "label": "2x Tiberinus: Discipline Scaling Delay",
+          "value": "+10",
           "operation": "flat_add",
-          "value": "+10"
+          "line": 7
+        },
+        {
+          "label": "Ullr: Discipline Scaling Delay",
+          "value": "+10",
+          "operation": "flat_add",
+          "line": 8
         },
         {
           "label": "Fleet: Discipline Scaling Delay",
+          "value": "+5",
           "operation": "flat_add",
-          "value": "+5"
+          "line": 9
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Global/mastery-gain-multiplier.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Global/mastery-gain-multiplier.md",
+      "source_blob_sha": "c2bea30abf1b31487d4f1784525de3dd279ef03c",
+      "heading": "Mastery Gain Multiplier",
+      "reported": "4.40e21",
+      "base": "Base 5 Finalized: x5",
+      "stat_total": "4.40e21",
       "entries": [
         {
           "label": "Splicing Lab Core: Mastery + 2%",
+          "value": "x2.6",
           "operation": "multiply",
-          "value": "x2.24"
+          "line": 5
+        },
+        {
+          "label": "Splicing Lab Core: Mastery Gain",
+          "value": "x2.5",
+          "operation": "multiply",
+          "line": 6
+        },
+        {
+          "label": "Compute Strata: Growth Upgrades",
+          "value": "x20.2",
+          "operation": "multiply",
+          "line": 7
         },
         {
           "label": "Titan Synth: Titan Modules",
+          "value": "x181",
           "operation": "multiply",
-          "value": "x181"
+          "line": 8
         },
         {
           "label": "Alien Synth: Penum Extract",
+          "value": "x1.25",
           "operation": "multiply",
-          "value": "x1.25"
+          "line": 9
+        },
+        {
+          "label": "Module: Mastery Imbuer",
+          "value": "x3",
+          "operation": "multiply",
+          "line": 10
         },
         {
           "label": "Synth: Synth Mastery Gain",
+          "value": "x2.5",
           "operation": "multiply",
-          "value": "x2.5"
+          "line": 11
         },
         {
-          "label": "Shard: Mastery Shard XIV",
+          "label": "Shard: Mastery Shard XV",
+          "value": "x3.22",
           "operation": "multiply",
-          "value": "x2"
+          "line": 12
         },
         {
           "label": "Powercell: Mastery",
+          "value": "x8.92",
           "operation": "multiply",
-          "value": "x8.92"
+          "line": 14
         },
         {
           "label": "6x Research: Mastery Gain",
+          "value": "x64",
           "operation": "multiply",
-          "value": "x64"
+          "line": 15
         },
         {
           "label": "Research: Mastery Tech",
+          "value": "x18.68",
           "operation": "multiply",
-          "value": "x18.68"
+          "line": 16
         },
         {
           "label": "5x Warp: Crew Mastery Gain",
+          "value": "x28.69",
           "operation": "multiply",
-          "value": "x28.69"
+          "line": 17
         },
         {
           "label": "2x Residuum: Mastery Gain",
+          "value": "x28.93",
           "operation": "multiply",
-          "value": "x28.93"
+          "line": 18
         },
         {
           "label": "2x Rumina: Mastery Gain",
+          "value": "x4",
           "operation": "multiply",
-          "value": "x4"
+          "line": 19
+        },
+        {
+          "label": "Ullr: Mastery Gain",
+          "value": "x3.5",
+          "operation": "multiply",
+          "line": 20
         },
         {
           "label": "Spliced Phenomenologist: Enhanced Mastery",
+          "value": "x20",
           "operation": "multiply",
-          "value": "x15.18"
+          "line": 21
         },
         {
           "label": "Spliced Phenomenologist: Corrupt Mastery",
+          "value": "x23.7",
           "operation": "multiply",
-          "value": "x15.53"
+          "line": 22
         },
         {
           "label": "Splicing Humanity: Mastery Support",
+          "value": "x2",
           "operation": "multiply",
-          "value": "x2"
+          "line": 23
         },
         {
           "label": "AI Fleet: AI Crew Mastery",
+          "value": "x1.1",
           "operation": "multiply",
-          "value": "x1.1"
+          "line": 24
         },
         {
           "label": "Fleet: Battle Clear Bonus",
+          "value": "x6.83",
           "operation": "multiply",
-          "value": "x6.83"
+          "line": 25
         },
         {
           "label": "Fleet Unstable: Unstable Mastery Gain",
+          "value": "x103.17",
           "operation": "multiply",
-          "value": "x98.33"
+          "line": 26
         },
         {
           "label": "2x Fleet: Crew Mastery",
+          "value": "x13.5",
           "operation": "multiply",
-          "value": "x13.5"
+          "line": 27
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Global/mastery-gain-sector-start.md",
-      "entries": []
+      "source_path": "docs/Game Docs/bonuses/Crew/Global/mastery-gain-sector-start.md",
+      "source_blob_sha": "5fd1eb3e0b10c12331109d0b3efed6cee1afc033",
+      "heading": "Mastery Gain Sector Start",
+      "reported": "113",
+      "base": "117",
+      "stat_total": "113",
+      "entries": [],
+      "missing": [],
+      "unparsed": [
+        {
+          "line": 5,
+          "text": "2x Reinforce: Rapid Development: +-4"
+        }
+      ]
     },
     {
       "stat": "Crew/Global/resistance-adaptation-coefficient.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Global/resistance-adaptation-coefficient.md",
+      "source_blob_sha": "6c7b45fa11cef9f0695cd07b45813572cbcb5d63",
+      "heading": "Resistance Adaptation Coefficient",
+      "reported": "1.1925",
+      "base": "1.15",
+      "stat_total": "1.1925",
       "entries": [
         {
           "label": "2x Reinforce: Splice Scaling",
+          "value": "+0.0275",
           "operation": "flat_add",
-          "value": "+0.0275"
+          "line": 5
         },
         {
           "label": "Reinforce: Titan Building",
+          "value": "+0.015",
           "operation": "flat_add",
-          "value": "+0.015"
+          "line": 6
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Global/resistance-rate.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Global/resistance-rate.md",
+      "source_blob_sha": "1648c7c6d39e6893f5cf13c9c061366dbc5134f7",
+      "heading": "Resistance Rate",
+      "reported": "4.28e6",
+      "base": "1",
+      "stat_total": "4.28e6",
       "entries": [
         {
           "label": "Splicing Lab Core: Resistance Rate",
+          "value": "x2",
           "operation": "multiply",
-          "value": "x2"
+          "line": 5
         },
         {
           "label": "Alien Synth: Alien Integration",
+          "value": "x3",
           "operation": "multiply",
-          "value": "x3"
+          "line": 6
         },
         {
-          "label": "Shard: Corruption Shard XIV",
+          "label": "2x Shard: Corruption Shard XIV",
+          "value": "x47.25",
           "operation": "multiply",
-          "value": "x31.5"
+          "line": 7
         },
         {
           "label": "Powercell: Resistance Rate",
+          "value": "x12.84",
           "operation": "multiply",
-          "value": "x7.43"
+          "line": 8
         },
         {
-          "label": "4x Research: Resistance Rate",
+          "label": "5x Research: Resistance Rate",
+          "value": "x3.05",
           "operation": "multiply",
-          "value": "x2.44"
+          "line": 9
         },
         {
           "label": "Rumina: Resistance Rate",
+          "value": "x3",
           "operation": "multiply",
-          "value": "x3"
+          "line": 10
         },
         {
           "label": "Senectus: Resistance Rate",
+          "value": "x3",
           "operation": "multiply",
-          "value": "x3"
+          "line": 11
+        },
+        {
+          "label": "Ullr: Resistance Rate",
+          "value": "x3",
+          "operation": "multiply",
+          "line": 12
         },
         {
           "label": "3x Splicing Corruption: Resistance Support",
+          "value": "x1.95312",
           "operation": "multiply",
-          "value": "x1.95312"
+          "line": 13
         },
         {
           "label": "8x Achievement: Resistance Levels",
+          "value": "x1.08286",
           "operation": "multiply",
-          "value": "x1.08286"
+          "line": 14
         },
         {
           "label": "Reinforce: Splice Scaling",
+          "value": "x3",
           "operation": "multiply",
-          "value": "x3"
+          "line": 15
         },
         {
           "label": "Fleet: Resistance Rate",
+          "value": "x2.25",
           "operation": "multiply",
-          "value": "x2.25"
+          "line": 16
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Global/verdanix-mastery-gain-multiplier.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Global/verdanix-mastery-gain-multiplier.md",
+      "source_blob_sha": "b0b9f017cfe2c15fd41f01cb7c30fbefe3338b97",
+      "heading": "Verdanix Mastery Gain Multiplier",
+      "reported": "87",
+      "base": "1",
+      "stat_total": "87",
       "entries": [
         {
           "label": "Shard: Mastery Shard XIV",
+          "value": "x29",
           "operation": "multiply",
-          "value": "x29"
+          "line": 5
         },
         {
           "label": "Phonoi: Verdanix Mastery Gain",
+          "value": "x3",
           "operation": "multiply",
-          "value": "x3"
+          "line": 6
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Global/verdanix-resistance-rate-multiplier.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Global/verdanix-resistance-rate-multiplier.md",
+      "source_blob_sha": "955fa2138139a9381d4cb35e3354e71f67e6d51e",
+      "heading": "Verdanix Resistance Rate Multiplier",
+      "reported": "102.52",
+      "base": "1",
+      "stat_total": "102.52",
       "entries": [
         {
           "label": "7x Research: Verdanix Resistance Rate",
+          "value": "x17.09",
           "operation": "multiply",
-          "value": "x17.09"
+          "line": 5
         },
         {
           "label": "Phonoi: Verdanix Resistance Rate",
+          "value": "x6",
           "operation": "multiply",
-          "value": "x6"
+          "line": 6
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Global/wraithtex-mastery-gain-multiplier.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Global/wraithtex-mastery-gain-multiplier.md",
+      "source_blob_sha": "81cbd97f26a4d7bd789675fd3e3012f10c981d44",
+      "heading": "Wraithtex Mastery Gain Multiplier",
+      "reported": "87",
+      "base": "1",
+      "stat_total": "87",
       "entries": [
         {
           "label": "Shard: Mastery Shard XIV",
+          "value": "x29",
           "operation": "multiply",
-          "value": "x29"
+          "line": 5
         },
         {
           "label": "Phonoi: Wraithtex Mastery Gain",
+          "value": "x3",
           "operation": "multiply",
-          "value": "x3"
+          "line": 6
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Global/wraithtex-resistance-rate-multiplier.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Global/wraithtex-resistance-rate-multiplier.md",
+      "source_blob_sha": "5574c6a170b24e6598e7dbda7a3f9720e59c87f6",
+      "heading": "Wraithtex Resistance Rate Multiplier",
+      "reported": "102.52",
+      "base": "1",
+      "stat_total": "102.52",
       "entries": [
         {
           "label": "7x Research: Wraithtex Resistance Rate",
+          "value": "x17.09",
           "operation": "multiply",
-          "value": "x17.09"
+          "line": 5
         },
         {
           "label": "Phonoi: Wraithtex Resistance Rate",
+          "value": "x6",
           "operation": "multiply",
-          "value": "x6"
+          "line": 6
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     }
   ]
 }

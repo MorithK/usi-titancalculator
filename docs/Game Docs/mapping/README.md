@@ -57,3 +57,6 @@
 ## Cross-stat source identity audit (2026-12-06)
 
 See [cross-stat analysis](./source-registry/cross-stat-analysis.md) and the [exact-label candidate occurrence registry](./source-registry/exact-label-candidates.json). All 116 raw stat files were scanned: 743 parsed modifier occurrences, 496 distinct exact tooltip labels, 106 exact tooltip strings reused across multiple stat targets. These are **candidate identities only**, not verified canonical Supabase rows. Nine source files yielded no parseable modifiers; see audit list. Start verification with highest-reuse cross-domain sources and Shards; preserve aggregate Nx prefixes and player activation state.
+
+
+**Current data freshness warning (2026-12-06):** Several raw Crew bonus snapshots were updated *after* the 743-observation / 496-label cross-stat inventory was captured. That index is an earlier audit, **not a live current-source count**. In particular, Mastery Gain now contains Compute Strata: Growth Upgrades, the fourth track. See [Compute Growth targets](./Compute/strata-growth-targets.md); refresh the full cross-stat observations before seeding Supabase.

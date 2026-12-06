@@ -342,14 +342,17 @@
       "reported": "113",
       "base": "117",
       "stat_total": "113",
-      "entries": [],
-      "missing": [],
-      "unparsed": [
+      "entries": [
         {
+          "label": "2x Reinforce: Rapid Development",
+          "value": "+-4",
+          "operation": "flat_add",
           "line": 5,
-          "text": "2x Reinforce: Rapid Development: +-4"
+          "notation": "verbatim nonstandard +-4; arithmetic interpretation −4 supported by Total Flat Value Bonus: -4"
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Global/resistance-adaptation-coefficient.md",

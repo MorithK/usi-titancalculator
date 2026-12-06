@@ -28,3 +28,42 @@ Determine the exact saved record names, tier scaling, simultaneous research allo
 Map saved keys and numeric formulas, verify against at least one game snapshot, then link the implemented calculation and its tests.
 
 **Last reviewed:** 2026-11-26.
+
+
+## Titan-era Capital Research branches and levels (player-confirmed 2026-12-06)
+
+Titan-era Capital Research uses **two independently displayed branches**, **Applied Research** and **Fundamental Research**. The player identifies the Titan-era research range as **e103 through e126** so far, after the mandatory pre-Titan completion gate at **1.00e99**. This is a range of *research cost/progression tiers*, **not** the numeric value of the multiplicative Research contribution. The player's current run has reached only **e120**, so do not imply later rows are owned or completed.
+
+Screenshots show the older completed research layout with Applied items such as Titan Array Capacity, Compute Throughput, Capital Resource Gain, Titan Damage, Overdrive Charge Speed and Fixture Speed; Fundamental items include Module Slot, Resistance Rate, Synth Speed, Titan Shields, Veil Fragment Gain and Warp Charge Speed. The newer tiers show a different row arrangement and other targets (e.g., Antum Components, Strata Expertise Gain, Residuum Gain, Adaptation Speed). The images represent **different tiers/scroll positions**, not mutually exclusive layouts or independently verified exhaustive lists. Some lower-tier rows display full progress while newer e124–e126 rows show zero progress.
+
+### Crew Research upgrade reference: Google Sheet
+
+**Source:** `USI - Titan Calulator`, `ReferenceData!U141:Z158` (read 2026-12-06). This is a partially filled **lookup list**, not the game's exhaustive Research graph.
+
+| Fundamental Research target | Level / tier | Listed bonus | Bonus operation |
+|---|---|---:|---|
+| Adaptation Speed | e106 | ×3 | multiply |
+| Adaptation Speed | e110 | ×3 | multiply |
+| Adaptation Speed | e113 | ×2.5 | multiply |
+| Adaptation Speed | e117 | ×2.5 | multiply |
+| Adaptation Speed | e121 | ×2 | multiply |
+| Adaptation Speed | e125 | ×2 | multiply |
+| Discipline Scaling Delay | e109 | +5 | additive (as sheet Type; exact game aggregation stage needs verification) |
+| Discipline Scaling Delay | e115 | +5 | additive |
+| Discipline Scaling Delay | e123 | +5 | additive |
+| Resistance Rate | e104 | ×1.25 | multiply |
+| Resistance Rate | e107 | ×1.25 | multiply |
+| Resistance Rate | e110 | ×1.25 | multiply |
+| Resistance Rate | e113 | ×1.25 | multiply |
+| Resistance Rate | e117 | ×1.25 | multiply |
+| Resistance Rate | e121 | ×1.25 | multiply |
+| Resistance Rate | e125 | ×1.25 | multiply |
+
+**Confirmed interpretation of grouped stat breakdown prefixes:** In labels such as `3x Research: Adaptation Speed` → `4x Research: Adaptation Speed` or `4x Research: Resistance Rate` → `5x Research: Resistance Rate`, the integer is a **count of individual Research contributions**. With the mapped upgrades through e120, there are four Adaptation Speed entries (106, 110, 113, 117) and five Resistance Rate entries (104, 107, 110, 113, 117). This fits the newer observed labels. The observed count is **not** an upgrade level and not a source identity: model the individual tier/branch Research upgrades and derive grouped counts for display. The next two entries for each multiplier are e121 and e125, beyond this run's reported e120 reach.
+
+**Model boundary:** Each Research upgrade has a canonical target stat, branch (Applied/Fundamental when independently verified), tier/required cost, bonus operation and value/formula. **Player confirmation (2026-12-06): All 16 Crew Research upgrades in `ReferenceData!U141:Z158` belong to the Fundamental Research branch.** Treat this as confirmed branch ownership for these mapped entries only; other Research upgrades still need branch assignment. Store player completion/progress separately from fixed upgrade definitions. A saved grouped `Nx Research` tooltip is evidence for total active contributions, not a substitute for underlying definitions.
+
+**Mapping backlog:** Extend this reference for the other Research effects (not only Crew); reconcile screenshots, save field identities, tier progression e121–e126 and game-version changes. Preserve status `unmapped` for Research upgrades not yet observed.
+
+
+**Branch confirmation (2026-12-06):** The player explicitly confirmed that the entire mapped 16-upgrade Crew Research set belongs to **Fundamental**, not Applied. Other Titan Research targets must still be classified separately.

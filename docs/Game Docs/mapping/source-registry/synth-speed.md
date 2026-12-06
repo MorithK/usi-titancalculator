@@ -118,3 +118,8 @@ verification: observed | identified | candidate | verified
 - Reconcile this register with other 115 stat extracts to identify shared bonus-source identities and create one-to-many target-effect records.
 
 **No Supabase inserts or React changes have been made.**
+
+
+## Cross-stat candidate audit (2026-12-06)
+
+[Cross-stat analysis](./cross-stat-analysis.md) found **11/65** Synth Speed entries matching exact modifier labels in other stat files and **two more** with only count-prefix normalization matches. Exact reuse is *not* verified identity. The [machine-readable candidate registry](./exact-label-candidates.json) links all 743 parsed observations to 116 stat files. Confirm game save entity and formula before assigning canonical source ID. High-value reused candidates include `Ship: Titan Utilities`, `Reintegration: Reintegration`, `Alien Synth: Alien Integration`, `Reinforce: Titan Building`, and `Fleet: Battle Clear Bonus`.

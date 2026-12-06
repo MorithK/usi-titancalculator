@@ -26,3 +26,274 @@ The [Crew wiki](https://spaceidle.game-vault.net/wiki/Crew) includes upgrade and
 Map saved keys and numeric formulas, verify against at least one game snapshot, then link the implemented calculation and its tests.
 
 **Last reviewed:** 2026-11-26.
+
+
+## Mode and Skill terminology (confirmed 2026-12-03)
+
+- **Cleanse mode** (`crew_save.<member>.active = false`): Crew gains **Adaptation levels** through the selected Adaptation. This mode is the state captured in the first of the two December 3 exports.
+- **Splice mode** (`crew_save.<member>.active = true`): Crew gains **Aspect levels**, which generate **rank points** via Alien Aspect ranks. This mode is the state captured in the second export, with 90 unallocated Phenomenologist rank points.
+- **Skills**: the rank-point purchases associated with Alien Aspects (e.g. Throughput Study and Throughput Corruption). Each Skill holds up to 50 allocated rank points; Corruption Skills become available once at least 20 points have been allocated across the Crew member's **standard Skills in total**; those points can be split among several Skills. **Terminology update (2026-12-03): The in-game Crew Help explicitly calls these purchases `Upgrades`; prefer `Upgrades` in player-facing language, with `Skills` recorded as an alternate term used elsewhere in the game.** The game save still stores Skill allocations in `aspects.*.upgrade_levels` and allocation history in `upgrade_order`.
+- Keep the mode names distinct from the action of cleansing/resetting Aspects. A saved Adaptation record's own `active` boolean identifies its selection; it does not override the Crew member's current mode.
+
+## Adaptation tiers: evidence from game saves (2026-12-02)
+
+The historical save `savegames/preTitanSave.txt` (game v0.90.0.8, compatibility 41) has `Splice.adaptation_tier = 1`. It already contains both `AAlienpotency` and `AAlienpotency2` for each of the four Crew members, with levels:
+
+| Crew | `AAlienpotency` | `AAlienpotency2` |
+| --- | ---: | ---: |
+| Researcher | 18 | 0 |
+| Engineer | 18 | 0 |
+| Technician | 18 | 0 |
+| Phenomenologist | 17 | 0 |
+
+The later `savegames/usi_spliced_crew_full.json` has `Splice.adaptation_tier = 2` and the following levels:
+
+| Crew | `AAlienpotency` | `AAlienpotency2` |
+| --- | ---: | ---: |
+| Researcher | 18 | 10 |
+| Engineer | 18 | 10 |
+| Technician | 18 | 9 |
+| Phenomenologist | 18 | 8 |
+
+**Interpretation (strong hypothesis, not yet mechanically verified):** the unsuffixed Adaptation is Tier 1 and the suffixed `2` Adaptation is Tier 2. Both must be retained in imports. The active Adaptation shown by the UI is not proof that the other tier no longer contributes a bonus. The older save predates Titan progression, but its game version alone cannot prove when Splicing was introduced.
+
+## Alien Potency bonus composition
+
+Documented Crew bonus breakdowns under `bonuses/Crew/` show two global multipliers:
+
+- Rumina (pre-Titan Warp): `×1.05`
+- Splicing Corruption Alien Potency Support (save identifier `Corruption8AlienPotency`, row 8 of 13): `×1.075`
+- Documented global product: `1.05 × 1.075 = 1.12875`
+
+Crew-specific breakdowns show Tiberinus (`×1.1` for each Crew member) and an aggregate labelled `2x Splicing: Alien Potency`:
+
+| Crew | Documented Splicing multiplier | Documented Crew multiplier (incl. Tiberinus) |
+| --- | ---: | ---: |
+| Researcher | 1.4824 | 1.63064 |
+| Engineer | 1.4688 | 1.61568 |
+| Technician | 1.4552 | 1.60072 |
+| Phenomenologist | 1.4416 | 1.58576 |
+
+An exact arithmetic pattern exists: the Splicing factors are `1.36 × 1.09`, `1.36 × 1.08`, `1.36 × 1.07`, `1.36 × 1.06`, respectively. **This is a numerical observation, not yet proof of the two individual upgrade formulas.** The documented modifiers were captured at a different time from the later Tier-2 save, so its Potency levels (10/10/9/8) must not be substituted into those historical breakdowns (which imply 9/8/7/6 under this factorization).
+
+**Open verification:** find the Tier 1 and Tier 2 base formulas and whether the global and Crew-specific multipliers act on Alien Aspect rank-point coefficients, Aspect-level coefficients, or both. Do not treat earlier spreadsheet `LevelBonus` coefficients as unmodified base values. Store verified static definitions in Supabase, not Google Sheets. Reference table `public.crew_alien_aspect_upgrade_reference` stores observed coefficients separately from unknown base coefficients.
+
+
+## Cleanse mode save comparison (2026-12-03)
+
+Compared `savegames/usi_spliced_crew_full.json` with a player-provided game v0.90.2.3 export while the Phenomenologist was in Cleanse mode (both Splice `adaptation_tier = 2`). **These are snapshots at different times, not an isolated controlled before/after cleanse test.**
+
+- `crew_save.splice_fourth.active` changed from `true` to `false`: corroborates `true` = Splice mode, `false` = Cleanse mode.
+- All four current `aspects.*.level` values reset to **0** (Discipline 141, Verdanix 87, Xyloquant 504, Yttaldar 429 in earlier snapshot). The respective `highest_level` values were **unchanged** (325, 87, 504, 429).
+- All eight Skill allocations (`aspects.*.upgrade_levels`) were zeroed, including `S4YMastery` and `S4YMastery2`, previously 48 points each. The new `upgrade_order` is an empty array. Previous order is retained/changed in `prev_upgrade_order`; do not assume its semantics without further tests.
+- Alien Aspect `resistance_level` values were unchanged (Verdanix 26, Xyloquant 176, Yttaldar 138), and `resistance_upgrade_level` (Infusion levels) unchanged (23, 85, 83).
+- The large decimal `resistance` amounts were **not reset**; all increased between the two snapshots. Xyloquant `mastery` dropped to zero. Preserve exact-decimal resistance and its progress rather than resetting it on cleanse.
+- Every Adaptation level persists, notably Tier-1/Tier-2 Alien Potency 18/8 and Tier-2 Mastery Gain 283. Tier-2 `AAcclimationRate2` progressed 66→67.
+- Tier-2 selected Adaptation changed: `AAcclimationRate2.active` true→false, `ACorruptionCap2.active` false→true. New Corruption Cap Adaptation `progress` is nonzero, consistent with active Adaptation training. Note `active: true` in an Adaptation record can still appear when the Crew member is in Splice mode, so differentiate selected from currently running.
+
+**Simulation implications:** entering Cleanse mode is associated with a state transition that clears current levels and rank allocations but retains historical highest levels, Infusions, Resistance levels/progress and both Adaptation tiers. Avoid implementing cleanse as an unconditional reset of all Crew fields. Verify whether `highest_corruption` and other automation settings change on cleanse with a more controlled capture.
+
+
+## Phenomenologist return to Splice mode (2026-12-03)
+
+A second player-supplied v0.90.2.3 export was captured **after switching from Cleanse mode back into Splice mode**, before allocating any newly earned rank points. Compared with the immediately preceding Cleanse mode export:
+
+| Field | Cleanse mode | Splice mode |
+| --- | ---: | ---: |
+| `splice_fourth.active` | `false` | `true` |
+| Discipline current level | 0 | 8 |
+| Verdanix current level | 0 | 47 |
+| Xyloquant current level | 0 | 458 |
+| Yttaldar current level | 0 | 389 |
+| All eight allocated Skills | 0 | 0 |
+| Highest Aspect levels | 325/87/504/429 | unchanged |
+| Alien resistance levels (V/X/Y) | 26/176/138 | unchanged |
+| Alien Infusion levels (V/X/Y) | 23/85/83 | unchanged |
+| `upgrade_order` length | 0 | 0 |
+| `prev_upgrade_order` length | 96 | 96 |
+
+In-game reported **90 available rank points**, with none allocated. Using triangular rank boundaries (rank `r` earned at level `r(r+1)/2`), the current Verdanix level 47 is rank 9, Xyloquant 458 is rank 29, Yttaldar 389 is rank 27. These contribute **65 points**, implying **25 Starting Rank Points** if no other point sources exist. This exactly reconciles the player's 90-point in-game total. The 25 starting bonus is inferred from the reconciliation, not independently decoded from a bonus record.
+
+**Important:** Current levels, rather than preserved `highest_level`, explain current spendable ranks; historical highest levels remain for catch-up progression. Points are pooled per Crew member and stay unspent until allocated; saved individual Skill allocations (`upgrade_levels`) can all be zero while the unallocated rank pool is nonzero. Do not infer unspent points solely from `upgrade_levels` or historical levels.
+
+Adaptation levels had also progressed between captures (Tier 2 `AAcclimationRate2` 67→68, `ACombatSupport2` 35→36, `ACorruptionCap2` 56→58, `AMasteryGain2` 283→290, `S4AWarpChargeSpeed2` 26→27). Selected Adaptation switched to `AMasteryGain2`. **These are elapsed gameplay changes and should not be attributed automatically to switching to Splice mode.**
+
+The saved `selected_aspect` changed from Xyloquant to Yttaldar; this and the mode flag indicate user/game selection changed but do not establish what the Splice button itself automatically selects.
+
+
+## Corruption Skill unlocking: Crew-wide standard Skill threshold (confirmed 2026-12-03)
+
+**Player-observed rule:** A Crew member's Corruption Skills unlock when **20 rank points have been allocated in total across that member's standard Skills**. No individual standard Skill needs 20 points. The previous assumption requiring 20 points in the corresponding Skill was **incorrect**.
+
+Controlled comparison of Phenomenologist Splice-mode saves:
+- Prior export: all eight Skill allocation values zero; `upgrade_order = []`; Corruption Skills displayed locked in game.
+- New export: `S4YMastery = 10` (Enhanced Mastery) and `S4VAlignmentGain = 10` (Alignment Study). All Corruption allocations remain zero. `upgrade_order` contains ten `Y0` followed by ten `V0`. Player observed Corruption Skills becoming available upon reaching combined 20 standard points.
+- `splice_fourth.locked` stays `false`; Aspect `locked` flags remain Discipline `true`, Verdanix/Xyloquant/Yttaldar `false`. These flags do **not** store per-Skill lock status.
+- No explicit Skill-level lock flag is found within the compared Phenomenologist Splice records. The game likely derives availability from current Skill allocations. Do not conflate absence of a serialized flag with direct proof of game engine implementation.
+
+**Simulation rule:** For each Crew member independently, `canAllocateCorruptionSkill = sum(allocations to all non-corrupted Skills of member) >= 20`. Each Skill remains separately capped at 50. Do not count Corruption Skill allocations toward the 20-point prerequisite. If reallocations/reset occur, recompute the condition rather than persist a redundant lock-state value.
+
+**Supabase reference data:** `public.crew_alien_aspect_upgrade_reference.prerequisite_rank_points = 20` on Corruption Skills refers to the **Crew-wide sum** of standard Skill allocations. `prerequisite_scope = 'crew_standard_skills'` explicitly encodes this scope. Standard Skills have no prerequisite scope and zero prerequisite points.
+
+
+## Splice automation mode IDs: Corruption and Discipline (confirmed 2026-12-03)
+
+**Different concepts:** The Crew member's `active` flag identifies **Cleanse** (`false`, gains Adaptations) versus **Splice** (`true`, gains Aspect levels/rank points). **Automation controls Splice progression only; it has no effect in Cleanse mode.** **Automation applies only while in Splice mode.** Within Splice, `crew_save.<member>.automation_mode` identifies the strategy. In Cleanse mode, the stored automation setting may be retained but is not active.
+
+Player-controlled Phenomenologist snapshots (v0.90.2.3) confirm:
+
+| JSON | Corruption automation (save 8) | Discipline automation (save 9) |
+| --- | --- | --- |
+| `splice_fourth.automation_mode` | `3` | `2` |
+| `splice_fourth.active` | `true` | `true` |
+| `splice_fourth.selected_aspect` | `Yttaldar` | `Xyloquant` |
+| `splice_fourth.highest_corruption` | 580 | 580 |
+| Discipline current level | 36 | 317 |
+| Discipline `highest_level` | 325 | 326 |
+| Verdanix current level | 56 | 38 |
+| Xyloquant current level | 468 | 447 |
+| Yttaldar current level | 398 | 381 |
+| Allocated Skill points | 20 (10 `S4YMastery`, 10 `S4VAlignmentGain`) | 0 (all eight) |
+| `upgrade_order` | 20 entries | empty |
+
+**Established mapping:** `automation_mode = 3` means **Corruption automation**; `automation_mode = 2` means **Discipline automation**. These are supported by direct player identification of the selected modes and save fields. Other Crew members retained `automation_mode = 3` in the new save, corroborating that automation setting is **per member**. The `discipline_auto_buying` and `corruption_auto_buying` global settings both stayed `true` in all compared saves; neither stores the member's selected automation strategy.
+
+**Caution:** the user cleansed and re-entered Splice between the two captures; they are **not** a controlled mode-only test. Higher Discipline level in the Discipline automation snapshot is consistent with its name but does not establish its detailed prioritization algorithm. `selected_aspect` is not the automation mode. No Skill allocations in the new save means current available rank points should be derived from current Alien Aspect levels plus starting bonuses, without assuming historical `highest_level` is spendable.
+
+
+## Splice automation focus: Humanity (confirmed 2026-12-03)
+
+A further player-provided v0.90.2.3 save (`Pasted text(10).txt`) confirms the third Splice automation value: **`automation_mode = 1` is Humanity**. Existing snapshots establish `2` = Discipline and `3` = Corruption. These automation modes apply **only while the member is in Splice mode** (`active = true`), not during Cleanse mode.
+
+Comparing Phenomenologist Splice snapshots:
+
+| Field | Corruption focus (save 8) | Discipline focus (save 9) | Humanity focus (save 10) |
+| --- | ---: | ---: | ---: |
+| `automation_mode` | 3 | 2 | 1 |
+| `active` | true | true | true |
+| `selected_aspect` | Yttaldar | Xyloquant | Discipline |
+| Discipline level | 36 | 317 | 320 |
+| Verdanix level | 56 | 38 | 26 |
+| Xyloquant level | 468 | 447 | 176 |
+| Yttaldar level | 398 | 381 | 138 |
+| Standard/Corruption Skill allocations | 20 / 0 | 0 / 0 | 0 / 0 |
+| `upgrade_order` length | 20 | 0 | 0 |
+
+In Humanity focus, all three Alien Aspect levels exactly match **their persisted Resistance levels**: Verdanix `level = resistance_level = 26`, Xyloquant `176`, Yttaldar `138`; Discipline is selected and at level 320. **This is an observation, not enough evidence to prove the automation's target formula.** Rank points from these three current levels are 6 + 18 + 16 = 40, implying 65 unspent with the previously inferred +25 starting points, if unchanged; no separate unspent-points field was identified.
+
+Other Crew members remained `automation_mode = 3` (Corruption) in the Humanity-focus save, indicating per-member selection. `automation_aspect_priority=1`, `aspects_order=['Xyloquant','Yttaldar','Verdanix']`, `highest_corruption=580`, the global `discipline_auto_buying` / `corruption_auto_buying` switches, and `highest_humanity_cutoff=1407` were unchanged between the three captures. Do not mistake those fields for the selected focus. As the saves were captured following different user actions and elapsed gameplay, the level differences are not a controlled proof of focus-specific leveling mechanics.
+
+
+## Splice automation focus: None (confirmed 2026-12-03)
+
+A player-provided game v0.90.2.3 save (`Pasted text(20261203-181016).txt`) captured **Automation Focus: None** for the Phenomenologist. This establishes the fourth focus value:
+
+| `crew_save.<member>.automation_mode` | In-game Automation Focus | Function |
+| ---: | --- | --- |
+| `0` | **None** | Disables automatic switching of Aspects for leveling; selected Aspect is controlled manually |
+| `1` | **Humanity** | Humanity automation focus |
+| `2` | **Discipline** | Discipline automation focus |
+| `3` | **Corruption** | Corruption automation focus |
+
+Automation focus is **per Crew member** and **applies only during Splice mode** (`active = true`). `automation_mode = 0` **does not** mean Cleanse mode, disabled Aspect leveling, or no selected Aspect. It means Splice continues without automatic Aspect switching.
+
+In this snapshot `splice_fourth.active = true`, `automation_mode = 0`, `selected_aspect = "Discipline"`, Discipline level 321 (highest 326), and each Alien Aspect's **current level is zero** (Verdanix 0, Xyloquant 0, Yttaldar 0) while Resistance levels persist (26, 176, 138). All eight Skills have zero allocated points and `upgrade_order = []`. The other Crew members remain on Corruption focus (mode 3).
+
+**Important distinction:** When None is selected, current Alien Aspect levels are **not automatically raised to or retained at Resistance level**. Previous Humanity focus snapshot's equality between current Alien Aspect levels and Resistance levels must not be generalized to all focus modes. The exact mechanics that cause those values under Humanity automation remain unverified.
+
+**Implementation:** Store and expose automation focus as an independent per-Crew-member enum (0 None, 1 Humanity, 2 Discipline, 3 Corruption). During Cleanse mode, ignore automation for progression without deleting the saved preference. During Splice mode, None must not programmatically change the selected Aspect; allow manual selection. Do not auto-switch just because `aspects_order` or `automation_aspect_priority` fields have persisted values.
+
+
+## Aspect Prioritization: Level versus Rank (confirmed 2026-12-03)
+
+The Phenomenologist's in-game Splice automation settings show a distinct choice **"Prioritize fastest Aspect to: Level / Rank"**. A player-provided snapshot taken after changing the control from Level to Rank (`Pasted text(20261203-181321).txt`, game v0.90.2.3) establishes:
+
+| `crew_save.<member>.automation_aspect_priority` | Game UI choice |
+| ---: | --- |
+| `0` | **Rank** |
+| `1` | **Level** |
+
+The new snapshot stores `splice_fourth.automation_mode = 3` (**Corruption** focus), `splice_fourth.automation_aspect_priority = 0` (**Rank** prioritization), `splice_fourth.active = true` (**Splice** mode), `selected_aspect = "Verdanix"`, and `aspects_order = ["Xyloquant","Yttaldar","Verdanix"]`. The other three Crew members retain `automation_aspect_priority = 1`, confirming this is **per-member**. The earlier Phenomenologist Corruption/Level snapshot had `automation_aspect_priority = 1`.
+
+**Independent settings:** `automation_mode` selects the Splice automation **focus** (0 None, 1 Humanity, 2 Discipline, 3 Corruption); `automation_aspect_priority` selects **Level vs Rank** when automatically prioritizing which Aspect to level. The save proves the UI-to-ID mapping, **not** the exact algorithm for "fastest" or which future target the game uses. Do not use Rank prioritization to infer the player's rank-point allocations.
+
+The same UI also has **Aspect Level Settings** for each Alien Aspect: **Max**, **Resistance**, or **Specific**, with the current `L` and Resistance `R` displayed. These are a *separate* control from prioritization. In the Rank-prioritization export the Phenomenologist's per-Aspect fields are:
+
+| Aspect | `aspects.<name>.automation_mode` | `automation_specific` | Current Aspect `level` | `resistance_level` |
+| --- | ---: | ---: | ---: | ---: |
+| Verdanix | 0 | 0 | 39 | 26 |
+| Xyloquant | 0 | 351 | 435 | 176 |
+| Yttaldar | 0 | 300 | 378 | 138 |
+
+The screenshot displays **Max** selected for all three Aspects. The stored numeric `automation_specific` values for Xyloquant and Yttaldar persist even though **Specific** is not selected, so do not treat the numeric value as an active cap unless the per-Aspect `automation_mode` selects it. **The per-Aspect `automation_mode` field is distinct from the Crew-level `automation_mode`.** The screenshot's displayed L/R numbers and the save's live levels are not an exact match; treat the image as a control reference rather than assuming both were captured at precisely the same instant.
+
+The two priority enum values and per-Aspect mode values need separate typed mappings in the calculator; do not combine them into one automation enum. The behavioral effects of Rank vs Level and the remaining per-Aspect `automation_mode` enum IDs require further verification before implementing simulation logic.
+
+
+## Per-Aspect level settings: Max, Specific, Resistance (confirmed 2026-12-03)
+
+The Phenomenologist's Aspect Level Settings UI and a player-provided save `Pasted text(20261203-181757).txt` establish the **per-Aspect** `aspects.<aspect_name>.automation_mode` mapping. This is separate from the Crew-wide `automation_mode` and `automation_aspect_priority`.
+
+| Per-Aspect `automation_mode` | Game UI | Meaning |
+| ---: | --- | --- |
+| `0` | **Max** | Level up to the game's maximum permitted by this setting |
+| `1` | **Specific** | Use the per-Aspect configured `automation_specific` level |
+| `2` | **Resistance** | Use that Aspect's Resistance level as its leveling limit |
+
+Controlled setting comparison (Phenomenologist):
+
+| Aspect | UI setting | `aspects.*.automation_mode` | `automation_specific` in new save | `level` in new save | `resistance_level` in new save |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Xyloquant | Max | 0 | 351 | 452 | 176 |
+| Yttaldar | Resistance | 2 | 300 | 138 | 138 |
+| Verdanix | Specific | 1 | 1275 | 42 | 26 |
+
+**Important:** The screenshot shows **L** and **R** fields beside each Aspect, e.g. Verdanix L=127 and R=50, but these **do not match** the save's current `level=42` and `resistance_level=26` or its `automation_specific=1275`. Do **not** interpret the on-screen L value as the configured Specific limit. The screenshot and exported save need not describe exactly the same runtime instant.
+
+For Xyloquant and Yttaldar, `automation_specific` values 351 and 300 persisted even though Specific was not selected. **Preserve dormant Specific values, but only apply them when the Aspect's mode is 1.** The Yttaldar save's level equals resistance (138), consistent with the Resistance setting's intended meaning, although it is not a controlled test of limit enforcement.
+
+The same save reports Crew-wide `automation_mode=3` (Corruption focus), `automation_aspect_priority=1` (Level), and `active=true` (Splice mode). These are three independent layers of settings, and Cleanse mode does not apply Splice automation.
+
+**Implementation note:** Each Crew member needs one progression-mode flag, its own Automation Focus and Aspect Prioritization settings, plus a per-Aspect leveling-mode enum and `automation_specific` number. Save import should preserve all of them, including dormant Specific values.
+
+
+## In-game Crew Help screens: terminology and mechanics (2026-12-03)
+
+Player-provided screenshots of Crew Help pages 1–3 are primary evidence for the following game-facing terminology; these screens clarify behavior but do **not** independently validate numeric formula coefficients.
+
+- **Focus categories:** Discipline (levels only) and Alien Aspects (levels, Resistance, and Rank Points spent on **Upgrades**).
+- **Spliced / Cleansed:** Spliced is active; the selected focus earns Mastery through capital-ship kills. Cleansing sets current levels to zero and removes purchased Upgrades, while Adaptations can progress. The screens state that Crew progression is not reset on Prestige.
+- **Resistance:** Each Alien Aspect has it. While Spliced, Resistance progresses over time based on that Aspect's level, requiring at least level 1. Resistance affects Adaptation speed and Corruption; Discipline also reduces Corruption. Reaching the Corruption maximum prevents further Alien Aspect leveling until Discipline rises or the member is cleansed.
+- **Adaptations:** Progress while Cleansed; Adaptation Speed depends on the member's total Resistance level.
+- **Automation Focus:** None (no automated Aspect switching), Humanity (keep Humanity as high as possible), Discipline (maximize Discipline Upgrades), Corruption (maximize Corruption Upgrades). Available after purchasing Splice Aspect Automation.
+- **Per-Aspect automatic level target:** Max (progress toward cap, gaining Discipline as needed), Resistance (level only to current Resistance, yielding no Corruption from that Aspect), Specific (limit by configured Level or Rank). These are separate from Crew-wide focus and Level/Rank prioritization.
+- **Upgrade modifier scope:** In-game help defines [Discipline] and [Corruption] as this member's values, while [Discipline Total] and [Verdanix Total] (similarly the other named Alien Aspects) are sums **across active Crew members**. These distinctions are essential when computing cross-Crew bonuses.
+- **Game tip:** Upgrades are multiplicative; distributing Rank Points across Upgrades may produce better effects than maxing a single one. This is strategy guidance, not a verified universal optimization formula.
+
+**Terminology convention for the calculator:** Use **Upgrades** for Rank-Point purchases, **Rank Points** for their currency, **Alien Aspects** for their source of progression, and **Adaptations** for Cleansed progression. Preserve literal JSON field names such as `upgrade_levels` and `automation_mode`. Older research notes using **Skills** mean the same Rank-Point purchases, not a second mechanic.
+
+
+## Tier-1 Alien Potency controlled tooltip comparisons (2026-12-03)
+
+The player loaded historical saves with **no Alien Potency**, and **Tier-1 Alien Potency level 1** with **no global modifier**, and transcribed Upgrade `LevelBonus` values for Aspect levels 1–6. Two screenshots confirm in-game **Alien Potency +0.02 per Adaptation level**, a baseline effect ×1 at level 0, and an observed ×1.02 at level 1 (Researcher and Technician).
+
+**Tier-1 hypothesis supported by tooltip and controlled pairs:** `tier_1_alien_potency_multiplier = 1 + (0.02 * tier_1_adaptation_level)`. At 18 levels this predicts ×1.36, matching the earlier numerical factorization. This is a **Tier-1 local effect**; it does not independently establish the Tier-2 formula or global modifier placement.
+
+| Crew / Upgrade | No Potency, user-transcribed levels 1–6 | Tier-1 Potency 1, no global modifiers, levels 1–6 |
+| --- | --- | --- |
+| Researcher Alien Study | 0.001, 0.002, 0.003, 0.004, 0.005, 0.006 | 0.00204, 0.00306, 0.00408, 0.0051, 0.00612, 0.00714 |
+| Researcher Warp Study | 0.0005, 0.001, 0.0015, 0.002, 0.0025, 0.003 | 0.00051, 0.00102, 0.00153, 0.00204, 0.00255, 0.00306 |
+| Engineer Enhanced Synth | 0.0005, 0.001, 0.0015, 0.002, 0.0025, 0.003 | 0.00051, 0.00102, 0.00153, 0.00204, 0.00255, 0.00306 |
+| Engineer Enhanced Specimen Gain | 0.001, 0.002, 0.003, 0.004, 0.005, 0.006 | 0.00102, 0.00204, 0.00306, 0.00408, 0.0051, 0.00612 |
+| Technician Enhanced Overdrive | 0.0005, 0.001, 0.0015, 0.002, 0.0025 | Not supplied |
+| Technician Enhanced Fixtures | 0.0016, 0.0232, 0.024, 0.0248, 0.0256 | Not supplied |
+
+**Directly supported baseline coefficient patterns (pending rechecks):** Researcher Alien Study 0.001 per Aspect level, Warp Study 0.0005; Engineer Enhanced Synth 0.0005 and Enhanced Specimen Gain 0.001; Technician Enhanced Overdrive 0.0005. For these, `LevelBonus = base_coefficient * AspectLevel * (1 + 0.02 * Tier1PotencyLevel)` fits the consistent controlled comparisons. This describes observed LevelBonus values, **not** necessarily the full final Upgrade multiplier.
+
+**Remaining anomalies and confirmed transcription correction:**
+- Researcher Alien Study's first level-1-Potency observation is 0.00204 and its entire sequence is offset by one compared to the no-Potency sequence (expected for levels 1–6: 0.00102–0.00612). Could be different Aspect-level indexing or a copied/missing first reading.
+- Engineer Enhanced Specimen Gain fourth values were corrected by the player from transcription errors 0.0004 / 0.000408 to **0.004 / 0.00408**. This series now matches the linear baseline with ×1.02 Tier-1 Potency throughout.
+- Technician Enhanced Fixtures values are not linear from level 1 to 2. Values from levels 2–5 differ by +0.0008 (0.0232, 0.024, 0.0248, 0.0256), while the first is 0.0016. Do not infer a coefficient or offset yet.
+- Technician has no level-1-Potency controlled sequence in this dataset, and Tier-2 Alien Potency and remaining Crew upgrades are not yet measured.
+
+**Next verification:** Recheck the three anomalies against the original game UI; capture level-0 and level-1 Tier-1 Potency snapshots at an identical Aspect level; compare final effect in the tooltip with Rank-Point Upgrade level and any global modifier. Only write independently validated per-Upgrade coefficients to Supabase source-of-record.

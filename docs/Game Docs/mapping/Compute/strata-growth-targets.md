@@ -48,7 +48,7 @@ Do not create the four as four unrelated source systems, and do not store the cu
 
 **Evidence:** Two user-supplied original exports from 2026-11-05, both game version `0.90.2.3`, compressed save strings beginning `H4sIAAAAAAAACuy9XZP` (before upgrade) and `H4sIAAAAAAAACuy925L` (after upgrade). A historical in-game screenshot from this state shows Growth Multiplier **1.84682**, **7 completed Stratas**, four visible Growth tracks **Synth Speed, Warp Discharge Speed, Base Production, Mastery Gain**; Base Growth +0.00125, +0.0000625, +0.0025, +0.00125; caps/effects ×15, ×1.7, ×29, ×15 respectively.
 
-**Verified decoded save difference:** The Compute record's `strata_growths` includes:
+**Verified decoded save difference:** The Base 6 renovation record changes `finalized:false → true` (with `_renovation_number:3` in both files), independently corroborating the player's stated completed action. The Compute record's `strata_growths` includes:
 - **Before Renovation:** `SGBaseProduction = {active:false, hidden:false, highest_level_reached:11200, level:11200, progress:0, unlocked:true}`.
 - **After Renovation:** `SGBaseProduction = {active:false, hidden:true, highest_level_reached:11200, level:0, progress:0, unlocked:true}`.
 - The other three `strata_growths` keys (**`SGMasteryGain`, `SGSynthSpeed`, `SGWarpDischarge`**) remain present with `hidden:false`, `unlocked:true`, and `level:11200` in both saves.

@@ -1,8 +1,8 @@
-Engineer Alien Potency: 1.61568
+Engineer Alien Potency: 1.67552
 Base: 1
 
 Multiplicative Multipliers
 Tiberinus: Engineer Alien Potency: x1.1
-2x Splicing: Alien Potency: x1.4688
-Total Multiplicative Bonus: 1.61568
-Stat Total: 1.61568
+2x Splicing: Alien Potency: x1.5232
+Total Multiplicative Bonus: 1.67552
+Stat Total: 1.67552

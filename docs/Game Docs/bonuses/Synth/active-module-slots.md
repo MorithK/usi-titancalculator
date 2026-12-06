@@ -1,5 +1,3 @@
-**Reference:** In-game stat breakdown supplied November 26, 2026
-
 Active Module Slots: 8
 Base: 3
 

@@ -29,6 +29,13 @@ Map saved keys and numeric formulas, verify against at least one game snapshot, 
 
 ## Strata Growths: four independently targeted upgrades (2026-12-06)
 
-The in-game Compute Strata UI shows **four growth tracks**: Synth Speed, Warp Discharge Speed, Mastery Gain, and Overdrive Charge Speed. The Game Stat breakdown label `Compute Strata: Growth Upgrades` can occur against any of those stats; the **target-specific track's effect** is used, not one global value. Player screenshot at 8 completed Stratas: Synth ×20.2, Warp ×1.96, Mastery ×20.2, Overdrive ×5.8. Each track has its own progress, base growth and cap. Current screenshot differs from the 2026-11-24 wiki which lists Synth Base Growth 0.0125 instead of on-screen 0.00125 and omits Overdrive. Treat as version discrepancy, not proof of formula.
+The newer in-game Compute Strata UI shows **four visible growth tracks**: Synth Speed, Warp Discharge Speed, Mastery Gain, and Overdrive Charge Speed. Historical November 5 saves show **Base Production** in place of Overdrive, establishing **at least five growth tracks over the progression history**. The Game Stat breakdown label `Compute Strata: Growth Upgrades` can occur against any of those stats; the **target-specific track's effect** is used, not one global value. Player screenshot at 8 completed Stratas: Synth ×20.2, Warp ×1.96, Mastery ×20.2, Overdrive ×5.8. Each track has its own progress, base growth and cap. Current screenshot differs from the 2026-11-24 wiki which lists Synth Base Growth 0.0125 instead of on-screen 0.00125 and omits Overdrive. Treat as version discrepancy, not proof of formula.
 
 [Full mapping and evidence](../mapping/Compute/strata-growth-targets.md). Compute owns progression; Synth, Warp, Crew and Reactor consume respective effects.
+
+
+### Base 6 Finalizing Renovation controlled save comparison (2026-12-06)
+
+Player loaded two saves from 2026-11-05, game v0.90.2.3, surrounding Finalizing Renovation. In Compute `strata_growths.SGBaseProduction`, **before:** `hidden:false`, `level:11200`, `highest_level_reached:11200`, `unlocked:true`; **after:** `hidden:true`, `level:0`, `highest_level_reached:11200`, `unlocked:true`. Its history is retained while current growth is hidden/reset. `SGSynthSpeed`, `SGWarpDischarge` and `SGMasteryGain` are unchanged; seventh Strata completed, eighth not completed in both exports. Screenshot at seven completed Stratas shows Base Production (Base Growth +0.0025, cap/effect ×29). Overdrive's appearance at eight completed Stratas is **hypothesized**, not demonstrated by the controlled pair; examine a save across the Strata 8→9 threshold.
+
+[Full controlled mapping and save-state distinctions](../mapping/Compute/strata-growth-targets.md).

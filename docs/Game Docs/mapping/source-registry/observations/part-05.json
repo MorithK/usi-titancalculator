@@ -1,197 +1,340 @@
 {
-  "source": "original Game Docs/bonuses files",
+  "source": "current raw Game Docs/bonuses files",
+  "source_commit": "6936d1ecfafbf41291988c25b101c23cd1b60f0a",
   "offset": 56,
   "count": 14,
   "stats": [
     {
       "stat": "Crew/Phenomenologist/phenomenologist-yttaldar-resistance-rate-multiplier.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Phenomenologist/phenomenologist-yttaldar-resistance-rate-multiplier.md",
+      "source_blob_sha": "fb15555753f7e6bc32e69a24a09ccf79a414564e",
+      "heading": "Phenomenologist Yttaldar Resistance Rate Multiplier",
+      "reported": "6.37",
+      "base": "1",
+      "stat_total": "6.37",
       "entries": [
         {
           "label": "Splicing: Yttaldar Infusion",
+          "value": "x6.37",
           "operation": "multiply",
-          "value": "x6.37"
+          "line": 5
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Researcher/researcher-base-corruption-cap.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Researcher/researcher-base-corruption-cap.md",
+      "source_blob_sha": "5e48b8d5ec33185e5d4653bb8afdde37f16c1427",
+      "heading": "Researcher Base Corruption Cap",
+      "reported": "206",
+      "base": "5",
+      "stat_total": "206",
       "entries": [
         {
           "label": "Tiberinus: Researcher Corruption Cap",
+          "value": "+10",
           "operation": "flat_add",
-          "value": "+10"
+          "line": 5
         },
         {
           "label": "2x Splicing: Corruption Tolerance",
+          "value": "+191",
           "operation": "flat_add",
-          "value": "+165"
+          "line": 6
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Researcher/researcher-mastery-gain-multiplier.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Researcher/researcher-mastery-gain-multiplier.md",
+      "source_blob_sha": "429bc0f5eb6d3945a49a79ae702f3a5daad38a09",
+      "heading": "Researcher Mastery Gain Multiplier",
+      "reported": "9504",
+      "base": "1",
+      "stat_total": "9504",
       "entries": [
         {
           "label": "Tiberinus: Researcher Mastery Gain",
+          "value": "x6",
           "operation": "multiply",
-          "value": "x6"
+          "line": 5
         },
         {
           "label": "2x Splicing: Mastery Gain",
+          "value": "x1584",
           "operation": "multiply",
-          "value": "x1112.4"
+          "line": 6
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Researcher/researcher-researcher-alien-potency.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Researcher/researcher-researcher-alien-potency.md",
+      "source_blob_sha": "edc4b57e498090b6350ad487d6c2a40ff3396e33",
+      "heading": "Researcher Alien Potency",
+      "reported": "1.69048",
+      "base": "1",
+      "stat_total": "1.69048",
       "entries": [
         {
           "label": "Tiberinus: Researcher Alien Potency",
+          "value": "x1.1",
           "operation": "multiply",
-          "value": "x1.1"
+          "line": 5
         },
         {
           "label": "2x Splicing: Alien Potency",
+          "value": "x1.5368",
           "operation": "multiply",
-          "value": "x1.4824"
+          "line": 6
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Researcher/researcher-resistance-rate-multiplier.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Researcher/researcher-resistance-rate-multiplier.md",
+      "source_blob_sha": "b3b9a2b7d18259270ce868c502eeda29681ff47e",
+      "heading": "Researcher Resistance Rate Multiplier",
+      "reported": "790.63",
+      "base": "1",
+      "stat_total": "790.63",
       "entries": [
         {
           "label": "Tiberinus: Researcher Resistance Rate",
+          "value": "x5",
           "operation": "multiply",
-          "value": "x5"
+          "line": 5
         },
         {
           "label": "2x Splicing: Resistance Rate",
+          "value": "x158.13",
           "operation": "multiply",
-          "value": "x158.13"
+          "line": 6
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Researcher/researcher-splice-slots.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Researcher/researcher-splice-slots.md",
+      "source_blob_sha": "9c7ca75debe435ed074b860ba1982a4902f7a56e",
+      "heading": "Researcher Splice Slots",
+      "reported": "3",
+      "base": "2",
+      "stat_total": "3",
       "entries": [
         {
           "label": "Splicing: Zephyrion Aspect",
+          "value": "+1",
           "operation": "flat_add",
-          "value": "+1"
+          "line": 5
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Researcher/researcher-starting-rank-points.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Researcher/researcher-starting-rank-points.md",
+      "source_blob_sha": "d2793858e9250b0f13d62c5684582be26622a1b7",
+      "heading": "Researcher Starting Rank Points",
+      "reported": "25",
+      "base": "0",
+      "stat_total": "25",
       "entries": [
         {
           "label": "Tiberinus: Researcher Rank Points",
+          "value": "+10",
           "operation": "flat_add",
-          "value": "+10"
+          "line": 5
+        },
+        {
+          "label": "Ullr: Starting Rank Points",
+          "value": "+5",
+          "operation": "flat_add",
+          "line": 6
         },
         {
           "label": "Splicing Humanity: Starting Rank Points",
+          "value": "+5",
           "operation": "flat_add",
-          "value": "+5"
+          "line": 7
         },
         {
           "label": "Fleet: Starting Rank Points",
+          "value": "+5",
           "operation": "flat_add",
-          "value": "+5"
+          "line": 8
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Researcher/researcher-verdanix-resistance-rate-multiplier.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Researcher/researcher-verdanix-resistance-rate-multiplier.md",
+      "source_blob_sha": "b918d0b3e01ecdcb15e6fc814ca43557850a5a1c",
+      "heading": "Researcher Verdanix Resistance Rate Multiplier",
+      "reported": "10.97",
+      "base": "1",
+      "stat_total": "10.97",
       "entries": [
         {
           "label": "Splicing: Verdanix Infusion",
+          "value": "x10.97",
           "operation": "multiply",
-          "value": "x10.97"
+          "line": 5
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Researcher/researcher-xyloquant-resistance-rate-multiplier.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Researcher/researcher-xyloquant-resistance-rate-multiplier.md",
+      "source_blob_sha": "d8ebf32fcb3e666b4490afe0c191189cef3093ca",
+      "heading": "Researcher Xyloquant Resistance Rate Multiplier",
+      "reported": "10.97",
+      "base": "1",
+      "stat_total": "10.97",
       "entries": [
         {
           "label": "Splicing: Xyloquant Infusion",
+          "value": "x10.97",
           "operation": "multiply",
-          "value": "x10.97"
+          "line": 5
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Researcher/researcher-zephyrion-resistance-rate-multiplier.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Researcher/researcher-zephyrion-resistance-rate-multiplier.md",
+      "source_blob_sha": "8907bf4e034227765774f1e8a580e3f67ef5be10",
+      "heading": "Researcher Zephyrion Resistance Rate Multiplier",
+      "reported": "1.9965",
+      "base": "1",
+      "stat_total": "1.9965",
       "entries": [
         {
           "label": "Splicing: Zephyrion Infusion",
+          "value": "x1.9965",
           "operation": "multiply",
-          "value": "x1.9965"
+          "line": 5
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Technician/technician-alien-potency.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Technician/technician-alien-potency.md",
+      "source_blob_sha": "c61f75300cc688d648c0a65dd5b74b2b043d6a81",
+      "heading": "Technician Alien Potency",
+      "reported": "1.66056",
+      "base": "1",
+      "stat_total": "1.66056",
       "entries": [
         {
           "label": "Tiberinus: Technician Alien Potency",
+          "value": "x1.1",
           "operation": "multiply",
-          "value": "x1.1"
+          "line": 5
         },
         {
           "label": "2x Splicing: Alien Potency",
+          "value": "x1.5096",
           "operation": "multiply",
-          "value": "x1.4552"
+          "line": 6
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Technician/technician-base-corruption-cap.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Technician/technician-base-corruption-cap.md",
+      "source_blob_sha": "044d59799005d044e13bad7ce6e19b880e51735b",
+      "heading": "Technician Base Corruption Cap",
+      "reported": "197",
+      "base": "5",
+      "stat_total": "197",
       "entries": [
         {
           "label": "Tiberinus: Technician Corruption Cap",
+          "value": "+10",
           "operation": "flat_add",
-          "value": "+10"
+          "line": 5
         },
         {
           "label": "2x Splicing: Corruption Tolerance",
+          "value": "+182",
           "operation": "flat_add",
-          "value": "+155"
+          "line": 6
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Technician/technician-mastery-gain-multiplier.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Technician/technician-mastery-gain-multiplier.md",
+      "source_blob_sha": "674672b0706d708629c0c856e0e3b87171a04e81",
+      "heading": "Technician Mastery Gain Multiplier",
+      "reported": "8510.4",
+      "base": "1",
+      "stat_total": "8510.4",
       "entries": [
         {
           "label": "Tiberinus: Technician Mastery Gain",
+          "value": "x6",
           "operation": "multiply",
-          "value": "x6"
+          "line": 5
         },
         {
           "label": "2x Splicing: Mastery Gain",
+          "value": "x1418.4",
           "operation": "multiply",
-          "value": "x946.8"
+          "line": 6
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     },
     {
       "stat": "Crew/Technician/technician-resistance-rate-multiplier.md",
+      "source_path": "docs/Game Docs/bonuses/Crew/Technician/technician-resistance-rate-multiplier.md",
+      "source_blob_sha": "f2a6e9622f8285558b6303ce4deb1ebc72d7c67c",
+      "heading": "Technician Mastery Gain Multiplier",
+      "reported": "5680.8",
+      "base": "1",
+      "stat_total": "5680.8",
       "entries": [
         {
           "label": "Tiberinus: Technician Mastery Gain",
+          "value": "x6",
           "operation": "multiply",
-          "value": "x6"
+          "line": 5
         },
         {
           "label": "2x Splicing: Mastery Gain",
+          "value": "x946.8",
           "operation": "multiply",
-          "value": "x946.8"
+          "line": 6
         }
-      ]
+      ],
+      "missing": [],
+      "unparsed": []
     }
   ]
 }

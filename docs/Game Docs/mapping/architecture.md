@@ -142,3 +142,12 @@ Direct in-game Help screenshot confirms that **ordinary Void Shards**, **Key Sha
 ### Quantified Dissonance progress evidence (2026-12-07)
 
 At sector **170 Penumbra**, Mastery XV in White shows Dissonance 813.17/2000, **0.03635 per second** (UI ETA 9:04:09), White bonus **×2.0**, higher-sector factor **×1.4 per sector above 170**, and explicit **smooth interpolation based on distance**. Dissonance stat effect is **Global Mastery Gain ×3.2198** at this progression value. The displayed ETA is consistent with (2000 − 813.17)/0.03635 ≈9:04:10 (rounding). The actual source-rate equation and continuous distance scaling are not yet established; the UI rate must not be conflated with the Help page's Colossal-kill eligibility rule without testing. See [V-Device evidence](../systems/void-device.md).
+
+
+### Dissonance cross-snapshot formula candidates (2026-12-07)
+
+Two Mastery XV / White slot / Penumbra sector 170 observations at distances **140612.79** and **140905.27** show displayed rate **0.03635 → 0.03816/sec**, current Dissonance **813.17 → 831.29**, and Mastery factor **×3.2198 → ×3.2469**. Current game save confirms **`BattleArea.distance:140905.267634824`**, sector start **140000**, sector end **142000** (2000-unit span), and later persisted `VoidDeviceArea.harmony_data.ShardSlotWhite.penumbra_dissonance:833.582233550078`. Do not mistake the later save value for the simultaneous screenshot value.
+
+**Candidate rate interpolation:** `rate2 = rate1 * pow(1.4, (distance2 - distance1) / 2000)` predicts **0.03818336/sec** versus displayed **0.03816/sec** (~0.06% difference). Strong candidate, **not yet verified formula**.
+
+**Candidate Mastery Shard XV earned bonus:** `effect = 2 + 0.0015 * penumbra_dissonance` matches both tooltip values to displayed precision and the older 811.29 → ×3.2169 observation. Predicts ×5 at 2000 but maximum not directly measured. This bonus is distinct from the five ×60 specimen link effects; do not automatically apply the inferred equation to specimen stats. These are formula *hypotheses/evidence* and must remain marked unverified in canonical lookup definitions until independently validated. Full analysis in [V-Device docs](../systems/void-device.md).

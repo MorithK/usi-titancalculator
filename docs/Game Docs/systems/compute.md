@@ -80,3 +80,8 @@ A follow-up isolated test recorded the selected Overdrive Growth at **progress 2
 ### Growth cap selection behavior (player-confirmed 2026-12-07)
 
 At its current cap, a Growth becomes **unselectable for progression** until the current Strata is completed, at which point the cap increases and it becomes selectable again. Its earned bonus continues permanently. Three controlled saves show **SGSynthSpeed**, **SGWarpDischarge** and **SGMasteryGain** at **level 15360 (capped)**; **SGOverdrive** is below cap and selected. Keep active/progression selection distinct from stat effect activation and eligibility. Skip capped Growths when distributing selected tick progress. The exact numerical treatment of a bar reward that crosses the cap remains untested.
+
+
+### Exact Growth Multiplier calculation (2026-12-07)
+
+Observed purchased levels `StrataGrowthMultiplier=12` and `UllrStrataGrowthMultiplier=10`, with Fleet bonuses ×1.1 and ×2, reproduce the **unrounded measured** single bar award: `(1.05^12)×1.25×1.1×2=4.938604896560858`, matching saved **+4.9386048965 Growth levels**. Compute Strata is a powered ×1.05/level multiplier; Ullr's level 10 ×1.25 fits candidate `1+0.025×level`. Fleet source node identities remain unknown. This calculation differs from the historical ×4.71 snapshot that included Growth Tradeoff and Strata Shard XIV. [Source-by-source evidence](../mapping/Compute/strata-growth-multiplier-formula.md).

@@ -27,7 +27,7 @@ Map saved keys and numeric formulas, verify against at least one game snapshot, 
 
 ## Shard color bonuses and Veil Dissonance (player-confirmed 2026-12-06)
 
-A Shard has **independent color/linked bonuses** and a **region-specific Dissonance progression**. Dissonance is accrued by leveling the Shard in the appropriate Veil-shifted region, not merely by owning it. Region, progress, target effect and current region eligibility must be modeled separately from the Shard's color bonuses. A completed Dissonance can supply an additional bonus to a stat already affected by that Shard; the game can display the aggregate as `2x Shard: ...`. Keep the underlying effects separate and aggregate only for display.
+A Shard has **independent color/linked bonuses** and a **region-specific Dissonance progression**. **Corrected by the in-game Help page:** Dissonance is accrued by equipping the Shard while destroying enemy Colossals in its required Antumbra or Penumbra Veil region, at or above the sector where the Shard drops. Merely leveling or owning the Shard is not enough. Region, progress, target effect and current region eligibility must be modeled separately from the Shard's color bonuses. A completed Dissonance can supply an additional bonus to a stat already affected by that Shard; the game can display the aggregate as `2x Shard: ...`. Keep the underlying effects separate and aggregate only for display.
 
 ### Corruption Shard XIV (observed screenshot)
 
@@ -158,3 +158,43 @@ There are **12** `btnLoadout1`…`btnLoadout12` JSON records with `loadout_void`
 The player confirms **Mastery Shard XV and Versatile Shard XIV have the same relevant link requirements in the discussed arrangement**, so swapping them between Orange and White can be intentional when seeking faster Dissonance progress. The helper screenshot and actual game export reflect different moments/configurations, rather than an import error. A swap changes which Shard receives White's **Dissonance gain bonus**, even if the desired active stat effects remain available through equivalent links. No claim is made that their entire effect sets are identical.
 
 **Loadout templates:** Saved V-Device loadouts **normally update only when the player manually saves the layout**. An optional **Auto Update** checkbox can update a template automatically, but the player reports never enabling it. This explains why a template labeled equipped can differ in tier/placement from the actual live board. The initial calculator scope is **live `VoidDeviceArea` only**. Treat importing, saving, switching, auto-updating or editing loadout templates as **deferred optional functionality**, not a prerequisite for the Shards calculator. The parser may recognize `btnLoadout*` later, but these records must not overwrite the current board when importing.
+
+
+## In-game Void Device Help page: authoritative mechanics (screenshot provided 2026-12-06)
+
+The player supplied a screenshot of the game's **Void Device Help**. This is direct game text evidence and supersedes earlier uncertainty about progression and Key Shards.
+
+### Ordinary Void Shards and links
+
+- Ordinary Void Shards drop from enemies. Shards are compatible with particular slots, and give bonuses depending on their **Resonance level and slot**.
+- **Higher tiers are strictly better than lower-tier versions** (game's qualitative statement; no general scaling equation supplied).
+- A Shard Link permits bonuses associated with both the **occupied slot** and the **slot connected by the link**. Some Shards have an additional **link-specific** bonus. Preserve slot-native, neighboring-color and edge-specific effects as distinct activation conditions.
+- Link capacity/actual graph shape (six active of ten possible normal color links) is supported by the player's layout screen/export, **not specified numerically in this Help text**.
+
+### Key Shards, charging and permanent slots
+
+- **Key Shards are a distinct special Shard type**, dropped by enemies pulled by the **Veil Piercer core utility**. A Key Shard **cannot be slotted** into an ordinary Shard slot.
+- Once its **Resonance is maxed**, a Key Shard can be **consumed to start charging**.
+- **While a Key Shard is charging, all Shard effects and Shard drops are disabled.** This is a *global subsystem-wide suppression state*. Do not merely disable the charging Key Shard's effects.
+- After charging fully, a **Prestige Reset** unlocks a **permanent new slot**. The resulting **Key slot** is exclusive to **one specific Shard** and activates **all that Shard's effects**.
+- **Key slots are permanent.** Their uniqueness and permanence are separate from the ordinary White slot, which accepts any Shard.
+
+### Dissonance gain: exact eligibility wording
+
+- Some, not all, Shards can gain **Dissonance** in **Antumbra or Penumbra**, improving a particular Shard stat.
+- Dissonance increases when the Shard is **equipped during the destruction of an enemy Colossal** in its associated Veil region.
+- The player must additionally be **at or above the sector in which the Shard drops**.
+- The **higher the current sector**, the faster Dissonance is gained.
+- Tooltip describes whether the Shard is actively charging Dissonance and explains why not. Separate **eligibility for new gain**, **gain rate**, **accrued progress**, and **currently applied effect**.
+
+**Do not model Dissonance as passive time growth or growth from merely leveling Resonance.** Progress is tied to eligible Colossal kills; precise per-kill formula, sector scaling and White-slot rate multiplier remain unverified.
+
+### White slot: explicit Help text
+
+- **No connections** to other slots.
+- **Any ordinary Shard** can occupy it, activating **all its bonuses, including link-only bonuses**.
+- A Shard with Dissonance **charges faster** when placed in White. The screenshot gives no exact multiplier.
+
+### Architecture implications
+
+Represent the following separately: ordinary Shards and their tier/resonance; ordinary colored slot/edge activation; White-slot overrides and Dissonance gain modifier; **Key Shard lifecycle** (drop → resonance max → consumed/charging → charge full → Prestige Reset → permanent shard-specific slot); global Shard disablement while charging; regional Colossal kill eligibility and minimum drop-sector gates; current effective bonuses vs Dissonance progression. An unlock or permanent Key slot must **not** be confused with the universal White slot. The initial calculator may import and display relevant Key unlock/charging status before supporting any simulated Key charging or Prestige Reset.

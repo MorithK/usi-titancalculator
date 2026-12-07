@@ -232,3 +232,24 @@ Each of these is an individual `save_name` record with fields `amount_have`, `am
 5. Check `TetherWarpCore.progress` meaning, recharge/discharge statistics, Skein and Residuum payout timing, and separate persistence from planner simulations.
 
 **Application code remains for user manual changes only. No Supabase changes made in this investigation.**
+
+### Verminus screenshot and Supabase reference setup (2026-12-07)
+
+**Evidence:** User's Verminus Warp tree screenshot `image(20261207-002042).webp`, plus previous game v0.90.2.3 save.
+
+**Screenshot observations:**
+- All **23** displayed nodes have a **/10** level counter. Use **max level 10** for every Verminus reference node unless later game evidence contradicts this.
+- Visible grouping: three upper independent-looking icons; twelve nodes across the main upper row; six connected lower nodes arranged in six two-branch V patterns; two icons on a separate bottom row. The screenshot shows **12 lines** linking pairs of upper-row icons through six intermediate lower-row icons. It does **not label node IDs at rest**, show arrow direction, or establish all potential prerequisites for the bottom/top icons.
+- Yellow borders show available/unlocked nodes; the player's screenshot has **Specimen Gain 10/10** and two other visually distinct nodes at **4/10**, whereas the earlier imported game save recorded **Titan Damage 3, Titan Shields 2, Specimen Gain 10**. These are separate snapshots; **do not overwrite player save data using screenshot levels**, and do not assume a numeric discrepancy means a parser bug.
+- The user says **yellow border = unlocked**, which is supported as player evidence. **No purchase cost or per-level formula is established by the screenshot**.
+
+**Supabase changes verified 2026-12-07** in project USITitanCalculator (`ryfxsjqoqcpoecjpyejb`):
+- Existing `warps` row **Verminus, warp_id = 4, sector_unlock = 172**, was **retained**. No duplicate inserted.
+- Inserted **23** `warp_nodes` reference rows, identified by their exact `Verminus...` save names from the earlier game export, with names derived transparently from save suffixes, `max_level=10`, initial `skein_cost=NULL`, `bonus_per_level=NULL`, and unique sort values. Node save names, max caps and IDs can be used now as an identity reference; **node display names are provisional until confirmed by in-game tooltips**. Numerical costs/formulas to be supplied by player.
+- Altered **`warp_nodes.skein_cost` to accept NULL**, because the previous NOT NULL constraint would have forced an invented zero cost for unknown nodes. `NULL` means **not yet mapped** and must not be interpreted as zero or a free purchase.
+- Did **not** alter other Warp tables, player progression, user saves, or the existing 60 older Warp dependency records. **No Verminus entries added to `warp_node_dependencies` yet.** Naming the actual prerequisites from the screenshot alone would require guessing icon-to-save-key identity and direction. This is intentional protection against a silently incorrect planner.
+- Verified database query: 23 Verminus nodes, 23 `max_level=10`, 23 costs unknown, 23 bonus values unknown.
+
+**Data-entry workflow:** In Supabase Table Editor → `public.warp_nodes`, filter `warp_id = 4`. Populate `skein_cost` and `bonus_per_level` on verified nodes. Where an upgrade has a nonnumeric/bespoke formula, **do not force it into numeric `bonus_per_level`**; document required formula semantics for a separate modeling step. The save `unlocked` state is **player data** rather than a static node reference and must remain separate.
+
+**Dependency verification:** Capture the hovered tooltip/name for each of six connected clusters, or a UI/export record containing node screen coordinates. Then add the confirmed directed pairs to `warp_node_dependencies`; until this is done, **Verminus purchase planning is not yet safe**. Do not claim that visual yellow outlines alone prove edge direction.

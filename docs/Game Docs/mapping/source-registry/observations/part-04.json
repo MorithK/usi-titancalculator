@@ -7,15 +7,15 @@
     {
       "stat": "Crew/Global/xyloquant-mastery-gain-multiplier.md",
       "source_path": "docs/Game Docs/bonuses/Crew/Global/xyloquant-mastery-gain-multiplier.md",
-      "source_blob_sha": "d3f4b1c1a7bdbddc5e7675b161916b839d7920a1",
+      "source_blob_sha": "edbf4652e98d588142064af3cc018d12c83b084f",
       "heading": "Xyloquant Mastery Gain Multiplier",
-      "reported": "87",
+      "reported": "180",
       "base": "1",
-      "stat_total": "87",
+      "stat_total": "180",
       "entries": [
         {
-          "label": "Shard: Mastery Shard XIV",
-          "value": "x29",
+          "label": "Shard: Mastery Shard XV",
+          "value": "x60",
           "operation": "multiply",
           "line": 5
         },
@@ -57,15 +57,15 @@
     {
       "stat": "Crew/Global/yttaldar-mastery-gain-multiplier.md",
       "source_path": "docs/Game Docs/bonuses/Crew/Global/yttaldar-mastery-gain-multiplier.md",
-      "source_blob_sha": "1966f1e98e4bc4011a139d449024bf8d7fe03128",
+      "source_blob_sha": "05a4cd5e94efcfee5b35d29caaacd7ca7430368f",
       "heading": "Yttaldar Mastery Gain Multiplier",
-      "reported": "87",
+      "reported": "180",
       "base": "1",
-      "stat_total": "87",
+      "stat_total": "180",
       "entries": [
         {
-          "label": "Shard: Mastery Shard XIV",
-          "value": "x29",
+          "label": "Shard: Mastery Shard XV",
+          "value": "x60",
           "operation": "multiply",
           "line": 5
         },
@@ -107,15 +107,15 @@
     {
       "stat": "Crew/Global/zephyrion-mastery-gain-multiplier.md",
       "source_path": "docs/Game Docs/bonuses/Crew/Global/zephyrion-mastery-gain-multiplier.md",
-      "source_blob_sha": "dd7aa26228d8492f2f8eefa3ab2b08d48c08045b",
+      "source_blob_sha": "299da1a63e02abac4aac8336f6483f7f2fe78cec",
       "heading": "Zephyrion Mastery Gain Multiplier",
-      "reported": "87",
+      "reported": "180",
       "base": "1",
-      "stat_total": "87",
+      "stat_total": "180",
       "entries": [
         {
-          "label": "Shard: Mastery Shard XIV",
-          "value": "x29",
+          "label": "Shard: Mastery Shard XV",
+          "value": "x60",
           "operation": "multiply",
           "line": 5
         },

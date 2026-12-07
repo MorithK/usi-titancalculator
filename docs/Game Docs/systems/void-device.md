@@ -147,3 +147,14 @@ There are **12** `btnLoadout1`…`btnLoadout12` JSON records with `loadout_void`
 - `inventory_data` stores Shard objects, including active/available resources in slots, and should not be conflated with the current `harmony_data` equip state.
 
 **Implementation rule:** Parse `VoidDeviceArea` as **live board + inventory + progress**, parse `btnLoadout*` separately as **optional templates**. The Supabase player-state design should preserve these distinctions and calculate currently effective sources from the live board only. Pending: decode and verify each color-link activation rule for Mastery XV against the updated five specimen stat breakdowns; verify if Purple slot becomes available under future unlocks. No application code or SQL changed.
+
+
+## White-slot Dissonance gain bonus and saved loadout update semantics (2026-12-06)
+
+**Player clarification:** The **White slot has two separate benefits**:
+1. It enables **all color/link bonuses** of the Shard placed there, independent of ordinary edge selection.
+2. It grants an **additional bonus to Dissonance gain for the Shard placed there**. This is a *rate/gain modifier* affecting progression, not an automatic increase to accumulated Dissonance and not an additional stat multiplier. **Magnitude and calculation are not yet measured.**
+
+The player confirms **Mastery Shard XV and Versatile Shard XIV have the same relevant link requirements in the discussed arrangement**, so swapping them between Orange and White can be intentional when seeking faster Dissonance progress. The helper screenshot and actual game export reflect different moments/configurations, rather than an import error. A swap changes which Shard receives White's **Dissonance gain bonus**, even if the desired active stat effects remain available through equivalent links. No claim is made that their entire effect sets are identical.
+
+**Loadout templates:** Saved V-Device loadouts **normally update only when the player manually saves the layout**. An optional **Auto Update** checkbox can update a template automatically, but the player reports never enabling it. This explains why a template labeled equipped can differ in tier/placement from the actual live board. The initial calculator scope is **live `VoidDeviceArea` only**. Treat importing, saving, switching, auto-updating or editing loadout templates as **deferred optional functionality**, not a prerequisite for the Shards calculator. The parser may recognize `btnLoadout*` later, but these records must not overwrite the current board when importing.

@@ -127,3 +127,34 @@ Confirmed Synth Speed Base Growth is **+0.00125**. According to the game's Help,
 ### Cross-track formula candidate from controlled Overdrive experiment (2026-12-07)
 
 Three saved states establish Overdrive Growth `progress:4→5→0`, with accumulated level unchanged on the one tick, then **+9.8772097931 levels** on 0–10 bar completion. This yields a strong general Growth earned-multiplier candidate: `1 + base_growth × stored_growth_level`. Synth's capped level **15360** with confirmed **Base Growth 0.00125** predicts exactly **×20.2**, which matches the eight-Strata cap; historical seven-Strata level 11200 predicts ×15. Warp and Overdrive cap snapshots independently fit the same relationship with their own Base Growth. Current Synth Growth remains capped and permanent regardless of `active` progression-selection flag. Candidate formula is recorded in Supabase but remains **verification_status=candidate** until an aligned non-capped current-effect tooltip test. [Controlled save analysis](../Compute/strata-growth-controlled-tick-test.md).
+
+
+## Controlled level-40 Core milestone choice: save key confirmed (2026-12-07)
+
+The player supplied a complete **v0.90.2.3** export explicitly stating that the **Titan Synth Enhancer Utility** Level 40 milestone was toggled from *Synth Speed ×2* to *Fixture Creation Speed ×1.5*. Directly decoded record:
+
+```json
+{
+  "save_name": "CoreTitanSynthEnhancer5",
+  "amount_purchased": 44,
+  "selected_nodes": {
+    "20.0": "TitanSynthEnhancerMile11",
+    "40.0": "TitanSynthEnhancerMile22"
+  }
+}
+```
+
+Earlier save with the *Synth Speed* selection had **`selected_nodes["40.0"] = "TitanSynthEnhancerMile21"`**. Therefore the exact mutually exclusive tokens are:
+
+| Level-40 node ID | Selected effect |
+|---|---|
+| `TitanSynthEnhancerMile21` | Regular Synth Speed ×2 |
+| `TitanSynthEnhancerMile22` | Fixture Creation Speed ×1.5 |
+
+The saved core component is still level **44**, giving regular Synth Speed **+1.76 flat** from level purchases. Its level-20 milestone `TitanSynthEnhancerMile11` remains the regular Synth Speed ×2. With the **Fixture** selection at level 40, the level-40 **Synth Speed ×2 must not be counted**, and the Fixture ×1.5 belongs to its own target stat. A currently installed/effective utility is a **separate prerequisite** from having an upgrade record or saved loadout selection. Do not assume the mere presence of `selected_nodes` proves it is installed.
+
+**Supabase:** The two exclusive Level-40 effect records now include exact `selected_node_id` and `selected_node_field="selected_nodes.40.0"` in formula parameters, with the utility-installed condition retained. The historical grouped `2x Synth Enhancer Core ×4` is only a presentation aggregate, not an additional effect.
+
+### Additional Overdrive Charge Speed breakdown from player
+
+Player supplied a current **Overdrive Charge Speed** stat breakdown, total **×1.04e38**, including `Compute Strata: Growth Upgrades ×7.62`, Titan Modules ×1.95, Alien Antum Extract ×1.2, Module Overdrive Booster ×98, and numerous other conditional/permanent sources. **Do not equate the total ×1.04e38 with the Compute Growth source itself.** The provided level-40-fixture save holds `SGOverdrive.level=13215.1739302238`, which predicts `1 + 0.0005×level = ×7.6075869651119`. This does **not** reproduce the separately pasted current UI factor rounded ×7.62. Their timestamps are not proven aligned, and Growth is ongoing. To verify the earned-bonus equation directly, obtain the UI contribution and saved level at the **same point** in progression, or confirm that the tooltip reflects a newer state. Do not mark the formula verified based on this mismatched pair.

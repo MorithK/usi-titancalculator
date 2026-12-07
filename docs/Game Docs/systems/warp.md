@@ -3,7 +3,7 @@
 **Status:** Core Skein planning implemented; Residium calculator and automatic cycle synchronization incomplete.  
 **Sources:** [Original spreadsheet — WarpCalculator](https://docs.google.com/spreadsheets/d/1xdB9Xdr1SLnLHsQxNrbUPB6cQrC62kfweJQfW6lQxJ8/edit), *Notes/Instructions* rows 46–57, [wiki: Warp Drive](https://spaceidle.game-vault.net/wiki/Warp_Drive), and current TypeScript implementation.
 
-> **Scope warning:** The wiki describes the historical/general Warp Drive and massive Warp upgrades, whereas the calculator currently focuses on Titan-era **Senectus, Tiberinus and Ullr** Skein/Residium progression. Do not transplant early-Warp Essence mechanics directly into Titan-era Skein formulas.
+> **Scope warning:** The wiki describes the historical/general Warp Drive and massive Warp upgrades, whereas the calculator currently focuses on Titan-era **Senectus, Tiberinus and Ullr** Skein/Residuum progression. A newer v0.90.2.3 game save also confirms **Verminus** as an unlocked Titan-era tether; its reference nodes, prerequisites, costs and formulas still require reconciliation before calculator implementation. Do not transplant early-Warp Essence mechanics directly into Titan-era Skein formulas.
 
 ## 1. Working calculator features
 
@@ -177,3 +177,58 @@ Finish accurate **calculator** functionality before introducing a strategy simul
 - Which automatic timing rules differ across Titan-era Warps?
 
 **Last reviewed:** 2026-11-26 (Apps Script inspected).
+
+
+## 9. Verminus: observed Titan-era Warp state (game export, 2026-12-06)
+
+**Evidence:** User's current **v0.90.2.3** game export, 3,258 JSON records. The private raw save is not included in GitHub. The game [Warp Drive wiki](https://spaceidle.game-vault.net/wiki/Warp_Drive) was checked on 2026-12-06; its displayed post-150 tether table describes Senectus, Tiberinus and Ullr, **not Verminus**, so the save is the primary reference for the new location. Do not infer Verminus's starting difficulty, clear-sector requirement, baseline durations, Skein costs, dependencies or upgrade formulas from Ullr.
+
+### Independent unlock and tether evidence
+
+- `Data.unlocks_gotten` contains `DataUnlockWarpVerminus`.
+- `Warps.warps_load.Verminus = { locked:false, max_difficulty:173.0, num_completions:0.0 }`.
+- `Warps.tether_target = "Verminus"` and `Warps.tether_unlocked = true`.
+- `TetherWarpCore.current_target = "Verminus"`, `status = "Discharging"`, `progress = 250673.197471412`. **Progress units and whether this is elapsed/remaining are unverified.** Do not call it a timer in seconds without validating.
+- `Warps.auto_buys_enabled` contains `Oizys`, `Phonoi`, `PreTether`, `Quirinus`, `Rumina`, `Senectus`, `Tiberinus`, `Ullr`, but **no `Verminus` key** in this snapshot. Absent does not necessarily mean `false`; do not invent default behavior.
+
+### Verminus node records in export
+
+Each of these is an individual `save_name` record with fields `amount_have`, `amount_purchased`, `effect_multiplier`, `persist_override`, and `unlocked`. For all 23 observed records, `effect_multiplier:1.0` and `persist_override:false`; these are **save state flags**, not verified bonus formulas. The table records current player progress, **not a canonical node-cost/reference table**.
+
+| Save name | Purchased | Have | Unlocked |
+|---|---:|---:|---|
+| `VerminusTitanDamage` | 3 | 3 | true |
+| `VerminusComputeThroughput` | 0 | 0 | true |
+| `VerminusSynthSpeed` | 0 | 0 | false |
+| `VerminusSpecimenResearch` | 0 | 0 | false |
+| `VerminusFixtureSpeed` | 0 | 0 | true |
+| `VerminusAdaptationSpeed` | 0 | 0 | false |
+| `VerminusODSpeed2` | 0 | 0 | false |
+| `VerminusMastery2` | 0 | 0 | false |
+| `VerminusTitanShields2` | 0 | 0 | true |
+| `VerminusSynthSpeed2` | 0 | 0 | false |
+| `VerminusComputeThroughput2` | 0 | 0 | false |
+| `VerminusTitanDamage2` | 0 | 0 | true |
+| `VerminusBase7Components` | 0 | 0 | false |
+| `VerminusAlignmentGain` | 0 | 0 | true |
+| `VerminusStrataGrowthMultiplier` | 0 | 0 | false |
+| `VerminusODSpeed1` | 0 | 0 | false |
+| `VerminusMastery` | 0 | 0 | true |
+| `VerminusTitanShields` | 2 | 2 | true |
+| `VerminusSpecimenGain` | 10 | 10 | true |
+| `VerminusStrataExpertise` | 0 | 0 | true |
+| `VerminusResistanceRate` | 0 | 0 | true |
+| `VerminusTitanBattle` | 0 | 0 | true |
+| `VerminusRankPoints` | 0 | 0 | true |
+
+**Summary:** 23 observed Verminus upgrade nodes; **three have nonzero purchased levels** (Titan Damage 3, Titan Shields 2, Specimen Gain 10), **15 levels total** across those three. The other 20 records are zero-purchased. The `unlocked` property represents **node availability in the current save**, not Warp-location unlock status and not whether a node is purchased.
+
+### Required integration work (not completed here)
+
+1. Audit existing `warps`, `warp_nodes`, `warp_node_dependencies` and player Warp tables in Supabase for Verminus coverage. Check whether references already exist before adding nodes or columns.
+2. Map Verminus's actual node prerequisites, max levels, fixed Skein costs and effect formulas from a known reference/source (game UI or spreadsheet), not from guessed similarities with prior Warps.
+3. In the save importer, parse the **current** `Warps`, `TetherWarpCore` and the 23 `Verminus*` records; distinguish `unlocked` from `amount_have` and `amount_purchased`.
+4. Extend the shared Warp planner's per-location node references to Verminus only after prerequisite/cost data is verified; do not hardcode Verminus to three earlier Warp locations.
+5. Check `TetherWarpCore.progress` meaning, recharge/discharge statistics, Skein and Residuum payout timing, and separate persistence from planner simulations.
+
+**Application code remains for user manual changes only. No Supabase changes made in this investigation.**

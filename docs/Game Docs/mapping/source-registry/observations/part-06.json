@@ -832,11 +832,11 @@
     {
       "stat": "Research/bonus-to-specimen-research.md",
       "source_path": "docs/Game Docs/bonuses/Research/bonus-to-specimen-research.md",
-      "source_blob_sha": "79488b2b80dd9d8450d21927b7b939ee3d137391",
+      "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df",
       "heading": "Bonus to Specimen Research",
-      "reported": "1.13e43",
+      "reported": "1.24e50",
       "base": "1",
-      "stat_total": "1.13e43",
+      "stat_total": "1.24e50",
       "entries": [
         {
           "label": "Alien Synth: Alien Integration",
@@ -845,345 +845,348 @@
           "line": 5
         },
         {
-          "label": "Fixture 2: Specimen Research",
-          "value": "x8.40e7",
+          "label": "Module: Specimen Examiner",
+          "value": "x11",
           "operation": "multiply",
           "line": 6
         },
         {
-          "label": "Shard: Capital Research Shard XIV",
-          "value": "x2",
+          "label": "Fixture 2: Specimen Research",
+          "value": "x8.40e7",
           "operation": "multiply",
           "line": 7
+        },
+        {
+          "label": "2x Shard: Capital Research Shard XV",
+          "value": "x100",
+          "operation": "multiply",
+          "line": 8
         },
         {
           "label": "Reinforce: Task List Upgrade",
           "value": "x4",
           "operation": "multiply",
-          "line": 8
+          "line": 9
         },
         {
           "label": "Ship: Titan Utilities",
           "value": "x8",
           "operation": "multiply",
-          "line": 9
+          "line": 10
         },
         {
           "label": "Powercell: Specimen Research",
           "value": "x14.55",
           "operation": "multiply",
-          "line": 10
+          "line": 11
         },
         {
           "label": "8x Research: Specimen Research",
-          "value": "x253.24",
+          "value": "x256",
           "operation": "multiply",
-          "line": 11
+          "line": 12
         },
         {
           "label": "Research: Specimen Research Tech",
           "value": "x4.91e9",
           "operation": "multiply",
-          "line": 12
+          "line": 13
         },
         {
           "label": "3x Warp: Specimen Research Bonus",
           "value": "x1.698e5",
           "operation": "multiply",
-          "line": 13
+          "line": 14
         },
         {
           "label": "2x Residuum: Specimen Research",
-          "value": "x13.12",
+          "value": "x18.89",
           "operation": "multiply",
-          "line": 14
+          "line": 15
         },
         {
           "label": "Oizys: Specimen Research",
           "value": "x3",
           "operation": "multiply",
-          "line": 15
+          "line": 16
         },
         {
           "label": "Phonoi: Specimen Research",
           "value": "x3.5",
           "operation": "multiply",
-          "line": 16
+          "line": 17
         },
         {
           "label": "2x Rumina: Specimen Research",
           "value": "x9",
           "operation": "multiply",
-          "line": 17
+          "line": 18
         },
         {
           "label": "Senectus: Specimen Research",
           "value": "x2",
           "operation": "multiply",
-          "line": 18
+          "line": 19
         },
         {
           "label": "Ullr: Specimen Research",
           "value": "x3.5",
           "operation": "multiply",
-          "line": 19
+          "line": 20
+        },
+        {
+          "label": "Spliced Researcher: Alien Study",
+          "value": "x108.14",
+          "operation": "multiply",
+          "line": 21
+        },
+        {
+          "label": "Spliced Researcher: Alien Corruption",
+          "value": "x126.75",
+          "operation": "multiply",
+          "line": 22
         },
         {
           "label": "5x Splicing Corruption: Specimen Research Support",
           "value": "x243",
           "operation": "multiply",
-          "line": 20
+          "line": 23
         },
         {
           "label": "7x Achievement: Specimen Research Achievement",
           "value": "x1.4071",
           "operation": "multiply",
-          "line": 21
+          "line": 24
         },
         {
           "label": "AI Fleet: AI Specimen Research",
           "value": "x1.25",
           "operation": "multiply",
-          "line": 22
+          "line": 25
         },
         {
           "label": "Reinforce: Reinforce Bonus",
           "value": "x2",
           "operation": "multiply",
-          "line": 23
+          "line": 26
         },
         {
           "label": "2x Reinforce: Specimen",
           "value": "x12",
           "operation": "multiply",
-          "line": 24
+          "line": 27
         },
         {
           "label": "Reinforce: Research Improvement",
           "value": "x8",
           "operation": "multiply",
-          "line": 25
+          "line": 28
         },
         {
           "label": "Reinforce: Titan Building",
           "value": "x4",
           "operation": "multiply",
-          "line": 26
+          "line": 29
         },
         {
           "label": "Reintegration: Specimen Research",
           "value": "x5",
           "operation": "multiply",
-          "line": 27
+          "line": 30
         },
         {
           "label": "5x Fleet: Specimen Research",
           "value": "x1168.75",
           "operation": "multiply",
-          "line": 28
+          "line": 31
         }
       ],
-      "missing": [
-        "Module: Specimen Examiner",
-        "Spliced Researcher: Alien Study",
-        "Spliced Researcher: Alien Corruption",
-        "Shard: Capital Research Shard"
-      ],
+      "missing": [],
       "unparsed": []
     },
     {
       "stat": "Research/bonus-to-verdanix-specimen-research.md",
       "source_path": "docs/Game Docs/bonuses/Research/bonus-to-verdanix-specimen-research.md",
-      "source_blob_sha": "3db7f4448630b4eed5fa4b0522a0b309769f306c",
+      "source_blob_sha": "86d7362dbde7870cd5821cfef6293edd853aea38",
       "heading": "Bonus to Verdanix Specimen Research",
-      "reported": "4.91e6",
+      "reported": "1.87e7",
       "base": "1",
-      "stat_total": "4.91e6",
+      "stat_total": "1.87e7",
       "entries": [
         {
-          "label": "Shard: Capital Research Shard XIV",
-          "value": "x474",
+          "label": "Shard: Capital Research Shard XV",
+          "value": "x1800",
           "operation": "multiply",
-          "line": 7
+          "line": 5
         },
         {
           "label": "7x Research: Verdanix Research",
           "value": "x128",
           "operation": "multiply",
-          "line": 8
+          "line": 6
         },
         {
           "label": "Warp: Verdanix Specimen Research Bonus",
           "value": "x13.5",
           "operation": "multiply",
-          "line": 9
+          "line": 7
         },
         {
           "label": "Phonoi: Verdanix Research Bonus",
           "value": "x6",
           "operation": "multiply",
-          "line": 10
+          "line": 8
         }
       ],
-      "missing": [
-        "None"
-      ],
+      "missing": [],
       "unparsed": []
     },
     {
       "stat": "Research/bonus-to-wraithtex-specimen-research.md",
       "source_path": "docs/Game Docs/bonuses/Research/bonus-to-wraithtex-specimen-research.md",
-      "source_blob_sha": "3d7f1a21182e9739cd06fb728f827438179999bc",
+      "source_blob_sha": "86402dcc323dfc2ba2cee2be470aec5ff4357930",
       "heading": "Bonus to Wraithtex Specimen Research",
-      "reported": "4.91e6",
+      "reported": "1.87e7",
       "base": "1",
-      "stat_total": "4.91e6",
+      "stat_total": "1.87e7",
       "entries": [
         {
-          "label": "Shard: Capital Research Shard XIV",
-          "value": "x474",
+          "label": "Shard: Capital Research Shard XV",
+          "value": "x1800",
           "operation": "multiply",
-          "line": 7
+          "line": 5
         },
         {
           "label": "7x Research: Wraithtex Research",
           "value": "x128",
           "operation": "multiply",
-          "line": 8
+          "line": 6
         },
         {
           "label": "Warp: Wraithtex Specimen Research Bonus",
           "value": "x13.5",
           "operation": "multiply",
-          "line": 9
+          "line": 7
         },
         {
           "label": "Phonoi: Wraithtex Research Bonus",
           "value": "x6",
           "operation": "multiply",
-          "line": 10
+          "line": 8
         }
       ],
-      "missing": [
-        "None"
-      ],
+      "missing": [],
       "unparsed": []
     },
     {
       "stat": "Research/bonus-to-xyloquant-specimen-research.md",
       "source_path": "docs/Game Docs/bonuses/Research/bonus-to-xyloquant-specimen-research.md",
-      "source_blob_sha": "7cf1ee11a4afdbb1c7d288f88f03fc9ecb9536ef",
+      "source_blob_sha": "2126ec27351a22e7d198d0466b4dd040008d40a6",
       "heading": "Bonus to Xyloquant Specimen Research",
-      "reported": "4.91e6",
+      "reported": "1.87e7",
       "base": "1",
-      "stat_total": "4.91e6",
+      "stat_total": "1.87e7",
       "entries": [
         {
-          "label": "Shard: Capital Research Shard XIV",
-          "value": "x474",
+          "label": "Shard: Capital Research Shard XV",
+          "value": "x1800",
           "operation": "multiply",
-          "line": 7
+          "line": 5
         },
         {
           "label": "7x Research: Xyloquant Research",
           "value": "x128",
           "operation": "multiply",
-          "line": 8
+          "line": 6
         },
         {
           "label": "Warp: Xyloquant Specimen Research Bonus",
           "value": "x13.5",
           "operation": "multiply",
-          "line": 9
+          "line": 7
         },
         {
           "label": "Phonoi: Xyloquant Research Bonus",
           "value": "x6",
           "operation": "multiply",
-          "line": 10
+          "line": 8
         }
       ],
-      "missing": [
-        "None"
-      ],
+      "missing": [],
       "unparsed": []
     },
     {
       "stat": "Research/bonus-to-yttaldar-specimen-research.md",
       "source_path": "docs/Game Docs/bonuses/Research/bonus-to-yttaldar-specimen-research.md",
-      "source_blob_sha": "a46b592183b9666a4e536ccc21bdf2935e4d5c09",
+      "source_blob_sha": "c3931a456191caa6fcc252296b13385149c8641b",
       "heading": "Bonus to Yttaldar Specimen Research",
-      "reported": "4.91e6",
+      "reported": "1.87e7",
       "base": "1",
-      "stat_total": "4.91e6",
+      "stat_total": "1.87e7",
       "entries": [
         {
-          "label": "Shard: Capital Research Shard XIV",
-          "value": "x474",
+          "label": "Shard: Capital Research Shard XV",
+          "value": "x1800",
           "operation": "multiply",
-          "line": 7
+          "line": 5
         },
         {
           "label": "7x Research: Yttaldar Research",
           "value": "x128",
           "operation": "multiply",
-          "line": 8
+          "line": 6
         },
         {
           "label": "Warp: Yttaldar Specimen Research Bonus",
           "value": "x13.5",
           "operation": "multiply",
-          "line": 9
+          "line": 7
         },
         {
           "label": "Phonoi: Yttaldar Research Bonus",
           "value": "x6",
           "operation": "multiply",
-          "line": 10
+          "line": 8
         }
       ],
-      "missing": [
-        "None"
-      ],
+      "missing": [],
       "unparsed": []
     },
     {
       "stat": "Research/bonus-to-zephyrion-specimen-research.md",
       "source_path": "docs/Game Docs/bonuses/Research/bonus-to-zephyrion-specimen-research.md",
-      "source_blob_sha": "b85001294e05119bae79c174312d73c032b38645",
+      "source_blob_sha": "305b48b946dd33991aa24758f2fcc13c960f12ba",
       "heading": "Bonus to Zephyrion Specimen Research",
-      "reported": "4.91e6",
+      "reported": "1.87e7",
       "base": "1",
-      "stat_total": "4.91e6",
+      "stat_total": "1.87e7",
       "entries": [
         {
-          "label": "Shard: Capital Research Shard XIV",
-          "value": "x474",
+          "label": "Shard: Capital Research Shard XV",
+          "value": "x1800",
           "operation": "multiply",
-          "line": 7
+          "line": 5
         },
         {
           "label": "7x Research: Zephyrion Research",
           "value": "x128",
           "operation": "multiply",
-          "line": 8
+          "line": 6
         },
         {
           "label": "Warp: Zephyrion Specimen Research Bonus",
           "value": "x13.5",
           "operation": "multiply",
-          "line": 9
+          "line": 7
         },
         {
           "label": "Phonoi: Zephyrion Research Bonus",
           "value": "x6",
           "operation": "multiply",
-          "line": 10
+          "line": 8
         }
       ],
-      "missing": [
-        "None"
-      ],
+      "missing": [],
       "unparsed": []
     }
   ]

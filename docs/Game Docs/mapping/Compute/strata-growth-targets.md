@@ -130,3 +130,8 @@ Player confirms the **Strata Growth Multiplier multiplies Strata Growth gained p
 ### Two completions explain the controlled save delta (2026-12-07 correction)
 
 Player provided effective Strata Growth Multiplier breakdown: **Compute ×1.79586 × Ullr ×1.25 × Fleet New Growth ×1.1 × Fleet Strata Growth ×2 = ×4.938615**, displayed ×4.94. The observed Overdrive Growth level change **+9.87720979309961 = 2 × 4.938604896549805**, matching this breakdown within displayed rounding. The third export therefore **most likely spans two completed 0–10 bars**, rather than one bar adding +9.877. The two-bar count is inferred, not individually recorded. Replace earlier references to a 'single completion gain +9.877' with this corrected interpretation. Candidate `level_delta = completed_bars × effective_growth_multiplier`. [Detailed reconciliation](./strata-growth-controlled-tick-test.md).
+
+
+### Isolated 2→9→0/10 completed bar: confirmed single-award relationship (2026-12-07)
+
+Three additional user saves explicitly observed at **2/10**, **9/10**, and **0/10 of the next progress bar** show `SGOverdrive.level = 13160.8492763617, 13160.8492763617, 13165.7878812582`. Exactly one bar completion awards **+4.9386048965** saved Growth levels, agreeing with the effective Strata Growth Multiplier **×4.93860489655** inferred from prior two-bar save difference and the displayed breakdown ×4.94. This confirms the *per-bar* award rather than merely inferring it from an old doubled interval. Neither intermediate progress advancement nor the selected Growth's `active` flag changes already earned stat effects. Cap clipping remains untested. Full evidence: [controlled tick test](./strata-growth-controlled-tick-test.md).

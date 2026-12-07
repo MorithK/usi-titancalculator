@@ -314,21 +314,21 @@
     {
       "stat": "Crew/Technician/technician-resistance-rate-multiplier.md",
       "source_path": "docs/Game Docs/bonuses/Crew/Technician/technician-resistance-rate-multiplier.md",
-      "source_blob_sha": "f2a6e9622f8285558b6303ce4deb1ebc72d7c67c",
-      "heading": "Technician Mastery Gain Multiplier",
-      "reported": "5680.8",
+      "source_blob_sha": "7cce450405b9db98c4a54b3255b39e80733de678",
+      "heading": "Technician Resistance Rate Multiplier",
+      "reported": "1007.19",
       "base": "1",
-      "stat_total": "5680.8",
+      "stat_total": "1007.19",
       "entries": [
         {
-          "label": "Tiberinus: Technician Mastery Gain",
-          "value": "x6",
+          "label": "Tiberinus: Technician Resistance Rate",
+          "value": "x5",
           "operation": "multiply",
           "line": 5
         },
         {
-          "label": "2x Splicing: Mastery Gain",
-          "value": "x946.8",
+          "label": "2x Splicing: Resistance Rate",
+          "value": "x201.44",
           "operation": "multiply",
           "line": 6
         }

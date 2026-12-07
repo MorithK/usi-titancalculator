@@ -85,3 +85,8 @@ At its current cap, a Growth becomes **unselectable for progression** until the 
 ### Exact Growth Multiplier calculation (2026-12-07)
 
 Observed purchased levels `StrataGrowthMultiplier=12` and `UllrStrataGrowthMultiplier=10`, with Fleet bonuses ×1.1 and ×2, reproduce the **unrounded measured** single bar award: `(1.05^12)×1.25×1.1×2=4.938604896560858`, matching saved **+4.9386048965 Growth levels**. Compute Strata is a powered ×1.05/level multiplier; Ullr's level 10 ×1.25 fits candidate `1+0.025×level`. Fleet source node identities remain unknown. This calculation differs from the historical ×4.71 snapshot that included Growth Tradeoff and Strata Shard XIV. [Source-by-source evidence](../mapping/Compute/strata-growth-multiplier-formula.md).
+
+
+### Earned Growth contribution: uncapped Overdrive verification (2026-12-07)
+
+New attached complete v0.90.2.3 save `SGOverdrive.level=13254.6827693963` plus accompanying current Overdrive Charge Speed tooltip **Compute Strata Growth ×7.63** match `1 + stored_level × 0.0005 = 7.62734138469815` rounded to ×7.63. This directly verifies the earned-level-to-stat formula for an uncapped Growth state to UI precision, beyond earlier capped examples. Growth choice's `active` flag only directs future progression; earned bonuses remain applied. The overall Overdrive Charge Speed total ×1.04e38 also includes numerous independent multipliers and has not been fully reconstructed. [Detailed evidence](../mapping/Compute/strata-growth-controlled-tick-test.md).

@@ -57,3 +57,8 @@ Two v0.90.2.3 exports bridge **Strata 7, UI iteration 6/6** to **Strata 8, UI it
 ### New Help screenshot (2026-12-07)
 
 Game Help distinguishes Strata Tick frequency, Compute Throughput per tick, Strata Expertise penalties against Complexity, Iteration Point completion, and selected non-capped Growth tracks sharing tick progress equally. **Full Growth progress completion awards the indicated base increment**; completion of an entire Strata increases Growth caps. Player confirms **Synth Speed Base Growth +0.00125**, matching contemporary UI rather than older wiki +0.0125. The rule does **not** establish +0.00125 added directly *each tick*. See [Growth mapping](../mapping/Compute/strata-growth-targets.md).
+
+
+### First controlled Growth tick/bar completion evidence (2026-12-07)
+
+Three consecutive game saves confirm selected `SGOverdrive.progress` **4→5→0** and `level` remains at **13126.2790420857** during one tick, then increases to **13136.1562518788** upon bar completion (difference **9.8772097931**). The player confirms Overdrive Base Growth **+0.0005**. A strong candidate for all Growths is `earned multiplier = 1 + level × base_growth`; it independently reproduces historic seven-Strata and eight-Strata displayed Growth caps for Synth, Warp, Mastery and Overdrive, with cap-levels 11200 and 15360. It **does not** imply +0.0005 multiplier each tick: ticks advance the bar, and bar completion increases Growth level. Growth Multiplier's exact contribution to the +9.877 level jump and the cap progression equation are still unresolved. [Controlled test](../mapping/Compute/strata-growth-controlled-tick-test.md).

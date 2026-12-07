@@ -122,3 +122,8 @@ If level 40 is instead set to Fixture Creation Speed, the regular Synth Speed mi
 ### Growth Help evidence (2026-12-07)
 
 Confirmed Synth Speed Base Growth is **+0.00125**. According to the game's Help, **Strata Ticks** advance progress of selected non-capped Growths evenly and **each completed Growth progress bar** increases the corresponding stat by its growth amount. The full progress-to-level and level-to-earned-effect formula is still unknown. Existing player-confirmed eight-Strata Synth Speed cap **×20.2** remains a separate quantity. Do not infer a permanent +0.00125 increase *per Strata Tick* without more evidence. [Source detail](../Compute/strata-growth-targets.md).
+
+
+### Cross-track formula candidate from controlled Overdrive experiment (2026-12-07)
+
+Three saved states establish Overdrive Growth `progress:4→5→0`, with accumulated level unchanged on the one tick, then **+9.8772097931 levels** on 0–10 bar completion. This yields a strong general Growth earned-multiplier candidate: `1 + base_growth × stored_growth_level`. Synth's capped level **15360** with confirmed **Base Growth 0.00125** predicts exactly **×20.2**, which matches the eight-Strata cap; historical seven-Strata level 11200 predicts ×15. Warp and Overdrive cap snapshots independently fit the same relationship with their own Base Growth. Current Synth Growth remains capped and permanent regardless of `active` progression-selection flag. Candidate formula is recorded in Supabase but remains **verification_status=candidate** until an aligned non-capped current-effect tooltip test. [Controlled save analysis](../Compute/strata-growth-controlled-tick-test.md).

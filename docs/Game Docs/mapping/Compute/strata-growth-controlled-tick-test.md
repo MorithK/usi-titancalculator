@@ -19,7 +19,7 @@
 
 **Directly observed:**
 - One tick increases **progress 4→5** with **no change** to Growth level.
-- Completing the progress bar resets **progress 5→0** and increases stored `level` and `highest_level_reached` by **9.87720979309961**.
+- Completing the progress bar resets **progress 5→0** and increases stored `level` and `highest_level_reached` by **9.87720979309961 total across an interval now inferred to contain TWO bar completions**.
 - This completion is **not** a Strata Iteration completion (iteration counter unchanged).
 - Nonselected capped Growth levels remain 15360. The currently selected track is SGOverdrive; earned bonuses in nonselected tracks remain continuously active (player-confirmed previously).
 
@@ -51,7 +51,7 @@ With the formula candidate, the controlled Overdrive values imply:
 
 ## Separate calculations still needed
 
-1. Exact source of the **+9.8772097931 Growth level gained** from one bar completion; likely depends on Growth Multiplier but not proven. Verify displayed Growth Multiplier at that moment.
+1. Exact source of the **+9.8772097931 Growth level gained** across two likely bar completions; likely depends on Growth Multiplier but not proven. Verify displayed Growth Multiplier at that moment.
 2. **Completed-Strata → Growth level cap** equation; observed historical cap levels **11200** at 7 completed and **15360** at 8 completed. Don't extrapolate a global recurrence from only two levels.
 3. Strata Tick timing, Compute Throughput scaling, Expertise/Complexity penalty and how multiple selected non-capped tracks split progress.
 4. An aligned tooltip reading of Overdrive's **current effect** before/after completion, to upgrade the `1 + level × base_growth` candidate from highly supported to verified.
@@ -63,3 +63,10 @@ With the formula candidate, the controlled Overdrive values imply:
 ## Confirmed Growth Multiplier role (player clarification, 2026-12-07)
 
 The player explicitly confirms: **“Strata Growth Multiplier: Multiplies Strata Growth gained per completion.”** This rules out interpreting it as multiplying the number of Strata Ticks or their 0–10 bar-progress increments. In the three controlled exports, one tick increases `SGOverdrive.progress` from 4 to 5 without changing `level`, while completion increases `level` by **9.87720979309961**. Thus, this is the level-award stage on which the effective Growth Multiplier acts; the exact multiplier's numeric value has **not** yet been independently confirmed against the in-game UI or decoded as a single effect. Three relevant save records are `StrataGrowthMultiplier.amount_purchased = 12`, `UllrStrataGrowthMultiplier.amount_purchased = 10`, and `VerminusStrataGrowthMultiplier.amount_purchased = 0`. These are upgrade levels, **not the effective multiplier**. Candidate implementation flow: tick → bar progress → full bar completion → apply effective Growth Multiplier to earned Growth levels → calculate always-on stat effect from accumulated levels. Preserve full observed +9.8772097931 as regression target; do not assume it equals one standalone source's bonus.
+
+
+## Correction after exact Growth Multiplier breakdown (2026-12-07)
+
+User supplied the in-game **Strata Growth Multiplier** breakdown: **Base 1**; multiplicative contributors **Compute Strata ×1.79586**, **Ullr ×1.25**, **Fleet New Growth ×1.1**, **Fleet Strata Growth ×2**; rounded **Total ×4.94**. Using displayed factor precision, product = **4.938615**. Controlled save level increase **9.87720979309961** divided by two equals **4.938604896549805**. The difference from the displayed-product result is **0.000010103450195** (about 0.0002%), compatible with rounding of the displayed Compute ×1.79586 component. The observed level increase is therefore very strong evidence for **TWO Growth bar completions** occurring between save 2 and save 3, each awarding the effective Growth Multiplier. The exact number of completions was not serialized as a separate counter, so it remains an inference, not a direct observation. Do **not** describe +9.8772097931 as one bar's gain or as the effective multiplier. Previously documented single-completion language is superseded by this correction.
+
+**Candidate award equation:** `growth_level_delta = completed_bars × effective_strata_growth_multiplier` (subject to cap). Bar progress snapshots 5→0 are consistent with more than one completion because multiple ticks elapsed between exports. The already-confirmed tick 4→5 without level change is unaffected. The non-rounded effective factor implied by the save is **×4.938604896549805**. Computing the four source factors from their underlying levels, and cap behavior when the award overshoots, remain separate work.

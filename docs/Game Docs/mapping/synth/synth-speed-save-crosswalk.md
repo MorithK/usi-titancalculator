@@ -175,3 +175,27 @@ Player directed us to [wiki Massive Warp Upgrades](https://spaceidle.game-vault.
 All five save records are at these level caps in the accessible Dec 6/7 private v0.90.2.3 exports. Note that the first FOUR wiki upgrades use ADDITIVE (+... Per Level) notation, while the fifth uses MULTIPLICATIVE (x... Per Level). Multiplying all five stated maximum factors gives **55 x 105^3 x 1.1^25 = x689,838,955.7243245**, whereas the older Synth Speed tooltip grouped **5x Warp: Synth Improvement x1.404e4**. The difference is approximately 49,134-fold, far too large for rounding. The matching numbered Capital save keys to repeated wiki names is currently a *positional inference*, not an independently demonstrated exact ID mapping.
 
 **Outcome:** The wiki DOES have all five definitions, correcting prior documentation that claimed they were unavailable; however the grouped UI value cannot yet be independently reconciled with the wiki maxima. Do not promote the combined formula or silently seed incorrect static effects. Investigate in-game additive-vs-multiplicative aggregation and membership of the 5x grouped contributions. Pre-Titan Massive Warp remains distinct from both original MK1–MK7 and location tethered warp_nodes.
+
+
+## CORRECTION: Massive Warp five-upgrade grouped multiplier SOLVED (2026-12-07, old-save in-game tooltips)
+
+**This section supersedes the preceding unresolved discrepancy.** The player loaded an old save and examined the *current effect* on each of the five actual in-game Massive Warp Synth Improvement upgrades: **first four each show Synth Speed ×6; final one shows ×10.8347**. Consequently:
+
+```text
+(6 * 6 * 6 * 6) * (1.1 ^ 25)
+= 1296 * 10.8347059434
+= 14041.7789026314
+= 1.40417789026314e4 -> UI ×1.404e4
+```
+
+**The earlier factor x689,838,955 calculation was WRONG for in-game effective modifiers.** Wiki entries `x55`/`x105` came from multiplying the wiki's displayed x1.1/x1.05 by purchased levels, but **actual in-game first-four effects are ×6**. At the saved maximum levels from the adjacent analysis, the natural candidate for their per-level scaling is:
+
+| Saved Capital key (positional name assignment) | Saved level | User-observed current effect | Formula candidate |
+|---|---:|---:|---|
+| `WarpSynthSpeedCapital1` | 50 | ×6 | `1 + 50 * (1.1 - 1) = 6` |
+| `WarpSynthSpeedCapital2` | 100 | ×6 | `1 + 100 * (1.05 - 1) = 6` |
+| `WarpSynthSpeedCapital3` | 100 | ×6 | `1 + 100 * (1.05 - 1) = 6` |
+| `WarpSynthSpeedCapital4` | 100 | ×6 | `1 + 100 * (1.05 - 1) = 6` |
+| `WarpSynthSpeedCapital5` | 25 | ×10.8347 | `1.1 ^ 25 = 10.8347059434` |
+
+**Verification strength:** all five **maximum-level current-effect values** player-confirmed, their **combined group** exactly reproduces older breakdown to displayed precision. The first four `1+(factor-1)*level` linear-from-1 formula forms are still **inferred** from endpoint values and wiki increments; a second nonmax level would confirm progression and base handling. The final geometric scaling `1.1^level` is supported by wiki and displayed 25-level endpoint. Never treat the wiki's `x55`/`x105` as actual bonuses or introduce an extra grouped ×1.404e4 bonus in addition to the five individual sources. This is a **pre-Titan Massive Warp** family, not tethered `warp_nodes`.

@@ -17,73 +17,73 @@ These are **source-state reconciliation statuses**, distinct from calculation-fo
 
 **Titan runtime classification (2026-12-07):** `Static` = shared pre-Titan/inherited baseline under player rule; `Static candidate` = unchanged in the true equipped/current comparison, but origin or universal invariance not yet independently confirmed; `Variable` = observed change or replacement during Titan; `Titan unlock / variable candidate` = absent at entry, present later; exact unlock, configuration or scaling behavior still needs confirmation. These labels describe effective-value behavior, not mapping/formula status. Historical observed modifiers remain rounded snapshot evidence, not automatically exact database constants. Mixed groups (Research, Residuum, Powercell, Splicing, Achievements, Fleet) may include fixed pre-Titan members and variable Titan members; separate them before seeding or computing.
 
-| # | Exact displayed source | Observed modifier | Saved record path / candidate | Owning domain / existing reference | Status | Titan runtime classification | Notes |
-|---:|---|---:|---|---|---|---|---|
-| 1 | Synth Enhancer Core: S. Speed + 0.04 | +1.76 | CoreTitanSynthEnhancer5.amount_purchased; selected_nodes | core_upgrade_cost_reference #8 | **direct** | Variable | Flat effect from Titan Synth Enhancer; coefficient unverified. |
-| 2 | 2x Synth Enhancer Core: Synth Speed | x4 | CoreTitanSynthEnhancer5.selected_nodes | core_upgrade_cost_reference #8 | **grouped** | Variable | Two displayed multiplier contributions; do not collapse into flat bonus. |
-| 3 | Compute Strata: Growth Upgrades | x20.2 | TitanComputeController.strata_growths.SGSynthSpeed | Compute Strata Growth | **direct** | Titan unlock / variable candidate | Level 15360 in latest save, separate from other Growth targets. |
-| 4 | Alien Synth: Alien Integration | x8 | AlienIntegrationT1.amount_purchased | Alien Synth | **direct** | Static candidate | Tier-1 integration record exists; exact multiplier not derived. |
-| 5 | Alien Synth: Antum Concentrate | x1.94872 | Unresolved; Alien Synth inventory/progression | Alien Synth | **unresolved** | Titan unlock / variable candidate | No matching standalone Antum Concentrate save_name; may be derived from materials. |
-| 6 | Module: Synth Speeder | x9 | Modules.modules_load.SynthSpeeder | Synth Modules | **direct** | Titan unlock / variable candidate | Latest: active=true, tier=2, level=10; activation gating required. |
-| 7 | 9x Synth: Synth Synth Speed | x30.9 | SynthSynthSpeed, SynthSynthSpeed2–8, SynthSynthSpeed12 | Synth regular upgrades | **grouped** | Static | Exactly nine save records; suffix jumps to 12. Pre-Titan Titan-entry completion. |
-| 8 | Fixture: Synth Speed Fixture | x590.67 | FixtureSynthSpeed1 | Fixtures Row 1 | **direct** | Static | Latest purchased level 35; pre-Titan prerequisite. |
-| 9 | Fixture 2: Synth Speed Fixture | x3657.26 | FixtureSynthSpeed2 | Fixtures Row 2 | **direct** | Static | Latest purchased level 45; pre-Titan prerequisite. |
-| 10 | Fixture 3: Synth Speed Fixture | x95.4 | FixtureSynthSpeed3 | Fixtures Row 3 | **direct** | Static | Latest purchased level 25; pre-Titan prerequisite. |
-| 11 | Fixture 4: Synth Speed Fixture | x410.19 | FixtureTitanSynthSpeed1 | Fixtures Row 4 | **direct** | Titan unlock / variable candidate | Latest purchased 33; Titan-era. Not FixtureSynthSpeed4. |
-| 12 | Shard: Manifest Shard X | x6.65 | VoidDeviceArea.harmony_data.Permamanifest_shard | V-Device permanent slot | **direct** | Static candidate | manifest_shard_10, resonance 800000; Key-slot unlock pre-Titan. |
-| 13 | Shard: Flex Shard XI | x160 | VoidDeviceArea.harmony_data.Permaflex_shard | V-Device permanent slot | **direct** | Static candidate | flex_shard_11, resonance 10000000; Key-slot unlock pre-Titan. |
-| 14 | 2x Shard: Synth Shard XIV | x2.400e4 | VoidDeviceArea.harmony_data.ShardSlotBlue; link_data_load.Red_Blue; antumbra_dissonance | V-Device live board | **grouped** | Variable | Synth Shard XIV Red Synth ×1.60e4 and Antumbra Dissonance ×1.5 give ×2.4e4; link/equip contingent. |
-| 15 | Reinforce: Task List Upgrade | x4 | Candidate: Reinforce5; R145Synth | Reinforce / Task List | **candidate** | Static | Task List completion is pre-Titan; neither key proven to be this specific displayed effect. |
-| 16 | Ship: Titan Utilities | x5.40e7 | No player equipment input; innate vessel inheritance | Ship innate Titan Utilities (legacy Veil Piercer / Utility Cores) | **unresolved** | Static | Player screenshot confirms fixed x5.40e7 at equip and later; never derive from equipped utilities. Canonical static source still to be seeded. |
-| 17 | 2x Powercell: Synth Speed | x430.78 | ReactorController.powercells_save_order; powercell source unresolved | Reactor Powercells | **candidate** | Variable | Grouped two effects; controller order is not a verified source-level mapping. |
-| 18 | Overdrive: Synth Active | x2 | od_synth.active; ODSynthSpeed.amount_purchased | Overdrive Synth | **direct** | Static | Pre-Titan Tier 20 permanent active effect; do not gate runtime baseline by od_synth.active. |
-| 19 | Overdrive: Synth Passive | x2.22e19 | ODSynthPassive.amount_purchased | Overdrive Synth | **direct** | Static | Level found; passive factor equation unresolved. |
-| 20 | Overdrive: Synth Tier Bonus | x1.05e6 | ODSynthTier.amount_purchased; od_synth.highest_tier | Overdrive Synth | **direct** | Static | Tier state found; formula unverified. |
-| 21 | Reactor: Massive Reactor | x7.25e8 | MassiveReactor.amount_purchased | Reactor | **direct** | Static | Purchased flag present; multiplier source semantic direct. |
-| 22 | 6x Research: Improved Synthing | x7.12 | Candidate: SynthResearchSpeed1,3–10 | Research/Synth upgrades | **grouped** | Static candidate | 9 related saved upgrades vs UI count 6; member contributions NOT yet identified. |
-| 23 | 31x Research: Synth Speed | x1009.74 | Candidate: FRSynthSpeed1–16,18–27; FRTitanSynthSpeed1–7 | Fundamental Research | **grouped** | Variable | 26 FR Synth Speed records; screenshot groups 31. Cannot assign the exact 31 components yet. |
-| 24 | Research: Normal Research Mastered | x3.95e9 | Pre-Titan Research completion; no unique key | Research baseline | **candidate** | Static | Required to be maxed at Titan entry; identify specific aggregator record before coding. |
-| 25 | 2x Warp: Materials Improvement | x10.13 | WarpMaterials1; WarpMaterials2 | Warp pre-Titan | **grouped** | Static | Both individual max effects player-verified: x2 and x5.0625; exact combined x10.125. |
-| 26 | Warp: Synth Improvement MK 1 | x2.59 | WarpSynthSpeed1 | Warp pre-Titan | **direct** | Static | Synth Improvement MK1 candidate linked by numbered key. |
-| 27 | Warp: Synth Improvement MK 2 | x3.39 | WarpSynthSpeed2 | Warp pre-Titan | **direct** | Static | MK2 source candidate. |
-| 28 | Warp: Synth Improvement MK 3 | x11.47 | WarpSynthSpeed3 | Warp pre-Titan | **direct** | Static | MK3 source candidate. |
-| 29 | Warp: Synth Improvement MK 4 | x6.19 | WarpSynthSpeed4 | Warp pre-Titan | **direct** | Static | MK4 source candidate. |
-| 30 | Warp: Synth Improvement MK 5 | x131.5 | WarpSynthSpeed5 | Warp pre-Titan | **direct** | Static | MK5 source candidate. |
-| 31 | Warp: Synth Improvement MK 6 | x95.4 | WarpSynthSpeed6 | Warp pre-Titan | **direct** | Static | MK6 source candidate. |
-| 32 | Warp: Synth Improvement MK 7 | x97.66 | WarpSynthSpeed7 | Warp pre-Titan | **direct** | Static | MK7 source candidate. |
-| 33 | Warp: Synth Systems | x1.05 | WarpSynthSystems | Warp pre-Titan | **direct** | Static | Exact semantic save key. |
-| 34 | 5x Warp: Synth Improvement | x1.404e4 | WarpSynthSpeedCapital1–5 | Warp pre-Titan | **grouped** | Static | Five distinct records match 5x label; verify contribution membership. |
-| 35 | 3x Residuum: Synth Speed | x151.69 | Candidate: residual/Residuum upgrade families | Warp Residuum | **unresolved** | Variable | No single 3-member Synth Speed Residuum family identified. |
-| 36 | 2x Oizys: Synth Speed | x36 | OizysSynthSpeed, OizysSynthSpeed2 | Warp Oizys (pre-Titan) | **grouped** | Static | Two nodes; absent from Titan-only warp_nodes reference. |
-| 37 | 2x Quirinus: Synth Speed | x36 | QuirinusSynthSpeed1, QuirinusSynthSpeed2 | Warp Quirinus (pre-Titan) | **grouped** | Static | Two nodes; absent from Titan-only warp_nodes reference. |
-| 38 | 2x Rumina: Synth Speed | x81 | RuminaSynthSpeed, RuminaSynthSpeed2 | Warp Rumina (pre-Titan) | **grouped** | Static | Two nodes; absent from Titan-only warp_nodes reference. |
-| 39 | 2x Senectus: Synth Speed | x6.25 | SenectusSynthSpeed, SenectusSynthSpeed2 | warp_nodes Senectus | **grouped** | Titan unlock / variable candidate | Both existing Supabase warp_nodes reference rows (max level 10). |
-| 40 | 2x Ullr: Synth Speed | x9 | UllrSynthSpeed; UllrSynth2 | warp_nodes Ullr | **candidate** | Titan unlock / variable candidate | Both existing Supabase warp_nodes rows; verify UllrSynth2's exact target before treating as second Synth Speed factor. |
-| 41 | Cyber Specialist: Mathematical Materials | x2229.43 | Crew.crew_load.second.upgrades.mathematical_materials.level | Crew (Cyber Specialist) | **direct** | Static candidate | Current level 50; do not confuse Crew member index with splice_second. |
-| 42 | Cyber Specialist: Synth Enjoyer | x1.34e4 | Crew.crew_load.second.upgrades.synth_enjoyer.level | Crew (Cyber Specialist) | **direct** | Static candidate | Current level 50. |
-| 43 | Materials Engineer: Steady Hand | x3343.64 | Crew.crew_load.fourth.upgrades.steady_hand.level | Crew (Materials Engineer) | **direct** | Static candidate | Current level 50. |
-| 44 | Materials Engineer: Coordinated Synthing | x3343.64 | Crew.crew_load.fourth.upgrades.coordinated_synthing.level | Crew (Materials Engineer) | **direct** | Static candidate | Current level 50. |
-| 45 | Materials Engineer: Masterful Synthing | x4457.86 | Crew.crew_load.fourth.upgrades.masterful_synthing.level | Crew (Materials Engineer) | **direct** | Static candidate | Current level 50. |
-| 46 | Crew Mastery: Synth Mastery | x5 | MasterySynth | Crew Mastery | **direct** | Static candidate | First distinct Synth Mastery upgrade, purchased 1. |
-| 47 | Crew Mastery 2: Synth Mastery | x5 | MasterySynth2 | Crew Mastery | **direct** | Static candidate | Second distinct Synth Mastery upgrade, purchased 1. |
-| 48 | 15x Ingenuity: Ingenuity Synth Speed | x15.41 | Crew.crew_load.*.stats.Ingenuity; FRIngenuity* | Crew/Research | **unresolved** | Static candidate | 15x group may be derived from multiple Ingenuity stats/bonuses, not a single saved level. |
-| 49 | 4x Ingenuity: Ingenuity Savant | x2.86 | Crew stats/upgrades; potential Ingenuity Savant source | Crew | **unresolved** | Static candidate | Four contributing effects not independently identified. |
-| 50 | Spliced Materials Engineer: Enhanced Synthing | x49.37 | Splice.crew_save.splice_second.aspects.Yttaldar.upgrade_levels.S2YSynth (candidate) | Spliced Materials Engineer | **candidate** | Titan unlock / variable candidate | Supabase crew_alien_aspect_upgrade_reference has Enhanced Synthing, save key NULL. Need confirm S2YSynth vs S2YSynth2 correspondence. |
-| 51 | Spliced Materials Engineer: Corrupt Synthing | x62.18 | Splice.crew_save.splice_second.aspects.Yttaldar.upgrade_levels.S2YSynth2 (candidate) | Spliced Materials Engineer | **candidate** | Titan unlock / variable candidate | Supabase crew_alien_aspect_upgrade_reference has Corrupt Synthing, save key NULL. Do not set FK yet. |
-| 52 | 2x Splicing: Synth Adaptation | x3.6 | Splice.crew_save.splice_second.adaptation_upgrades (candidate) | Splicing | **unresolved** | Variable | Two Synth Adaptation contributors not individually identified. |
-| 53 | 3x Splicing Humanity: Synth Support | x15.63 | Splice.crew_save.* / Humanity upgrade records (candidate) | Splicing Humanity | **unresolved** | Variable | Three contributions; require distinct game keys and effects. |
-| 54 | 19x Achievement: Synth Infinite Achievement | x6.12 | Achievement milestones; no exact group mapping | Achievements | **unresolved** | Variable | 19 contributing achievements from various records, not one game save key. |
-| 55 | AI: AI Synth | x1.1 | AIAccSynth2 (candidate) | AI | **candidate** | Static candidate | Related AI Synth unlock exists; verify this exact x1.1 source. |
-| 56 | AI Fleet: AI Synth | x1.1 | AIAccSynth2 / FleetAIAccumulationUpgrades (candidate) | AI Fleet | **candidate** | Static candidate | Distinguish from ordinary AI Synth effect. |
-| 57 | 3x Reinforce: Reinforce Bonus | x2500 | Reinforce records; provenance TBD | Reinforce | **unresolved** | Static candidate | Three group contributors pre-Titan/possibly cross-era; no verified three-key match. |
-| 58 | 4x Reinforce: Synth Speed | x2.000e4 | R102SynthSpeed, R122SynthSpeed, R145Synth (candidate) | Reinforce | **unresolved** | Static candidate | Three strong keys but 4x UI count; one contributor missing or semantics differ. |
-| 59 | Reinforce: Titan Building | x4 | Reinforce5 / Titan entry state | Reinforce | **candidate** | Static candidate | Titan Building effect exists in tooltip, exact save key not established. |
-| 60 | Reintegration: Reintegration | x2 | R156Reintegration / region progression | Reintegration | **candidate** | Titan unlock / variable candidate | Reintegration event/upgrade is identified, exact effect contribution unverified. |
-| 61 | Fleet: Battle Clear Bonus | x10.83 | FleetGalaxy*; other Fleet progression data | Fleet | **unresolved** | Static candidate | Battle Clear Bonus may depend on cleared sectors, not one upgrade save_name. |
-| 62 | Fleet Unstable: Unstable Synth Speed | x2006.67 | FleetGalaxy* unstable-mode progression | Fleet Unstable | **unresolved** | Variable | May be dynamic, not completed static Fleet 1–10 baseline. |
-| 63 | 9x Fleet: Synth Speed | x8139.55 | FleetGalaxy* artifact upgrade progression | Fleet | **grouped** | Variable | 9x represents multiple Fleet effects; ownership and specific nodes unverified. |
-| 64 | Fleet: Void Energy Replacement | x2 | FleetGalaxy* / galaxy bonuses | Fleet | **unresolved** | Static candidate | Void Energy Replacement source not mapped to exact node key. |
-| 65 | Fleet: Synth Plans | x10 | FleetGalaxy* / galaxy bonuses | Fleet | **unresolved** | Static candidate | Synth Plans source not mapped to exact node key. |
+| # | Exact displayed source | Titan runtime classification | Observed modifier | Saved record path / candidate | Owning domain / existing reference | Status | Notes |
+|---:|---|---|---:|---|---|---|---|
+| 1 | Synth Enhancer Core: S. Speed + 0.04 | Variable | +1.76 | CoreTitanSynthEnhancer5.amount_purchased; selected_nodes | core_upgrade_cost_reference #8 | **direct** | Flat effect from Titan Synth Enhancer; coefficient unverified. |
+| 2 | 2x Synth Enhancer Core: Synth Speed | Variable | x4 | CoreTitanSynthEnhancer5.selected_nodes | core_upgrade_cost_reference #8 | **grouped** | Two displayed multiplier contributions; do not collapse into flat bonus. |
+| 3 | Compute Strata: Growth Upgrades | Titan unlock / variable candidate | x20.2 | TitanComputeController.strata_growths.SGSynthSpeed | Compute Strata Growth | **direct** | Level 15360 in latest save, separate from other Growth targets. |
+| 4 | Alien Synth: Alien Integration | Static candidate | x8 | AlienIntegrationT1.amount_purchased | Alien Synth | **direct** | Tier-1 integration record exists; exact multiplier not derived. |
+| 5 | Alien Synth: Antum Concentrate | Titan unlock / variable candidate | x1.94872 | Unresolved; Alien Synth inventory/progression | Alien Synth | **unresolved** | No matching standalone Antum Concentrate save_name; may be derived from materials. |
+| 6 | Module: Synth Speeder | Titan unlock / variable candidate | x9 | Modules.modules_load.SynthSpeeder | Synth Modules | **direct** | Latest: active=true, tier=2, level=10; activation gating required. |
+| 7 | 9x Synth: Synth Synth Speed | Static | x30.9 | SynthSynthSpeed, SynthSynthSpeed2–8, SynthSynthSpeed12 | Synth regular upgrades | **grouped** | Exactly nine save records; suffix jumps to 12. Pre-Titan Titan-entry completion. |
+| 8 | Fixture: Synth Speed Fixture | Static | x590.67 | FixtureSynthSpeed1 | Fixtures Row 1 | **direct** | Latest purchased level 35; pre-Titan prerequisite. |
+| 9 | Fixture 2: Synth Speed Fixture | Static | x3657.26 | FixtureSynthSpeed2 | Fixtures Row 2 | **direct** | Latest purchased level 45; pre-Titan prerequisite. |
+| 10 | Fixture 3: Synth Speed Fixture | Static | x95.4 | FixtureSynthSpeed3 | Fixtures Row 3 | **direct** | Latest purchased level 25; pre-Titan prerequisite. |
+| 11 | Fixture 4: Synth Speed Fixture | Titan unlock / variable candidate | x410.19 | FixtureTitanSynthSpeed1 | Fixtures Row 4 | **direct** | Latest purchased 33; Titan-era. Not FixtureSynthSpeed4. |
+| 12 | Shard: Manifest Shard X | Static candidate | x6.65 | VoidDeviceArea.harmony_data.Permamanifest_shard | V-Device permanent slot | **direct** | manifest_shard_10, resonance 800000; Key-slot unlock pre-Titan. |
+| 13 | Shard: Flex Shard XI | Static candidate | x160 | VoidDeviceArea.harmony_data.Permaflex_shard | V-Device permanent slot | **direct** | flex_shard_11, resonance 10000000; Key-slot unlock pre-Titan. |
+| 14 | 2x Shard: Synth Shard XIV | Variable | x2.400e4 | VoidDeviceArea.harmony_data.ShardSlotBlue; link_data_load.Red_Blue; antumbra_dissonance | V-Device live board | **grouped** | Synth Shard XIV Red Synth ×1.60e4 and Antumbra Dissonance ×1.5 give ×2.4e4; link/equip contingent. |
+| 15 | Reinforce: Task List Upgrade | Static | x4 | Candidate: Reinforce5; R145Synth | Reinforce / Task List | **candidate** | Task List completion is pre-Titan; neither key proven to be this specific displayed effect. |
+| 16 | Ship: Titan Utilities | Static | x5.40e7 | No player equipment input; innate vessel inheritance | Ship innate Titan Utilities (legacy Veil Piercer / Utility Cores) | **unresolved** | Player screenshot confirms fixed x5.40e7 at equip and later; never derive from equipped utilities. Canonical static source still to be seeded. |
+| 17 | 2x Powercell: Synth Speed | Variable | x430.78 | ReactorController.powercells_save_order; powercell source unresolved | Reactor Powercells | **candidate** | Grouped two effects; controller order is not a verified source-level mapping. |
+| 18 | Overdrive: Synth Active | Static | x2 | od_synth.active; ODSynthSpeed.amount_purchased | Overdrive Synth | **direct** | Pre-Titan Tier 20 permanent active effect; do not gate runtime baseline by od_synth.active. |
+| 19 | Overdrive: Synth Passive | Static | x2.22e19 | ODSynthPassive.amount_purchased | Overdrive Synth | **direct** | Level found; passive factor equation unresolved. |
+| 20 | Overdrive: Synth Tier Bonus | Static | x1.05e6 | ODSynthTier.amount_purchased; od_synth.highest_tier | Overdrive Synth | **direct** | Tier state found; formula unverified. |
+| 21 | Reactor: Massive Reactor | Static | x7.25e8 | MassiveReactor.amount_purchased | Reactor | **direct** | Purchased flag present; multiplier source semantic direct. |
+| 22 | 6x Research: Improved Synthing | Static candidate | x7.12 | Candidate: SynthResearchSpeed1,3–10 | Research/Synth upgrades | **grouped** | 9 related saved upgrades vs UI count 6; member contributions NOT yet identified. |
+| 23 | 31x Research: Synth Speed | Variable | x1009.74 | Candidate: FRSynthSpeed1–16,18–27; FRTitanSynthSpeed1–7 | Fundamental Research | **grouped** | 26 FR Synth Speed records; screenshot groups 31. Cannot assign the exact 31 components yet. |
+| 24 | Research: Normal Research Mastered | Static | x3.95e9 | Pre-Titan Research completion; no unique key | Research baseline | **candidate** | Required to be maxed at Titan entry; identify specific aggregator record before coding. |
+| 25 | 2x Warp: Materials Improvement | Static | x10.13 | WarpMaterials1; WarpMaterials2 | Warp pre-Titan | **grouped** | Both individual max effects player-verified: x2 and x5.0625; exact combined x10.125. |
+| 26 | Warp: Synth Improvement MK 1 | Static | x2.59 | WarpSynthSpeed1 | Warp pre-Titan | **direct** | Synth Improvement MK1 candidate linked by numbered key. |
+| 27 | Warp: Synth Improvement MK 2 | Static | x3.39 | WarpSynthSpeed2 | Warp pre-Titan | **direct** | MK2 source candidate. |
+| 28 | Warp: Synth Improvement MK 3 | Static | x11.47 | WarpSynthSpeed3 | Warp pre-Titan | **direct** | MK3 source candidate. |
+| 29 | Warp: Synth Improvement MK 4 | Static | x6.19 | WarpSynthSpeed4 | Warp pre-Titan | **direct** | MK4 source candidate. |
+| 30 | Warp: Synth Improvement MK 5 | Static | x131.5 | WarpSynthSpeed5 | Warp pre-Titan | **direct** | MK5 source candidate. |
+| 31 | Warp: Synth Improvement MK 6 | Static | x95.4 | WarpSynthSpeed6 | Warp pre-Titan | **direct** | MK6 source candidate. |
+| 32 | Warp: Synth Improvement MK 7 | Static | x97.66 | WarpSynthSpeed7 | Warp pre-Titan | **direct** | MK7 source candidate. |
+| 33 | Warp: Synth Systems | Static | x1.05 | WarpSynthSystems | Warp pre-Titan | **direct** | Exact semantic save key. |
+| 34 | 5x Warp: Synth Improvement | Static | x1.404e4 | WarpSynthSpeedCapital1–5 | Warp pre-Titan | **grouped** | Five distinct records match 5x label; verify contribution membership. |
+| 35 | 3x Residuum: Synth Speed | Variable | x151.69 | Candidate: residual/Residuum upgrade families | Warp Residuum | **unresolved** | No single 3-member Synth Speed Residuum family identified. |
+| 36 | 2x Oizys: Synth Speed | Static | x36 | OizysSynthSpeed, OizysSynthSpeed2 | Warp Oizys (pre-Titan) | **grouped** | Two nodes; absent from Titan-only warp_nodes reference. |
+| 37 | 2x Quirinus: Synth Speed | Static | x36 | QuirinusSynthSpeed1, QuirinusSynthSpeed2 | Warp Quirinus (pre-Titan) | **grouped** | Two nodes; absent from Titan-only warp_nodes reference. |
+| 38 | 2x Rumina: Synth Speed | Static | x81 | RuminaSynthSpeed, RuminaSynthSpeed2 | Warp Rumina (pre-Titan) | **grouped** | Two nodes; absent from Titan-only warp_nodes reference. |
+| 39 | 2x Senectus: Synth Speed | Titan unlock / variable candidate | x6.25 | SenectusSynthSpeed, SenectusSynthSpeed2 | warp_nodes Senectus | **grouped** | Both existing Supabase warp_nodes reference rows (max level 10). |
+| 40 | 2x Ullr: Synth Speed | Titan unlock / variable candidate | x9 | UllrSynthSpeed; UllrSynth2 | warp_nodes Ullr | **candidate** | Both existing Supabase warp_nodes rows; verify UllrSynth2's exact target before treating as second Synth Speed factor. |
+| 41 | Cyber Specialist: Mathematical Materials | Static candidate | x2229.43 | Crew.crew_load.second.upgrades.mathematical_materials.level | Crew (Cyber Specialist) | **direct** | Current level 50; do not confuse Crew member index with splice_second. |
+| 42 | Cyber Specialist: Synth Enjoyer | Static candidate | x1.34e4 | Crew.crew_load.second.upgrades.synth_enjoyer.level | Crew (Cyber Specialist) | **direct** | Current level 50. |
+| 43 | Materials Engineer: Steady Hand | Static candidate | x3343.64 | Crew.crew_load.fourth.upgrades.steady_hand.level | Crew (Materials Engineer) | **direct** | Current level 50. |
+| 44 | Materials Engineer: Coordinated Synthing | Static candidate | x3343.64 | Crew.crew_load.fourth.upgrades.coordinated_synthing.level | Crew (Materials Engineer) | **direct** | Current level 50. |
+| 45 | Materials Engineer: Masterful Synthing | Static candidate | x4457.86 | Crew.crew_load.fourth.upgrades.masterful_synthing.level | Crew (Materials Engineer) | **direct** | Current level 50. |
+| 46 | Crew Mastery: Synth Mastery | Static candidate | x5 | MasterySynth | Crew Mastery | **direct** | First distinct Synth Mastery upgrade, purchased 1. |
+| 47 | Crew Mastery 2: Synth Mastery | Static candidate | x5 | MasterySynth2 | Crew Mastery | **direct** | Second distinct Synth Mastery upgrade, purchased 1. |
+| 48 | 15x Ingenuity: Ingenuity Synth Speed | Static candidate | x15.41 | Crew.crew_load.*.stats.Ingenuity; FRIngenuity* | Crew/Research | **unresolved** | 15x group may be derived from multiple Ingenuity stats/bonuses, not a single saved level. |
+| 49 | 4x Ingenuity: Ingenuity Savant | Static candidate | x2.86 | Crew stats/upgrades; potential Ingenuity Savant source | Crew | **unresolved** | Four contributing effects not independently identified. |
+| 50 | Spliced Materials Engineer: Enhanced Synthing | Titan unlock / variable candidate | x49.37 | Splice.crew_save.splice_second.aspects.Yttaldar.upgrade_levels.S2YSynth (candidate) | Spliced Materials Engineer | **candidate** | Supabase crew_alien_aspect_upgrade_reference has Enhanced Synthing, save key NULL. Need confirm S2YSynth vs S2YSynth2 correspondence. |
+| 51 | Spliced Materials Engineer: Corrupt Synthing | Titan unlock / variable candidate | x62.18 | Splice.crew_save.splice_second.aspects.Yttaldar.upgrade_levels.S2YSynth2 (candidate) | Spliced Materials Engineer | **candidate** | Supabase crew_alien_aspect_upgrade_reference has Corrupt Synthing, save key NULL. Do not set FK yet. |
+| 52 | 2x Splicing: Synth Adaptation | Variable | x3.6 | Splice.crew_save.splice_second.adaptation_upgrades (candidate) | Splicing | **unresolved** | Two Synth Adaptation contributors not individually identified. |
+| 53 | 3x Splicing Humanity: Synth Support | Variable | x15.63 | Splice.crew_save.* / Humanity upgrade records (candidate) | Splicing Humanity | **unresolved** | Three contributions; require distinct game keys and effects. |
+| 54 | 19x Achievement: Synth Infinite Achievement | Variable | x6.12 | Achievement milestones; no exact group mapping | Achievements | **unresolved** | 19 contributing achievements from various records, not one game save key. |
+| 55 | AI: AI Synth | Static candidate | x1.1 | AIAccSynth2 (candidate) | AI | **candidate** | Related AI Synth unlock exists; verify this exact x1.1 source. |
+| 56 | AI Fleet: AI Synth | Static candidate | x1.1 | AIAccSynth2 / FleetAIAccumulationUpgrades (candidate) | AI Fleet | **candidate** | Distinguish from ordinary AI Synth effect. |
+| 57 | 3x Reinforce: Reinforce Bonus | Static candidate | x2500 | Reinforce records; provenance TBD | Reinforce | **unresolved** | Three group contributors pre-Titan/possibly cross-era; no verified three-key match. |
+| 58 | 4x Reinforce: Synth Speed | Static candidate | x2.000e4 | R102SynthSpeed, R122SynthSpeed, R145Synth (candidate) | Reinforce | **unresolved** | Three strong keys but 4x UI count; one contributor missing or semantics differ. |
+| 59 | Reinforce: Titan Building | Static candidate | x4 | Reinforce5 / Titan entry state | Reinforce | **candidate** | Titan Building effect exists in tooltip, exact save key not established. |
+| 60 | Reintegration: Reintegration | Titan unlock / variable candidate | x2 | R156Reintegration / region progression | Reintegration | **candidate** | Reintegration event/upgrade is identified, exact effect contribution unverified. |
+| 61 | Fleet: Battle Clear Bonus | Static candidate | x10.83 | FleetGalaxy*; other Fleet progression data | Fleet | **unresolved** | Battle Clear Bonus may depend on cleared sectors, not one upgrade save_name. |
+| 62 | Fleet Unstable: Unstable Synth Speed | Variable | x2006.67 | FleetGalaxy* unstable-mode progression | Fleet Unstable | **unresolved** | May be dynamic, not completed static Fleet 1–10 baseline. |
+| 63 | 9x Fleet: Synth Speed | Variable | x8139.55 | FleetGalaxy* artifact upgrade progression | Fleet | **grouped** | 9x represents multiple Fleet effects; ownership and specific nodes unverified. |
+| 64 | Fleet: Void Energy Replacement | Static candidate | x2 | FleetGalaxy* / galaxy bonuses | Fleet | **unresolved** | Void Energy Replacement source not mapped to exact node key. |
+| 65 | Fleet: Synth Plans | Static candidate | x10 | FleetGalaxy* / galaxy bonuses | Fleet | **unresolved** | Synth Plans source not mapped to exact node key. |
 
 ### Additional lines outside the historical 65-row inventory
 

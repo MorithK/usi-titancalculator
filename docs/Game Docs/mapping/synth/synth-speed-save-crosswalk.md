@@ -343,3 +343,21 @@ This supersedes earlier shorthand that partitioned bonuses simply into “pre-Ti
 **Unchanged both endpoints** original 9x Synth ×30.9, Alien Integration ×8, original Fixture1–3, all earlier Warp/Reactor/Overdrive fixed contributions, named Crew five ×2229.43/×13400/×3343.64/×3343.64/×4457.86, both Mastery ×5, Ingenuity ×15.41/×2.86, and other established baseline factors. See [formula evidence](./synth-speed-formula-evidence.md) for exhaustive corrected comparison.
 
 No Supabase bonus values, player saves, or React/TS code modified.
+
+
+## Player-confirmed screenshot: innate Ship "Titan Utilities" vs equipable Titan utility components (2026-12-07)
+
+**Critical homonym disambiguation:** The tooltip family **`Ship: Titan Utilities` is NOT the three distinct equipment utility component types available after sector 150.** User provided TWO screenshots from a freshly equipped Titan showing separate hover tooltips.
+
+**Screenshot 1**, vessel tooltip heading `Titan Utilities`, states **"Veil Piercer and all Utility Cores are now innate."** Its bonuses include **Synth Speed ×5.40e7**, Fixture Creation Speed ×2.62e4, Research ×4, Focused Research ×9457, Shard Drop ×3, Applied Research ×1429, Fundamental Research ×1429, multiple materials gains, Overdrive Charge Speed ×5.31e4, etc. The Titan vessel has an **empty Utility 1 slot in the same screenshot**. This proves the ×5.40e7 Synth Speed line is from **innate carried-forward pre-Titan ship progression**, not from any equipped Titan utility component. The true immediately equipped Titan Synth tooltip already includes `Ship: Titan Utilities ×5.40e7`, and the player's current later tooltip shows the **same** ×5.40e7.
+
+**Screenshot 2**, separately headed `Titan Systems`, shows Retrofic Lost Recuperation +0.75, Capital Resource Gain +2.85e19, Applied Research ×2e16, Fundamental Research ×2e16; **no Synth Speed contribution in this tooltip**. Do not merge `Titan Systems` and `Titan Utilities`.
+
+**Calculator rules:** 
+- Model **innate inherited Ship: Titan Utilities Synth Speed ×5.40e7** as a **shared fixed stat effect**, attached to the Titan vessel's built-in inherited prior-ship utilities. This stat is explicitly in the baseline at Titan equipment.
+- Model unlockable **equippable Titan utility component types** separately as component/equipment data whose presence, choice, and upgrades can vary by player and sector. The 3 utility *types* are not 3 guaranteed equipped slots: Titan may have empty utility slots, as screenshot demonstrates.
+- Never gate, remove, or scale the **innate** ×5.40e7 with `player_titan_components`, utility slots, equipped utility IDs, purchased levels, or sector 150+ utility type unlocks. Do not count it twice as innate and equipment contribution.
+- Do not misclassify `Ship: Titan Utilities` as variable merely because of its name or the existence of Titan Utility 1/2 component slots.
+- **Metadata nuance:** this source is *displayed as a Titan innate vessel bonus* but its value is inherited from **pre-Titan Veil Piercer / Utility Core progression**; keep UI/source label separate from effect-value origin / Titan-period variability.
+
+**Evidence:** player-supplied screenshots uploaded 2026-12-07, and immediately equipped/current complete Synth Speed tooltip exports. This overrides any past shorthand treating `Ship: Titan Utilities` as a selectable component or upgrade-level calculation. No React/TypeScript or player saves changed.

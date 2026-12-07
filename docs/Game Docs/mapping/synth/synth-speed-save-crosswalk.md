@@ -328,3 +328,18 @@ There are **two distinct axes**, and they must not be conflated:
 **Aggregation caution:** static and dynamic contributions still follow the stat's established flat-then-product rules; avoid double-counting a tooltip's grouped subtotal and its individual effects. Preserve complete source visibility/explainability even where the calculator uses a constant. Keep uncertain classifications pending evidence rather than guessing player-dependent behavior.
 
 This supersedes earlier shorthand that partitioned bonuses simply into “pre-Titan static” vs “Titan dynamic.” That shorthand was incomplete.
+
+
+## Titan-entry vs current tooltip crosswalk evidence (2026-12-07)
+
+The player supplied TWO full stat breakdowns: entry immediately after Titan equip **Synth Speed ×1.13e144** (flat subtotal 4.03) vs current **×1.37e162** (flat subtotal 2.76). The detailed side-by-side, including exact named sources and replacements, is in [formula evidence](./synth-speed-formula-evidence.md), section **Direct Titan-entry versus later Synth Speed bonus breakdown comparison**.
+
+**Observed changed group identities to investigate for Titan variability** (UI effect counts/combined factors): Fundamental Research Synth Speed **26×330.87 → 31×1009.74**; Residuum Synth Speed **2×40.85 → 3×151.69**; Splicing Synth Adaptation **1×1.825 → 2×3.65**; Splicing Humanity Synth Support **2×6.25 → 3×15.63**; Synth Infinite Achievement **17×5.05 → 19×6.12**; Fleet Unstable Synth Speed **×225.53 → ×2006.67**; Fleet Synth Speed **7×1205.86 → 9×8139.55**. These represent observed changes during player Titan progression, not necessarily continuously varying formulas.
+
+**Current-only named groups:** Compute Strata Growth ×20.2; Alien Synth Antum Concentrate ×1.94872; Synth Speeder module ×9; Fixture Row4 ×410.19; Base7 ×4.01; Senectus ×6.25 and Ullr ×9; Spliced Materials Engineer Enhanced Synthing ×48.61 and Corrupt Synthing ×63.03; Reintegration ×2. Distinguish progression unlock from an effect that varies after its gate.
+
+**Mutually replacing/changed configurations:** Core flat/selected multipliers `Synth Booster Core +3.03, Systems Enhancer ×3, Booster ×8` → `Synth Enhancer Core +1.76, Enhancer ×4`; Synth Shard XII ×4000 → Synth Shard XIV ×24000; Capital Utilities ×37 → Titan Utilities ×5.40e7; Powercell ×23.3 → 2 Powercell effects ×516.94; Veil Piercer Siphoning ×1.52e4 disappears. Do not aggregate old and current mutually exclusive equipment variants.
+
+**Observed unchanged** 9x regular Synth ×30.9, Alien Integration ×8, Fixtures1–3, all pre-Titan Warp/Reactor/Overdrive contributions, crew Mathematical Materials/Synth Enjoyer/Steady Hand/Coordinated Synthing/Masterful Synthing, both Crew Mastery bonuses, Ingenuity groups, pre-Titan Oizys/Quirinus/Rumina and many static completion factors. No claim of universal invariance from just two screenshots.
+
+**Updated mapping caveat:** Older original crosswalk rows have wording such as 'candidate/unverified' despite subsequent verified formula notes appended to this document; latest evidence/override sections control. Do not use pre-Titan upgrade levels as runtime Titan Calculator inputs. Crucially, this latest comparison is against **1.37e162**, not a previous separate **1.13e162** snapshot.

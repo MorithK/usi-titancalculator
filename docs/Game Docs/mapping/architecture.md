@@ -205,3 +205,8 @@ Player confirms **all already-earned Compute Strata Growth bonuses are always on
 ### Core milestone choice: actual saved node identity (2026-12-07)
 
 A controlled player-labelled save identifies `CoreTitanSynthEnhancer5.selected_nodes["40.0"] = "TitanSynthEnhancerMile22"` as the **Fixture Creation Speed ×1.5** option; earlier `TitanSynthEnhancerMile21` selects **regular Synth Speed ×2**. The two exclusive `game_bonus_effect_reference` rows now carry these exact `selected_node_id` metadata values. Resolve selected nodes **only once per Core utility** from imported/simulated core component state, then gate each effect on both *currently installed* and *selected token*. Do not treat a stored upgrade or saved loadout by itself as current installation. Keep any grouped tooltip ×4 as display-only to avoid double count.
+
+
+### Synth Speed Warp node normalization (2026-12-07)
+
+Ullr and Verminus each have **two distinct Synth Speed Warp nodes** with `warp_nodes.bonus_per_level=0.2` and `max_level=10`: `UllrSynthSpeed`, `UllrSynth2`, `VerminusSynthSpeed`, `VerminusSynthSpeed2`. Each contributes `multiply(1+0.2*purchased_level)`, sourced from the user-maintained Warp node reference and current simulated/imported player node levels. At both Ullr L10, total is ×9; this exactly matches the grouped historical Synth Speed tooltip. Do not create a fifth '2x Ullr ×9' effect or apply Verminus to a historical save without its purchase levels. Exact source identities and formulas now represented in `game_bonus_source_reference`/`game_bonus_effect_reference`; no React/TS code was modified.

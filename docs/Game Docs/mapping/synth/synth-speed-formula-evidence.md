@@ -158,3 +158,22 @@ The saved core component is still level **44**, giving regular Synth Speed **+1.
 ### Additional Overdrive Charge Speed breakdown from player
 
 Player supplied a current **Overdrive Charge Speed** stat breakdown, total **×1.04e38**, including `Compute Strata: Growth Upgrades ×7.62`, Titan Modules ×1.95, Alien Antum Extract ×1.2, Module Overdrive Booster ×98, and numerous other conditional/permanent sources. **Do not equate the total ×1.04e38 with the Compute Growth source itself.** The provided level-40-fixture save holds `SGOverdrive.level=13215.1739302238`, which predicts `1 + 0.0005×level = ×7.6075869651119`. This does **not** reproduce the separately pasted current UI factor rounded ×7.62. Their timestamps are not proven aligned, and Growth is ongoing. To verify the earned-bonus equation directly, obtain the UI contribution and saved level at the **same point** in progression, or confirm that the tooltip reflects a newer state. Do not mark the formula verified based on this mismatched pair.
+
+
+## Senectus Synth Speed: two node formulas verified (2026-12-07)
+
+**Historical stat breakdown** groups `2x Senectus: Synth Speed` into **×6.25**. Its distinct saved identifiers and existing Supabase `warp_nodes` rows are `SenectusSynthSpeed` (node ID 52) and `SenectusSynthSpeed2` (node ID 56), each max **10**. The current [Unnamed Space Idle Wiki Warp Drive Senectus table](https://spaceidle.game-vault.net/wiki/Warp_Drive) independently lists **Synth Speed +0.15 per level**, from ×1.15 at level 1 through **×2.5 at level 10**, for *each* node.
+
+```text
+node_multiplier(level) = 1 + 0.15 * level
+at max level 10: 1 + 0.15 * 10 = 2.5
+combined two maxed nodes: 2.5 * 2.5 = 6.25 (historical UI group matches)
+```
+
+**Verified** at reference/tooltip level: separate per-node computation, linear formula and max effect exactly reproduce group ×6.25. **Not verified**: any timestamps or levels beyond the historical group if data changes. Apply each node once in bonus aggregation, not the tooltip aggregate again.
+
+**Supabase changes:** Updated previously NULL `warp_nodes.bonus_per_level` to numeric text `0.15` on both rows. Existing `synth_speed.warp.senectus_synth1` and `...synth2` effects now carry `formula_key=one_plus_rate_times_level`, `formula_parameters={"per_level":"0.15","level_field":"amount_purchased","max_level":10}`, `verification_status=verified`. Updated source metadata. The associated player Warp levels are read from player state, not overwritten by these reference updates.
+
+**Important Ullr gap:** The current Wiki's Ullr Upgrades section has no actual rows. Supabase has `UllrSynthSpeed` and `UllrSynth2` with max 10; the first existing source has a Synth Speed effect, whereas `UllrSynth2` remains without a verified Synth target crosswalk. The historical `2x Ullr: Synth Speed ×9` is **not** sufficient to assign an independent per-level formula to both nodes; do not conflate missing data with a verified value.
+
+**Provenance rule:** The 65-entry historical Synth Speed screenshot is not timestamp aligned to later December game exports. It serves here to corroborate the **max-level pair's displayed group**, not to prove every current state has the same contributions.

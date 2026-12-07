@@ -9,26 +9,26 @@ This audit uses the [current Synth Speed stat breakdown](../../bonuses/Synth/syn
 - Latest save: `CoreTitanSynthEnhancer5.amount_purchased = 44`.
 - Breakdown label: `Synth Enhancer Core: S. Speed + 0.04`; observed contribution **+1.76**.
 - Candidate relation: `flat_bonus = 0.04 × purchased_levels`. At level 44: **+1.76**, matching the breakdown's rounded value.
-- Additional core multipliers appear as **`2x Synth Enhancer Core: Synth Speed = ×4`**. Save `selected_nodes` contains milestone IDs `TitanSynthEnhancerMile11` at 20 and `TitanSynthEnhancerMile21` at 40. **Possible** that two ×2 milestone bonuses combine to ×4, but their individual numeric effects have not been observed; do not implement ×2 as verified.
+- Additional core multipliers appear as **`2x Synth Enhancer Core: Synth Speed = ×4`**. Save `selected_nodes` contains milestone IDs `TitanSynthEnhancerMile11` at 20 and `TitanSynthEnhancerMile21` at 40. **Player-confirmed:** Level 20 supplies Synth Speed ×2 and at Level 40 the current selection may be Synth Speed ×2; when both are selected, ×2 × ×2 = ×4. Level 40 can instead select Fixture Creation Speed ×1.5.
 - Existing owner reference: `core_upgrade_cost_reference.core_upgrade_id = 8`, `game_upgrade_prefix = CoreTitanSynthEnhancer`.
-- **Status:** Flat linear formula **strong candidate**; milestone multiplier **observed group, individual formula unverified**.
+- **Status (updated 2026-12-07):** Flat +0.04/level and all five milestone effects **player-confirmed**, subject to the utility being installed and the Level 40 selection. See the definitive milestone table below.
 
 ## 2. Compute Strata: Synth Growth
 
 - Later save: `TitanComputeController.strata_growths.SGSynthSpeed = {level:15360,highest_level_reached:15360,active:false,hidden:false,unlocked:true,progress:0}`.
 - Earlier observed breakdown displays `Compute Strata: Growth Upgrades ×20.2`.
-- **Critical activation pitfall:** The `SGSynthSpeed.active = false` flag is **not proven** to mean the accumulated stat bonus is inactive. It can represent the currently selected Growth focus rather than whether a completed Growth still contributes. Do not use `active` directly as a universal bonus enable/disable gate.
+- **Critical activation pitfall:** **Player-confirmed:** `SGSynthSpeed.active = false` only means this Growth track is **not presently selected for progression gain**. Previously earned Growth bonuses stay enabled, whether selected or not. Never use this field to suppress the earned effect.
 - Only one observed level-and-effect context is available and its timestamps are not aligned. There is no safe formula derivation from `15360` and `×20.2`.
-- **Status:** Stable source identified, contribution observed separately, **formula and exact activation semantics unverified**.
+- **Status:** Growth *activation semantics verified*; individual earned-value formula still unverified. Growth caps increase with completed Strata. At **8 completed Strata levels**, the Synth Speed Growth cap is **×20.2**. The earned value and cap must not be conflated.
 
 ## 3. Synth Speeder module
 
 - Later save: `Modules.modules_load.SynthSpeeder = {active:true,level:10,tier:2,locked:false,removed:false}`.
 - Earlier bonus breakdown: `Module: Synth Speeder ×9`.
 - Other imported saves show **tier 2, level 6**, sometimes with `active:false`; newer saves have **level 10, active:true**.
-- `×9` at level 10 is insufficient to identify whether the formula is additive, multiplicative, tier-based, or nonlinear. Do not back-solve an arbitrary coefficient and label it a game rule.
+- **Two player-confirmed data points:** At **Tier 2, Level 10/10** (T19 Synth materials), Synth Speed is **×9**; at **Tier 3, Level 1/10** (T20 Synth materials), the multiplier is **×10.8**. These define two known states, but do not establish a general formula for intermediate levels/other tiers.
 - Module **active/equipped** state matters. Compare the same save state's module tooltip against the breakdown when collecting more formula measurements.
-- **Status:** State path and conditional activation identified; **numeric formula unverified**.
+- **Status:** On/off activation player-confirmed, two tier/level values verified by player, **general numeric formula unverified**.
 
 ## 4. Synth Shard XIV: separately activated contributions
 
@@ -56,9 +56,64 @@ All referenced formula keys remain **NULL**; no incomplete candidate has been pr
 
 ## Best next verification tests
 
-1. **Core Synth Enhancer:** capture the same-save core level and flat bonus before/after one purchase. Also measure the exact Synth Speed bonuses granted by milestone 20 and milestone 40 (if a replay/older save permits).
-2. **Compute Growth:** capture same-save `SGSynthSpeed.level`, stat contribution and Growth UI, then increase the level and compare; leave any `active` false state unchanged where possible to test whether it controls only focus.
-3. **Synth Speeder:** compare module tooltip and game stat breakdown at two known levels within **the same tier** and active state. Compare active vs inactive only if the action is reversible.
+1. **Core Synth Enhancer:** The flat +0.04 per level and five milestone benefits are now player-confirmed. Verify that the imported save's `selected_nodes` correctly identifies Level 40's chosen option and that the utility is actually installed.
+2. **Compute Growth:** Treat `active` as progression-focus selection only (confirmed). Verify the growth-level-to-earned-multiplier equation and the completed-Strata-to-cap progression; known cap is ×20.2 at eight completed Strata.
+3. **Synth Speeder:** Tier 2 Level 10 ×9 and Tier 3 Level 1 ×10.8 are now confirmed. Obtain two level values within the **same tier** to infer the scaling equation; ensure the module is active.
 4. **Shard XIV:** an earlier save with incomplete Antumbra Dissonance would let us test its scaling independently of Red bonus. Full-completion ×1.5 and grouping at ×24,000 are already observed.
 
 The snapshot screenshots and exports can be kept as regression provenance **without** including private raw game saves in GitHub. No user-facing TS/React application code has been changed.
+
+
+## Player-confirmed activation model and Titan Synth Enhancer milestones (2026-12-07)
+
+**Permanent background effects:** All earned Compute Strata Growth bonuses remain enabled regardless of whether their corresponding Growth track is selected to gain more levels. All other bonuses are permanent background boosts **except** the five explicitly toggleable/conditional groups listed here.
+
+**Gameplay activation families** (player-confirmed):
+1. **Shard bonuses:** active board/slot/link configuration.
+2. **Crew skill/upgrade bonuses:** eligible crew selection/activation.
+3. **Synth Modules:** individually active/inactive; Synth Speeder is among them.
+4. **Reactor bonuses from the current incomplete loop:** temporary/conditional rather than permanent.
+5. **Titan Core utilities:** only currently installed/effective utility configuration; milestone 40 adds a player-toggleable choice.
+
+This is a top-level category distinction. Eligibility may still require prerequisites/unlocks or explicitly defined source rules. Don't use a generic `active` field from all game systems as an effect enable gate.
+
+### Titan Synth Enhancer Utility (Core reference ID 8)
+
+| Milestone / level | Affected stat | Bonus | Choice behavior |
+|---|---|---|---|
+| Each purchased level | Regular Synth Speed (flat) | **+0.04 / level** | While utility contributes |
+| **20** | Regular Synth Speed | **×2** | Fixed |
+| **40** | Regular Synth Speed | **×2** | Player chooses this **OR** Fixture Creation Speed ×1.5 |
+| **40** | Fixture Creation Speed | **×1.5** | Player chooses this **OR** Synth Speed ×2 |
+| **60** | Regular Synth Speed | **×2** | Fixed |
+| **80** | Alien Synth Speed Multiplier | **×1.25** | Fixed; not a regular Synth Speed effect |
+| **100** | Regular Synth Speed | **×2** | Fixed |
+
+For an installed Titan Synth Enhancer at level **44** with level-40 Synth Speed selected:
+```text
+flat contribution = 44 × 0.04 = +1.76
+milestone Synth Speed product = 2 (L20) × 2 (L40 selected) = ×4
+```
+
+If level 40 is instead set to Fixture Creation Speed, the regular Synth Speed milestone product at level 44 becomes **×2**, and Fixture Creation Speed gains **×1.5**. At level 100 with all four Synth milestones eligible and level 40 set to Synth Speed, the milestone product is **×16** (2×2×2×2), separate from the flat +4.00. These are derived from the **player-confirmed rules**, not extrapolated from one screenshot.
+
+### Compute cap versus selected progression focus
+
+`TitanComputeController.strata_growths.SGSynthSpeed.active` means **selected to gain Growth**, not whether an earned bonus works. The cap changes with **Strata levels completed**. At **8 completed Strata levels**, Synth Speed Growth's cap is **×20.2**. Model an earned-value function constrained by a separate cap function; both calculations need their own formula/source evidence.
+
+### Synth Speeder observed tier transition
+
+- Tier 2, Level 10/10, T19 Synth materials: **×9**.
+- Tier 3, Level 1/10, T20 Synth materials: **×10.8**.
+- On/off state: determined by the Synth Module's activation/installation, **not** simply whether its level is greater than zero.
+- The **level-by-level** scaling within a tier is still unverified. Do **not** assume a universal tier multiplier based only on these two states.
+
+### Supabase reference changes
+
+- Updated Compute Synth Growth source/effect activation semantics; Growth remains applied when its `active` flag is false.
+- Updated Synth Speeder's conditional module activation.
+- Promoted Synth Enhancer flat rule to `formula_key=flat_per_purchased_level` with `per_level:"0.04"`.
+- Added **six discrete milestone effect rows** (20 Synth, 40 Synth, 40 Fixture, 60 Synth, 80 Alien Synth, 100 Synth), with level/choice conditions. The old combined `2x Synth Enhancer ×4` effect row is marked **display-only**, not evaluable, to prevent double-counting.
+- Inserted nine player-confirmed evidence records for the two Synth Speeder tier values, flat Core formula and six milestone effects; previous screenshot observations retained.
+
+**Formula and condition keys are metadata only at this stage:** They are not implemented in the TypeScript evaluator yet. The precise mapping from actual `selected_nodes` save tokens to the mutually exclusive level-40 choice still needs resolver validation.

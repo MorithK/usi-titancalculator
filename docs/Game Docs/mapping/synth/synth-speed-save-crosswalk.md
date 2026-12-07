@@ -129,3 +129,8 @@ TitanComputeController.strata_growths.SGSynthSpeed
 ## Player confirmation: activation, cap and Synth Enhancer rule (2026-12-07)
 
 The exact rule and data-status updates for Core Synth Enhancer, Synth Speeder and Compute Growth are in [formula evidence](./synth-speed-formula-evidence.md). `SGSynthSpeed.active=false` means **not selected to gain new Growth levels**, not a disabled bonus. At eight completed Strata levels, the **cap** is ×20.2 (separate from the earned current bonus). Synth Speeder is toggleable (Tier2 Level10 ×9; Tier3 Level1 ×10.8). Titan Core Synth Enhancer gives +0.04 per level, five milestone levels 20/40/60/80/100, and a **mutually exclusive player toggle at 40** between Synth ×2 and Fixture Creation ×1.5. All other earned bonus families are permanent background contributions **except** Shards, Crew upgrades, Synth Modules, Reactor current-loop bonuses and installed Titan Core utilities. Supabase now stores the confirmed equations/conditions for Core milestones; the original aggregate x4 row is display-only. Avoid double-counting it.
+
+
+### Exact level-40 milestone choice tokens (2026-12-07)
+
+Player-confirmed fixture-choice save: `CoreTitanSynthEnhancer5.amount_purchased=44`, `selected_nodes["20.0"]="TitanSynthEnhancerMile11"`, **`selected_nodes["40.0"]="TitanSynthEnhancerMile22"` means Fixture Creation Speed ×1.5**. An earlier Synth-choice state used **`TitanSynthEnhancerMile21` for regular Synth Speed ×2**. This is an exclusive selection, not two simultaneous effects. At level 44, the +1.76 flat contribution and level-20 Synth ×2 are unchanged; the level-40 Synth ×2 is disabled in the Fixture configuration. Verify installed utility independently of upgrade selection. [Full comparison](./synth-speed-formula-evidence.md).

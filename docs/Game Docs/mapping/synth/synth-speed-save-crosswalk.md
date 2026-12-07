@@ -134,3 +134,8 @@ The exact rule and data-status updates for Core Synth Enhancer, Synth Speeder an
 ### Exact level-40 milestone choice tokens (2026-12-07)
 
 Player-confirmed fixture-choice save: `CoreTitanSynthEnhancer5.amount_purchased=44`, `selected_nodes["20.0"]="TitanSynthEnhancerMile11"`, **`selected_nodes["40.0"]="TitanSynthEnhancerMile22"` means Fixture Creation Speed ×1.5**. An earlier Synth-choice state used **`TitanSynthEnhancerMile21` for regular Synth Speed ×2**. This is an exclusive selection, not two simultaneous effects. At level 44, the +1.76 flat contribution and level-20 Synth ×2 are unchanged; the level-40 Synth ×2 is disabled in the Fixture configuration. Verify installed utility independently of upgrade selection. [Full comparison](./synth-speed-formula-evidence.md).
+
+
+### Ullr/Verminus Synth Speed crosswalk resolved (2026-12-07)
+
+User refreshed `warp_nodes` reference rows. `UllrSynthSpeed` (ID 10, skein 32) and `UllrSynth2` (ID 74, skein 512) both explicitly have `node_name = Synth Speed 1/2`, `max_level = 10`, `bonus_per_level = 0.2`. Hence earlier candidate row **2x Ullr: Synth Speed ×9** is now **two directly identified save identities** with reference-derived formula `1 + 0.2 × purchased_level`, giving ×3 each at L10 and ×9 grouped. Verminus counterparts `VerminusSynthSpeed` (ID 77, skein 32) and `VerminusSynthSpeed2` (ID 84, skein 512) share the same max and coefficient; they were missing from the historical screenshot and are modeled from current player purchase state, not added to the old observation. Supabase normalized each separate node as a source/effect. [Detailed audit](./synth-speed-formula-evidence.md).

@@ -349,3 +349,8 @@ Let R = resonance / 1e11 (bounded 0–1 for interpolation). Candidate shared equ
 | Green | Discipline Mastery Gain Multiplier | 20 | 40 | 33.048 | 33.048 |
 
 All five match at displayed precision, giving strong empirical evidence for linear interpolation of the listed effect magnitudes. One nonzero Resonance tooltip does not independently establish the full curve; obtain another tooltip at a different Resonance or cap. Slot/link activation is a separate condition, not proven by this numerical fit. Dissonance Adaptation Speed x1.5 at zero supports the minimum; candidate interpolation 1.5 + 1.5 * D/2000 remains unverified until nonzero Dissonance is measured. ETA implies approximately 1823519 Resonance/sec if constant, not a verified rate formula. No direct Synth Speed effect. No SQL, player state, React or TypeScript changes.
+
+
+### Versatile XV Dissonance verification constraint (2026-12-07)
+
+Player reports Surface 173 is current end of content and Versatile XV requires Antumbra 173 to earn its Antumbra Dissonance. Reaching that sector in the shifted region may be impractical in the current update; it is not established to be impossible. Defer nonzero Dissonance tooltip validation until accessible progression or a future content update. This is not a blocker for Resonance or other V-Device implementation. Retain the observed zero-Dissonance minimum x1.5, documented cap 2000 and wiki maximum x3; linear Dissonance scaling remains an unverified candidate, not a verified runtime formula.

@@ -113,3 +113,10 @@ Help states:
 - **Growth** progress from ticks is divided evenly among *selected non-capped Growths*. A **full Growth progress completion** increases its bonus by the indicated amount.
 
 **Important:** Player calls +0.00125 "per tick", but the Help separates per-tick progress from per-completion stat increases. Treat +0.00125 as the confirmed **Base Growth** value, not proof that each tick directly adds +0.00125 to Synth Speed. Growth Multiplier, progress completion threshold, cap scaling and earned-bonus equation remain to be verified. Earned bonuses stay active regardless of which Growth is currently selected for progress.
+
+
+## Controlled single-tick and completed-Growth test (2026-12-07)
+
+Three user exports cover `SGOverdrive.progress` **4 → 5 → 0** and `SGOverdrive.level` **13126.2790420857 → 13126.2790420857 → 13136.1562518788**. Thus one tick advances the Growth progress without increasing Growth level; finishing a 0–10 bar increases Growth level by **9.8772097931** and resets progress. The current Strata 9 iteration counter does not change. The +9.877 value may be the Growth Multiplier, but that identity is **not yet proven**.
+
+**Breakthrough candidate:** `earned multiplier ≈ 1 + (Growth level × Base Growth)`. The recorded level cap **15360** at eight completed Strata reproduces **Synth x20.2**, **Mastery x20.2**, **Warp x1.96**, and **Overdrive x8.68** using respective Base Growth 0.00125, 0.00125, 0.0000625 and 0.0005. Historical seven-Strata level **11200** reproduces Synth x15 and Warp x1.7. Predicted live Overdrive earned multiplier in this save increases from **×7.5631395210** to **×7.5680781259**, requiring in-game confirmation before marking the equation verified. The exact Strata count → cap-level equation remains unknown. [Full three-save test](./strata-growth-controlled-tick-test.md).

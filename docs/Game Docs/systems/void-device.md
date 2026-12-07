@@ -218,6 +218,7 @@ Player confirms **all Key Shards are pre-Titan-era progression**. They are outsi
 | Higher-sector gain scaling | ×1.4 **per sector above 170** | Displayed |
 | Scaling interpolation | Smoothly based on distance | Explicit tooltip statement |
 | Mastery Gain Multiplier from Dissonance | ×3.2198 | Displayed |
+| Sector distance | **140612.79** | Player-confirmed value at screenshot capture; not displayed in tooltip |
 | Remaining Dissonance | ≈1186.83 | Derived from rounded display |
 | Remaining seconds at displayed rate | ≈32,650 sec (9:04:10) | Derived: (2000 − 813.17)/0.03635, agrees with UI to rounding |
 

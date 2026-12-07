@@ -107,3 +107,20 @@ These are **source-state reconciliation statuses**, distinct from calculation-fo
 - Produce explicit **known-source contribution with incomplete status** until all required factors, activation conditions and formulas are verified. Never substitute unknown contribution ×1 silently.
 
 **No React/TypeScript code changes were made.**
+
+
+## Supabase reconciliation seed: completed 2026-12-06
+
+Following the crosswalk audit, added **24 individually identifiable source definitions** to `game_bonus_source_reference`, *not* 24 raw tooltip strings. Added source-to-Synth effects without claimed formulas, and updated the existing Compute Strata Synth Speed source from missing save key to the verified nested path:
+
+```text
+TitanComputeController.strata_growths.SGSynthSpeed
+```
+
+**Database verification:** overall shared references now hold **28 canonical sources** (including four previously seeded Compute Growth tracks) and **30 effects**. **27 effects target Synth Speed**, including **two independent Synth Shard XIV effects** (Red color-link and Antumbra Dissonance) and **two independent Titan Synth Enhancer effects** (flat and multiplied). **All 30 formula keys remain NULL**. **Four fixture identities** and **three reused `warp_nodes` references** confirmed. Neither player saves nor existing Warp, Crew or Core reference rows were modified.
+
+**This is NOT a claim to have verified 27 numerical formulas.** Status `identified` means the state source path/identity is sufficiently grounded to hold a future effect; source-to-stat coefficients, conditional flags and regression alignment remain to be verified. More complex grouped labels remain crosswalk-only. The four Compute source labels all share `Compute Strata: Growth Upgrades` in the existing alias registry. Other observed UI aliases should be added only when their source identities have been fully resolved.
+
+**Special care:** The table currently stores only the explicit source identifier for `overdrive.synth_active` (`od_synth`). Its calculation will also need `ODSynthSpeed` and `od_synth.active`, so one simple `game_save_key` field should not be mistaken for the entire dependency graph. Likewise, a shard source has multiple effects whose activation uses both `harmony_data` and `link_data_load`. Model those through domain resolvers, not custom one-off columns.
+
+**Deferred identities:** Pre-Titan Synth's nine `SynthSynthSpeed*` records, many Research contributions and other grouped labels are now identified in the crosswalk but have **not** been bulk-inserted as canonical sources. Confirm each member's source definition and effect before inserting it to avoid redundant aliases and accidental double-counting.

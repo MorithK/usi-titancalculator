@@ -294,3 +294,31 @@ The player confirms **there are no other Dissonance-related bonuses** affecting 
 **Mastery effect candidate corroborated again:** `2 + 0.0015*D` with saved progress `D=1219.17502944606` gives **×3.82876254416909**, which displays as **×3.8288**. Previous D=813.17 and 831.29 also match the UI to 4 decimals. Candidate completion at 2000: ×5. Still an inferred equation, not independently extracted game logic.
 
 **ETA check:** `(2000 - 1219.18)/0.03920 ≈ 19918.88 seconds ≈ 5:31:59`, near the displayed **5:32:00** given rounded inputs. The snapshot is a good candidate for future automated regression tests; preserve source save values rather than overwriting with rounded UI values.
+
+
+## Sector 173: newly acquired Versatile Shard XV, Resonance Gain snapshot (2026-12-07)
+
+**Evidence:** Player's private save `Pasted text(20261207-174252).txt` (game version **0.90.2.3**, 3,257 parsed JSON objects plus timestamp envelope); raw save is **not** committed. Save timestamp 2026-12-07 **17:42:46.637 UTC**. Player reports reaching Sector 173 and obtaining Versatile Shard XV, specifically captured during **Resonance Gain** rather than after completion.
+
+**Live save state:**
+
+| Field | Exact saved value | Interpretation |
+|---|---|---|
+| `VeilController.current_layer` | `0` | Surface region in this save |
+| `VeilController.highest_sector` | `[173,170,170,169]` | Surface highest 173; other-region highs separately tracked |
+| `VoidDeviceArea.harmony_data.ShardSlotOrange.name` | `versatile_shard_15` | **Shard installed in Orange slot** |
+| `ShardSlotOrange.resonance` | `1521617755.91059` | **1.52161775591059%** of wiki max 1e11 |
+| `ShardSlotOrange.antumbra_dissonance` | `0.0` | No Antumbra Dissonance earned |
+| `ShardSlotOrange.penumbra_dissonance` | `0.0` | No Penumbra Dissonance earned |
+| `completed_shards` / `completed_shards_all_time` | `versatile_shard_15` **absent** | Not yet completed |
+| `link_data_load` | `Orange_Blue=true`, `Orange_Green=true`, `Orange_Pink=true`, `Red_Orange=true` | Orange linked to Blue/Green/Pink, with Red-to-Orange on |
+| `charging_perma_slot` | `""` | No permanent Key slot charge target |
+| `charging_progress` | `0.0` | Separate from this Shard's live Resonance progression |
+
+**Do not conflate** normal Shard Resonance Gain with permanent Key-slot `charging_progress`. The ordinary shard's current Resonance is stored directly on `harmony_data.ShardSlotOrange.resonance`; `charging_perma_slot=""` does *not* mean this Shard is inactive or not accruing Resonance. Its ordinary Orange slot is unlocked (`locked_data_load.ShardSlotOrange.locked=false`).
+
+**Wiki:** [V-Device, Versatile Shard XV](https://spaceidle.game-vault.net/wiki/V-Device) states drop sectors **173, 174, 175**, cap **1e11 Resonance**, Antumbra Dissonance cap **2000** for **Adaptation Speed ×1.5–×3** and full-tier slot/link effect ranges: Fixture Creation Speed **×3–×4.5**; Compute Throughput **×2–×3**; Base 7 Production Multiplier **×1–×1.25**; Overdrive Charge Speed **×6–×18**; Discipline Mastery Gain Multiplier **×20–×40**. These are wiki effect *ranges*, **not** the current effective stat values at 1.52% Resonance, nor a verified interpolation equation.
+
+**Important for Synth Speed calculator:** Versatile Shard XV has **no direct regular Synth Speed effect documented**. Its effect targets are other systems; do not seed it as a regular Synth Speed multiplier. The Shard may indirectly affect resources or other mechanics without changing the direct Synth Speed bonus. Any current effective factor requires an explicit resonance-link/slot evaluation, not simply applying wiki max values on acquisition.
+
+**Next verification:** paired UI tooltip screenshots at this Resonance and after more accumulation, including the live per-color values and any activation state. Compare Orange link choices and Dissonance separately to establish interpolation/activation rules. Respect snapshot timing; do not claim effective current multipliers from wiki range alone. This is a **new unlocked shard reference**, not a change to player save baseline, and does not authorize modifying the player's Supabase save.

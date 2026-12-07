@@ -135,3 +135,8 @@ Player provided effective Strata Growth Multiplier breakdown: **Compute ×1.7958
 ### Isolated 2→9→0/10 completed bar: confirmed single-award relationship (2026-12-07)
 
 Three additional user saves explicitly observed at **2/10**, **9/10**, and **0/10 of the next progress bar** show `SGOverdrive.level = 13160.8492763617, 13160.8492763617, 13165.7878812582`. Exactly one bar completion awards **+4.9386048965** saved Growth levels, agreeing with the effective Strata Growth Multiplier **×4.93860489655** inferred from prior two-bar save difference and the displayed breakdown ×4.94. This confirms the *per-bar* award rather than merely inferring it from an old doubled interval. Neither intermediate progress advancement nor the selected Growth's `active` flag changes already earned stat effects. Cap clipping remains untested. Full evidence: [controlled tick test](./strata-growth-controlled-tick-test.md).
+
+
+### Cap reached means progression selection locked, not bonus disabled (player-confirmed 2026-12-07)
+
+On reaching its Growth level cap, a track **cannot be selected to gain more progression** until completing the current Strata increases caps. Its already-earned stat multiplier **remains on**. The provided controlled saves have **Synth Speed, Warp Discharge Speed and Mastery Gain capped at level 15360**, with **Overdrive Charge Speed the only selected non-capped Growth**. Represent independently: stored accumulated level, current Strata cap, earned multiplier, selected-for-progress flag, and eligibility for future selection. No progress should be allocated to capped tracks. Selecting a non-capped track does not turn off other Growth bonuses. Precise handling of the final award crossing the cap has **not** been established.

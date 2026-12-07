@@ -312,13 +312,18 @@ The player confirms **there are no other Dissonance-related bonuses** affecting 
 | `ShardSlotOrange.penumbra_dissonance` | `0.0` | No Penumbra Dissonance earned |
 | `completed_shards` / `completed_shards_all_time` | `versatile_shard_15` **absent** | Not yet completed |
 | `link_data_load` | `Orange_Blue=true`, `Orange_Green=true`, `Orange_Pink=true`, `Red_Orange=true` | Orange linked to Blue/Green/Pink, with Red-to-Orange on |
-| `charging_perma_slot` | `""` | No permanent Key slot charge target |
-| `charging_progress` | `0.0` | Separate from this Shard's live Resonance progression |
 
-**Do not conflate** normal Shard Resonance Gain with permanent Key-slot `charging_progress`. The ordinary shard's current Resonance is stored directly on `harmony_data.ShardSlotOrange.resonance`; `charging_perma_slot=""` does *not* mean this Shard is inactive or not accruing Resonance. Its ordinary Orange slot is unlocked (`locked_data_load.ShardSlotOrange.locked=false`).
+**Current Resonance tracking:** The shard's current Resonance is stored directly at `harmony_data.ShardSlotOrange.resonance`; the Orange slot is unlocked (`locked_data_load.ShardSlotOrange.locked=false`). Do not involve legacy Key-slot charging fields in interpretation of Versatile XV.
 
 **Wiki:** [V-Device, Versatile Shard XV](https://spaceidle.game-vault.net/wiki/V-Device) states drop sectors **173, 174, 175**, cap **1e11 Resonance**, Antumbra Dissonance cap **2000** for **Adaptation Speed ×1.5–×3** and full-tier slot/link effect ranges: Fixture Creation Speed **×3–×4.5**; Compute Throughput **×2–×3**; Base 7 Production Multiplier **×1–×1.25**; Overdrive Charge Speed **×6–×18**; Discipline Mastery Gain Multiplier **×20–×40**. These are wiki effect *ranges*, **not** the current effective stat values at 1.52% Resonance, nor a verified interpolation equation.
 
 **Important for Synth Speed calculator:** Versatile Shard XV has **no direct regular Synth Speed effect documented**. Its effect targets are other systems; do not seed it as a regular Synth Speed multiplier. The Shard may indirectly affect resources or other mechanics without changing the direct Synth Speed bonus. Any current effective factor requires an explicit resonance-link/slot evaluation, not simply applying wiki max values on acquisition.
 
 **Next verification:** paired UI tooltip screenshots at this Resonance and after more accumulation, including the live per-color values and any activation state. Compare Orange link choices and Dissonance separately to establish interpolation/activation rules. Respect snapshot timing; do not claim effective current multipliers from wiki range alone. This is a **new unlocked shard reference**, not a change to player save baseline, and does not authorize modifying the player's Supabase save.
+
+
+## Key-slot progression boundary and current shard modeling (player correction, 2026-12-07)
+
+**Player-confirmed:** the **last Key-slot unlock was for Fighter Shard XII**. The permanent Key-slot *charging/unlocking workflow* is a **completed earlier progression mechanic**, and is **not relevant** to the acquisition, Resonance Gain, Dissonance, or equipped state of Versatile Shard XV (sector 173). The [wiki V-Device Key Shards table](https://spaceidle.game-vault.net/wiki/V-Device) ends with **Key Shard - Fighter**, dropped in sector **149**. Distinguish the **Key Shard - Fighter** unlock item from the **Fighter Shard XII** that uses the unlocked permanent slot; they are not the same shard.
+
+**Architecture consequence:** for current/post-Key shards, evaluate **`VoidDeviceArea.harmony_data.ShardSlot*.name`**, **`resonance`**, **`antumbra_dissonance`**, **`penumbra_dissonance`**, slot/link state and completed-shard lists. The historical save fields `charging_perma_slot` and `charging_progress` can be retained for backwards-compatible import/history, but must **not** gate, determine, or otherwise intrude on post-Key standard shard Resonance evaluation. Do not create future Key-slot tasks or require a Key charge to complete Versatile XV; it is simply a normal, slotted late-game shard. The older section immediately above mentioning legacy Key-slot charging is superseded by this clarification.

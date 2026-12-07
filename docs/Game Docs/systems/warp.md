@@ -328,3 +328,17 @@ All five save records are at these level caps in the accessible Dec 6/7 private 
 **Group at max:** `6^4 * 1.1^25 = 14041.7789026`, shown in-game as `5x Warp: Synth Improvement ×1.404e4`. The first four use the linear **increase above a base of ×1**, while fifth uses compounding. Do not substitute wiki's ×55 or ×105 interpretations; do not double-count the group's displayed ×1.404e4 as a sixth effect. The individual equation rules are **explicitly player-confirmed** and the max endpoint and group product match the in-game display. An intermediate-level independent regression test remains worthwhile, but isn't a reason to ignore confirmed formula definitions.
 
 **Supabase:** Created five separate `game_bonus_source_reference` original Massive Warp sources and five `game_bonus_effect_reference` Synth Speed effects. Effects 1–4 use `one_plus_rate_times_level` with per-level rates 0.1/0.05, effect 5 uses `power_from_level` with `factor_per_level=1.1`, with their individual max levels and `amount_purchased` as saved level field. Each effect is marked verified to player-confirmed/game-observed endpoint; none inserted in `warp_nodes` and no player saves or TS/React application code changed.
+
+
+## Original Warp Materials Improvement (two purchases): ×10.13 group matched (2026-12-07)
+
+The **original pre-Titan global Warp Upgrade tree** contains **two** differently scaled Materials Improvement purchases, save keys `WarpMaterials1` and `WarpMaterials2`. Both are `amount_purchased=4` in the player's private v0.90.2.3 save from **2026-12-07 17:42**. The historical Synth Speed breakdown groups these as `2x Warp: Materials Improvement ×10.13`.
+
+| Save key | Current level | Inferred formula | Calculated factor |
+|---|---:|---|---:|
+| `WarpMaterials1` | 4/4 | `1 + 0.25 * L` | ×2 |
+| `WarpMaterials2` | 4/4 | `1.5 ^ L` | ×5.0625 |
+
+**Combined:** `(1+0.25*4) * 1.5^4 = 2 * 5.0625 = 10.125`, which rounds to the historic **×10.13**. The [wiki Warp Drive original upgrades table](https://spaceidle.game-vault.net/wiki/Warp_Drive) labels the two rows Materials Improvement and describes ×1.25 or ×1.5 per level, but its notation/total-effect column may conflate additive and compounding interpretations; do not assume displayed ×5 / ×5.06 are correct effect contributions to the observed Synth Speed grouping. This source family must **not** be inserted in location-tethered `warp_nodes`.
+
+**Verification scope:** Paired candidate formulas reproduce the game's combined tooltip factor to UI precision and fit both save levels. **Individual current-effect tooltips at another level were not captured**, so the curves and attribution have **identified/candidate** status rather than fully verified. The older Synth Speed tooltip is not timestamp-aligned with the later save. **Supabase:** created two canonical `game_bonus_source_reference` entries and two separate `game_bonus_effect_reference` entries with `one_plus_rate_times_level` (rate .25) and `power_from_level` (factor 1.5); both remain status `identified`. No player saves or React/TypeScript were modified.

@@ -269,3 +269,8 @@ Mastery Dissonance Effect ≈ 2 + 0.0015 × penumbra_dissonance
 This is **strong empirical support** for the Mastery XV factor, but not a direct game formula extract. It would predict **×5.0** at Dissonance 2000 if the linear relation persists to cap. Validate with further samples/actual maximum before promoting to fully verified formula.
 
 **Modeling reminder:** This factor is the tooltip's Mastery Gain Multiplier from Penumbra Dissonance, not the Shard's five separate ×60 specimen link bonuses. Do not apply ×(2 + 0.0015D) to each specimen-specific stat absent targeted evidence.
+
+
+### Controlled-variable clarification (2026-12-06)
+
+The player confirms **there are no other Dissonance-related bonuses** affecting these observations. With the same Mastery Shard XV, White slot, Penumbra region and sector 170, this removes the previously suggested explanation of a different bonus changing between captures. The rate rose from **0.03635/s** at distance **140612.79** to **0.03816/s** at **140905.27**. The candidate `1.4 ^ (distance_delta / 2000)` gives **0.03818336/s**, approximately **0.00002336/s** above the newer tooltip. Five-decimal rate display rounding alone has error no more than roughly **0.000005/s at each display** (or about **0.0000103/s after propagating the first rounded rate**), so it cannot fully explain this difference. Thus the pure exponential 2000-unit interpolation is **not an exact fit to the reported observations**. Sector distance is the relevant changing input, but the precise interpolation/base rate or measurement timing remains unresolved. Do not invent an unreported Dissonance modifier or implement the candidate as verified.

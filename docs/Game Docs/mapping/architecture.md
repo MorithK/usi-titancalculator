@@ -189,3 +189,14 @@ New full save confirms `BattleArea.distance=141061.321972325` within sector 170 
 ### Synth Speed source-key reconciliation and staged seeding (2026-12-06)
 
 [Full 65-source crosswalk](./synth/synth-speed-save-crosswalk.md) reconciles current Synth Speed UI breakdown labels with later v0.90.2.3 save fields and live reference tables. Of **65 displayed contributors**, **29** have direct semantic save-field identities, **12** represent grouped multi-record/effect aliases, **11** are candidate mappings and **13** unresolved. Added **24 individually grounded source identities** to Supabase; updated the prior Compute Synth Growth source to `TitanComputeController.strata_growths.SGSynthSpeed`. Database verification: **28 sources**, **30 effects**, **27 effects targeting Synth Speed**, **all formulas NULL**. The Shard XIV and Core Synth Enhancer each have distinct effects with a common owning source, preventing accidental double-counting or impossible one-label-per-source mapping. Existing domain reference rows and player state were not modified. The latest game export and raw stat screenshot are from different times; do not compare their displayed bonus values directly.
+
+
+## Confirmed active-versus-permanent bonus boundary (2026-12-07)
+
+Player confirms **all already-earned Compute Strata Growth bonuses are always on**, even when a Growth's `active:false` flag indicates a *different track* is currently selected to gain more Growth. Growth has a **separate capped earned effect**: at eight completed Strata levels, **Synth Speed Growth cap ×20.2**. Do not interpret `SGSynthSpeed.active` as the contribution's enabled/disabled state.
+
+**Only five named categories have current-state on/off or configuration gates:** **Shard bonuses**, **Crew skill/upgrade bonuses**, **Synth Modules**, **Reactor bonuses from the current incomplete loop**, and **Titan Core utilities**. Other already-earned bonuses are permanent background contributions. Distinguish these from progression requirements and unlocks; not every arbitrary save `active` flag is a stat activation gate.
+
+**Core Synth Enhancer details** now confirmed: +0.04 regular Synth Speed per purchased level; milestones L20 Synth ×2, L40 choice **Synth ×2 OR Fixture Creation ×1.5**, L60 Synth ×2, L80 Alien Synth Speed ×1.25, L100 Synth ×2. The owning `core_upgrade_cost_reference` row remains ID 8; six individually targeted milestone-effect definitions were added to Supabase. The previous grouped Core multiplier row is retained only as **display aggregation/provenance** and must be excluded from calculation to prevent double-counting.
+
+**Synth Speeder** is an on/off Synth Module: T2 L10/10 (T19 materials) ×9, T3 L1/10 (T20 materials) ×10.8; those are observed/confirmed states, **not** a fully identified level-by-tier formula. Supabase condition keys are metadata awaiting a user-authored TypeScript evaluator. [Full evidence](./synth/synth-speed-formula-evidence.md).

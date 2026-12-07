@@ -90,3 +90,22 @@ User supplied the in-game **Strata Growth Multiplier** breakdown: **Base 1**; mu
 ## Player-confirmed cap-selection lock (2026-12-07)
 
 When a Growth reaches its **current Strata cap**, the player **cannot select it for further Growth progression** until the **current Strata is completed** and the cap is raised. Its previously earned **stat bonus remains permanently applied**. In all three controlled saves, **SGSynthSpeed, SGWarpDischarge, and SGMasteryGain are capped at level 15360**, while **SGOverdrive is still below the cap and selected to progress**. The active flag is a progression focus, not a bonus enabled/disabled flag. Modeling must distinguish earned_bonus, selected_for_progression, and eligible_to_select/is_capped. **Do not equate capped with inactive**. This confirms selection lock and eventual re-eligibility, not how a completion reward is clipped if it would exceed the cap: overshoot behavior remains untested.
+
+
+## Capped Growth overflow audit against supplied saves (2026-12-07)
+
+**Question:** Is there evidence that capped Synth Speed, Warp Discharge Speed or Mastery Gain have a stored level or highest attained level above their stated bonuses at eight completed Strata?
+
+**Method:** Re-opened supplied game's compressed saves (base64/GZIP with record header, newline-delimited JSON) and inspected each `TitanComputeController.strata_growths` record directly. This was a direct comparison of **stored `level`, `highest_level_reached`, `progress`, `active`**, not a guess from rounded tooltip totals.
+
+| Growth | Latest capped level | highest_level_reached | progress | active | Base Growth | Predicted/corroborated effect |
+|---|---:|---:|---:|---|---:|---:|
+| `SGSynthSpeed` | 15360 | 15360 | 0 | false | 0.00125 | `1 + 15360×0.00125 = ×20.2` |
+| `SGWarpDischarge` | 15360 | 15360 | 0 | false | 0.0000625 | `1 + 15360×0.0000625 = ×1.96` |
+| `SGMasteryGain` | 15360 | 15360 | 0 | false | 0.00125 | `1 + 15360×0.00125 = ×20.2` |
+
+**Repeated result:** All supplied later capped snapshots (including the three newest saves and prior Dec 7 examples) have exactly these three values; neither current nor highest levels exceed **15360**. Earlier seven-Strata capped snapshots consistently have exactly **11200** in both level and highest_level_reached for all three, also with progress 0. This demonstrates **no retained overflow in either level field** at two different Strata caps.
+
+**Interpretation:** Strong evidence the game **enforces an effective hard stored Growth-level cap**, corroborating the player-confirmed lockout of capped Growths until the next Strata completion. The data do **not** prove whether the final reward is truncated before adding, whether overflow is discarded afterward, or whether any hidden carry-over exists outside these fields. For calculator projections, a capped `min(level_cap, old_level+earned_growth)` model is **consistent** with observations, but its precise internal rule is still a candidate. It would be inaccurate to claim overflow is independently proved lost; current and highest_level_reached simply never store excess.
+
+**Scope:** This audit addresses Compute Growth levels and these three capped earned effects, **not overall Synth/Warp/Mastery stats**, which also receive bonuses from other sources. Raw private saves remain out of GitHub.

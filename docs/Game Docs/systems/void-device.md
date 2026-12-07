@@ -274,3 +274,23 @@ This is **strong empirical support** for the Mastery XV factor, but not a direct
 ### Controlled-variable clarification (2026-12-06)
 
 The player confirms **there are no other Dissonance-related bonuses** affecting these observations. With the same Mastery Shard XV, White slot, Penumbra region and sector 170, this removes the previously suggested explanation of a different bonus changing between captures. The rate rose from **0.03635/s** at distance **140612.79** to **0.03816/s** at **140905.27**. The candidate `1.4 ^ (distance_delta / 2000)` gives **0.03818336/s**, approximately **0.00002336/s** above the newer tooltip. Five-decimal rate display rounding alone has error no more than roughly **0.000005/s at each display** (or about **0.0000103/s after propagating the first rounded rate**), so it cannot fully explain this difference. Thus the pure exponential 2000-unit interpolation is **not an exact fit to the reported observations**. Sector distance is the relevant changing input, but the precise interpolation/base rate or measurement timing remains unresolved. Do not invent an unreported Dissonance modifier or implement the candidate as verified.
+
+
+## Third controlled Mastery XV sample at sector 170 (2026-12-07)
+
+**Evidence:** Player screenshot + full game export `Pasted text(20261207-033203).txt`, version `0.90.2.3` (3,258 parsed JSON records; raw private save not committed). Both show Mastery Shard XV in **White**, sector **170 Penumbra**. Direct save fields: `BattleArea.distance = 141061.321972325`, `sector_start_distance = 140000`, `sector_end_distance = 142000`; `VoidDeviceArea.harmony_data.ShardSlotWhite.name = "mastery_shard_15"`, `penumbra_dissonance = 1219.17502944606`.
+
+| Observation | Screenshot 1 | Screenshot 2 | Screenshot 3 |
+|---|---:|---:|---:|
+| Distance | 140612.79 | 140905.27 | 141061.32 |
+| Dissonance/sec | 0.03635 | 0.03816 | 0.03920 |
+| Dissonance progress | 813.17 | 831.29 | 1219.18 |
+| Mastery Gain factor | ×3.2198 | ×3.2469 | ×3.8288 |
+| White slot | ×2.0 | ×2.0 | ×2.0 |
+| Displayed ETA | 9:04:09 | 8:30:25 | 5:32:00 |
+
+**Exponential smooth-sector candidate gains support from third sample:** anchored to sample 1, `rate(d) = 0.03635 * pow(1.4, (d - 140612.79) / 2000)` predicts **0.03818336** at sample 2 (vs displayed 0.03816) and **0.03919908** at sample 3 (vs displayed 0.03920). Sample 3 matches to tooltip precision and spanning distance 448.53 gives stronger evidence for exponential 1.4-per-2000-unit interpolation. **Do not claim exact verified formula** because sample 2 discrepancy (~0.00002336/sec) exceeds five-decimal rounding and the true baseline calculation is not directly obtained. User confirms no other Dissonance-related bonuses; do not invent one. The displayed per-second rate may update on a different cadence than the distance UI; this is a hypothesis, not verified.
+
+**Mastery effect candidate corroborated again:** `2 + 0.0015*D` with saved progress `D=1219.17502944606` gives **×3.82876254416909**, which displays as **×3.8288**. Previous D=813.17 and 831.29 also match the UI to 4 decimals. Candidate completion at 2000: ×5. Still an inferred equation, not independently extracted game logic.
+
+**ETA check:** `(2000 - 1219.18)/0.03920 ≈ 19918.88 seconds ≈ 5:31:59`, near the displayed **5:32:00** given rounded inputs. The snapshot is a good candidate for future automated regression tests; preserve source save values rather than overwriting with rounded UI values.

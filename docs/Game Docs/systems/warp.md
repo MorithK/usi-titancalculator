@@ -311,3 +311,20 @@ All five save records are at these level caps in the accessible Dec 6/7 private 
 | `WarpSynthSpeedCapital5` | 25 | ×10.8347 | `1.1 ^ 25 = 10.8347059434` |
 
 **Verification strength:** all five **maximum-level current-effect values** player-confirmed, their **combined group** exactly reproduces older breakdown to displayed precision. The first four `1+(factor-1)*level` linear-from-1 formula forms are still **inferred** from endpoint values and wiki increments; a second nonmax level would confirm progression and base handling. The final geometric scaling `1.1^level` is supported by wiki and displayed 25-level endpoint. Never treat the wiki's `x55`/`x105` as actual bonuses or introduce an extra grouped ×1.404e4 bonus in addition to the five individual sources. This is a **pre-Titan Massive Warp** family, not tethered `warp_nodes`.
+
+
+## AUTHORITATIVE CORRECTION: Massive Warp Synth Improvement formulas (player, 2026-12-07)
+
+**Supersedes the earlier wiki discrepancy and 'formula candidate' caveats above.** The player has explicitly supplied the actual game formula for each of five Massive Warp Synth Improvement upgrades. The **wiki's first-four scaling notation is incorrect**; in-game current-effect readings on an old save independently confirm each first-four factor is **×6** and fifth **×10.8347**, with historic grouped Synth Speed tooltip **×1.404e4**. These are distinct pre-Titan **Massive Warp** upgrades, not location-tethered `warp_nodes`.
+
+| Save name | Formula at purchased level L | Current max-level calculation | Verified max bonus |
+|---|---|---|---|
+| `WarpSynthSpeedCapital1` | `1 + 0.1 * L` | `1 + 0.1 * 50` | ×6 |
+| `WarpSynthSpeedCapital2` | `1 + 0.05 * L` | `1 + 0.05 * 100` | ×6 |
+| `WarpSynthSpeedCapital3` | `1 + 0.05 * L` | `1 + 0.05 * 100` | ×6 |
+| `WarpSynthSpeedCapital4` | `1 + 0.05 * L` | `1 + 0.05 * 100` | ×6 |
+| `WarpSynthSpeedCapital5` | `1.1 ^ L` | `1.1 ^ 25` | ×10.8347059434 |
+
+**Group at max:** `6^4 * 1.1^25 = 14041.7789026`, shown in-game as `5x Warp: Synth Improvement ×1.404e4`. The first four use the linear **increase above a base of ×1**, while fifth uses compounding. Do not substitute wiki's ×55 or ×105 interpretations; do not double-count the group's displayed ×1.404e4 as a sixth effect. The individual equation rules are **explicitly player-confirmed** and the max endpoint and group product match the in-game display. An intermediate-level independent regression test remains worthwhile, but isn't a reason to ignore confirmed formula definitions.
+
+**Supabase:** Created five separate `game_bonus_source_reference` original Massive Warp sources and five `game_bonus_effect_reference` Synth Speed effects. Effects 1–4 use `one_plus_rate_times_level` with per-level rates 0.1/0.05, effect 5 uses `power_from_level` with `factor_per_level=1.1`, with their individual max levels and `amount_purchased` as saved level field. Each effect is marked verified to player-confirmed/game-observed endpoint; none inserted in `warp_nodes` and no player saves or TS/React application code changed.

@@ -265,3 +265,8 @@ Each of these is an individual `save_name` record with fields `amount_have`, `am
 ### Verified Synth Improvement MK1–MK7 original-tree formulas (2026-12-07)
 
 The [original Warp Upgrades wiki table](https://spaceidle.game-vault.net/wiki/Warp_Drive) gives **factor raised to purchased levels** for each pre-Titan original-tree Synth Improvement MK1–MK7. Save names `WarpSynthSpeed1` through `WarpSynthSpeed7` were all observed at max levels `10,25,50,10,100,25,5` in latest private game export; per-level factors respectively **1.1,1.05,1.05,1.2,1.05,1.2,2.5**. Their full-precision combined Synth Speed bonus **≈×7.640078904205432e8** matches all seven historical individual rounded tooltip values. Do NOT use linear `1 + per_level*level` for this original tree; do NOT insert these non-location upgrades into `warp_nodes`. [Synth formula evidence](../mapping/synth/synth-speed-formula-evidence.md).
+
+
+### Three Warp upgrade families (player-confirmed 2026-12-07)
+
+Distinguish: **(1) original Warp Upgrades** `WarpSynthSpeed1`–`WarpSynthSpeed7`; **(2) Massive Warp Upgrades** `WarpSynthSpeedCapital1`–`WarpSynthSpeedCapital5`; **(3) location-specific Tether Warp Upgrades** from the sector-126/Oizys era onward. Categories (1) and (2) are **pre-Titan** and do **not** belong to tether-location `warp_nodes`. The historical Synth Speed tooltip groups five Massive upgrades into `5x Warp: Synth Improvement ×1.404e4`; this is one display aggregate for five separate saved purchases, **not** a formula or independent sixth effect. The individual Massive Warp multipliers remain unverified; do not reuse the original MK1–MK7 power rules or tethered Warp linear coefficients without their own definitions.

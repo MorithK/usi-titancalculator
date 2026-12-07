@@ -320,3 +320,17 @@ All five save records are at these level caps in the accessible Dec 6/7 private 
 **Historical snapshot caveat:** The UI breakdown and current save are not proven time-aligned, but each effect matches its individually rounded contribution and wiki coefficient. The pair's latest levels are capped at tier 20, which strengthens the comparison. Source state `od_synth.charging=false` must NOT negate the permanent active ×2 at Tier 20; a capped Overdrive cannot charge and its active effect becomes permanent.
 
 **Supabase shared static effects updated and verified by SELECT:** `synth_speed.overdrive.synth_passive` uses `formula_key=one_plus_rate_times_level` with `per_level=0.02`, `level_field=amount_purchased` and accumulated passive semantics; `synth_speed.overdrive.synth_tier` uses `formula_key=power_from_level` with `factor_per_level=2`, `level_field=amount_purchased`, max tier 20 and optional `od_synth.highest_tier` consistency check. Neither factor is an extra aggregate. The **active ×2** source has not been assigned a new evaluator formula/condition in this update; its Tier-20 permanence is now documented for future modeling. No player save, warp node or app code was modified.
+
+
+## Original Warp Materials Improvement (two purchases): ×10.13 group matched (2026-12-07)
+
+The **original pre-Titan global Warp Upgrade tree** contains **two** differently scaled Materials Improvement purchases, save keys `WarpMaterials1` and `WarpMaterials2`. Both are `amount_purchased=4` in the player's private v0.90.2.3 save from **2026-12-07 17:42**. The historical Synth Speed breakdown groups these as `2x Warp: Materials Improvement ×10.13`.
+
+| Save key | Current level | Inferred formula | Calculated factor |
+|---|---:|---|---:|
+| `WarpMaterials1` | 4/4 | `1 + 0.25 * L` | ×2 |
+| `WarpMaterials2` | 4/4 | `1.5 ^ L` | ×5.0625 |
+
+**Combined:** `(1+0.25*4) * 1.5^4 = 2 * 5.0625 = 10.125`, which rounds to the historic **×10.13**. The [wiki Warp Drive original upgrades table](https://spaceidle.game-vault.net/wiki/Warp_Drive) labels the two rows Materials Improvement and describes ×1.25 or ×1.5 per level, but its notation/total-effect column may conflate additive and compounding interpretations; do not assume displayed ×5 / ×5.06 are correct effect contributions to the observed Synth Speed grouping. This source family must **not** be inserted in location-tethered `warp_nodes`.
+
+**Verification scope:** Paired candidate formulas reproduce the game's combined tooltip factor to UI precision and fit both save levels. **Individual current-effect tooltips at another level were not captured**, so the curves and attribution have **identified/candidate** status rather than fully verified. The older Synth Speed tooltip is not timestamp-aligned with the later save. **Supabase:** created two canonical `game_bonus_source_reference` entries and two separate `game_bonus_effect_reference` entries with `one_plus_rate_times_level` (rate .25) and `power_from_level` (factor 1.5); both remain status `identified`. No player saves or React/TypeScript were modified.

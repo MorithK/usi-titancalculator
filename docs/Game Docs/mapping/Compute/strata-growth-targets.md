@@ -145,3 +145,8 @@ On reaching its Growth level cap, a track **cannot be selected to gain more prog
 ### Strata Growth Multiplier exact source-product verification (2026-12-07)
 
 A controlled one-bar Growth award of **4.9386048965** matches **(1.05^12) × (1 + 0.025×10) × 1.1 × 2 = 4.938604896560858** using live `StrataGrowthMultiplier` level 12, Ullr level 10 and observed Fleet x1.1/x2. Compute's power rule is verified in this state. Ullr's linear-level equation remains candidate, and exact Fleet saved node IDs remain unknown. Historical ×4.71 stat breakdown contains separate Growth Tradeoff and Shard XIV effects and must not be treated as the current configuration. [Full source reconciliation](./strata-growth-multiplier-formula.md).
+
+
+### Earned Overdrive Growth multiplier verified against live breakdown (2026-12-07)
+
+The player's new attached v0.90.2.3 save gives `SGOverdrive.level=13254.6827693963`; the accompanying current Overdrive Charge Speed breakdown reports **Compute Strata: Growth Upgrades ×7.63**. Base Growth `0.0005`: `1 + 13254.6827693963 × 0.0005 = 7.62734138469815`, displayed **×7.63**, an exact rounded match at a noncapped level. Mark Overdrive earned-level effect formula **verified to displayed precision**; the same universal `1+level×base_growth` rule already fits historical Synth/Warp/Mastery capped observations but should retain their independent verification statuses. [Controlled evidence](./strata-growth-controlled-tick-test.md).

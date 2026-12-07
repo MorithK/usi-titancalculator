@@ -154,3 +154,8 @@ Two Mastery XV / White slot / Penumbra sector 170 observations at distances **14
 
 
 **Correction to rate interpolation confidence (2026-12-06):** Player confirms **no other Dissonance-related bonuses** between the two sector-170 Penumbra observations. Therefore the 0.03635→0.03816/sec change is attributable to sector-distance progression for modeling purposes. The exponential candidate `1.4^(292.48/2000)` yields 0.03818336/sec, differing by about 0.00002336/sec from the new display; this exceeds plausible five-decimal display rounding alone. Mark the exact smooth distance gain formula **unverified**; do not postulate unseen bonus changes to explain the residual. The Mastery earned-effect candidate `2 + 0.0015*D` remains a separate, strong fit.
+
+
+### Third V-Device regression sample (2026-12-07)
+
+New full save confirms `BattleArea.distance=141061.321972325` within sector 170 (140000–142000) and `VoidDeviceArea.harmony_data.ShardSlotWhite` contains Mastery XV with Penumbra Dissonance `1219.17502944606`. Tooltip shows **0.03920/s**, **×3.8288 Mastery Gain**, ETA 5:32:00. This extends prior distance/rate data (140612.79/0.03635; 140905.27/0.03816). Exponential per-sector model `0.03635*1.4^((distance-140612.79)/2000)` predicts third **0.03919908/s**, matching screen display; still misses middle by ~0.00002336/s, so formula remains a strong **candidate, not fully verified**. Earned Mastery formula `2 + 0.0015 * D` predicts **×3.82876254**, matching newest displayed ×3.8288. The game snapshot provides an exact save-state regression case for Dissonance progression; do not treat tooltip-rounded values as precise stored values. Detailed evidence in [V-Device docs](../systems/void-device.md).

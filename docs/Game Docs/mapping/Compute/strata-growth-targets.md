@@ -140,3 +140,8 @@ Three additional user saves explicitly observed at **2/10**, **9/10**, and **0/1
 ### Cap reached means progression selection locked, not bonus disabled (player-confirmed 2026-12-07)
 
 On reaching its Growth level cap, a track **cannot be selected to gain more progression** until completing the current Strata increases caps. Its already-earned stat multiplier **remains on**. The provided controlled saves have **Synth Speed, Warp Discharge Speed and Mastery Gain capped at level 15360**, with **Overdrive Charge Speed the only selected non-capped Growth**. Represent independently: stored accumulated level, current Strata cap, earned multiplier, selected-for-progress flag, and eligibility for future selection. No progress should be allocated to capped tracks. Selecting a non-capped track does not turn off other Growth bonuses. Precise handling of the final award crossing the cap has **not** been established.
+
+
+### Strata Growth Multiplier exact source-product verification (2026-12-07)
+
+A controlled one-bar Growth award of **4.9386048965** matches **(1.05^12) × (1 + 0.025×10) × 1.1 × 2 = 4.938604896560858** using live `StrataGrowthMultiplier` level 12, Ullr level 10 and observed Fleet x1.1/x2. Compute's power rule is verified in this state. Ullr's linear-level equation remains candidate, and exact Fleet saved node IDs remain unknown. Historical ×4.71 stat breakdown contains separate Growth Tradeoff and Shard XIV effects and must not be treated as the current configuration. [Full source reconciliation](./strata-growth-multiplier-formula.md).

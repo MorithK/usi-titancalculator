@@ -395,3 +395,19 @@ The **Massive Reactor**, Reactor **Overdrives** (including Synth Active, Synth P
 **Scope:** This is the Titan Calculator baseline assumption: all eligible Titan-stage players have completed pre-Titan progression relevant to the static baseline. If the product later supports an early/pre-Titan simulator, it would need a separate explicitly selected mode, rather than weakening the fixed Titan baseline. We do NOT need to establish the current `PowerSynthBoost.on`, `amount_have`, 999 cap, individual player Massive Reactor milestone or per-user Overdrive levels to use their **fixed pre-Titan Synth Speed bonuses** in the Titan Calculator. Stop spending Synth Speed investigation effort reconstructing formulas for these pre-Titan sources; instead capture **shared validated effective values** and focus reverse engineering on Titan-era variable sources.
 
 **Implementation boundary:** Supabase owns the static values. No React/TypeScript files should be modified by the assistant; user will implement fetching/applying static factors manually. No changes to player saves or user-state records. Prior candidate/verified source formulas and wiki notes are retained solely for documentation, but the calculator architecture no longer depends upon them.
+
+
+## Clarification: complete bonus inventory vs Titan-era variability (2026-12-07)
+
+**Player clarification / authoritative model:** The game's final-stat bonus breakdown lists **all bonuses from the very beginning of progression**. An entry appearing in a Titan-era screenshot or save does **not** identify it as a Titan-era source or prove that it can change during Titan progression. **Only a select subset of bonuses actually changes during the Titan era**.
+
+There are **two distinct axes**, and they must not be conflated:
+
+1. **Source origin/unlock era**: pre-Titan versus Titan, etc. This is historical/game-system metadata.
+2. **Effective-value behavior during the Titan Calculator's supported progression**: **fixed** (same value for every eligible Titan player) versus **variable** (depends on player state and Titan progression).
+
+**Runtime selection rule:** include every contributing bonus in the final stat, but **evaluate dynamically only the small subset verified to vary during the Titan era**. Everything else uses the Supabase-backed shared fixed value, independent of where the source first appeared in the bonus list. In particular, *all pre-Titan-origin bonuses are static for eligible Titan players*, but **a source introduced during Titan is not automatically dynamic**. Prefer an explicit per-effect `varies_during_titan` classification (or equivalent) with evidence; do not derive it solely from `era_class`, source name, UI tooltip presence, or whether a save contains a value.
+
+**Aggregation caution:** static and dynamic contributions still follow the stat's established flat-then-product rules; avoid double-counting a tooltip's grouped subtotal and its individual effects. Preserve complete source visibility/explainability even where the calculator uses a constant. Keep uncertain classifications pending evidence rather than guessing player-dependent behavior.
+
+This supersedes earlier shorthand that partitioned bonuses simply into “pre-Titan static” vs “Titan dynamic.” That shorthand was incomplete.

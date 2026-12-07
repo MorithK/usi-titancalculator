@@ -187,13 +187,13 @@ The player supplied a screenshot of the game's **Void Device Help**. This is dir
 - The **higher the current sector**, the faster Dissonance is gained.
 - Tooltip describes whether the Shard is actively charging Dissonance and explains why not. Separate **eligibility for new gain**, **gain rate**, **accrued progress**, and **currently applied effect**.
 
-**Do not model Dissonance as passive time growth or growth from merely leveling Resonance.** Progress is tied to eligible Colossal kills; precise per-kill formula, sector scaling and White-slot rate multiplier remain unverified.
+**Do not model Dissonance as passive time growth or growth from merely leveling Resonance.** Progress is tied to eligible Colossal kills; underlying event-to-rate conversion and smooth distance scaling remain unverified. **Later live Mastery XV tooltip confirms White-slot gain ×2.0 and shows a per-second display rate; see below.**
 
 ### White slot: explicit Help text
 
 - **No connections** to other slots.
 - **Any ordinary Shard** can occupy it, activating **all its bonuses, including link-only bonuses**.
-- A Shard with Dissonance **charges faster** when placed in White. The screenshot gives no exact multiplier.
+- A Shard with Dissonance **charges faster** when placed in White. **A subsequent tooltip screenshot measures the White multiplier as ×2.0 for Mastery XV** (details below).
 
 ### Architecture implications
 
@@ -203,3 +203,24 @@ The player supplied a screenshot of the game's **Void Device Help**. This is dir
 ### Titan-era scope clarification (2026-12-06)
 
 Player confirms **all Key Shards are pre-Titan-era progression**. They are outside the intended Titan calculator's actionable progression. Do not require player controls for Key charging, Prestige Reset or Key-slot unlocks, and do not model the historical charging interval as a possible current state for a Titan-entry player. Preserve the Key mechanics in this document only to explain how the permanent Key slots were originally earned and why their effects can form part of a Titan-entry baseline. Ordinary Shard layouts, resonance as applicable, linked bonuses and Antumbra/Penumbra Dissonance remain in scope.
+
+
+## Measured Mastery Shard XV Dissonance rate: Penumbra sector 170 (2026-12-07)
+
+**Evidence:** User's in-game tooltip screenshot at sector **170 Penumbra**, Mastery Shard XV placed in the **White** slot, tier 15, full resonance 1.00e11/1.00e11. The tooltip explicitly reports:
+
+| Tooltip or derived quantity | Value | Evidence |
+|---|---:|---|
+| Penumbra Dissonance | 813.17 / 2000 | Displayed |
+| Dissonance Per Second | 0.03635 | Displayed |
+| Estimated completion | 9:04:09 | Displayed in parentheses |
+| White slot bonus | ×2.0 gain | Displayed |
+| Higher-sector gain scaling | ×1.4 **per sector above 170** | Displayed |
+| Scaling interpolation | Smoothly based on distance | Explicit tooltip statement |
+| Mastery Gain Multiplier from Dissonance | ×3.2198 | Displayed |
+| Remaining Dissonance | ≈1186.83 | Derived from rounded display |
+| Remaining seconds at displayed rate | ≈32,650 sec (9:04:10) | Derived: (2000 − 813.17)/0.03635, agrees with UI to rounding |
+
+**Model constraints:** The explicit White-slot Dissonance gain multiplier is **×2.0 in this screenshot**. The per-sector rule is **×1.4 per sector above 170**, but *the game says scaling is continuous/smooth with distance*, so an integer-sector-only step function is incorrect. The screenshot establishes a **displayed per-second rate at one moment**, but not the exact underlying base gain rate, distance interpolation or relation between Colossal defeats and the rate. Do not assert a global ×2.0 rule for every possible Shard/slot version without validation, though the text suggests it as a White-slot mechanic. **Do not infer the Mastery stat multiplier formula from the single data point.**
+
+**Earlier Help page vs rate display:** Help describes Dissonance eligibility via equipping the Shard while destroying enemy Colossals in the matching region at/above the Shard's drop sector. The later tooltip also shows a per-second charging rate/countdown. Preserve both observations; the timing/event implementation needs verification before simulating accrual (especially offline behavior). This does **not** override the eligibility requirements.

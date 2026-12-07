@@ -55,6 +55,7 @@
 **Synth prerequisite terminology:** Regular Synth materials through **T17** Infinite; all **T1 Alien Synth** materials; **Fixture Rows 1–3**. Materials use tiers, Fixtures use rows. [Synth wiki](https://spaceidle.game-vault.net/wiki/Synth).
 
 
-## Current cross-stat source registry (refreshed 2026-12-06)
 
-[Current cross-stat analysis](./source-registry/cross-stat-analysis.md), [refresh change log](./source-registry/refresh-change-log.md), and [occurrence JSON](./source-registry/exact-label-candidates.json) cover all **116** stat files: **755** parsed modifier observations, **506** exact strings and **106** shared-label candidates. Earlier counts (743/496/106) are historical only. The registry preserves the original source text and counts as evidence rather than treating displayed values as verified equations. Note the four distinct target-specific Compute Growth effects share one display label.
+## Latest source registry (2026-12-06)
+
+[Current audit](./source-registry/latest-refresh.md), [cross-stat relationships](./source-registry/cross-stat-analysis.md) and [occurrence JSON](./source-registry/exact-label-candidates.json): **116** stat files, **805** modifier observations, **531** exact labels and **125** reused labels. These are observations, not verified formula definitions. Supabase shared reference tables have now been created; verify source identities before bulk importing labels as sources.

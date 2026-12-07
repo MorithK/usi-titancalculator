@@ -1,14 +1,11 @@
 {
   "refresh_date": "2026-12-06",
-  "source": "Raw Game Docs/bonuses files",
+  "source": "Current raw bonus files captured in nine SHA-tracked observation batches",
   "source_file_count": 116,
-  "observations": 755,
-  "exact_label_count": 506,
-  "shared_exact_label_count": 106,
-  "normalization": "Strip leading integer count prefix (e.g. 2x) ONLY for candidate alias suggestions, never automatic merging",
-  "known_identity_exceptions": [
-    "Compute Strata: Growth Upgrades is a display group for distinct Synth Speed, Warp Discharge Speed, Mastery Gain, and Overdrive Charge Speed tracks; Base Production is historical separate Growth track"
-  ],
+  "observations": 805,
+  "exact_label_count": 531,
+  "shared_exact_label_count": 125,
+  "normalization": "Count-prefixed labels are observations, not canonical source identities",
   "sources": [
     {
       "label": "10x Research: Warp Charge Speed",
@@ -214,15 +211,23 @@
       "label": "2x Fleet: Crew Mastery",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
-      "distinct_targets": 1,
+      "distinct_targets": 2,
       "occurrences": [
+        {
+          "stat": "Crew/Global/discipline-mastery-gain-multiplier.md",
+          "label": "2x Fleet: Crew Mastery",
+          "operation": "multiply",
+          "displayed_value": "x13.5",
+          "line": 27,
+          "source_blob_sha": "74f5edc30400347369a6b54ad37e8b9225aa68dc"
+        },
         {
           "stat": "Crew/Global/mastery-gain-multiplier.md",
           "label": "2x Fleet: Crew Mastery",
           "operation": "multiply",
           "displayed_value": "x13.5",
           "line": 27,
-          "source_blob_sha": "c2bea30abf1b31487d4f1784525de3dd279ef03c"
+          "source_blob_sha": "77e8553687d69938d3ce211924d8d312c0351680"
         }
       ]
     },
@@ -285,8 +290,8 @@
           "label": "2x Fleet: Specimen Gain Bonus",
           "operation": "multiply",
           "displayed_value": "x6",
-          "line": 21,
-          "source_blob_sha": "aebd59b1811e87afa572ff64ea868f397cba13d7"
+          "line": 26,
+          "source_blob_sha": "c66ff7265e850acbbd00edcd78821134caaca5ed"
         }
       ]
     },
@@ -468,9 +473,9 @@
           "stat": "Research/specimen-gain-bonus.md",
           "label": "2x Powercell: Specimen Gain",
           "operation": "multiply",
-          "displayed_value": "x25.61",
-          "line": 10,
-          "source_blob_sha": "aebd59b1811e87afa572ff64ea868f397cba13d7"
+          "displayed_value": "x50.02",
+          "line": 11,
+          "source_blob_sha": "c66ff7265e850acbbd00edcd78821134caaca5ed"
         }
       ]
     },
@@ -677,8 +682,8 @@
           "label": "2x Reinforce: Specimen",
           "operation": "multiply",
           "displayed_value": "x12",
-          "line": 24,
-          "source_blob_sha": "79488b2b80dd9d8450d21927b7b939ee3d137391"
+          "line": 27,
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
         }
       ]
     },
@@ -846,15 +851,23 @@
       "label": "2x Residuum: Mastery Gain",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
-      "distinct_targets": 1,
+      "distinct_targets": 2,
       "occurrences": [
+        {
+          "stat": "Crew/Global/discipline-mastery-gain-multiplier.md",
+          "label": "2x Residuum: Mastery Gain",
+          "operation": "multiply",
+          "displayed_value": "x28.93",
+          "line": 18,
+          "source_blob_sha": "74f5edc30400347369a6b54ad37e8b9225aa68dc"
+        },
         {
           "stat": "Crew/Global/mastery-gain-multiplier.md",
           "label": "2x Residuum: Mastery Gain",
           "operation": "multiply",
           "displayed_value": "x28.93",
           "line": 18,
-          "source_blob_sha": "c2bea30abf1b31487d4f1784525de3dd279ef03c"
+          "source_blob_sha": "77e8553687d69938d3ce211924d8d312c0351680"
         }
       ]
     },
@@ -868,9 +881,9 @@
           "stat": "Research/bonus-to-specimen-research.md",
           "label": "2x Residuum: Specimen Research",
           "operation": "multiply",
-          "displayed_value": "x13.12",
-          "line": 14,
-          "source_blob_sha": "79488b2b80dd9d8450d21927b7b939ee3d137391"
+          "displayed_value": "x18.89",
+          "line": 15,
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
         }
       ]
     },
@@ -966,15 +979,23 @@
       "label": "2x Rumina: Mastery Gain",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
-      "distinct_targets": 1,
+      "distinct_targets": 2,
       "occurrences": [
+        {
+          "stat": "Crew/Global/discipline-mastery-gain-multiplier.md",
+          "label": "2x Rumina: Mastery Gain",
+          "operation": "multiply",
+          "displayed_value": "x4",
+          "line": 19,
+          "source_blob_sha": "74f5edc30400347369a6b54ad37e8b9225aa68dc"
+        },
         {
           "stat": "Crew/Global/mastery-gain-multiplier.md",
           "label": "2x Rumina: Mastery Gain",
           "operation": "multiply",
           "displayed_value": "x4",
           "line": 19,
-          "source_blob_sha": "c2bea30abf1b31487d4f1784525de3dd279ef03c"
+          "source_blob_sha": "77e8553687d69938d3ce211924d8d312c0351680"
         }
       ]
     },
@@ -989,8 +1010,8 @@
           "label": "2x Rumina: Specimen Research",
           "operation": "multiply",
           "displayed_value": "x9",
-          "line": 17,
-          "source_blob_sha": "79488b2b80dd9d8450d21927b7b939ee3d137391"
+          "line": 18,
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
         }
       ]
     },
@@ -1135,6 +1156,22 @@
           "displayed_value": "x9",
           "line": 20,
           "source_blob_sha": "41012dd3186235b364861f49927a873467b6ae25"
+        }
+      ]
+    },
+    {
+      "label": "2x Shard: Capital Research Shard XV",
+      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
+      "identity_exception": null,
+      "distinct_targets": 1,
+      "occurrences": [
+        {
+          "stat": "Research/bonus-to-specimen-research.md",
+          "label": "2x Shard: Capital Research Shard XV",
+          "operation": "multiply",
+          "displayed_value": "x100",
+          "line": 8,
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
         }
       ]
     },
@@ -1502,7 +1539,7 @@
       "label": "2x Splicing: Mastery Gain",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
-      "distinct_targets": 5,
+      "distinct_targets": 4,
       "occurrences": [
         {
           "stat": "Crew/Engineer/engineer-mastery-gain-multiplier.md",
@@ -1535,14 +1572,6 @@
           "displayed_value": "x1418.4",
           "line": 6,
           "source_blob_sha": "674672b0706d708629c0c856e0e3b87171a04e81"
-        },
-        {
-          "stat": "Crew/Technician/technician-resistance-rate-multiplier.md",
-          "label": "2x Splicing: Mastery Gain",
-          "operation": "multiply",
-          "displayed_value": "x946.8",
-          "line": 6,
-          "source_blob_sha": "f2a6e9622f8285558b6303ce4deb1ebc72d7c67c"
         }
       ]
     },
@@ -1590,7 +1619,7 @@
       "label": "2x Splicing: Resistance Rate",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
-      "distinct_targets": 3,
+      "distinct_targets": 4,
       "occurrences": [
         {
           "stat": "Crew/Engineer/engineer-resistance-rate-multiplier.md",
@@ -1615,6 +1644,14 @@
           "displayed_value": "x158.13",
           "line": 6,
           "source_blob_sha": "b3b9a2b7d18259270ce868c502eeda29681ff47e"
+        },
+        {
+          "stat": "Crew/Technician/technician-resistance-rate-multiplier.md",
+          "label": "2x Splicing: Resistance Rate",
+          "operation": "multiply",
+          "displayed_value": "x201.44",
+          "line": 6,
+          "source_blob_sha": "7cce450405b9db98c4a54b3255b39e80733de678"
         }
       ]
     },
@@ -2045,8 +2082,8 @@
           "label": "3x Reinforce: Specimen",
           "operation": "multiply",
           "displayed_value": "x120",
-          "line": 18,
-          "source_blob_sha": "aebd59b1811e87afa572ff64ea868f397cba13d7"
+          "line": 23,
+          "source_blob_sha": "c66ff7265e850acbbd00edcd78821134caaca5ed"
         }
       ]
     },
@@ -2133,8 +2170,8 @@
           "label": "3x Residuum: Specimen Gain",
           "operation": "multiply",
           "displayed_value": "x15.42",
-          "line": 13,
-          "source_blob_sha": "aebd59b1811e87afa572ff64ea868f397cba13d7"
+          "line": 14,
+          "source_blob_sha": "c66ff7265e850acbbd00edcd78821134caaca5ed"
         }
       ]
     },
@@ -2197,8 +2234,8 @@
           "label": "3x Splicing Corruption: Specimen Support",
           "operation": "multiply",
           "displayed_value": "x15.63",
-          "line": 17,
-          "source_blob_sha": "aebd59b1811e87afa572ff64ea868f397cba13d7"
+          "line": 22,
+          "source_blob_sha": "c66ff7265e850acbbd00edcd78821134caaca5ed"
         }
       ]
     },
@@ -2301,8 +2338,8 @@
           "label": "3x Warp: Specimen Research Bonus",
           "operation": "multiply",
           "displayed_value": "x1.698e5",
-          "line": 13,
-          "source_blob_sha": "79488b2b80dd9d8450d21927b7b939ee3d137391"
+          "line": 14,
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
         }
       ]
     },
@@ -2397,8 +2434,8 @@
           "label": "4x Fleet: Specimen Gain",
           "operation": "multiply",
           "displayed_value": "x66.13",
-          "line": 22,
-          "source_blob_sha": "aebd59b1811e87afa572ff64ea868f397cba13d7"
+          "line": 27,
+          "source_blob_sha": "c66ff7265e850acbbd00edcd78821134caaca5ed"
         }
       ]
     },
@@ -2653,8 +2690,8 @@
           "label": "5x Fleet: Specimen Research",
           "operation": "multiply",
           "displayed_value": "x1168.75",
-          "line": 28,
-          "source_blob_sha": "79488b2b80dd9d8450d21927b7b939ee3d137391"
+          "line": 31,
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
         }
       ]
     },
@@ -2741,8 +2778,8 @@
           "label": "5x Splicing Corruption: Specimen Research Support",
           "operation": "multiply",
           "displayed_value": "x243",
-          "line": 20,
-          "source_blob_sha": "79488b2b80dd9d8450d21927b7b939ee3d137391"
+          "line": 23,
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
         }
       ]
     },
@@ -2822,15 +2859,23 @@
       "label": "5x Warp: Crew Mastery Gain",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
-      "distinct_targets": 1,
+      "distinct_targets": 2,
       "occurrences": [
+        {
+          "stat": "Crew/Global/discipline-mastery-gain-multiplier.md",
+          "label": "5x Warp: Crew Mastery Gain",
+          "operation": "multiply",
+          "displayed_value": "x28.69",
+          "line": 17,
+          "source_blob_sha": "74f5edc30400347369a6b54ad37e8b9225aa68dc"
+        },
         {
           "stat": "Crew/Global/mastery-gain-multiplier.md",
           "label": "5x Warp: Crew Mastery Gain",
           "operation": "multiply",
           "displayed_value": "x28.69",
           "line": 17,
-          "source_blob_sha": "c2bea30abf1b31487d4f1784525de3dd279ef03c"
+          "source_blob_sha": "77e8553687d69938d3ce211924d8d312c0351680"
         }
       ]
     },
@@ -2918,15 +2963,23 @@
       "label": "6x Research: Mastery Gain",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
-      "distinct_targets": 1,
+      "distinct_targets": 2,
       "occurrences": [
+        {
+          "stat": "Crew/Global/discipline-mastery-gain-multiplier.md",
+          "label": "6x Research: Mastery Gain",
+          "operation": "multiply",
+          "displayed_value": "x64",
+          "line": 15,
+          "source_blob_sha": "74f5edc30400347369a6b54ad37e8b9225aa68dc"
+        },
         {
           "stat": "Crew/Global/mastery-gain-multiplier.md",
           "label": "6x Research: Mastery Gain",
           "operation": "multiply",
           "displayed_value": "x64",
           "line": 15,
-          "source_blob_sha": "c2bea30abf1b31487d4f1784525de3dd279ef03c"
+          "source_blob_sha": "77e8553687d69938d3ce211924d8d312c0351680"
         }
       ]
     },
@@ -2957,8 +3010,8 @@
           "label": "7x Achievement: Specimen Research Achievement",
           "operation": "multiply",
           "displayed_value": "x1.4071",
-          "line": 21,
-          "source_blob_sha": "79488b2b80dd9d8450d21927b7b939ee3d137391"
+          "line": 24,
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
         }
       ]
     },
@@ -2973,8 +3026,8 @@
           "label": "7x Research: Verdanix Research",
           "operation": "multiply",
           "displayed_value": "x128",
-          "line": 8,
-          "source_blob_sha": "3db7f4448630b4eed5fa4b0522a0b309769f306c"
+          "line": 6,
+          "source_blob_sha": "86d7362dbde7870cd5821cfef6293edd853aea38"
         }
       ]
     },
@@ -2995,6 +3048,22 @@
       ]
     },
     {
+      "label": "7x Research: Verdanix Specimen Gain",
+      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
+      "identity_exception": null,
+      "distinct_targets": 1,
+      "occurrences": [
+        {
+          "stat": "Research/verdanix-specimen-gain-bonus.md",
+          "label": "7x Research: Verdanix Specimen Gain",
+          "operation": "multiply",
+          "displayed_value": "x128",
+          "line": 6,
+          "source_blob_sha": "3fb04c39a99d40b9dc609e6f92abe2ae84fc1d7f"
+        }
+      ]
+    },
+    {
       "label": "7x Research: Wraithtex Research",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
@@ -3005,8 +3074,8 @@
           "label": "7x Research: Wraithtex Research",
           "operation": "multiply",
           "displayed_value": "x128",
-          "line": 8,
-          "source_blob_sha": "3d7f1a21182e9739cd06fb728f827438179999bc"
+          "line": 6,
+          "source_blob_sha": "86402dcc323dfc2ba2cee2be470aec5ff4357930"
         }
       ]
     },
@@ -3027,6 +3096,22 @@
       ]
     },
     {
+      "label": "7x Research: Wraithtex Specimen Gain",
+      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
+      "identity_exception": null,
+      "distinct_targets": 1,
+      "occurrences": [
+        {
+          "stat": "Research/wraithtex-specimen-gain-bonus.md",
+          "label": "7x Research: Wraithtex Specimen Gain",
+          "operation": "multiply",
+          "displayed_value": "x128",
+          "line": 6,
+          "source_blob_sha": "42de251cbf8f65dce537a4d44c456b6040355404"
+        }
+      ]
+    },
+    {
       "label": "7x Research: Xyloquant Research",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
@@ -3037,8 +3122,24 @@
           "label": "7x Research: Xyloquant Research",
           "operation": "multiply",
           "displayed_value": "x128",
-          "line": 8,
-          "source_blob_sha": "7cf1ee11a4afdbb1c7d288f88f03fc9ecb9536ef"
+          "line": 6,
+          "source_blob_sha": "2126ec27351a22e7d198d0466b4dd040008d40a6"
+        }
+      ]
+    },
+    {
+      "label": "7x Research: Xyloquant Specimen Gain",
+      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
+      "identity_exception": null,
+      "distinct_targets": 1,
+      "occurrences": [
+        {
+          "stat": "Research/xyloquant-specimen-gain-bonus.md",
+          "label": "7x Research: Xyloquant Specimen Gain",
+          "operation": "multiply",
+          "displayed_value": "x128",
+          "line": 6,
+          "source_blob_sha": "16df95fa0c6dfd199d5ae23578a94329aeba18de"
         }
       ]
     },
@@ -3053,8 +3154,8 @@
           "label": "7x Research: Yttaldar Research",
           "operation": "multiply",
           "displayed_value": "x128",
-          "line": 8,
-          "source_blob_sha": "a46b592183b9666a4e536ccc21bdf2935e4d5c09"
+          "line": 6,
+          "source_blob_sha": "c3931a456191caa6fcc252296b13385149c8641b"
         }
       ]
     },
@@ -3075,6 +3176,22 @@
       ]
     },
     {
+      "label": "7x Research: Yttaldar Specimen Gain",
+      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
+      "identity_exception": null,
+      "distinct_targets": 1,
+      "occurrences": [
+        {
+          "stat": "Research/yttaldar-specimen-gain-bonus.md",
+          "label": "7x Research: Yttaldar Specimen Gain",
+          "operation": "multiply",
+          "displayed_value": "x128",
+          "line": 6,
+          "source_blob_sha": "ee1af3db287784be11f5bd524da0267efa871e7d"
+        }
+      ]
+    },
+    {
       "label": "7x Research: Zephyrion Research",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
@@ -3085,8 +3202,8 @@
           "label": "7x Research: Zephyrion Research",
           "operation": "multiply",
           "displayed_value": "x128",
-          "line": 8,
-          "source_blob_sha": "b85001294e05119bae79c174312d73c032b38645"
+          "line": 6,
+          "source_blob_sha": "305b48b946dd33991aa24758f2fcc13c960f12ba"
         }
       ]
     },
@@ -3103,6 +3220,22 @@
           "displayed_value": "x17.09",
           "line": 5,
           "source_blob_sha": "cc9d0dae0ecd552605280dcf98f24f8e5e83672b"
+        }
+      ]
+    },
+    {
+      "label": "7x Research: Zephyrion Specimen Gain",
+      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
+      "identity_exception": null,
+      "distinct_targets": 1,
+      "occurrences": [
+        {
+          "stat": "Research/zephyrion-specimen-gain-bonus.md",
+          "label": "7x Research: Zephyrion Specimen Gain",
+          "operation": "multiply",
+          "displayed_value": "x128",
+          "line": 6,
+          "source_blob_sha": "5ecaf0d479d29ae6c4a7bac2716f71d63ffc600b"
         }
       ]
     },
@@ -3204,9 +3337,9 @@
           "stat": "Research/bonus-to-specimen-research.md",
           "label": "8x Research: Specimen Research",
           "operation": "multiply",
-          "displayed_value": "x253.24",
-          "line": 11,
-          "source_blob_sha": "79488b2b80dd9d8450d21927b7b939ee3d137391"
+          "displayed_value": "x256",
+          "line": 12,
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
         }
       ]
     },
@@ -3310,15 +3443,23 @@
       "label": "AI Fleet: AI Crew Mastery",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
-      "distinct_targets": 1,
+      "distinct_targets": 2,
       "occurrences": [
+        {
+          "stat": "Crew/Global/discipline-mastery-gain-multiplier.md",
+          "label": "AI Fleet: AI Crew Mastery",
+          "operation": "multiply",
+          "displayed_value": "x1.1",
+          "line": 24,
+          "source_blob_sha": "74f5edc30400347369a6b54ad37e8b9225aa68dc"
+        },
         {
           "stat": "Crew/Global/mastery-gain-multiplier.md",
           "label": "AI Fleet: AI Crew Mastery",
           "operation": "multiply",
           "displayed_value": "x1.1",
           "line": 24,
-          "source_blob_sha": "c2bea30abf1b31487d4f1784525de3dd279ef03c"
+          "source_blob_sha": "77e8553687d69938d3ce211924d8d312c0351680"
         }
       ]
     },
@@ -3333,8 +3474,8 @@
           "label": "AI Fleet: AI Specimen Research",
           "operation": "multiply",
           "displayed_value": "x1.25",
-          "line": 22,
-          "source_blob_sha": "79488b2b80dd9d8450d21927b7b939ee3d137391"
+          "line": 25,
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
         }
       ]
     },
@@ -3398,7 +3539,7 @@
           "operation": "multiply",
           "displayed_value": "x41",
           "line": 5,
-          "source_blob_sha": "79488b2b80dd9d8450d21927b7b939ee3d137391"
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
         },
         {
           "stat": "Research/specimen-gain-bonus.md",
@@ -3406,7 +3547,7 @@
           "operation": "multiply",
           "displayed_value": "x11",
           "line": 5,
-          "source_blob_sha": "aebd59b1811e87afa572ff64ea868f397cba13d7"
+          "source_blob_sha": "c66ff7265e850acbbd00edcd78821134caaca5ed"
         },
         {
           "stat": "Synth/synth-speed.md",
@@ -3502,15 +3643,23 @@
       "label": "Alien Synth: Penum Extract",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
-      "distinct_targets": 1,
+      "distinct_targets": 2,
       "occurrences": [
+        {
+          "stat": "Crew/Global/discipline-mastery-gain-multiplier.md",
+          "label": "Alien Synth: Penum Extract",
+          "operation": "multiply",
+          "displayed_value": "x1.25",
+          "line": 9,
+          "source_blob_sha": "74f5edc30400347369a6b54ad37e8b9225aa68dc"
+        },
         {
           "stat": "Crew/Global/mastery-gain-multiplier.md",
           "label": "Alien Synth: Penum Extract",
           "operation": "multiply",
           "displayed_value": "x1.25",
           "line": 9,
-          "source_blob_sha": "c2bea30abf1b31487d4f1784525de3dd279ef03c"
+          "source_blob_sha": "77e8553687d69938d3ce211924d8d312c0351680"
         }
       ]
     },
@@ -3526,7 +3675,7 @@
           "operation": "multiply",
           "displayed_value": "x1.61051",
           "line": 6,
-          "source_blob_sha": "aebd59b1811e87afa572ff64ea868f397cba13d7"
+          "source_blob_sha": "c66ff7265e850acbbd00edcd78821134caaca5ed"
         }
       ]
     },
@@ -3757,16 +3906,24 @@
     {
       "label": "Compute Strata: Growth Upgrades",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
-      "identity_exception": "Distinct target-specific Compute Growth tracks share this label; do not merge sources",
-      "distinct_targets": 4,
+      "identity_exception": "Different target-specific Growth tracks share this label",
+      "distinct_targets": 5,
       "occurrences": [
+        {
+          "stat": "Crew/Global/discipline-mastery-gain-multiplier.md",
+          "label": "Compute Strata: Growth Upgrades",
+          "operation": "multiply",
+          "displayed_value": "x20.2",
+          "line": 7,
+          "source_blob_sha": "74f5edc30400347369a6b54ad37e8b9225aa68dc"
+        },
         {
           "stat": "Crew/Global/mastery-gain-multiplier.md",
           "label": "Compute Strata: Growth Upgrades",
           "operation": "multiply",
           "displayed_value": "x20.2",
           "line": 7,
-          "source_blob_sha": "c2bea30abf1b31487d4f1784525de3dd279ef03c"
+          "source_blob_sha": "77e8553687d69938d3ce211924d8d312c0351680"
         },
         {
           "stat": "Reactor/overdrive-speed.md",
@@ -4069,8 +4226,8 @@
           "label": "Fixture 2: Specimen Research",
           "operation": "multiply",
           "displayed_value": "x8.40e7",
-          "line": 6,
-          "source_blob_sha": "79488b2b80dd9d8450d21927b7b939ee3d137391"
+          "line": 7,
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
         }
       ]
     },
@@ -4180,9 +4337,9 @@
           "stat": "Research/specimen-gain-bonus.md",
           "label": "Fixture 4: Specimen Gain",
           "operation": "multiply",
-          "displayed_value": "x15.41",
+          "displayed_value": "x410.19",
           "line": 8,
-          "source_blob_sha": "aebd59b1811e87afa572ff64ea868f397cba13d7"
+          "source_blob_sha": "c66ff7265e850acbbd00edcd78821134caaca5ed"
         }
       ]
     },
@@ -4342,15 +4499,23 @@
       "label": "Fleet Unstable: Unstable Mastery Gain",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
-      "distinct_targets": 1,
+      "distinct_targets": 2,
       "occurrences": [
+        {
+          "stat": "Crew/Global/discipline-mastery-gain-multiplier.md",
+          "label": "Fleet Unstable: Unstable Mastery Gain",
+          "operation": "multiply",
+          "displayed_value": "x103.17",
+          "line": 26,
+          "source_blob_sha": "74f5edc30400347369a6b54ad37e8b9225aa68dc"
+        },
         {
           "stat": "Crew/Global/mastery-gain-multiplier.md",
           "label": "Fleet Unstable: Unstable Mastery Gain",
           "operation": "multiply",
           "displayed_value": "x103.17",
           "line": 26,
-          "source_blob_sha": "c2bea30abf1b31487d4f1784525de3dd279ef03c"
+          "source_blob_sha": "77e8553687d69938d3ce211924d8d312c0351680"
         }
       ]
     },
@@ -4380,9 +4545,9 @@
           "stat": "Research/specimen-gain-bonus.md",
           "label": "Fleet Unstable: Unstable Specimen Gain",
           "operation": "multiply",
-          "displayed_value": "x37.56",
-          "line": 20,
-          "source_blob_sha": "aebd59b1811e87afa572ff64ea868f397cba13d7"
+          "displayed_value": "x39.13",
+          "line": 25,
+          "source_blob_sha": "c66ff7265e850acbbd00edcd78821134caaca5ed"
         }
       ]
     },
@@ -4478,7 +4643,7 @@
       "label": "Fleet: Battle Clear Bonus",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
-      "distinct_targets": 6,
+      "distinct_targets": 7,
       "occurrences": [
         {
           "stat": "Compute/compute-throughput.md",
@@ -4489,12 +4654,20 @@
           "source_blob_sha": "50ca1f2eccbb6a81f63fde29318961ad2ed0d882"
         },
         {
+          "stat": "Crew/Global/discipline-mastery-gain-multiplier.md",
+          "label": "Fleet: Battle Clear Bonus",
+          "operation": "multiply",
+          "displayed_value": "x6.83",
+          "line": 25,
+          "source_blob_sha": "74f5edc30400347369a6b54ad37e8b9225aa68dc"
+        },
+        {
           "stat": "Crew/Global/mastery-gain-multiplier.md",
           "label": "Fleet: Battle Clear Bonus",
           "operation": "multiply",
           "displayed_value": "x6.83",
           "line": 25,
-          "source_blob_sha": "c2bea30abf1b31487d4f1784525de3dd279ef03c"
+          "source_blob_sha": "77e8553687d69938d3ce211924d8d312c0351680"
         },
         {
           "stat": "Reactor/overdrive-speed.md",
@@ -5014,15 +5187,23 @@
       "label": "Module: Mastery Imbuer",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
-      "distinct_targets": 1,
+      "distinct_targets": 2,
       "occurrences": [
+        {
+          "stat": "Crew/Global/discipline-mastery-gain-multiplier.md",
+          "label": "Module: Mastery Imbuer",
+          "operation": "multiply",
+          "displayed_value": "x3",
+          "line": 10,
+          "source_blob_sha": "74f5edc30400347369a6b54ad37e8b9225aa68dc"
+        },
         {
           "stat": "Crew/Global/mastery-gain-multiplier.md",
           "label": "Module: Mastery Imbuer",
           "operation": "multiply",
           "displayed_value": "x3",
           "line": 10,
-          "source_blob_sha": "c2bea30abf1b31487d4f1784525de3dd279ef03c"
+          "source_blob_sha": "77e8553687d69938d3ce211924d8d312c0351680"
         }
       ]
     },
@@ -5079,6 +5260,22 @@
           "displayed_value": "x111",
           "line": 8,
           "source_blob_sha": "cc2d74b2935f427e91900e43e9b7d3e07bbedca9"
+        }
+      ]
+    },
+    {
+      "label": "Module: Specimen Examiner",
+      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
+      "identity_exception": null,
+      "distinct_targets": 1,
+      "occurrences": [
+        {
+          "stat": "Research/bonus-to-specimen-research.md",
+          "label": "Module: Specimen Examiner",
+          "operation": "multiply",
+          "displayed_value": "x11",
+          "line": 6,
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
         }
       ]
     },
@@ -5189,8 +5386,8 @@
           "label": "Oizys: Specimen Gain",
           "operation": "multiply",
           "displayed_value": "x2",
-          "line": 14,
-          "source_blob_sha": "aebd59b1811e87afa572ff64ea868f397cba13d7"
+          "line": 15,
+          "source_blob_sha": "c66ff7265e850acbbd00edcd78821134caaca5ed"
         }
       ]
     },
@@ -5205,8 +5402,8 @@
           "label": "Oizys: Specimen Research",
           "operation": "multiply",
           "displayed_value": "x3",
-          "line": 15,
-          "source_blob_sha": "79488b2b80dd9d8450d21927b7b939ee3d137391"
+          "line": 16,
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
         }
       ]
     },
@@ -5429,8 +5626,8 @@
           "label": "Phonoi: Specimen Research",
           "operation": "multiply",
           "displayed_value": "x3.5",
-          "line": 16,
-          "source_blob_sha": "79488b2b80dd9d8450d21927b7b939ee3d137391"
+          "line": 17,
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
         }
       ]
     },
@@ -5445,8 +5642,8 @@
           "label": "Phonoi: Veil Piercer Amp",
           "operation": "multiply",
           "displayed_value": "x6",
-          "line": 15,
-          "source_blob_sha": "aebd59b1811e87afa572ff64ea868f397cba13d7"
+          "line": 16,
+          "source_blob_sha": "c66ff7265e850acbbd00edcd78821134caaca5ed"
         },
         {
           "stat": "Void Device/veil-shard-drop-amount.md",
@@ -5470,7 +5667,7 @@
           "operation": "multiply",
           "displayed_value": "x3",
           "line": 6,
-          "source_blob_sha": "b0b9f017cfe2c15fd41f01cb7c30fbefe3338b97"
+          "source_blob_sha": "0732896e288c219837e10c17526a6f8e51ebdc0c"
         }
       ]
     },
@@ -5485,8 +5682,8 @@
           "label": "Phonoi: Verdanix Research Bonus",
           "operation": "multiply",
           "displayed_value": "x6",
-          "line": 10,
-          "source_blob_sha": "3db7f4448630b4eed5fa4b0522a0b309769f306c"
+          "line": 8,
+          "source_blob_sha": "86d7362dbde7870cd5821cfef6293edd853aea38"
         }
       ]
     },
@@ -5507,6 +5704,22 @@
       ]
     },
     {
+      "label": "Phonoi: Verdanix Specimen Gain Bonus",
+      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
+      "identity_exception": null,
+      "distinct_targets": 1,
+      "occurrences": [
+        {
+          "stat": "Research/verdanix-specimen-gain-bonus.md",
+          "label": "Phonoi: Verdanix Specimen Gain Bonus",
+          "operation": "multiply",
+          "displayed_value": "x3",
+          "line": 8,
+          "source_blob_sha": "3fb04c39a99d40b9dc609e6f92abe2ae84fc1d7f"
+        }
+      ]
+    },
+    {
       "label": "Phonoi: Wraithtex Mastery Gain",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
@@ -5518,7 +5731,7 @@
           "operation": "multiply",
           "displayed_value": "x3",
           "line": 6,
-          "source_blob_sha": "81cbd97f26a4d7bd789675fd3e3012f10c981d44"
+          "source_blob_sha": "82a5e30764e579e541b23ec060d84a8aa71bf5a6"
         }
       ]
     },
@@ -5533,8 +5746,8 @@
           "label": "Phonoi: Wraithtex Research Bonus",
           "operation": "multiply",
           "displayed_value": "x6",
-          "line": 10,
-          "source_blob_sha": "3d7f1a21182e9739cd06fb728f827438179999bc"
+          "line": 8,
+          "source_blob_sha": "86402dcc323dfc2ba2cee2be470aec5ff4357930"
         }
       ]
     },
@@ -5555,6 +5768,22 @@
       ]
     },
     {
+      "label": "Phonoi: Wraithtex Specimen Gain Bonus",
+      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
+      "identity_exception": null,
+      "distinct_targets": 1,
+      "occurrences": [
+        {
+          "stat": "Research/wraithtex-specimen-gain-bonus.md",
+          "label": "Phonoi: Wraithtex Specimen Gain Bonus",
+          "operation": "multiply",
+          "displayed_value": "x3",
+          "line": 8,
+          "source_blob_sha": "42de251cbf8f65dce537a4d44c456b6040355404"
+        }
+      ]
+    },
+    {
       "label": "Phonoi: Xyloquant Mastery Gain",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
@@ -5566,7 +5795,7 @@
           "operation": "multiply",
           "displayed_value": "x3",
           "line": 6,
-          "source_blob_sha": "d3f4b1c1a7bdbddc5e7675b161916b839d7920a1"
+          "source_blob_sha": "edbf4652e98d588142064af3cc018d12c83b084f"
         }
       ]
     },
@@ -5581,8 +5810,8 @@
           "label": "Phonoi: Xyloquant Research Bonus",
           "operation": "multiply",
           "displayed_value": "x6",
-          "line": 10,
-          "source_blob_sha": "7cf1ee11a4afdbb1c7d288f88f03fc9ecb9536ef"
+          "line": 8,
+          "source_blob_sha": "2126ec27351a22e7d198d0466b4dd040008d40a6"
         }
       ]
     },
@@ -5603,6 +5832,22 @@
       ]
     },
     {
+      "label": "Phonoi: Xyloquant Specimen Gain Bonus",
+      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
+      "identity_exception": null,
+      "distinct_targets": 1,
+      "occurrences": [
+        {
+          "stat": "Research/xyloquant-specimen-gain-bonus.md",
+          "label": "Phonoi: Xyloquant Specimen Gain Bonus",
+          "operation": "multiply",
+          "displayed_value": "x3",
+          "line": 8,
+          "source_blob_sha": "16df95fa0c6dfd199d5ae23578a94329aeba18de"
+        }
+      ]
+    },
+    {
       "label": "Phonoi: Yttaldar Mastery Gain",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
@@ -5614,7 +5859,7 @@
           "operation": "multiply",
           "displayed_value": "x3",
           "line": 6,
-          "source_blob_sha": "1966f1e98e4bc4011a139d449024bf8d7fe03128"
+          "source_blob_sha": "05a4cd5e94efcfee5b35d29caaacd7ca7430368f"
         }
       ]
     },
@@ -5629,8 +5874,8 @@
           "label": "Phonoi: Yttaldar Research Bonus",
           "operation": "multiply",
           "displayed_value": "x6",
-          "line": 10,
-          "source_blob_sha": "a46b592183b9666a4e536ccc21bdf2935e4d5c09"
+          "line": 8,
+          "source_blob_sha": "c3931a456191caa6fcc252296b13385149c8641b"
         }
       ]
     },
@@ -5651,6 +5896,22 @@
       ]
     },
     {
+      "label": "Phonoi: Yttaldar Specimen Gain Bonus",
+      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
+      "identity_exception": null,
+      "distinct_targets": 1,
+      "occurrences": [
+        {
+          "stat": "Research/yttaldar-specimen-gain-bonus.md",
+          "label": "Phonoi: Yttaldar Specimen Gain Bonus",
+          "operation": "multiply",
+          "displayed_value": "x3",
+          "line": 8,
+          "source_blob_sha": "ee1af3db287784be11f5bd524da0267efa871e7d"
+        }
+      ]
+    },
+    {
       "label": "Phonoi: Zephyrion Mastery Gain",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
@@ -5662,7 +5923,7 @@
           "operation": "multiply",
           "displayed_value": "x3",
           "line": 6,
-          "source_blob_sha": "dd7aa26228d8492f2f8eefa3ab2b08d48c08045b"
+          "source_blob_sha": "299da1a63e02abac4aac8336f6483f7f2fe78cec"
         }
       ]
     },
@@ -5677,8 +5938,8 @@
           "label": "Phonoi: Zephyrion Research Bonus",
           "operation": "multiply",
           "displayed_value": "x6",
-          "line": 10,
-          "source_blob_sha": "b85001294e05119bae79c174312d73c032b38645"
+          "line": 8,
+          "source_blob_sha": "305b48b946dd33991aa24758f2fcc13c960f12ba"
         }
       ]
     },
@@ -5695,6 +5956,22 @@
           "displayed_value": "x6",
           "line": 6,
           "source_blob_sha": "cc9d0dae0ecd552605280dcf98f24f8e5e83672b"
+        }
+      ]
+    },
+    {
+      "label": "Phonoi: Zephyrion Specimen Gain Bonus",
+      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
+      "identity_exception": null,
+      "distinct_targets": 1,
+      "occurrences": [
+        {
+          "stat": "Research/zephyrion-specimen-gain-bonus.md",
+          "label": "Phonoi: Zephyrion Specimen Gain Bonus",
+          "operation": "multiply",
+          "displayed_value": "x3",
+          "line": 8,
+          "source_blob_sha": "5ecaf0d479d29ae6c4a7bac2716f71d63ffc600b"
         }
       ]
     },
@@ -5798,15 +6075,23 @@
       "label": "Powercell: Mastery",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
-      "distinct_targets": 1,
+      "distinct_targets": 2,
       "occurrences": [
+        {
+          "stat": "Crew/Global/discipline-mastery-gain-multiplier.md",
+          "label": "Powercell: Mastery",
+          "operation": "multiply",
+          "displayed_value": "x8.92",
+          "line": 14,
+          "source_blob_sha": "74f5edc30400347369a6b54ad37e8b9225aa68dc"
+        },
         {
           "stat": "Crew/Global/mastery-gain-multiplier.md",
           "label": "Powercell: Mastery",
           "operation": "multiply",
           "displayed_value": "x8.92",
           "line": 14,
-          "source_blob_sha": "c2bea30abf1b31487d4f1784525de3dd279ef03c"
+          "source_blob_sha": "77e8553687d69938d3ce211924d8d312c0351680"
         }
       ]
     },
@@ -5877,8 +6162,8 @@
           "label": "Powercell: Specimen Research",
           "operation": "multiply",
           "displayed_value": "x14.55",
-          "line": 10,
-          "source_blob_sha": "79488b2b80dd9d8450d21927b7b939ee3d137391"
+          "line": 11,
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
         }
       ]
     },
@@ -6093,8 +6378,8 @@
           "label": "Reinforce: Reinforce Bonus",
           "operation": "multiply",
           "displayed_value": "x2",
-          "line": 23,
-          "source_blob_sha": "79488b2b80dd9d8450d21927b7b939ee3d137391"
+          "line": 26,
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
         },
         {
           "stat": "Warp/warp-core-charge-speed.md",
@@ -6133,8 +6418,8 @@
           "label": "Reinforce: Research Improvement",
           "operation": "multiply",
           "displayed_value": "x8",
-          "line": 25,
-          "source_blob_sha": "79488b2b80dd9d8450d21927b7b939ee3d137391"
+          "line": 28,
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
         }
       ]
     },
@@ -6229,8 +6514,8 @@
           "label": "Reinforce: Task List Upgrade",
           "operation": "multiply",
           "displayed_value": "x4",
-          "line": 8,
-          "source_blob_sha": "79488b2b80dd9d8450d21927b7b939ee3d137391"
+          "line": 9,
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
         },
         {
           "stat": "Synth/synth-speed.md",
@@ -6293,8 +6578,8 @@
           "label": "Reinforce: Titan Building",
           "operation": "multiply",
           "displayed_value": "x4",
-          "line": 26,
-          "source_blob_sha": "79488b2b80dd9d8450d21927b7b939ee3d137391"
+          "line": 29,
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
         },
         {
           "stat": "Resource/capital-resource-gain.md",
@@ -6549,8 +6834,8 @@
           "label": "Reintegration: Specimen Gain",
           "operation": "multiply",
           "displayed_value": "x4",
-          "line": 19,
-          "source_blob_sha": "aebd59b1811e87afa572ff64ea868f397cba13d7"
+          "line": 24,
+          "source_blob_sha": "c66ff7265e850acbbd00edcd78821134caaca5ed"
         }
       ]
     },
@@ -6565,8 +6850,8 @@
           "label": "Reintegration: Specimen Research",
           "operation": "multiply",
           "displayed_value": "x5",
-          "line": 27,
-          "source_blob_sha": "79488b2b80dd9d8450d21927b7b939ee3d137391"
+          "line": 30,
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
         }
       ]
     },
@@ -6646,15 +6931,23 @@
       "label": "Research: Mastery Tech",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
-      "distinct_targets": 1,
+      "distinct_targets": 2,
       "occurrences": [
+        {
+          "stat": "Crew/Global/discipline-mastery-gain-multiplier.md",
+          "label": "Research: Mastery Tech",
+          "operation": "multiply",
+          "displayed_value": "x18.68",
+          "line": 16,
+          "source_blob_sha": "74f5edc30400347369a6b54ad37e8b9225aa68dc"
+        },
         {
           "stat": "Crew/Global/mastery-gain-multiplier.md",
           "label": "Research: Mastery Tech",
           "operation": "multiply",
           "displayed_value": "x18.68",
           "line": 16,
-          "source_blob_sha": "c2bea30abf1b31487d4f1784525de3dd279ef03c"
+          "source_blob_sha": "77e8553687d69938d3ce211924d8d312c0351680"
         }
       ]
     },
@@ -6725,8 +7018,8 @@
           "label": "Research: Specimen Gain Tech",
           "operation": "multiply",
           "displayed_value": "x4.91e9",
-          "line": 11,
-          "source_blob_sha": "aebd59b1811e87afa572ff64ea868f397cba13d7"
+          "line": 12,
+          "source_blob_sha": "c66ff7265e850acbbd00edcd78821134caaca5ed"
         }
       ]
     },
@@ -6741,8 +7034,8 @@
           "label": "Research: Specimen Research Tech",
           "operation": "multiply",
           "displayed_value": "x4.91e9",
-          "line": 12,
-          "source_blob_sha": "79488b2b80dd9d8450d21927b7b939ee3d137391"
+          "line": 13,
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
         }
       ]
     },
@@ -7085,8 +7378,8 @@
           "label": "Rumina: Specimen Gain",
           "operation": "multiply",
           "displayed_value": "x2.5",
-          "line": 16,
-          "source_blob_sha": "aebd59b1811e87afa572ff64ea868f397cba13d7"
+          "line": 17,
+          "source_blob_sha": "c66ff7265e850acbbd00edcd78821134caaca5ed"
         }
       ]
     },
@@ -7205,8 +7498,8 @@
           "label": "Senectus: Specimen Research",
           "operation": "multiply",
           "displayed_value": "x2",
-          "line": 18,
-          "source_blob_sha": "79488b2b80dd9d8450d21927b7b939ee3d137391"
+          "line": 19,
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
         }
       ]
     },
@@ -7278,7 +7571,7 @@
       "label": "Shard: Capital Research Shard XIV",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
-      "distinct_targets": 8,
+      "distinct_targets": 2,
       "occurrences": [
         {
           "stat": "Research/bonus-to-applied-research.md",
@@ -7295,54 +7588,54 @@
           "displayed_value": "x5069",
           "line": 11,
           "source_blob_sha": "cc2d74b2935f427e91900e43e9b7d3e07bbedca9"
-        },
-        {
-          "stat": "Research/bonus-to-specimen-research.md",
-          "label": "Shard: Capital Research Shard XIV",
-          "operation": "multiply",
-          "displayed_value": "x2",
-          "line": 7,
-          "source_blob_sha": "79488b2b80dd9d8450d21927b7b939ee3d137391"
-        },
+        }
+      ]
+    },
+    {
+      "label": "Shard: Capital Research Shard XV",
+      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
+      "identity_exception": null,
+      "distinct_targets": 5,
+      "occurrences": [
         {
           "stat": "Research/bonus-to-verdanix-specimen-research.md",
-          "label": "Shard: Capital Research Shard XIV",
+          "label": "Shard: Capital Research Shard XV",
           "operation": "multiply",
-          "displayed_value": "x474",
-          "line": 7,
-          "source_blob_sha": "3db7f4448630b4eed5fa4b0522a0b309769f306c"
+          "displayed_value": "x1800",
+          "line": 5,
+          "source_blob_sha": "86d7362dbde7870cd5821cfef6293edd853aea38"
         },
         {
           "stat": "Research/bonus-to-wraithtex-specimen-research.md",
-          "label": "Shard: Capital Research Shard XIV",
+          "label": "Shard: Capital Research Shard XV",
           "operation": "multiply",
-          "displayed_value": "x474",
-          "line": 7,
-          "source_blob_sha": "3d7f1a21182e9739cd06fb728f827438179999bc"
+          "displayed_value": "x1800",
+          "line": 5,
+          "source_blob_sha": "86402dcc323dfc2ba2cee2be470aec5ff4357930"
         },
         {
           "stat": "Research/bonus-to-xyloquant-specimen-research.md",
-          "label": "Shard: Capital Research Shard XIV",
+          "label": "Shard: Capital Research Shard XV",
           "operation": "multiply",
-          "displayed_value": "x474",
-          "line": 7,
-          "source_blob_sha": "7cf1ee11a4afdbb1c7d288f88f03fc9ecb9536ef"
+          "displayed_value": "x1800",
+          "line": 5,
+          "source_blob_sha": "2126ec27351a22e7d198d0466b4dd040008d40a6"
         },
         {
           "stat": "Research/bonus-to-yttaldar-specimen-research.md",
-          "label": "Shard: Capital Research Shard XIV",
+          "label": "Shard: Capital Research Shard XV",
           "operation": "multiply",
-          "displayed_value": "x474",
-          "line": 7,
-          "source_blob_sha": "a46b592183b9666a4e536ccc21bdf2935e4d5c09"
+          "displayed_value": "x1800",
+          "line": 5,
+          "source_blob_sha": "c3931a456191caa6fcc252296b13385149c8641b"
         },
         {
           "stat": "Research/bonus-to-zephyrion-specimen-research.md",
-          "label": "Shard: Capital Research Shard XIV",
+          "label": "Shard: Capital Research Shard XV",
           "operation": "multiply",
-          "displayed_value": "x474",
-          "line": 7,
-          "source_blob_sha": "b85001294e05119bae79c174312d73c032b38645"
+          "displayed_value": "x1800",
+          "line": 5,
+          "source_blob_sha": "305b48b946dd33991aa24758f2fcc13c960f12ba"
         }
       ]
     },
@@ -7427,66 +7720,66 @@
       ]
     },
     {
-      "label": "Shard: Mastery Shard XIV",
-      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
-      "identity_exception": null,
-      "distinct_targets": 5,
-      "occurrences": [
-        {
-          "stat": "Crew/Global/verdanix-mastery-gain-multiplier.md",
-          "label": "Shard: Mastery Shard XIV",
-          "operation": "multiply",
-          "displayed_value": "x29",
-          "line": 5,
-          "source_blob_sha": "b0b9f017cfe2c15fd41f01cb7c30fbefe3338b97"
-        },
-        {
-          "stat": "Crew/Global/wraithtex-mastery-gain-multiplier.md",
-          "label": "Shard: Mastery Shard XIV",
-          "operation": "multiply",
-          "displayed_value": "x29",
-          "line": 5,
-          "source_blob_sha": "81cbd97f26a4d7bd789675fd3e3012f10c981d44"
-        },
-        {
-          "stat": "Crew/Global/xyloquant-mastery-gain-multiplier.md",
-          "label": "Shard: Mastery Shard XIV",
-          "operation": "multiply",
-          "displayed_value": "x29",
-          "line": 5,
-          "source_blob_sha": "d3f4b1c1a7bdbddc5e7675b161916b839d7920a1"
-        },
-        {
-          "stat": "Crew/Global/yttaldar-mastery-gain-multiplier.md",
-          "label": "Shard: Mastery Shard XIV",
-          "operation": "multiply",
-          "displayed_value": "x29",
-          "line": 5,
-          "source_blob_sha": "1966f1e98e4bc4011a139d449024bf8d7fe03128"
-        },
-        {
-          "stat": "Crew/Global/zephyrion-mastery-gain-multiplier.md",
-          "label": "Shard: Mastery Shard XIV",
-          "operation": "multiply",
-          "displayed_value": "x29",
-          "line": 5,
-          "source_blob_sha": "dd7aa26228d8492f2f8eefa3ab2b08d48c08045b"
-        }
-      ]
-    },
-    {
       "label": "Shard: Mastery Shard XV",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
-      "distinct_targets": 1,
+      "distinct_targets": 7,
       "occurrences": [
+        {
+          "stat": "Crew/Global/discipline-mastery-gain-multiplier.md",
+          "label": "Shard: Mastery Shard XV",
+          "operation": "multiply",
+          "displayed_value": "x3.22",
+          "line": 12,
+          "source_blob_sha": "74f5edc30400347369a6b54ad37e8b9225aa68dc"
+        },
         {
           "stat": "Crew/Global/mastery-gain-multiplier.md",
           "label": "Shard: Mastery Shard XV",
           "operation": "multiply",
           "displayed_value": "x3.22",
           "line": 12,
-          "source_blob_sha": "c2bea30abf1b31487d4f1784525de3dd279ef03c"
+          "source_blob_sha": "77e8553687d69938d3ce211924d8d312c0351680"
+        },
+        {
+          "stat": "Crew/Global/verdanix-mastery-gain-multiplier.md",
+          "label": "Shard: Mastery Shard XV",
+          "operation": "multiply",
+          "displayed_value": "x60",
+          "line": 5,
+          "source_blob_sha": "0732896e288c219837e10c17526a6f8e51ebdc0c"
+        },
+        {
+          "stat": "Crew/Global/wraithtex-mastery-gain-multiplier.md",
+          "label": "Shard: Mastery Shard XV",
+          "operation": "multiply",
+          "displayed_value": "x60",
+          "line": 5,
+          "source_blob_sha": "82a5e30764e579e541b23ec060d84a8aa71bf5a6"
+        },
+        {
+          "stat": "Crew/Global/xyloquant-mastery-gain-multiplier.md",
+          "label": "Shard: Mastery Shard XV",
+          "operation": "multiply",
+          "displayed_value": "x60",
+          "line": 5,
+          "source_blob_sha": "edbf4652e98d588142064af3cc018d12c83b084f"
+        },
+        {
+          "stat": "Crew/Global/yttaldar-mastery-gain-multiplier.md",
+          "label": "Shard: Mastery Shard XV",
+          "operation": "multiply",
+          "displayed_value": "x60",
+          "line": 5,
+          "source_blob_sha": "05a4cd5e94efcfee5b35d29caaacd7ca7430368f"
+        },
+        {
+          "stat": "Crew/Global/zephyrion-mastery-gain-multiplier.md",
+          "label": "Shard: Mastery Shard XV",
+          "operation": "multiply",
+          "displayed_value": "x60",
+          "line": 5,
+          "source_blob_sha": "299da1a63e02abac4aac8336f6483f7f2fe78cec"
         }
       ]
     },
@@ -7543,6 +7836,62 @@
           "displayed_value": "x4",
           "line": 18,
           "source_blob_sha": "0619515c07556276080ebb777ecf1dbb2424d826"
+        }
+      ]
+    },
+    {
+      "label": "Shard: Specimen Shard XV",
+      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
+      "identity_exception": null,
+      "distinct_targets": 6,
+      "occurrences": [
+        {
+          "stat": "Research/specimen-gain-bonus.md",
+          "label": "Shard: Specimen Shard XV",
+          "operation": "multiply",
+          "displayed_value": "x2.5",
+          "line": 9,
+          "source_blob_sha": "c66ff7265e850acbbd00edcd78821134caaca5ed"
+        },
+        {
+          "stat": "Research/verdanix-specimen-gain-bonus.md",
+          "label": "Shard: Specimen Shard XV",
+          "operation": "multiply",
+          "displayed_value": "x800",
+          "line": 5,
+          "source_blob_sha": "3fb04c39a99d40b9dc609e6f92abe2ae84fc1d7f"
+        },
+        {
+          "stat": "Research/wraithtex-specimen-gain-bonus.md",
+          "label": "Shard: Specimen Shard XV",
+          "operation": "multiply",
+          "displayed_value": "x800",
+          "line": 5,
+          "source_blob_sha": "42de251cbf8f65dce537a4d44c456b6040355404"
+        },
+        {
+          "stat": "Research/xyloquant-specimen-gain-bonus.md",
+          "label": "Shard: Specimen Shard XV",
+          "operation": "multiply",
+          "displayed_value": "x800",
+          "line": 5,
+          "source_blob_sha": "16df95fa0c6dfd199d5ae23578a94329aeba18de"
+        },
+        {
+          "stat": "Research/yttaldar-specimen-gain-bonus.md",
+          "label": "Shard: Specimen Shard XV",
+          "operation": "multiply",
+          "displayed_value": "x800",
+          "line": 5,
+          "source_blob_sha": "ee1af3db287784be11f5bd524da0267efa871e7d"
+        },
+        {
+          "stat": "Research/zephyrion-specimen-gain-bonus.md",
+          "label": "Shard: Specimen Shard XV",
+          "operation": "multiply",
+          "displayed_value": "x800",
+          "line": 5,
+          "source_blob_sha": "5ecaf0d479d29ae6c4a7bac2716f71d63ffc600b"
         }
       ]
     },
@@ -7733,8 +8082,8 @@
           "label": "Ship: Titan Utilities",
           "operation": "multiply",
           "displayed_value": "x8",
-          "line": 9,
-          "source_blob_sha": "79488b2b80dd9d8450d21927b7b939ee3d137391"
+          "line": 10,
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
         },
         {
           "stat": "Synth/alien-synth-speed-multiplier.md",
@@ -7811,6 +8160,22 @@
       ]
     },
     {
+      "label": "Spliced Materials Engineer: Corrupt Specimen Gain",
+      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
+      "identity_exception": null,
+      "distinct_targets": 1,
+      "occurrences": [
+        {
+          "stat": "Research/specimen-gain-bonus.md",
+          "label": "Spliced Materials Engineer: Corrupt Specimen Gain",
+          "operation": "multiply",
+          "displayed_value": "x8.34",
+          "line": 21,
+          "source_blob_sha": "c66ff7265e850acbbd00edcd78821134caaca5ed"
+        }
+      ]
+    },
+    {
       "label": "Spliced Materials Engineer: Corrupt Synthing",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
@@ -7847,6 +8212,22 @@
           "displayed_value": "x4.04",
           "line": 31,
           "source_blob_sha": "cc2d74b2935f427e91900e43e9b7d3e07bbedca9"
+        }
+      ]
+    },
+    {
+      "label": "Spliced Materials Engineer: Enhanced Specimen Gain",
+      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
+      "identity_exception": null,
+      "distinct_targets": 1,
+      "occurrences": [
+        {
+          "stat": "Research/specimen-gain-bonus.md",
+          "label": "Spliced Materials Engineer: Enhanced Specimen Gain",
+          "operation": "multiply",
+          "displayed_value": "x4.84",
+          "line": 20,
+          "source_blob_sha": "c66ff7265e850acbbd00edcd78821134caaca5ed"
         }
       ]
     },
@@ -7902,15 +8283,23 @@
       "label": "Spliced Phenomenologist: Corrupt Mastery",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
-      "distinct_targets": 1,
+      "distinct_targets": 2,
       "occurrences": [
+        {
+          "stat": "Crew/Global/discipline-mastery-gain-multiplier.md",
+          "label": "Spliced Phenomenologist: Corrupt Mastery",
+          "operation": "multiply",
+          "displayed_value": "x23.7",
+          "line": 22,
+          "source_blob_sha": "74f5edc30400347369a6b54ad37e8b9225aa68dc"
+        },
         {
           "stat": "Crew/Global/mastery-gain-multiplier.md",
           "label": "Spliced Phenomenologist: Corrupt Mastery",
           "operation": "multiply",
           "displayed_value": "x23.7",
           "line": 22,
-          "source_blob_sha": "c2bea30abf1b31487d4f1784525de3dd279ef03c"
+          "source_blob_sha": "77e8553687d69938d3ce211924d8d312c0351680"
         }
       ]
     },
@@ -7918,15 +8307,55 @@
       "label": "Spliced Phenomenologist: Enhanced Mastery",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
-      "distinct_targets": 1,
+      "distinct_targets": 2,
       "occurrences": [
+        {
+          "stat": "Crew/Global/discipline-mastery-gain-multiplier.md",
+          "label": "Spliced Phenomenologist: Enhanced Mastery",
+          "operation": "multiply",
+          "displayed_value": "x20.02",
+          "line": 21,
+          "source_blob_sha": "74f5edc30400347369a6b54ad37e8b9225aa68dc"
+        },
         {
           "stat": "Crew/Global/mastery-gain-multiplier.md",
           "label": "Spliced Phenomenologist: Enhanced Mastery",
           "operation": "multiply",
-          "displayed_value": "x20",
+          "displayed_value": "x20.04",
           "line": 21,
-          "source_blob_sha": "c2bea30abf1b31487d4f1784525de3dd279ef03c"
+          "source_blob_sha": "77e8553687d69938d3ce211924d8d312c0351680"
+        }
+      ]
+    },
+    {
+      "label": "Spliced Researcher: Alien Corruption",
+      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
+      "identity_exception": null,
+      "distinct_targets": 1,
+      "occurrences": [
+        {
+          "stat": "Research/bonus-to-specimen-research.md",
+          "label": "Spliced Researcher: Alien Corruption",
+          "operation": "multiply",
+          "displayed_value": "x126.75",
+          "line": 22,
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
+        }
+      ]
+    },
+    {
+      "label": "Spliced Researcher: Alien Study",
+      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
+      "identity_exception": null,
+      "distinct_targets": 1,
+      "occurrences": [
+        {
+          "stat": "Research/bonus-to-specimen-research.md",
+          "label": "Spliced Researcher: Alien Study",
+          "operation": "multiply",
+          "displayed_value": "x108.14",
+          "line": 21,
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
         }
       ]
     },
@@ -8198,15 +8627,23 @@
       "label": "Splicing Humanity: Mastery Support",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
-      "distinct_targets": 1,
+      "distinct_targets": 2,
       "occurrences": [
+        {
+          "stat": "Crew/Global/discipline-mastery-gain-multiplier.md",
+          "label": "Splicing Humanity: Mastery Support",
+          "operation": "multiply",
+          "displayed_value": "x2",
+          "line": 23,
+          "source_blob_sha": "74f5edc30400347369a6b54ad37e8b9225aa68dc"
+        },
         {
           "stat": "Crew/Global/mastery-gain-multiplier.md",
           "label": "Splicing Humanity: Mastery Support",
           "operation": "multiply",
           "displayed_value": "x2",
           "line": 23,
-          "source_blob_sha": "c2bea30abf1b31487d4f1784525de3dd279ef03c"
+          "source_blob_sha": "77e8553687d69938d3ce211924d8d312c0351680"
         }
       ]
     },
@@ -8334,15 +8771,23 @@
       "label": "Splicing Lab Core: Mastery + 2%",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
-      "distinct_targets": 1,
+      "distinct_targets": 2,
       "occurrences": [
+        {
+          "stat": "Crew/Global/discipline-mastery-gain-multiplier.md",
+          "label": "Splicing Lab Core: Mastery + 2%",
+          "operation": "multiply",
+          "displayed_value": "x2.6",
+          "line": 5,
+          "source_blob_sha": "74f5edc30400347369a6b54ad37e8b9225aa68dc"
+        },
         {
           "stat": "Crew/Global/mastery-gain-multiplier.md",
           "label": "Splicing Lab Core: Mastery + 2%",
           "operation": "multiply",
           "displayed_value": "x2.6",
           "line": 5,
-          "source_blob_sha": "c2bea30abf1b31487d4f1784525de3dd279ef03c"
+          "source_blob_sha": "77e8553687d69938d3ce211924d8d312c0351680"
         }
       ]
     },
@@ -8350,15 +8795,23 @@
       "label": "Splicing Lab Core: Mastery Gain",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
-      "distinct_targets": 1,
+      "distinct_targets": 2,
       "occurrences": [
+        {
+          "stat": "Crew/Global/discipline-mastery-gain-multiplier.md",
+          "label": "Splicing Lab Core: Mastery Gain",
+          "operation": "multiply",
+          "displayed_value": "x2.5",
+          "line": 6,
+          "source_blob_sha": "74f5edc30400347369a6b54ad37e8b9225aa68dc"
+        },
         {
           "stat": "Crew/Global/mastery-gain-multiplier.md",
           "label": "Splicing Lab Core: Mastery Gain",
           "operation": "multiply",
           "displayed_value": "x2.5",
           "line": 6,
-          "source_blob_sha": "c2bea30abf1b31487d4f1784525de3dd279ef03c"
+          "source_blob_sha": "77e8553687d69938d3ce211924d8d312c0351680"
         }
       ]
     },
@@ -8654,15 +9107,23 @@
       "label": "Synth: Synth Mastery Gain",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
-      "distinct_targets": 1,
+      "distinct_targets": 2,
       "occurrences": [
+        {
+          "stat": "Crew/Global/discipline-mastery-gain-multiplier.md",
+          "label": "Synth: Synth Mastery Gain",
+          "operation": "multiply",
+          "displayed_value": "x2.5",
+          "line": 11,
+          "source_blob_sha": "74f5edc30400347369a6b54ad37e8b9225aa68dc"
+        },
         {
           "stat": "Crew/Global/mastery-gain-multiplier.md",
           "label": "Synth: Synth Mastery Gain",
           "operation": "multiply",
           "displayed_value": "x2.5",
           "line": 11,
-          "source_blob_sha": "c2bea30abf1b31487d4f1784525de3dd279ef03c"
+          "source_blob_sha": "77e8553687d69938d3ce211924d8d312c0351680"
         }
       ]
     },
@@ -8694,7 +9155,7 @@
           "operation": "multiply",
           "displayed_value": "x3.5",
           "line": 7,
-          "source_blob_sha": "aebd59b1811e87afa572ff64ea868f397cba13d7"
+          "source_blob_sha": "c66ff7265e850acbbd00edcd78821134caaca5ed"
         }
       ]
     },
@@ -8990,7 +9451,7 @@
       "label": "Tiberinus: Technician Mastery Gain",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
-      "distinct_targets": 2,
+      "distinct_targets": 1,
       "occurrences": [
         {
           "stat": "Crew/Technician/technician-mastery-gain-multiplier.md",
@@ -8999,14 +9460,6 @@
           "displayed_value": "x6",
           "line": 5,
           "source_blob_sha": "674672b0706d708629c0c856e0e3b87171a04e81"
-        },
-        {
-          "stat": "Crew/Technician/technician-resistance-rate-multiplier.md",
-          "label": "Tiberinus: Technician Mastery Gain",
-          "operation": "multiply",
-          "displayed_value": "x6",
-          "line": 5,
-          "source_blob_sha": "f2a6e9622f8285558b6303ce4deb1ebc72d7c67c"
         }
       ]
     },
@@ -9023,6 +9476,22 @@
           "displayed_value": "+10",
           "line": 5,
           "source_blob_sha": "2c1791c936f0bd5676e5fe583e0e6e4acf3a652d"
+        }
+      ]
+    },
+    {
+      "label": "Tiberinus: Technician Resistance Rate",
+      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
+      "identity_exception": null,
+      "distinct_targets": 1,
+      "occurrences": [
+        {
+          "stat": "Crew/Technician/technician-resistance-rate-multiplier.md",
+          "label": "Tiberinus: Technician Resistance Rate",
+          "operation": "multiply",
+          "displayed_value": "x5",
+          "line": 5,
+          "source_blob_sha": "7cce450405b9db98c4a54b3255b39e80733de678"
         }
       ]
     },
@@ -9126,15 +9595,23 @@
       "label": "Titan Synth: Titan Modules",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
-      "distinct_targets": 10,
+      "distinct_targets": 11,
       "occurrences": [
+        {
+          "stat": "Crew/Global/discipline-mastery-gain-multiplier.md",
+          "label": "Titan Synth: Titan Modules",
+          "operation": "multiply",
+          "displayed_value": "x181",
+          "line": 8,
+          "source_blob_sha": "74f5edc30400347369a6b54ad37e8b9225aa68dc"
+        },
         {
           "stat": "Crew/Global/mastery-gain-multiplier.md",
           "label": "Titan Synth: Titan Modules",
           "operation": "multiply",
           "displayed_value": "x181",
           "line": 8,
-          "source_blob_sha": "c2bea30abf1b31487d4f1784525de3dd279ef03c"
+          "source_blob_sha": "77e8553687d69938d3ce211924d8d312c0351680"
         },
         {
           "stat": "Reactor/overdrive-speed.md",
@@ -9302,15 +9779,23 @@
       "label": "Ullr: Mastery Gain",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
-      "distinct_targets": 1,
+      "distinct_targets": 2,
       "occurrences": [
+        {
+          "stat": "Crew/Global/discipline-mastery-gain-multiplier.md",
+          "label": "Ullr: Mastery Gain",
+          "operation": "multiply",
+          "displayed_value": "x3.5",
+          "line": 20,
+          "source_blob_sha": "74f5edc30400347369a6b54ad37e8b9225aa68dc"
+        },
         {
           "stat": "Crew/Global/mastery-gain-multiplier.md",
           "label": "Ullr: Mastery Gain",
           "operation": "multiply",
           "displayed_value": "x3.5",
           "line": 20,
-          "source_blob_sha": "c2bea30abf1b31487d4f1784525de3dd279ef03c"
+          "source_blob_sha": "77e8553687d69938d3ce211924d8d312c0351680"
         }
       ]
     },
@@ -9371,6 +9856,22 @@
       ]
     },
     {
+      "label": "Ullr: Specimen Gain",
+      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
+      "identity_exception": null,
+      "distinct_targets": 1,
+      "occurrences": [
+        {
+          "stat": "Research/specimen-gain-bonus.md",
+          "label": "Ullr: Specimen Gain",
+          "operation": "multiply",
+          "displayed_value": "x2.5",
+          "line": 18,
+          "source_blob_sha": "c66ff7265e850acbbd00edcd78821134caaca5ed"
+        }
+      ]
+    },
+    {
       "label": "Ullr: Specimen Research",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
@@ -9381,8 +9882,8 @@
           "label": "Ullr: Specimen Research",
           "operation": "multiply",
           "displayed_value": "x3.5",
-          "line": 19,
-          "source_blob_sha": "79488b2b80dd9d8450d21927b7b939ee3d137391"
+          "line": 20,
+          "source_blob_sha": "9df9a1abe8fb5dc50498e2e3c4af39615b72c4df"
         }
       ]
     },
@@ -9755,6 +10256,22 @@
       ]
     },
     {
+      "label": "Verminus: Specimen Gain",
+      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
+      "identity_exception": null,
+      "distinct_targets": 1,
+      "occurrences": [
+        {
+          "stat": "Research/specimen-gain-bonus.md",
+          "label": "Verminus: Specimen Gain",
+          "operation": "multiply",
+          "displayed_value": "x2",
+          "line": 19,
+          "source_blob_sha": "c66ff7265e850acbbd00edcd78821134caaca5ed"
+        }
+      ]
+    },
+    {
       "label": "Warp: Capital Resource Gain Improvement",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
@@ -9797,8 +10314,8 @@
           "label": "Warp: Specimen Gain Bonus",
           "operation": "multiply",
           "displayed_value": "x117.39",
-          "line": 12,
-          "source_blob_sha": "aebd59b1811e87afa572ff64ea868f397cba13d7"
+          "line": 13,
+          "source_blob_sha": "c66ff7265e850acbbd00edcd78821134caaca5ed"
         }
       ]
     },
@@ -9963,6 +10480,22 @@
       ]
     },
     {
+      "label": "Warp: Verdanix Specimen Gain Bonus",
+      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
+      "identity_exception": null,
+      "distinct_targets": 1,
+      "occurrences": [
+        {
+          "stat": "Research/verdanix-specimen-gain-bonus.md",
+          "label": "Warp: Verdanix Specimen Gain Bonus",
+          "operation": "multiply",
+          "displayed_value": "x13.5",
+          "line": 7,
+          "source_blob_sha": "3fb04c39a99d40b9dc609e6f92abe2ae84fc1d7f"
+        }
+      ]
+    },
+    {
       "label": "Warp: Verdanix Specimen Research Bonus",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
@@ -9973,8 +10506,8 @@
           "label": "Warp: Verdanix Specimen Research Bonus",
           "operation": "multiply",
           "displayed_value": "x13.5",
-          "line": 9,
-          "source_blob_sha": "3db7f4448630b4eed5fa4b0522a0b309769f306c"
+          "line": 7,
+          "source_blob_sha": "86d7362dbde7870cd5821cfef6293edd853aea38"
         }
       ]
     },
@@ -9995,6 +10528,22 @@
       ]
     },
     {
+      "label": "Warp: Wraithtex Specimen Gain Bonus",
+      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
+      "identity_exception": null,
+      "distinct_targets": 1,
+      "occurrences": [
+        {
+          "stat": "Research/wraithtex-specimen-gain-bonus.md",
+          "label": "Warp: Wraithtex Specimen Gain Bonus",
+          "operation": "multiply",
+          "displayed_value": "x13.5",
+          "line": 7,
+          "source_blob_sha": "42de251cbf8f65dce537a4d44c456b6040355404"
+        }
+      ]
+    },
+    {
       "label": "Warp: Wraithtex Specimen Research Bonus",
       "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
       "identity_exception": null,
@@ -10005,8 +10554,24 @@
           "label": "Warp: Wraithtex Specimen Research Bonus",
           "operation": "multiply",
           "displayed_value": "x13.5",
-          "line": 9,
-          "source_blob_sha": "3d7f1a21182e9739cd06fb728f827438179999bc"
+          "line": 7,
+          "source_blob_sha": "86402dcc323dfc2ba2cee2be470aec5ff4357930"
+        }
+      ]
+    },
+    {
+      "label": "Warp: Xyloquant Specimen Gain Bonus",
+      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
+      "identity_exception": null,
+      "distinct_targets": 1,
+      "occurrences": [
+        {
+          "stat": "Research/xyloquant-specimen-gain-bonus.md",
+          "label": "Warp: Xyloquant Specimen Gain Bonus",
+          "operation": "multiply",
+          "displayed_value": "x13.5",
+          "line": 7,
+          "source_blob_sha": "16df95fa0c6dfd199d5ae23578a94329aeba18de"
         }
       ]
     },
@@ -10021,8 +10586,24 @@
           "label": "Warp: Xyloquant Specimen Research Bonus",
           "operation": "multiply",
           "displayed_value": "x13.5",
-          "line": 9,
-          "source_blob_sha": "7cf1ee11a4afdbb1c7d288f88f03fc9ecb9536ef"
+          "line": 7,
+          "source_blob_sha": "2126ec27351a22e7d198d0466b4dd040008d40a6"
+        }
+      ]
+    },
+    {
+      "label": "Warp: Yttaldar Specimen Gain Bonus",
+      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
+      "identity_exception": null,
+      "distinct_targets": 1,
+      "occurrences": [
+        {
+          "stat": "Research/yttaldar-specimen-gain-bonus.md",
+          "label": "Warp: Yttaldar Specimen Gain Bonus",
+          "operation": "multiply",
+          "displayed_value": "x13.5",
+          "line": 7,
+          "source_blob_sha": "ee1af3db287784be11f5bd524da0267efa871e7d"
         }
       ]
     },
@@ -10037,8 +10618,24 @@
           "label": "Warp: Yttaldar Specimen Research Bonus",
           "operation": "multiply",
           "displayed_value": "x13.5",
-          "line": 9,
-          "source_blob_sha": "a46b592183b9666a4e536ccc21bdf2935e4d5c09"
+          "line": 7,
+          "source_blob_sha": "c3931a456191caa6fcc252296b13385149c8641b"
+        }
+      ]
+    },
+    {
+      "label": "Warp: Zephyrion Specimen Gain Bonus",
+      "match_status": "exact_tooltip_label_candidate_not_verified_canonical_source",
+      "identity_exception": null,
+      "distinct_targets": 1,
+      "occurrences": [
+        {
+          "stat": "Research/zephyrion-specimen-gain-bonus.md",
+          "label": "Warp: Zephyrion Specimen Gain Bonus",
+          "operation": "multiply",
+          "displayed_value": "x13.5",
+          "line": 7,
+          "source_blob_sha": "5ecaf0d479d29ae6c4a7bac2716f71d63ffc600b"
         }
       ]
     },
@@ -10053,8 +10650,8 @@
           "label": "Warp: Zephyrion Specimen Research Bonus",
           "operation": "multiply",
           "displayed_value": "x13.5",
-          "line": 9,
-          "source_blob_sha": "b85001294e05119bae79c174312d73c032b38645"
+          "line": 7,
+          "source_blob_sha": "305b48b946dd33991aa24758f2fcc13c960f12ba"
         }
       ]
     },

@@ -225,3 +225,47 @@ Player confirms **all Key Shards are pre-Titan-era progression**. They are outsi
 **Model constraints:** The explicit White-slot Dissonance gain multiplier is **×2.0 in this screenshot**. The per-sector rule is **×1.4 per sector above 170**, but *the game says scaling is continuous/smooth with distance*, so an integer-sector-only step function is incorrect. The screenshot establishes a **displayed per-second rate at one moment**, but not the exact underlying base gain rate, distance interpolation or relation between Colossal defeats and the rate. Do not assert a global ×2.0 rule for every possible Shard/slot version without validation, though the text suggests it as a White-slot mechanic. **Do not infer the Mastery stat multiplier formula from the single data point.**
 
 **Earlier Help page vs rate display:** Help describes Dissonance eligibility via equipping the Shard while destroying enemy Colossals in the matching region at/above the Shard's drop sector. The later tooltip also shows a per-second charging rate/countdown. Preserve both observations; the timing/event implementation needs verification before simulating accrual (especially offline behavior). This does **not** override the eligibility requirements.
+
+
+## Second Mastery XV comparison: sector distance and gain scaling (2026-12-07)
+
+**Evidence:** User's newer 170 Penumbra screenshot, captured at distance **140905.27**, and corresponding game export (v0.90.2.3; 3,258 records). First screenshot was also sector 170 Penumbra, distance **140612.79**, with Mastery XV in White. The newer save is a **later** snapshot than its accompanying screenshot, not simultaneous.
+
+| Quantity | Earlier screenshot | Newer screenshot |
+|---|---:|---:|
+| Region / sector / slot | Penumbra / 170 / White | Penumbra / 170 / White |
+| Sector distance | 140612.79 | 140905.27 |
+| Dissonance shown | 813.17 / 2000 | 831.29 / 2000 |
+| Dissonance gain per second | 0.03635 | 0.03816 |
+| Time remaining | 9:04:09 | 8:30:25 |
+| Mastery gain effect | ×3.2198 | ×3.2469 |
+| White gain factor | ×2.0 | ×2.0 |
+| Tooltip higher-sector scaling | ×1.4 per sector above 170, smoothly based on distance | Same |
+
+**Serialized verification:** In the new game's `BattleArea`, `distance = 140905.267634824`, `sector_start_distance = 140000.0`, `sector_end_distance = 142000.0`, `sector_number = 170`. In `VoidDeviceArea.harmony_data.ShardSlotWhite`, `name = "mastery_shard_15"` and `penumbra_dissonance = 833.582233550078`, a **later** progress reading than the screenshot's 831.29. Current board slot occupancy should be evaluated from this newer save, not assumed from older live saves.
+
+### Sector-distance rate formula: promising, not verified
+
+The distance increment is **292.48** within a **2000-distance-unit sector**. New displayed Dissonance rate ÷ old rate = **0.03816 / 0.03635 ≈ 1.0497937**, a **4.98% increase**. Candidate smooth interpolation from the tooltip's ×1.4/sector factor:
+
+```text
+rate(d2) ≈ rate(d1) × 1.4 ^ ((d2 - d1) / 2000)
+```
+
+It predicts a new rate **≈0.03818336/sec** compared with observed **0.03816/sec**, about **0.06% relative difference**. These values are from rounded tooltip rates and non-simultaneous screenshots; also a secondary rate factor may have changed. **Do not mark the exact formula as verified.** Preserve the 2000-sector span from the save; do not mistakenly infer a hard integer-sector step function.
+
+### Mastery XV earned-effect formula: two-point numerical fit
+
+The **displayed Mastery Gain factor** appears to follow a simple affine relationship to accumulated Dissonance:
+
+```text
+Mastery Dissonance Effect ≈ 2 + 0.0015 × penumbra_dissonance
+```
+
+- At Dissonance **813.17**: predicts **×3.219755**, displays **×3.2198**.
+- At Dissonance **831.29**: predicts **×3.246935**, displays **×3.2469**.
+- At historical Dissonance **811.29**: predicts **×3.216935**, displays **×3.2169**.
+
+This is **strong empirical support** for the Mastery XV factor, but not a direct game formula extract. It would predict **×5.0** at Dissonance 2000 if the linear relation persists to cap. Validate with further samples/actual maximum before promoting to fully verified formula.
+
+**Modeling reminder:** This factor is the tooltip's Mastery Gain Multiplier from Penumbra Dissonance, not the Shard's five separate ×60 specimen link bonuses. Do not apply ×(2 + 0.0015D) to each specimen-specific stat absent targeted evidence.

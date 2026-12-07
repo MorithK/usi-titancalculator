@@ -332,3 +332,20 @@ The player confirms **there are no other Dissonance-related bonuses** affecting 
 ## Versatile Shard XV: second Resonance snapshot (2026-12-07)
 
 Decoded private export `Pasted text(20261207-234332).txt`, v0.90.2.3, 3,258 JSON records (raw save not committed). Same `harmony_data.ShardSlotOrange.name=versatile_shard_15`; exact `resonance=64747196655.0031` versus prior `1521617755.91059`, or 64.7471966550031% versus 1.52161775591059% of 1e11. Increase 63225578899.09251, approximately 42.55155 times prior value. Both Dissonance fields remain zero; absent from both completed shard lists. Orange_Blue, Orange_Green, Orange_Pink, Red_Orange remain true. This confirms progress under the same Orange link configuration, not the effective bonus interpolation: no corresponding live per-color effect tooltip was supplied. Keep formula verification open. No player state or application code changed.
+
+
+## Versatile Shard XV: observed Resonance effect interpolation (2026-12-07)
+
+Player tooltip screenshot `image(20261207-234545).webp` displays Resonance 6.5240e10 / 1e11, approximate time to max 3:10:36, Antumbra Dissonance 0/2000, wrong region for Dissonance, Adaptation Speed x1.5. This screenshot is later than the preceding save, so use its own displayed Resonance rather than the save's 64.75%.
+
+Let R = resonance / 1e11 (bounded 0–1 for interpolation). Candidate shared equation: min + (max - min) * R. At displayed R=0.6524:
+
+| Colour | Stat | Minimum | Maximum | Calculated | Tooltip |
+|---|---|---:|---:|---:|---:|
+| Red | Fixture Creation Speed | 3 | 4.5 | 3.9786 | 3.9786 |
+| Orange | Compute Throughput | 2 | 3 | 2.6524 | 2.6524 |
+| Pink | Base 7 Production Multiplier | 1 | 1.25 | 1.1631 | 1.1631 |
+| Blue | Overdrive Charge Speed | 6 | 18 | 13.8288 | 13.8288 |
+| Green | Discipline Mastery Gain Multiplier | 20 | 40 | 33.048 | 33.048 |
+
+All five match at displayed precision, giving strong empirical evidence for linear interpolation of the listed effect magnitudes. One nonzero Resonance tooltip does not independently establish the full curve; obtain another tooltip at a different Resonance or cap. Slot/link activation is a separate condition, not proven by this numerical fit. Dissonance Adaptation Speed x1.5 at zero supports the minimum; candidate interpolation 1.5 + 1.5 * D/2000 remains unverified until nonzero Dissonance is measured. ETA implies approximately 1823519 Resonance/sec if constant, not a verified rate formula. No direct Synth Speed effect. No SQL, player state, React or TypeScript changes.

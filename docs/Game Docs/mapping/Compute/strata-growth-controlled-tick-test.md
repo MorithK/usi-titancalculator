@@ -114,3 +114,16 @@ When a Growth reaches its **current Strata cap**, the player **cannot select it 
 ### Exact multiplier source-product established (2026-12-07)
 
 Current source levels and game bonus breakdown reproduce the observed isolated bar-completion award to numerical precision: `(1.05 ^ StrataGrowthMultiplier.amount_purchased=12) × (1 + 0.025 × UllrStrataGrowthMultiplier.amount_purchased=10) × FleetNewGrowth(1.1) × FleetStrataGrowth(2) = 4.938604896560858`; save observed **4.9386048965**. Ullr's formula remains a candidate until another level confirms it; the Fleet effective factors are observed but exact owning Fleet node save keys remain unknown. [Full formula/source crosswalk](./strata-growth-multiplier-formula.md).
+
+
+## Direct uncapped Overdrive earned-multiplier verification (2026-12-07 14:32 save)
+
+Player submitted a **new complete v0.90.2.3 save** and Overdrive Charge Speed stat breakdown in the same message. The game's contributor **Compute Strata: Growth Upgrades** reads **×7.63**, within overall Overdrive Charge Speed total **1.04e38**. Directly decoded `TitanComputeController.strata_growths.SGOverdrive`: `level=13254.6827693963`, `highest_level_reached=13254.6827693963`, `progress=0`, `active=true`. Player-confirmed Overdrive **Base Growth = 0.0005**. Calculation:
+
+```text
+Earned Overdrive Growth multiplier = 1 + 13254.6827693963 × 0.0005
+                                  = 7.62734138469815
+Displayed to 2 decimals          = ×7.63 (game: ×7.63)
+```
+
+This is a **direct noncapped current-level match**, not merely a cap comparison. A previous level `13215.1739302238` predicted ×7.60759 and did not match a later pasted ×7.62 UI value, because snapshots may differ in time; **do not treat that older mismatch as evidence against the earned-level formula**. The new save+breakdown supplied together align to displayed precision, although exact same-millisecond timing is not independently established. Thus `1 + stored_level × base_growth` is now **verified to game-displayed precision for Overdrive**, with Synth, Warp and Mastery cross-checks at cap remaining strong supporting evidence. Other factors contributing to the overall ×1.04e38 require their own formulas/evidence.

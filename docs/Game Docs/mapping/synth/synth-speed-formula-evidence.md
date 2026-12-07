@@ -117,3 +117,8 @@ If level 40 is instead set to Fixture Creation Speed, the regular Synth Speed mi
 - Inserted nine player-confirmed evidence records for the two Synth Speeder tier values, flat Core formula and six milestone effects; previous screenshot observations retained.
 
 **Formula and condition keys are metadata only at this stage:** They are not implemented in the TypeScript evaluator yet. The precise mapping from actual `selected_nodes` save tokens to the mutually exclusive level-40 choice still needs resolver validation.
+
+
+### Growth Help evidence (2026-12-07)
+
+Confirmed Synth Speed Base Growth is **+0.00125**. According to the game's Help, **Strata Ticks** advance progress of selected non-capped Growths evenly and **each completed Growth progress bar** increases the corresponding stat by its growth amount. The full progress-to-level and level-to-earned-effect formula is still unknown. Existing player-confirmed eight-Strata Synth Speed cap **×20.2** remains a separate quantity. Do not infer a permanent +0.00125 increase *per Strata Tick* without more evidence. [Source detail](../Compute/strata-growth-targets.md).

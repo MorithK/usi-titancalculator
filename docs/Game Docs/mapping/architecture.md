@@ -1,6 +1,6 @@
 # Shared Stats and Bonus Source Model
 
-**State:** Proposed architecture; no Supabase schema or data changes performed. **Reviewed:** 2026-12-06.
+**State:** Initial canonical Supabase reference schema created and seeded (2026-12-06); subsequent sources/formulas and evaluator remain in progress. **Reviewed:** 2026-12-06.
 
 ## Fundamental distinctions
 
@@ -159,3 +159,28 @@ Two Mastery XV / White slot / Penumbra sector 170 observations at distances **14
 ### Third V-Device regression sample (2026-12-07)
 
 New full save confirms `BattleArea.distance=141061.321972325` within sector 170 (140000–142000) and `VoidDeviceArea.harmony_data.ShardSlotWhite` contains Mastery XV with Penumbra Dissonance `1219.17502944606`. Tooltip shows **0.03920/s**, **×3.8288 Mastery Gain**, ETA 5:32:00. This extends prior distance/rate data (140612.79/0.03635; 140905.27/0.03816). Exponential per-sector model `0.03635*1.4^((distance-140612.79)/2000)` predicts third **0.03919908/s**, matching screen display; still misses middle by ~0.00002336/s, so formula remains a strong **candidate, not fully verified**. Earned Mastery formula `2 + 0.0015 * D` predicts **×3.82876254**, matching newest displayed ×3.8288. The game snapshot provides an exact save-state regression case for Dissonance progression; do not treat tooltip-rounded values as precise stored values. Detailed evidence in [V-Device docs](../systems/void-device.md).
+
+
+## Implemented shared Supabase reference schema (2026-12-06)
+
+**Database:** USITitanCalculator `ryfxsjqoqcpoecjpyejb`; migration `create_shared_game_stat_bonus_reference` successfully applied. Seven new tables were created and checked:
+
+| Table | Implemented key / design |
+|---|---|
+| `game_system_reference` | `system_code` natural key; name, era classification |
+| `game_stat_aggregation_reference` | `profile_code`, JSON array of stages, verification status |
+| `game_stat_reference` | `stat_code` from source category/path; owning system, raw source path, base text/formula, status |
+| `game_bonus_source_reference` | `source_code` canonical ID, producer, kind, optional save key or reference table/key, era/state/activation/status |
+| `game_bonus_effect_reference` | `effect_code`, source FK, stat FK, operation, optional formula/parameters/condition, status |
+| `game_bonus_source_alias_reference` | UI display label, optional game version/group count, source FK |
+| `game_bonus_evidence_reference` | optional source/stat/effect FK, provenance, observed value, game version and confidence |
+
+**Verified row counts at initialization:** **13** systems, **116** stat IDs, **2** aggregation profiles, **4** canonical Compute Growth sources, **4** related stat effects, **4** alias rows, and **0** evidence rows (to be filled after alignment). All seven tables have **RLS enabled**. `anon` and `authenticated` have **SELECT only**, with no INSERT permissions; shared static definitions are server-managed. Existing `warp_nodes`, Crew, Core, player state and other tables were untouched.
+
+**Four seeded source identities:** `compute.strata_growth.synth_speed`, `compute.strata_growth.warp_discharge_speed`, `compute.strata_growth.mastery_gain`, `compute.strata_growth.overdrive_charge_speed`. The last is mapped to known save key `SGOverdrive`. The other three deliberately have unknown save keys. All four target-specific effects have `operation='multiply'`, but `formula_key=NULL` pending verification. All four have the same original alias `Compute Strata: Growth Upgrades`, **not** the same source identity.
+
+**Initial Synth Speed aggregation profile:** `flat_then_product`, with candidate stage order `base → flat_add → multiply`, base `1`. The alternative `flat_additive_then_product` profile is defined as a candidate but is not applied to all stats by default. Do not silently treat unresolved effects as ×1 or zero or claim the current total is reproducible.
+
+**Latest registry refresh:** Compared current Git blob SHAs and reparsed **20** updated Crew/Research source files, preserving **96** unchanged file observations. New audit is **116** stat files, **805** modifier observations, **531** exact UI labels (**125** recurring across multiple stats). Only `Battle/titan-armor-damage.md` and `Battle/titan-shield-damage.md` have no parsed modifiers, as the player confirmed. See [latest registry audit](./source-registry/latest-refresh.md) and [machine-readable observations](./source-registry/exact-label-candidates.json). **Do not bulk-create 531 game bonus sources**: labels and their historical values are not canonical identities or formulas.
+
+**Remaining:** Align stable save keys and domain references, populate source-to-stat effects with verified formulas and activation conditions, create evidence/regression examples, implement evaluator manually in TypeScript, then integrate into shared guest/auth PlayerWorkspace. No application TypeScript/React files were modified as part of this schema work.

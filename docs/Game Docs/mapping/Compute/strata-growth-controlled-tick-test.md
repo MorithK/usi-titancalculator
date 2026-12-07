@@ -109,3 +109,8 @@ When a Growth reaches its **current Strata cap**, the player **cannot select it 
 **Interpretation:** Strong evidence the game **enforces an effective hard stored Growth-level cap**, corroborating the player-confirmed lockout of capped Growths until the next Strata completion. The data do **not** prove whether the final reward is truncated before adding, whether overflow is discarded afterward, or whether any hidden carry-over exists outside these fields. For calculator projections, a capped `min(level_cap, old_level+earned_growth)` model is **consistent** with observations, but its precise internal rule is still a candidate. It would be inaccurate to claim overflow is independently proved lost; current and highest_level_reached simply never store excess.
 
 **Scope:** This audit addresses Compute Growth levels and these three capped earned effects, **not overall Synth/Warp/Mastery stats**, which also receive bonuses from other sources. Raw private saves remain out of GitHub.
+
+
+### Exact multiplier source-product established (2026-12-07)
+
+Current source levels and game bonus breakdown reproduce the observed isolated bar-completion award to numerical precision: `(1.05 ^ StrataGrowthMultiplier.amount_purchased=12) × (1 + 0.025 × UllrStrataGrowthMultiplier.amount_purchased=10) × FleetNewGrowth(1.1) × FleetStrataGrowth(2) = 4.938604896560858`; save observed **4.9386048965**. Ullr's formula remains a candidate until another level confirms it; the Fleet effective factors are observed but exact owning Fleet node save keys remain unknown. [Full formula/source crosswalk](./strata-growth-multiplier-formula.md).

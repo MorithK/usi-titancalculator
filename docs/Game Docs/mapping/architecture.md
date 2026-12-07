@@ -200,3 +200,8 @@ Player confirms **all already-earned Compute Strata Growth bonuses are always on
 **Core Synth Enhancer details** now confirmed: +0.04 regular Synth Speed per purchased level; milestones L20 Synth ×2, L40 choice **Synth ×2 OR Fixture Creation ×1.5**, L60 Synth ×2, L80 Alien Synth Speed ×1.25, L100 Synth ×2. The owning `core_upgrade_cost_reference` row remains ID 8; six individually targeted milestone-effect definitions were added to Supabase. The previous grouped Core multiplier row is retained only as **display aggregation/provenance** and must be excluded from calculation to prevent double-counting.
 
 **Synth Speeder** is an on/off Synth Module: T2 L10/10 (T19 materials) ×9, T3 L1/10 (T20 materials) ×10.8; those are observed/confirmed states, **not** a fully identified level-by-tier formula. Supabase condition keys are metadata awaiting a user-authored TypeScript evaluator. [Full evidence](./synth/synth-speed-formula-evidence.md).
+
+
+### Core milestone choice: actual saved node identity (2026-12-07)
+
+A controlled player-labelled save identifies `CoreTitanSynthEnhancer5.selected_nodes["40.0"] = "TitanSynthEnhancerMile22"` as the **Fixture Creation Speed ×1.5** option; earlier `TitanSynthEnhancerMile21` selects **regular Synth Speed ×2**. The two exclusive `game_bonus_effect_reference` rows now carry these exact `selected_node_id` metadata values. Resolve selected nodes **only once per Core utility** from imported/simulated core component state, then gate each effect on both *currently installed* and *selected token*. Do not treat a stored upgrade or saved loadout by itself as current installation. Keep any grouped tooltip ×4 as display-only to avoid double count.

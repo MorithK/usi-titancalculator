@@ -75,3 +75,8 @@ Player's stat breakdown confirms **Strata Growth Multiplier ×4.94** from Comput
 ### Single-completion confirmation (2026-12-07)
 
 A follow-up isolated test recorded the selected Overdrive Growth at **progress 2/10 → 9/10 → 0/10 of the next bar**. Saved `SGOverdrive.level` stayed **13160.8492763617** during the intermediate progress and rose to **13165.7878812582** on completion: **+4.9386048965**. This matches the effective Strata Growth Multiplier previously displayed as ×4.94 (unrounded value ≈4.93860489655). Thus **one bar completion awards the effective Strata Growth Multiplier in Growth levels**, not the older double-sized +9.877 observed over a longer interval. Cap behavior and the separate earned stat multiplier equation still need their own tests. [Detailed save comparison](../mapping/Compute/strata-growth-controlled-tick-test.md).
+
+
+### Growth cap selection behavior (player-confirmed 2026-12-07)
+
+At its current cap, a Growth becomes **unselectable for progression** until the current Strata is completed, at which point the cap increases and it becomes selectable again. Its earned bonus continues permanently. Three controlled saves show **SGSynthSpeed**, **SGWarpDischarge** and **SGMasteryGain** at **level 15360 (capped)**; **SGOverdrive** is below cap and selected. Keep active/progression selection distinct from stat effect activation and eligibility. Skip capped Growths when distributing selected tick progress. The exact numerical treatment of a bar reward that crosses the cap remains untested.

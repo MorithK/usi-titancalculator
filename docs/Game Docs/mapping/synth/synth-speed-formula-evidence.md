@@ -350,3 +350,25 @@ The **original pre-Titan global Warp Upgrade tree** contains **two** differently
 **Data-model guidance:** two *upgrade sources* and three target effects for each (total six source-to-stat effects), not six upgrades. They belong to the **original pre-Titan Warp tree**, NOT tethered `warp_nodes`. Precise canonical Salvage Amount and Compute Speed stat codes are NOT yet established in Supabase; do not silently equate Compute Speed with Compute Throughput, nor create a made-up Salvage stat. Preserve these two additionally verified stat targets as documented future effect-reference work.
 
 **Supabase:** Updated two `game_bonus_source_reference` entries and the two already existing Synth Speed `game_bonus_effect_reference` rows to `verification_status='verified'`, recording user old-save measurements and game-vs-wiki discrepancy. No new Salvage/Compute effect rows until their stat identities are grounded. No player saves or React/TypeScript files changed.
+
+
+## Reactor Synth Speed: legacy `PowerSynthBoost.on` interpretation corrected (2026-12-07)
+
+**Player's hypothesis:** `PowerSynthBoost.on=false` likely belongs to the earlier manually toggled, purchased-Max boost system, rather than proving that its late-game Synth Speed benefit is disabled. **This supersedes the prior inference that false = no Synth bonus.**
+
+**Direct wiki references:** [Reactor: Uncapped Power Boosts](https://spaceidle.game-vault.net/wiki/Reactor) says Base 4 upgrade fixes all non-Engine boost maximum levels to **999** and unlocks milestone scaling, with Synth Speed at **×7.25e8** for max 999 with 1e90+ Max Void Power. [Capital Gameplay: Massive Reactor](https://spaceidle.game-vault.net/wiki/Capital_Gameplay) says the Massive Reactor does not require Void Power to maintain all seven boosts: they **sustain at max level**. Thus after Massive Reactor, ordinary manual toggles should **not** be assumed authoritative for whether the bonus applies.
+
+**Raw decoded private v0.90.2.3 export**, `Pasted text(20261207-174252).txt`, confirms:
+
+| Save key | Saved fields / meaning |
+|---|---|
+| `Base4ReactorUncap` | `amount_purchased=1`; Base 4 Uncapped Power Boosts bought |
+| `MassiveReactor` | `amount_purchased=1`; later Massive Reactor bought |
+| `PowerSynthBoost` | `on=false`, `amount_have=1.0`, `max_level=999.0` |
+| `PowerComputeBoost`, `PowerSalvageBoost`, `PowerResearchBoost`, `PowerDamageBoost`, `PowerMaxShieldBoost` | **also** `on=false`, `amount_have=1.0`, `max_level=999.0` |
+| `PowerEngineBoost` | `on=false`, `amount_have=30`, `max_level=30`; Engine excluded from uncap |
+| `ReactorArea` | `auto_buying=true`, `auto_power_manage=false`; these do not independently prove boost activation |
+
+**Interpretation:** All seven false flags in a purchased Massive Reactor save are consistent with **legacy on/off state having been superseded**, not with all seven game stat bonuses being inactive. The save's `amount_have=1` is also **not** evidence that the *effective* sustained level is 1 in the later Massive Reactor phase. It is unsafe to rely on `on` or `amount_have` alone, or to take `max_level=999` as proof of the **1e90 Max Void Power milestone**. The historical Synth tooltip did display `Reactor: Massive Reactor ×7.25e8`; this matches the wiki's max-level/milestone Synth example but the actual effective game scaling and Max Void Power state are not yet proven from this newest snapshot.
+
+**Design decision:** Build the Reactor bonus resolver using **progression state** (purchased `Base4ReactorUncap` and `MassiveReactor`), relevant boost level semantics and **Max Void Power milestones**, with separate legacy/pre-Massive logic for manual on/off and selectable active levels. Do not use `PowerSynthBoost.on=false` to disable Synth Speed after Massive Reactor. Do not mark an exact current multiplier verified until checking the in-game Reactor effect or the effective tier and Max Void Power. The current Supabase `reactor.massive_reactor` Synth effect remains `identified` with no formula encoded. No player saves or React/TypeScript changed.

@@ -177,3 +177,21 @@ combined two maxed nodes: 2.5 * 2.5 = 6.25 (historical UI group matches)
 **Important Ullr gap:** The current Wiki's Ullr Upgrades section has no actual rows. Supabase has `UllrSynthSpeed` and `UllrSynth2` with max 10; the first existing source has a Synth Speed effect, whereas `UllrSynth2` remains without a verified Synth target crosswalk. The historical `2x Ullr: Synth Speed ×9` is **not** sufficient to assign an independent per-level formula to both nodes; do not conflate missing data with a verified value.
 
 **Provenance rule:** The 65-entry historical Synth Speed screenshot is not timestamp aligned to later December game exports. It serves here to corroborate the **max-level pair's displayed group**, not to prove every current state has the same contributions.
+
+
+## Ullr and Verminus Synth Speed: user-maintained Warp references reconciled (2026-12-07)
+
+The player updated live Supabase `public.warp_nodes` with `skein_cost` and `bonus_per_level` for all Ullr and Verminus Synth upgrades. A direct audit confirms **four** specifically Synth Speed nodes:
+
+| Warp | Save name | Node ID | Skein cost | Max level | Bonus per level |
+|---|---|---:|---:|---:|---:|
+| Ullr | `UllrSynthSpeed` | 10 | 32 | 10 | 0.2 |
+| Ullr | `UllrSynth2` | 74 | 512 | 10 | 0.2 |
+| Verminus | `VerminusSynthSpeed` | 77 | 32 | 10 | 0.2 |
+| Verminus | `VerminusSynthSpeed2` | 84 | 512 | 10 | 0.2 |
+
+Each node uses reference-derived formula **`1 + 0.2 × purchased_level`**, for max **×3** each. Two maxed Ullr Synth Speed nodes therefore give **×3 × ×3 = ×9**, independently matching historical `2x Ullr: Synth Speed ×9`. Earlier uncertainty about **`UllrSynth2` target identity** is resolved by the exact `warp_nodes.node_name = 'Synth Speed 2'`. It is not merely inferred from suffix.
+
+The Verminus nodes share the same reference-defined formula and max combined **×9**, but **their effective current contribution is controlled by the imported/simulated player node purchase levels**; the historical Synth Speed breakdown did not contain Verminus and must not be retroactively augmented with those factors. The reference definition is identified; historical bonus evidence at purchased levels is not yet available. Values are user-populated Supabase reference rows; the exact coefficient has not been independently remeasured from a Verminus tooltip.
+
+**Supabase metadata update:** Existing Ullr source/effect 1 updated with verified linear formula; created source/effect 2. Created two canonical Verminus sources and Synth Speed effect rows with reference-derived formulas, maintaining `identified` verification until player/UI corroboration. No `warp_nodes`, purchased player Warp records, guest states or application code were changed in this audit. Per-node formulas must be multiplied **once each**; the UI's 2x group label is only display aggregation. The blank/partial public wiki Ullr content is not authoritative against these directly user-populated database references.

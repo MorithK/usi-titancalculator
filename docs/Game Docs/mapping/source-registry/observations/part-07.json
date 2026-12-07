@@ -7,11 +7,11 @@
     {
       "stat": "Research/specimen-gain-bonus.md",
       "source_path": "docs/Game Docs/bonuses/Research/specimen-gain-bonus.md",
-      "source_blob_sha": "aebd59b1811e87afa572ff64ea868f397cba13d7",
+      "source_blob_sha": "c66ff7265e850acbbd00edcd78821134caaca5ed",
       "heading": "Specimen Gain Bonus",
-      "reported": "1.52e27",
-      "base": "Base 7 Upgrade: x2.09",
-      "stat_total": "1.52e27",
+      "reported": "5.06e31",
+      "base": "Base 7 Upgrade: x2.54",
+      "stat_total": "5.06e31",
       "entries": [
         {
           "label": "Alien Synth: Alien Integration",
@@ -33,153 +33,304 @@
         },
         {
           "label": "Fixture 4: Specimen Gain",
-          "value": "x15.41",
+          "value": "x410.19",
           "operation": "multiply",
           "line": 8
         },
         {
-          "label": "2x Powercell: Specimen Gain",
-          "value": "x25.61",
+          "label": "Shard: Specimen Shard XV",
+          "value": "x2.5",
           "operation": "multiply",
-          "line": 10
+          "line": 9
+        },
+        {
+          "label": "2x Powercell: Specimen Gain",
+          "value": "x50.02",
+          "operation": "multiply",
+          "line": 11
         },
         {
           "label": "Research: Specimen Gain Tech",
           "value": "x4.91e9",
           "operation": "multiply",
-          "line": 11
+          "line": 12
         },
         {
           "label": "Warp: Specimen Gain Bonus",
           "value": "x117.39",
           "operation": "multiply",
-          "line": 12
+          "line": 13
         },
         {
           "label": "3x Residuum: Specimen Gain",
           "value": "x15.42",
           "operation": "multiply",
-          "line": 13
+          "line": 14
         },
         {
           "label": "Oizys: Specimen Gain",
           "value": "x2",
           "operation": "multiply",
-          "line": 14
+          "line": 15
         },
         {
           "label": "Phonoi: Veil Piercer Amp",
           "value": "x6",
           "operation": "multiply",
-          "line": 15
+          "line": 16
         },
         {
           "label": "Rumina: Specimen Gain",
           "value": "x2.5",
           "operation": "multiply",
-          "line": 16
+          "line": 17
+        },
+        {
+          "label": "Ullr: Specimen Gain",
+          "value": "x2.5",
+          "operation": "multiply",
+          "line": 18
+        },
+        {
+          "label": "Verminus: Specimen Gain",
+          "value": "x2",
+          "operation": "multiply",
+          "line": 19
+        },
+        {
+          "label": "Spliced Materials Engineer: Enhanced Specimen Gain",
+          "value": "x4.84",
+          "operation": "multiply",
+          "line": 20
+        },
+        {
+          "label": "Spliced Materials Engineer: Corrupt Specimen Gain",
+          "value": "x8.34",
+          "operation": "multiply",
+          "line": 21
         },
         {
           "label": "3x Splicing Corruption: Specimen Support",
           "value": "x15.63",
           "operation": "multiply",
-          "line": 17
+          "line": 22
         },
         {
           "label": "3x Reinforce: Specimen",
           "value": "x120",
           "operation": "multiply",
-          "line": 18
+          "line": 23
         },
         {
           "label": "Reintegration: Specimen Gain",
           "value": "x4",
           "operation": "multiply",
-          "line": 19
+          "line": 24
         },
         {
           "label": "Fleet Unstable: Unstable Specimen Gain",
-          "value": "x37.56",
+          "value": "x39.13",
           "operation": "multiply",
-          "line": 20
+          "line": 25
         },
         {
           "label": "2x Fleet: Specimen Gain Bonus",
           "value": "x6",
           "operation": "multiply",
-          "line": 21
+          "line": 26
         },
         {
           "label": "4x Fleet: Specimen Gain",
           "value": "x66.13",
           "operation": "multiply",
-          "line": 22
+          "line": 27
         }
       ],
-      "missing": [
-        "Spliced Materials Engineer: Enhanced Specimen Gain",
-        "Spliced Materials Engineer: Corrupt Specimen Gain",
-        "Shard: Specimen Shard"
-      ],
+      "missing": [],
       "unparsed": []
     },
     {
       "stat": "Research/verdanix-specimen-gain-bonus.md",
       "source_path": "docs/Game Docs/bonuses/Research/verdanix-specimen-gain-bonus.md",
-      "source_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
-      "heading": null,
-      "reported": null,
-      "base": null,
-      "stat_total": null,
-      "entries": [],
+      "source_blob_sha": "3fb04c39a99d40b9dc609e6f92abe2ae84fc1d7f",
+      "heading": "Verdanix Specimen Gain Bonus",
+      "reported": "4.15e6",
+      "base": "1",
+      "stat_total": "4.15e6",
+      "entries": [
+        {
+          "label": "Shard: Specimen Shard XV",
+          "value": "x800",
+          "operation": "multiply",
+          "line": 5
+        },
+        {
+          "label": "7x Research: Verdanix Specimen Gain",
+          "value": "x128",
+          "operation": "multiply",
+          "line": 6
+        },
+        {
+          "label": "Warp: Verdanix Specimen Gain Bonus",
+          "value": "x13.5",
+          "operation": "multiply",
+          "line": 7
+        },
+        {
+          "label": "Phonoi: Verdanix Specimen Gain Bonus",
+          "value": "x3",
+          "operation": "multiply",
+          "line": 8
+        }
+      ],
       "missing": [],
       "unparsed": []
     },
     {
       "stat": "Research/wraithtex-specimen-gain-bonus.md",
       "source_path": "docs/Game Docs/bonuses/Research/wraithtex-specimen-gain-bonus.md",
-      "source_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
-      "heading": null,
-      "reported": null,
-      "base": null,
-      "stat_total": null,
-      "entries": [],
+      "source_blob_sha": "42de251cbf8f65dce537a4d44c456b6040355404",
+      "heading": "Wraithtex Specimen Gain Bonus",
+      "reported": "4.15e6",
+      "base": "1",
+      "stat_total": "4.15e6",
+      "entries": [
+        {
+          "label": "Shard: Specimen Shard XV",
+          "value": "x800",
+          "operation": "multiply",
+          "line": 5
+        },
+        {
+          "label": "7x Research: Wraithtex Specimen Gain",
+          "value": "x128",
+          "operation": "multiply",
+          "line": 6
+        },
+        {
+          "label": "Warp: Wraithtex Specimen Gain Bonus",
+          "value": "x13.5",
+          "operation": "multiply",
+          "line": 7
+        },
+        {
+          "label": "Phonoi: Wraithtex Specimen Gain Bonus",
+          "value": "x3",
+          "operation": "multiply",
+          "line": 8
+        }
+      ],
       "missing": [],
       "unparsed": []
     },
     {
       "stat": "Research/xyloquant-specimen-gain-bonus.md",
       "source_path": "docs/Game Docs/bonuses/Research/xyloquant-specimen-gain-bonus.md",
-      "source_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
-      "heading": null,
-      "reported": null,
-      "base": null,
-      "stat_total": null,
-      "entries": [],
+      "source_blob_sha": "16df95fa0c6dfd199d5ae23578a94329aeba18de",
+      "heading": "Xyloquant Specimen Gain Bonus",
+      "reported": "4.15e6",
+      "base": "1",
+      "stat_total": "4.15e6",
+      "entries": [
+        {
+          "label": "Shard: Specimen Shard XV",
+          "value": "x800",
+          "operation": "multiply",
+          "line": 5
+        },
+        {
+          "label": "7x Research: Xyloquant Specimen Gain",
+          "value": "x128",
+          "operation": "multiply",
+          "line": 6
+        },
+        {
+          "label": "Warp: Xyloquant Specimen Gain Bonus",
+          "value": "x13.5",
+          "operation": "multiply",
+          "line": 7
+        },
+        {
+          "label": "Phonoi: Xyloquant Specimen Gain Bonus",
+          "value": "x3",
+          "operation": "multiply",
+          "line": 8
+        }
+      ],
       "missing": [],
       "unparsed": []
     },
     {
       "stat": "Research/yttaldar-specimen-gain-bonus.md",
       "source_path": "docs/Game Docs/bonuses/Research/yttaldar-specimen-gain-bonus.md",
-      "source_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
-      "heading": null,
-      "reported": null,
-      "base": null,
-      "stat_total": null,
-      "entries": [],
+      "source_blob_sha": "ee1af3db287784be11f5bd524da0267efa871e7d",
+      "heading": "Yttaldar Specimen Gain Bonus",
+      "reported": "4.15e6",
+      "base": "1",
+      "stat_total": "4.15e6",
+      "entries": [
+        {
+          "label": "Shard: Specimen Shard XV",
+          "value": "x800",
+          "operation": "multiply",
+          "line": 5
+        },
+        {
+          "label": "7x Research: Yttaldar Specimen Gain",
+          "value": "x128",
+          "operation": "multiply",
+          "line": 6
+        },
+        {
+          "label": "Warp: Yttaldar Specimen Gain Bonus",
+          "value": "x13.5",
+          "operation": "multiply",
+          "line": 7
+        },
+        {
+          "label": "Phonoi: Yttaldar Specimen Gain Bonus",
+          "value": "x3",
+          "operation": "multiply",
+          "line": 8
+        }
+      ],
       "missing": [],
       "unparsed": []
     },
     {
       "stat": "Research/zephyrion-specimen-gain-bonus.md",
       "source_path": "docs/Game Docs/bonuses/Research/zephyrion-specimen-gain-bonus.md",
-      "source_blob_sha": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
-      "heading": null,
-      "reported": null,
-      "base": null,
-      "stat_total": null,
-      "entries": [],
+      "source_blob_sha": "5ecaf0d479d29ae6c4a7bac2716f71d63ffc600b",
+      "heading": "Zephyrion Specimen Gain Bonus",
+      "reported": "4.15e6",
+      "base": "1",
+      "stat_total": "4.15e6",
+      "entries": [
+        {
+          "label": "Shard: Specimen Shard XV",
+          "value": "x800",
+          "operation": "multiply",
+          "line": 5
+        },
+        {
+          "label": "7x Research: Zephyrion Specimen Gain",
+          "value": "x128",
+          "operation": "multiply",
+          "line": 6
+        },
+        {
+          "label": "Warp: Zephyrion Specimen Gain Bonus",
+          "value": "x13.5",
+          "operation": "multiply",
+          "line": 7
+        },
+        {
+          "label": "Phonoi: Zephyrion Specimen Gain Bonus",
+          "value": "x3",
+          "operation": "multiply",
+          "line": 8
+        }
+      ],
       "missing": [],
       "unparsed": []
     },

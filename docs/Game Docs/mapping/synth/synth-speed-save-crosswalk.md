@@ -139,3 +139,12 @@ Player-confirmed fixture-choice save: `CoreTitanSynthEnhancer5.amount_purchased=
 ### Ullr/Verminus Synth Speed crosswalk resolved (2026-12-07)
 
 User refreshed `warp_nodes` reference rows. `UllrSynthSpeed` (ID 10, skein 32) and `UllrSynth2` (ID 74, skein 512) both explicitly have `node_name = Synth Speed 1/2`, `max_level = 10`, `bonus_per_level = 0.2`. Hence earlier candidate row **2x Ullr: Synth Speed ×9** is now **two directly identified save identities** with reference-derived formula `1 + 0.2 × purchased_level`, giving ×3 each at L10 and ×9 grouped. Verminus counterparts `VerminusSynthSpeed` (ID 77, skein 32) and `VerminusSynthSpeed2` (ID 84, skein 512) share the same max and coefficient; they were missing from the historical screenshot and are modeled from current player purchase state, not added to the old observation. Supabase normalized each separate node as a source/effect. [Detailed audit](./synth-speed-formula-evidence.md).
+
+
+### Critical Warp-era boundary: original Warp vs Tethered Warp (player clarification, 2026-12-07)
+
+**Player-confirmed:** **Synth Improvement MK1–MK7 are ALL pre-Titan upgrades from the original, shared Warp upgrade tree.** They map to seven standalone save names `WarpSynthSpeed1` through `WarpSynthSpeed7`. **Do not add these seven original-tree upgrades to the Titan-oriented `warp_nodes` table** or treat them as located on a particular tether.
+
+Warp Tethering starts around **sector/difficulty 126**, shifting subsequent Warp upgrades to **particular Warp locations** rather than the original global tree. The [wiki Warp Drive page](https://spaceidle.game-vault.net/wiki/Warp_Drive) lists MK1–MK7 in **Warp Upgrades** (original tree), and lists **Oizys** under Tether Warp Locations with **starting difficulty 126**. The wiki's unlock requirement is completing the Massive Warp upgrade tree and Galaxy 6 BB3. Distinguish **Oizys start difficulty 126** from a universal *sector 126 automatically unlocks Warp Tethering* condition; the player describes 126 as the start of the tethering era, not an unconditional exact unlock trigger.
+
+For Synth Speed evaluation: aggregate original-Warp baseline MK1–MK7 separately from location-tethered Oizys/Quirinus/Rumina/Senectus/Ullr/Verminus sources. The original tree is a pre-Titan progression baseline for a Titan-focused calculator, whereas location-tethered node levels are stored and simulated per Warp location. Preserve the historical seven individual bonus rows, do not group them under Titan `warp_nodes` or merge their purchase levels with later node families.

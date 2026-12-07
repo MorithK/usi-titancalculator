@@ -284,3 +284,19 @@ All five save records are at these level caps in the accessible Dec 6/7 private 
 **Group at max:** `6^4 * 1.1^25 = 14041.7789026`, shown in-game as `5x Warp: Synth Improvement ×1.404e4`. The first four use the linear **increase above a base of ×1**, while fifth uses compounding. Do not substitute wiki's ×55 or ×105 interpretations; do not double-count the group's displayed ×1.404e4 as a sixth effect. The individual equation rules are **explicitly player-confirmed** and the max endpoint and group product match the in-game display. An intermediate-level independent regression test remains worthwhile, but isn't a reason to ignore confirmed formula definitions.
 
 **Supabase:** Created five separate `game_bonus_source_reference` original Massive Warp sources and five `game_bonus_effect_reference` Synth Speed effects. Effects 1–4 use `one_plus_rate_times_level` with per-level rates 0.1/0.05, effect 5 uses `power_from_level` with `factor_per_level=1.1`, with their individual max levels and `amount_purchased` as saved level field. Each effect is marked verified to player-confirmed/game-observed endpoint; none inserted in `warp_nodes` and no player saves or TS/React application code changed.
+
+
+## Fixture Synth Speed rows 1–4: exponential rule verified (2026-12-07)
+
+**Evidence:** four `amount_purchased` values directly decoded from player's full private **v0.90.2.3** save `Pasted text(20261207-143202).txt`, compared with individually displayed contributions in the older 65-entry [Synth Speed breakdown](../../bonuses/Synth/synth-speed.md). All four independently match `1.2 ^ amount_purchased` to UI display precision. The two snapshots were not simultaneous; the source levels are observed and the historical factor values agree, but this alone does not prove that all levels were unchanged at the earlier instant.
+
+| Fixture row | Save name | Saved level | Calculated `1.2^level` | Historical displayed multiplier |
+|---|---|---:|---:|---:|
+| 1 | `FixtureSynthSpeed1` | 35 | 590.6682291542425 | ×590.67 |
+| 2 | `FixtureSynthSpeed2` | 45 | 3657.261988008831 | ×3657.26 |
+| 3 | `FixtureSynthSpeed3` | 25 | 95.39621664406893 | ×95.4 |
+| 4 | **`FixtureTitanSynthSpeed1`** | 33 | 410.1862702460017 | ×410.19 |
+
+**Combined product** `1.2^(35+45+25+33)=1.2^138 = 84530211298.08649` (**×8.453e10**). The four source effects must be multiplied separately (or equivalently exponentiated by the sum of their levels), with **no extra grouped effect**. Row 4 belongs to the **Titan-era** fixture family; the first three have older `FixtureSynthSpeed*` keys. Do **not** invent `FixtureSynthSpeed4`.
+
+**Supabase verified:** Existing source identities remain unchanged; set the four `game_bonus_effect_reference` rows to `formula_key=power_from_level`, `formula_parameters={"factor_per_level":"1.2","level_field":"amount_purchased"}`, `verification_status=verified`. This reconciles four source factors, not the full overall Synth Speed ×1.13e162. No player saves or React/TypeScript code changed.

@@ -300,3 +300,23 @@ All five save records are at these level caps in the accessible Dec 6/7 private 
 **Combined product** `1.2^(35+45+25+33)=1.2^138 = 84530211298.08649` (**×8.453e10**). The four source effects must be multiplied separately (or equivalently exponentiated by the sum of their levels), with **no extra grouped effect**. Row 4 belongs to the **Titan-era** fixture family; the first three have older `FixtureSynthSpeed*` keys. Do **not** invent `FixtureSynthSpeed4`.
 
 **Supabase verified:** Existing source identities remain unchanged; set the four `game_bonus_effect_reference` rows to `formula_key=power_from_level`, `formula_parameters={"factor_per_level":"1.2","level_field":"amount_purchased"}`, `verification_status=verified`. This reconciles four source factors, not the full overall Synth Speed ×1.13e162. No player saves or React/TypeScript code changed.
+
+
+## Overdrive Synth Passive and Tier Bonus: formulas reconciled (2026-12-07)
+
+**Direct source:** [Game wiki Reactor / Overdrives](https://spaceidle.game-vault.net/wiki/Overdrive): Synth gives **+0.02× per tier-0 passive**, plus a separate **×2 Synth Speed per tier**. Every 100 passives tiers up the Overdrive; passives obtained at each successive tier become ten times stronger, and Overdrive charging takes ten times longer. Tier 20 ends charge progression and makes the active Synth Speed ×2 effect permanent.
+
+**Decoded full private game export** `Pasted text(20261207-143202).txt` (v0.90.2.3) confirms:
+
+| Save path | Saved value | Synth Speed calculation | Historic UI |
+|---|---:|---|---:|
+| `ODSynthPassive.amount_purchased` | `1.1111111111111111e21` | `1 + 0.02 × saved_value ≈ 2.222222222222222e19` | `Overdrive: Synth Passive ×2.22e19` |
+| `ODSynthTier.amount_purchased` | `20` | `2 ^ 20 = 1,048,576` | `Overdrive: Synth Tier Bonus ×1.05e6` |
+| `od_synth.highest_tier` | `20` | cross-check tier / permanent active eligibility | separate `Overdrive: Synth Active ×2` |
+| `od_synth.active` | `true` | active Synth Overdrive in this save | ×2 |
+
+**Critical distinction:** The saved enormous `ODSynthPassive.amount_purchased` plausibly represents **already accumulated tier-weighted passive strength**, not a raw count of charges. The 10× per-tier amplification is already reflected by the value used in the successful tooltip reconciliation: **do not multiply by an additional 10^tier**. The exact save field's internal accumulation mechanism has not yet been inspected in game code; the verified statement is that the direct saved value times 0.02 reproduces the historical effect to UI precision. Do not misinterpret `effect_multiplier:1` on the saved upgrade record as the Synth Speed multiplier.
+
+**Historical snapshot caveat:** The UI breakdown and current save are not proven time-aligned, but each effect matches its individually rounded contribution and wiki coefficient. The pair's latest levels are capped at tier 20, which strengthens the comparison. Source state `od_synth.charging=false` must NOT negate the permanent active ×2 at Tier 20; a capped Overdrive cannot charge and its active effect becomes permanent.
+
+**Supabase shared static effects updated and verified by SELECT:** `synth_speed.overdrive.synth_passive` uses `formula_key=one_plus_rate_times_level` with `per_level=0.02`, `level_field=amount_purchased` and accumulated passive semantics; `synth_speed.overdrive.synth_tier` uses `formula_key=power_from_level` with `factor_per_level=2`, `level_field=amount_purchased`, max tier 20 and optional `od_synth.highest_tier` consistency check. Neither factor is an extra aggregate. The **active ×2** source has not been assigned a new evaluator formula/condition in this update; its Tier-20 permanence is now documented for future modeling. No player save, warp node or app code was modified.

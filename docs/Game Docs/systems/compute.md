@@ -52,3 +52,8 @@ Two v0.90.2.3 exports bridge **Strata 7, UI iteration 6/6** to **Strata 8, UI it
 ### Growth selection versus earned bonuses (player-confirmed 2026-12-07)
 
 `TitanComputeController.strata_growths.SGSynthSpeed.active` (and corresponding `active` flags for other Growth tracks) indicates **the currently selected track receiving progression**, **not** whether the earned multiplier is active. **All previously earned Strata Growth bonuses remain applied** regardless of Growth selection. The cap is a separate quantity that **increases with completed Strata levels**; the player confirms **Synth Speed Growth cap ×20.2 with eight completed Strata levels**. Do **not** treat the cap as automatically being the current earned effect; derive earned bonus and cap separately. Precise level-to-bonus and completed-Strata-to-cap equations still need verification. See [Synth Speed formula evidence](../mapping/synth/synth-speed-formula-evidence.md).
+
+
+### New Help screenshot (2026-12-07)
+
+Game Help distinguishes Strata Tick frequency, Compute Throughput per tick, Strata Expertise penalties against Complexity, Iteration Point completion, and selected non-capped Growth tracks sharing tick progress equally. **Full Growth progress completion awards the indicated base increment**; completion of an entire Strata increases Growth caps. Player confirms **Synth Speed Base Growth +0.00125**, matching contemporary UI rather than older wiki +0.0125. The rule does **not** establish +0.00125 added directly *each tick*. See [Growth mapping](../mapping/Compute/strata-growth-targets.md).

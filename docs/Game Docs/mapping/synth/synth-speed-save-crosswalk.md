@@ -1,0 +1,109 @@
+# Synth Speed: source-to-save/reference crosswalk
+
+**Reviewed:** 2026-12-06. **Primary evidence:** current [65-entry Synth Speed bonus extract](../../bonuses/Synth/synth-speed.md) (1 flat + 64 multiplier labels), [older formula mapping](./synth-speed.md), and player's complete **game save v0.90.2.3** dated December 7 (3,258 JSON records). Compared against live Supabase `core_upgrade_cost_reference`, `warp_nodes`, `crew_alien_aspect_upgrade_reference`, and existing player reference design. The private game save is **not committed**.
+
+**Critical provenance caveat:** The bonus breakdown `Synth Speed: 1.13e162` is an **earlier historical snapshot**. The December 7 export is later. Its levels and active state **must not** be used to validate exact snapshot factors or reconstructed totals from the earlier file. The values below are display observations, **not formula constants**.
+
+## Status meanings
+
+- **direct**: the saved record/property is present, and its semantic identity strongly matches the UI source; the *effect equation is not verified*.
+- **grouped**: multiple known records or effects plausibly correspond to one `Nx` tooltip aggregate; exact member coefficients and full membership may still require verification.
+- **candidate**: likely matching key(s), but their source identity or mapping to the particular tooltip is not proved.
+- **unresolved**: no defensible specific save key yet; do not create one by guessing.
+
+These are **source-state reconciliation statuses**, distinct from calculation-formula verification. Current reconciliation distribution: **direct: 29, grouped: 12, unresolved: 13, candidate: 11**.
+
+## Complete raw-source crosswalk (65 entries)
+
+| # | Exact displayed source | Observed modifier | Saved record path / candidate | Owning domain / existing reference | Status | Notes |
+|---:|---|---:|---|---|---|---|
+| 1 | Synth Enhancer Core: S. Speed + 0.04 | +1.76 | CoreTitanSynthEnhancer5.amount_purchased; selected_nodes | core_upgrade_cost_reference #8 | **direct** | Flat effect from Titan Synth Enhancer; coefficient unverified. |
+| 2 | 2x Synth Enhancer Core: Synth Speed | x4 | CoreTitanSynthEnhancer5.selected_nodes | core_upgrade_cost_reference #8 | **grouped** | Two displayed multiplier contributions; do not collapse into flat bonus. |
+| 3 | Compute Strata: Growth Upgrades | x20.2 | TitanComputeController.strata_growths.SGSynthSpeed | Compute Strata Growth | **direct** | Level 15360 in latest save, separate from other Growth targets. |
+| 4 | Alien Synth: Alien Integration | x8 | AlienIntegrationT1.amount_purchased | Alien Synth | **direct** | Tier-1 integration record exists; exact multiplier not derived. |
+| 5 | Alien Synth: Antum Concentrate | x1.94872 | Unresolved; Alien Synth inventory/progression | Alien Synth | **unresolved** | No matching standalone Antum Concentrate save_name; may be derived from materials. |
+| 6 | Module: Synth Speeder | x9 | Modules.modules_load.SynthSpeeder | Synth Modules | **direct** | Latest: active=true, tier=2, level=10; activation gating required. |
+| 7 | 9x Synth: Synth Synth Speed | x30.9 | SynthSynthSpeed, SynthSynthSpeed2–8, SynthSynthSpeed12 | Synth regular upgrades | **grouped** | Exactly nine save records; suffix jumps to 12. Pre-Titan Titan-entry completion. |
+| 8 | Fixture: Synth Speed Fixture | x590.67 | FixtureSynthSpeed1 | Fixtures Row 1 | **direct** | Latest purchased level 35; pre-Titan prerequisite. |
+| 9 | Fixture 2: Synth Speed Fixture | x3657.26 | FixtureSynthSpeed2 | Fixtures Row 2 | **direct** | Latest purchased level 45; pre-Titan prerequisite. |
+| 10 | Fixture 3: Synth Speed Fixture | x95.4 | FixtureSynthSpeed3 | Fixtures Row 3 | **direct** | Latest purchased level 25; pre-Titan prerequisite. |
+| 11 | Fixture 4: Synth Speed Fixture | x410.19 | FixtureTitanSynthSpeed1 | Fixtures Row 4 | **direct** | Latest purchased 33; Titan-era. Not FixtureSynthSpeed4. |
+| 12 | Shard: Manifest Shard X | x6.65 | VoidDeviceArea.harmony_data.Permamanifest_shard | V-Device permanent slot | **direct** | manifest_shard_10, resonance 800000; Key-slot unlock pre-Titan. |
+| 13 | Shard: Flex Shard XI | x160 | VoidDeviceArea.harmony_data.Permaflex_shard | V-Device permanent slot | **direct** | flex_shard_11, resonance 10000000; Key-slot unlock pre-Titan. |
+| 14 | 2x Shard: Synth Shard XIV | x2.400e4 | VoidDeviceArea.harmony_data.ShardSlotBlue; link_data_load.Red_Blue; antumbra_dissonance | V-Device live board | **grouped** | Synth Shard XIV Red Synth ×1.60e4 and Antumbra Dissonance ×1.5 give ×2.4e4; link/equip contingent. |
+| 15 | Reinforce: Task List Upgrade | x4 | Candidate: Reinforce5; R145Synth | Reinforce / Task List | **candidate** | Task List completion is pre-Titan; neither key proven to be this specific displayed effect. |
+| 16 | Ship: Titan Utilities | x5.40e7 | PlayerInfo.cores / ShipLoadout | Titan Ship Utilities | **candidate** | Composite from current Titan utility configuration, not one numeric save key. |
+| 17 | 2x Powercell: Synth Speed | x430.78 | ReactorController.powercells_save_order; powercell source unresolved | Reactor Powercells | **candidate** | Grouped two effects; controller order is not a verified source-level mapping. |
+| 18 | Overdrive: Synth Active | x2 | od_synth.active; ODSynthSpeed.amount_purchased | Overdrive Synth | **direct** | Active effect must honor od_synth.active; newer snapshot active=true. |
+| 19 | Overdrive: Synth Passive | x2.22e19 | ODSynthPassive.amount_purchased | Overdrive Synth | **direct** | Level found; passive factor equation unresolved. |
+| 20 | Overdrive: Synth Tier Bonus | x1.05e6 | ODSynthTier.amount_purchased; od_synth.highest_tier | Overdrive Synth | **direct** | Tier state found; formula unverified. |
+| 21 | Reactor: Massive Reactor | x7.25e8 | MassiveReactor.amount_purchased | Reactor | **direct** | Purchased flag present; multiplier source semantic direct. |
+| 22 | 6x Research: Improved Synthing | x7.12 | Candidate: SynthResearchSpeed1,3–10 | Research/Synth upgrades | **grouped** | 9 related saved upgrades vs UI count 6; member contributions NOT yet identified. |
+| 23 | 31x Research: Synth Speed | x1009.74 | Candidate: FRSynthSpeed1–16,18–27; FRTitanSynthSpeed1–7 | Fundamental Research | **grouped** | 26 FR Synth Speed records; screenshot groups 31. Cannot assign the exact 31 components yet. |
+| 24 | Research: Normal Research Mastered | x3.95e9 | Pre-Titan Research completion; no unique key | Research baseline | **candidate** | Required to be maxed at Titan entry; identify specific aggregator record before coding. |
+| 25 | 2x Warp: Materials Improvement | x10.13 | WarpMaterials1; WarpMaterials2 | Warp pre-Titan | **grouped** | Two records fit 2x label; family and counts observed; exact effects unverified. |
+| 26 | Warp: Synth Improvement MK 1 | x2.59 | WarpSynthSpeed1 | Warp pre-Titan | **direct** | Synth Improvement MK1 candidate linked by numbered key. |
+| 27 | Warp: Synth Improvement MK 2 | x3.39 | WarpSynthSpeed2 | Warp pre-Titan | **direct** | MK2 source candidate. |
+| 28 | Warp: Synth Improvement MK 3 | x11.47 | WarpSynthSpeed3 | Warp pre-Titan | **direct** | MK3 source candidate. |
+| 29 | Warp: Synth Improvement MK 4 | x6.19 | WarpSynthSpeed4 | Warp pre-Titan | **direct** | MK4 source candidate. |
+| 30 | Warp: Synth Improvement MK 5 | x131.5 | WarpSynthSpeed5 | Warp pre-Titan | **direct** | MK5 source candidate. |
+| 31 | Warp: Synth Improvement MK 6 | x95.4 | WarpSynthSpeed6 | Warp pre-Titan | **direct** | MK6 source candidate. |
+| 32 | Warp: Synth Improvement MK 7 | x97.66 | WarpSynthSpeed7 | Warp pre-Titan | **direct** | MK7 source candidate. |
+| 33 | Warp: Synth Systems | x1.05 | WarpSynthSystems | Warp pre-Titan | **direct** | Exact semantic save key. |
+| 34 | 5x Warp: Synth Improvement | x1.404e4 | WarpSynthSpeedCapital1–5 | Warp pre-Titan | **grouped** | Five distinct records match 5x label; verify contribution membership. |
+| 35 | 3x Residuum: Synth Speed | x151.69 | Candidate: residual/Residuum upgrade families | Warp Residuum | **unresolved** | No single 3-member Synth Speed Residuum family identified. |
+| 36 | 2x Oizys: Synth Speed | x36 | OizysSynthSpeed, OizysSynthSpeed2 | Warp Oizys (pre-Titan) | **grouped** | Two nodes; absent from Titan-only warp_nodes reference. |
+| 37 | 2x Quirinus: Synth Speed | x36 | QuirinusSynthSpeed1, QuirinusSynthSpeed2 | Warp Quirinus (pre-Titan) | **grouped** | Two nodes; absent from Titan-only warp_nodes reference. |
+| 38 | 2x Rumina: Synth Speed | x81 | RuminaSynthSpeed, RuminaSynthSpeed2 | Warp Rumina (pre-Titan) | **grouped** | Two nodes; absent from Titan-only warp_nodes reference. |
+| 39 | 2x Senectus: Synth Speed | x6.25 | SenectusSynthSpeed, SenectusSynthSpeed2 | warp_nodes Senectus | **grouped** | Both existing Supabase warp_nodes reference rows (max level 10). |
+| 40 | 2x Ullr: Synth Speed | x9 | UllrSynthSpeed; UllrSynth2 | warp_nodes Ullr | **candidate** | Both existing Supabase warp_nodes rows; verify UllrSynth2's exact target before treating as second Synth Speed factor. |
+| 41 | Cyber Specialist: Mathematical Materials | x2229.43 | Crew.crew_load.second.upgrades.mathematical_materials.level | Crew (Cyber Specialist) | **direct** | Current level 50; do not confuse Crew member index with splice_second. |
+| 42 | Cyber Specialist: Synth Enjoyer | x1.34e4 | Crew.crew_load.second.upgrades.synth_enjoyer.level | Crew (Cyber Specialist) | **direct** | Current level 50. |
+| 43 | Materials Engineer: Steady Hand | x3343.64 | Crew.crew_load.fourth.upgrades.steady_hand.level | Crew (Materials Engineer) | **direct** | Current level 50. |
+| 44 | Materials Engineer: Coordinated Synthing | x3343.64 | Crew.crew_load.fourth.upgrades.coordinated_synthing.level | Crew (Materials Engineer) | **direct** | Current level 50. |
+| 45 | Materials Engineer: Masterful Synthing | x4457.86 | Crew.crew_load.fourth.upgrades.masterful_synthing.level | Crew (Materials Engineer) | **direct** | Current level 50. |
+| 46 | Crew Mastery: Synth Mastery | x5 | MasterySynth | Crew Mastery | **direct** | First distinct Synth Mastery upgrade, purchased 1. |
+| 47 | Crew Mastery 2: Synth Mastery | x5 | MasterySynth2 | Crew Mastery | **direct** | Second distinct Synth Mastery upgrade, purchased 1. |
+| 48 | 15x Ingenuity: Ingenuity Synth Speed | x15.41 | Crew.crew_load.*.stats.Ingenuity; FRIngenuity* | Crew/Research | **unresolved** | 15x group may be derived from multiple Ingenuity stats/bonuses, not a single saved level. |
+| 49 | 4x Ingenuity: Ingenuity Savant | x2.86 | Crew stats/upgrades; potential Ingenuity Savant source | Crew | **unresolved** | Four contributing effects not independently identified. |
+| 50 | Spliced Materials Engineer: Enhanced Synthing | x49.37 | Splice.crew_save.splice_second.aspects.Yttaldar.upgrade_levels.S2YSynth (candidate) | Spliced Materials Engineer | **candidate** | Supabase crew_alien_aspect_upgrade_reference has Enhanced Synthing, save key NULL. Need confirm S2YSynth vs S2YSynth2 correspondence. |
+| 51 | Spliced Materials Engineer: Corrupt Synthing | x62.18 | Splice.crew_save.splice_second.aspects.Yttaldar.upgrade_levels.S2YSynth2 (candidate) | Spliced Materials Engineer | **candidate** | Supabase crew_alien_aspect_upgrade_reference has Corrupt Synthing, save key NULL. Do not set FK yet. |
+| 52 | 2x Splicing: Synth Adaptation | x3.6 | Splice.crew_save.splice_second.adaptation_upgrades (candidate) | Splicing | **unresolved** | Two Synth Adaptation contributors not individually identified. |
+| 53 | 3x Splicing Humanity: Synth Support | x15.63 | Splice.crew_save.* / Humanity upgrade records (candidate) | Splicing Humanity | **unresolved** | Three contributions; require distinct game keys and effects. |
+| 54 | 19x Achievement: Synth Infinite Achievement | x6.12 | Achievement milestones; no exact group mapping | Achievements | **unresolved** | 19 contributing achievements from various records, not one game save key. |
+| 55 | AI: AI Synth | x1.1 | AIAccSynth2 (candidate) | AI | **candidate** | Related AI Synth unlock exists; verify this exact x1.1 source. |
+| 56 | AI Fleet: AI Synth | x1.1 | AIAccSynth2 / FleetAIAccumulationUpgrades (candidate) | AI Fleet | **candidate** | Distinguish from ordinary AI Synth effect. |
+| 57 | 3x Reinforce: Reinforce Bonus | x2500 | Reinforce records; provenance TBD | Reinforce | **unresolved** | Three group contributors pre-Titan/possibly cross-era; no verified three-key match. |
+| 58 | 4x Reinforce: Synth Speed | x2.000e4 | R102SynthSpeed, R122SynthSpeed, R145Synth (candidate) | Reinforce | **unresolved** | Three strong keys but 4x UI count; one contributor missing or semantics differ. |
+| 59 | Reinforce: Titan Building | x4 | Reinforce5 / Titan entry state | Reinforce | **candidate** | Titan Building effect exists in tooltip, exact save key not established. |
+| 60 | Reintegration: Reintegration | x2 | R156Reintegration / region progression | Reintegration | **candidate** | Reintegration event/upgrade is identified, exact effect contribution unverified. |
+| 61 | Fleet: Battle Clear Bonus | x10.83 | FleetGalaxy*; other Fleet progression data | Fleet | **unresolved** | Battle Clear Bonus may depend on cleared sectors, not one upgrade save_name. |
+| 62 | Fleet Unstable: Unstable Synth Speed | x2006.67 | FleetGalaxy* unstable-mode progression | Fleet Unstable | **unresolved** | May be dynamic, not completed static Fleet 1–10 baseline. |
+| 63 | 9x Fleet: Synth Speed | x8139.55 | FleetGalaxy* artifact upgrade progression | Fleet | **grouped** | 9x represents multiple Fleet effects; ownership and specific nodes unverified. |
+| 64 | Fleet: Void Energy Replacement | x2 | FleetGalaxy* / galaxy bonuses | Fleet | **unresolved** | Void Energy Replacement source not mapped to exact node key. |
+| 65 | Fleet: Synth Plans | x10 | FleetGalaxy* / galaxy bonuses | Fleet | **unresolved** | Synth Plans source not mapped to exact node key. |
+
+## Verified state structures and database reuse
+
+1. **Core Enhancer**: `CoreTitanSynthEnhancer5` exists with `amount_purchased=44` and `selected_nodes` milestones 20/40. Existing **`core_upgrade_cost_reference.core_upgrade_id=8`** owns its reference via `game_component_id=TitanSynthEnhancer`, `game_upgrade_prefix=CoreTitanSynthEnhancer`. Reuse its core reference instead of duplicating core levels/costs. The flat +0.04 and grouped multiplicative effects have separate effect records, not one formula.
+2. **Compute**: `TitanComputeController.strata_growths.SGSynthSpeed` level **15360**, unlocked and visible in this newer save. The canonical source `compute.strata_growth.synth_speed` and Synth Speed effect already exist in `game_bonus_source_reference` and `game_bonus_effect_reference`; **update its missing game_save_key to `SGSynthSpeed`**.
+3. **Synth modules**: `Modules.modules_load.SynthSpeeder` has `active:true,level:10,tier:2,removed:false,locked:false`. Activation and level/tier must both be resolved; the `SynthModuleArea.module_order` array is not the active-module state.
+4. **Synth upgrades**: exactly nine existing `SynthSynthSpeed` records: no suffix and suffixes **2,3,4,5,6,7,8,12**. The grouped `9x Synth` name is **not** a source ID. The pre-Titan gate makes applicable normal Synth upgrades through T17 a completed Titan-entry baseline.
+5. **Fixtures**: normal `FixtureSynthSpeed1/2/3` have `amount_purchased=35/45/25`, while **Titan Fixture Row 4** is **`FixtureTitanSynthSpeed1`** with level 33. Rows 1–3 form pre-Titan gate; Row 4 is Titan-era and mutable.
+6. **Shards**: permanent slots `VoidDeviceArea.harmony_data.Permamanifest_shard` holds `manifest_shard_10`; `Permaflex_shard` holds `flex_shard_11`. Their permanent Key-slot unlock is pre-Titan, although actual resonance/effects are read from the equipped Shard state. Ordinary **Synth Shard XIV** in `ShardSlotBlue` requires the active **Red_Blue** edge for Red Synth Speed, plus independently earned Antumbra Dissonance. The tooltip's **×2.400e4 = ×1.60e4 × ×1.5** corresponds to two contributions from one Shard, not two Shard objects.
+7. **Overdrive**: `od_synth` carries `active` and `highest_tier`; `ODSynthSpeed`, `ODSynthPassive`, `ODSynthTier` carry numeric progression. `effect_multiplier:1` is a game save field and **not** a verified bonus output.
+8. **Crew**: current `Crew.crew_load.second.upgrades` holds Cyber Specialist `mathematical_materials` and `synth_enjoyer`; `Crew.crew_load.fourth.upgrades` holds Materials Engineer `steady_hand`, `coordinated_synthing`, and `masterful_synthing`. All five have level 50 in the newer save. Two `MasterySynth` records are separate.
+9. **Splicing**: `Splice.crew_save.splice_second.aspects.Yttaldar.upgrade_levels` has both `S2YSynth:50` and `S2YSynth2:50`. Existing `crew_alien_aspect_upgrade_reference` has Enhanced Synthing and Corrupt Synthing rows for crew_id 2, but **both `game_save_key` values are null**. Do not guess which saved key maps to which reference row.
+10. **Warp**: pre-Titan Warp `WarpSynthSpeed1…7`, `WarpSynthSpeedCapital1…5`, Oizys/Quirinus/Rumina are separate save records and **not present in the Titan-only `warp_nodes` reference**, by design. Post-Titan **SenectusSynthSpeed/SenectusSynthSpeed2** and **UllrSynthSpeed/UllrSynth2** already exist in `warp_nodes`; their player levels are held in `player_warp_nodes`. `UllrSynth2` target identity needs an additional tooltip test. Verminus Synth upgrades exist but were level zero and **are absent from the earlier 65-entry snapshot**, so do not inject them into that breakdown.
+11. **Research**: new grouping evidence says `31x Research: Synth Speed` counts individual Research contributions. Latest save contains **26** `FRSynthSpeed*` records and **7** `FRTitanSynthSpeed*` records. These are **candidate families**, not yet the proven exact 31 items. Do not force a 26+5 membership to fit the label.
+12. **Fleet/Reinforce**: these gameplay families include multiple records/galaxy nodes and mutable progression. The Titan entry gate fixes Fleet galaxies/artifacts through Galaxy 10 and specified pre-Titan Task List upgrades, but **does not make later Fleet/Unstable or Reintegration effects static by default**.
+
+## Work remaining before formula seeding
+
+- Link stable individual sources to the canonical Supabase table **only for directly identified save identities**; never mass-import one source per display label or one `Nx` aggregate as a source.
+- Resolve **group membership** for Research 6x/31x, Residuum 3x, Ingenuity 15x/4x, Reinforce 3x/4x and Fleet 9x from discrete upgrade definitions.
+- Identify **Powercells, Titan Utilities, base/reinforcement, AI and Fleet Unstable** state/effect keys.
+- Add controlled before/after or exact aligned save + bonus breakdown tests for the **65** displayed observations, beginning with a flat Enhancer source, Compute Growth, Synth module, Titan Fixture, Warp Senectus and conditional Synth Shard effects.
+- Produce explicit **known-source contribution with incomplete status** until all required factors, activation conditions and formulas are verified. Never substitute unknown contribution ×1 silently.
+
+**No React/TypeScript code changes were made.**

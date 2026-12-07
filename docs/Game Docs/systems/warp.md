@@ -270,3 +270,20 @@ The [original Warp Upgrades wiki table](https://spaceidle.game-vault.net/wiki/Wa
 ### Three Warp upgrade families (player-confirmed 2026-12-07)
 
 Distinguish: **(1) original Warp Upgrades** `WarpSynthSpeed1`–`WarpSynthSpeed7`; **(2) Massive Warp Upgrades** `WarpSynthSpeedCapital1`–`WarpSynthSpeedCapital5`; **(3) location-specific Tether Warp Upgrades** from the sector-126/Oizys era onward. Categories (1) and (2) are **pre-Titan** and do **not** belong to tether-location `warp_nodes`. The historical Synth Speed tooltip groups five Massive upgrades into `5x Warp: Synth Improvement ×1.404e4`; this is one display aggregate for five separate saved purchases, **not** a formula or independent sixth effect. The individual Massive Warp multipliers remain unverified; do not reuse the original MK1–MK7 power rules or tethered Warp linear coefficients without their own definitions.
+
+
+## Massive Warp Synth Improvement: wiki/source discrepancy (2026-12-07)
+
+Player directed us to [wiki Massive Warp Upgrades](https://spaceidle.game-vault.net/wiki/Warp_Drive). Five rows named Synth Improvement appear there. In ascending dependency order:
+
+| Capital save (positional crosswalk) | Saved/max level | Wiki wording | Wiki max multiplier |
+|---|---:|---|---:|
+| WarpSynthSpeedCapital1 | 50/50 | Synth Speed x1.1 (+1.1 Per Level) | x55 |
+| WarpSynthSpeedCapital2 | 100/100 | Synth Speed x1.05 (+1.05 Per Level) | x105 |
+| WarpSynthSpeedCapital3 | 100/100 | Synth Speed x1.05 (+1.05 Per Level) | x105 |
+| WarpSynthSpeedCapital4 | 100/100 | Synth Speed x1.05 (+1.05 Per Level) | x105 |
+| WarpSynthSpeedCapital5 | 25/25 | Synth Speed x1.1 (x1.1 Per Level) | x10.83 |
+
+All five save records are at these level caps in the accessible Dec 6/7 private v0.90.2.3 exports. Note that the first FOUR wiki upgrades use ADDITIVE (+... Per Level) notation, while the fifth uses MULTIPLICATIVE (x... Per Level). Multiplying all five stated maximum factors gives **55 x 105^3 x 1.1^25 = x689,838,955.7243245**, whereas the older Synth Speed tooltip grouped **5x Warp: Synth Improvement x1.404e4**. The difference is approximately 49,134-fold, far too large for rounding. The matching numbered Capital save keys to repeated wiki names is currently a *positional inference*, not an independently demonstrated exact ID mapping.
+
+**Outcome:** The wiki DOES have all five definitions, correcting prior documentation that claimed they were unavailable; however the grouped UI value cannot yet be independently reconciled with the wiki maxima. Do not promote the combined formula or silently seed incorrect static effects. Investigate in-game additive-vs-multiplicative aggregation and membership of the 5x grouped contributions. Pre-Titan Massive Warp remains distinct from both original MK1–MK7 and location tethered warp_nodes.

@@ -65,3 +65,8 @@ Three consecutive game saves confirm selected `SGOverdrive.progress` **4→5→0
 
 
 **Strata Growth Multiplier (player-confirmed 2026-12-07):** multiplies **Growth gained on completion of the Growth progress bar**, not per-tick progress or the earned permanent stat multiplier directly. The controlled Overdrive test yielded **+9.8772097931** Growth levels upon full completion. Save contains Growth Multiplier upgrade records `StrataGrowthMultiplier` level 12, `UllrStrataGrowthMultiplier` level 10, and `VerminusStrataGrowthMultiplier` level 0; their effective combined numerical modifier is still to be validated. [Full evidence](../mapping/Compute/strata-growth-controlled-tick-test.md).
+
+
+### Controlled Growth test correction (2026-12-07)
+
+Player's stat breakdown confirms **Strata Growth Multiplier ×4.94** from Compute ×1.79586, Ullr ×1.25, Fleet New Growth ×1.1 and Fleet Strata Growth ×2 (unrounded product from displayed components ×4.938615). The controlled Overdrive save level delta **+9.8772097931** is **approximately twice** the effective multiplier, implying **two bar completions** between the second and third export rather than a single bar awarding +9.877. This count is inferred from numerical agreement, not directly saved. Candidate `Growth level gained = bar completions × effective multiplier`; earlier one-completion wording is superseded. [Detailed arithmetic](../mapping/Compute/strata-growth-controlled-tick-test.md).

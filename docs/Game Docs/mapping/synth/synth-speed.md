@@ -348,3 +348,10 @@ Imported baseline (+ guest/auth workspace changes)
 **Player-confirmed Titan Task List prerequisite:** Complete regular Synth materials **through Tier 17 (T17)** to Infinite, **all Tier 1 (T1) Alien Synth materials**, and **Fixtures Rows 1–3**. Regular Synth materials are organized in **tiers**; Fixtures are organized in **rows**. Do not say “Fixtures through T17”, and do not imply Tier 2 Alien Synth is a prerequisite.
 
 **Wiki cross-check:** [Synth](https://spaceidle.game-vault.net/wiki/Synth) separates regular recipes from Alien Synth recipes and identifies Fixture Rows 1–3 separately from Row 4. The wiki says Fixture Row 4 unlocks at sector 150 upon completing the second task list, consistent with Rows 1–3 being the relevant pre-Titan set. The exact Task List requirements above were supplied by the player, not independently transcribed from a Task List page.
+
+
+## Save-key reconciliation completed (2026-12-06)
+
+The [65-row Synth Speed save/reference crosswalk](./synth-speed-save-crosswalk.md) compares the newest raw bonus breakdown with the **later** v0.90.2.3 complete player save and current Supabase references. **29** raw labels have a direct matching state location, **12** are recognized grouped sources/effects, **11** have candidate matches, and **13** remain unresolved. These are identity classifications, **not verified formulas**. Note `FixtureTitanSynthSpeed1` for Titan Fixture Row 4, `TitanComputeController.strata_growths.SGSynthSpeed`, `VoidDeviceArea.harmony_data.Permamanifest_shard/Permaflex_shard`, and active Synth Shard XIV requiring Red–Blue link plus separately earned Dissonance. Save timestamp and raw stat breakdown are from **different snapshots** and must not be compared numerically as one state.
+
+The initial Supabase identity seed now has **28 canonical sources** and **30 effects** across all stats (including **27 Synth Speed effects**), all with unresolved formulas. Existing Crew, Warp and Core reference tables remain the owners of their upgrade definitions.

@@ -202,3 +202,22 @@ The Verminus nodes share the same reference-defined formula and max combined **�
 **Player-confirmed:** **Synth Improvement MK1–MK7 are original pre-Titan Warp upgrade-tree purchases** (`WarpSynthSpeed1` … `WarpSynthSpeed7`), **not** location-tether upgrades. Location-specific Warp Tethering begins in the sector-126 progression era, with Oizys starting at difficulty 126. The game's [Warp Drive wiki](https://spaceidle.game-vault.net/wiki/Warp_Drive) separately lists the original **Warp Upgrades** tree and later **Warp Tethering** location upgrades; tethering unlock also requires finishing the massive upgrade tree and Galaxy 6 BB3.
 
 **Modeling rule:** Original-tree MK1–MK7 Synth Speed effects are tracked as **pre-Titan baseline source IDs** and must **not** be inserted as Titan `warp_nodes`. For the Titan calculator their completed prerequisite state is different from **location-specific Tethered Warp** node levels, including Senectus/Ullr/Verminus. The older crosswalk correctly classified all seven as pre-Titan; this note makes the boundary and sector-126 meaning explicit. Numerical MK1–MK7 per-level formulas should still be audited from the original wiki tree independently, not inferred from later Skein nodes.
+
+
+## Original Warp Synth Improvement MK1–MK7: all seven formulas independently reconciled (2026-12-07)
+
+**Source of per-level factors/max levels:** [Unnamed Space Idle Wiki, Warp Drive — original Warp Upgrades](https://spaceidle.game-vault.net/wiki/Warp_Drive), *not* the later Tether Warp location tree. **Saved purchased levels:** directly extracted seven `WarpSynthSpeed1`…`WarpSynthSpeed7` records from player's new game v0.90.2.3 export dated 2026-12-07 14:32 (private; not committed). **Comparison:** older 65-entry Synth Speed tooltip shows matching individually rounded MK1–MK7 factors. Thus both exact save levels and effect formulas have independent cross-checks.
+
+| Original-tree upgrade | Save name | Purchased/max | Factor per level | Exact formula | Calculated factor | Earlier UI rounded |
+|---|---|---:|---:|---|---:|---:|
+| Synth Improvement MK1 | `WarpSynthSpeed1` | 10/10 | ×1.10 | `1.1^10` | 2.5937424601 | ×2.59 |
+| Synth Improvement MK2 | `WarpSynthSpeed2` | 25/25 | ×1.05 | `1.05^25` | 3.3863549409 | ×3.39 |
+| Synth Improvement MK3 | `WarpSynthSpeed3` | 50/50 | ×1.05 | `1.05^50` | 11.4673997858 | ×11.47 |
+| Synth Improvement MK4 | `WarpSynthSpeed4` | 10/10 | ×1.20 | `1.2^10` | 6.1917364224 | ×6.19 |
+| Synth Improvement MK5 | `WarpSynthSpeed5` | 100/100 | ×1.05 | `1.05^100` | 131.5012578463 | ×131.5 |
+| Synth Improvement MK6 | `WarpSynthSpeed6` | 25/25 | ×1.20 | `1.2^25` | 95.3962166441 | ×95.4 |
+| Synth Improvement MK7 | `WarpSynthSpeed7` | 5/5 | ×2.50 | `2.5^5` | 97.65625 | ×97.66 |
+
+**Full-precision product** over the seven individual contributions is approximately **×764,007,890.4205432**. Always multiply unrounded internal factors; rounded tooltip contributions produce inaccurate aggregate products. Formula type for each is `power_from_level` with a **distinct** per-level base; specifically **NOT** `1 + bonus_per_level × purchased_level` (that linear model is appropriate for the later Senectus/Ullr/Verminus location tether Synth nodes, not MK1–MK7).
+
+**Scope:** Player explicitly clarified MK1–MK7 are original *pre-Titan*, *global Warp upgrade-tree* purchases, not upgrades associated with a later tether location. They should not be seeded into Titan/location `warp_nodes`. Their source identities can later be represented as separate static original-tree references or pre-Titan completed baseline effects. The latest game save has all at cap; this alone does not prove every unrelated Titan-entry state includes identical purchased levels without checking progression gating. No user player saves or application code were changed.

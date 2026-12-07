@@ -334,3 +334,19 @@ The **original pre-Titan global Warp Upgrade tree** contains **two** differently
 **Combined:** `(1+0.25*4) * 1.5^4 = 2 * 5.0625 = 10.125`, which rounds to the historic **×10.13**. The [wiki Warp Drive original upgrades table](https://spaceidle.game-vault.net/wiki/Warp_Drive) labels the two rows Materials Improvement and describes ×1.25 or ×1.5 per level, but its notation/total-effect column may conflate additive and compounding interpretations; do not assume displayed ×5 / ×5.06 are correct effect contributions to the observed Synth Speed grouping. This source family must **not** be inserted in location-tethered `warp_nodes`.
 
 **Verification scope:** Paired candidate formulas reproduce the game's combined tooltip factor to UI precision and fit both save levels. **Individual current-effect tooltips at another level were not captured**, so the curves and attribution have **identified/candidate** status rather than fully verified. The older Synth Speed tooltip is not timestamp-aligned with the later save. **Supabase:** created two canonical `game_bonus_source_reference` entries and two separate `game_bonus_effect_reference` entries with `one_plus_rate_times_level` (rate .25) and `power_from_level` (factor 1.5); both remain status `identified`. No player saves or React/TypeScript were modified.
+
+
+## Original Warp Materials Improvements: PLAYER VERIFIED individual effects (2026-12-07)
+
+**This supersedes the previous 'candidate/identified' status for both Synth Speed formula rows.** The player loaded an **old save** and inspected the **actual Current Effect** on **both** distinct original Warp Materials Improvement upgrades at max level 4/4 (not the wiki's theoretical total-effect text):
+
+| Upgrade | Saved key | General scaling | Salvage Amount Multiplier at L4 | Compute Speed at L4 | Synth Speed at L4 |
+|---|---|---|---:|---:|---:|
+| Materials Improvement 1 | `WarpMaterials1` | `1 + 0.25 * L` | ×2 | ×2 | ×2 |
+| Materials Improvement 2 | `WarpMaterials2` | `1.5 ^ L` | ×5.0625 | ×5.0625 | ×5.0625 |
+
+**Both bonuses apply to all THREE independent stat targets.** Each individual stat receives the multiplied combined effect `(1+0.25*4)*1.5^4 = 10.125`, which the historic Synth Speed tooltip displays as `2x Warp: Materials Improvement ×10.13`. The wiki incorrectly gives **×5** for Materials Improvement 1's at-cap effect. Player-confirmed actual in-game Current Effect **×2** supersedes the wiki; the wiki's second maximum **×5.06** is rounded correctly.
+
+**Data-model guidance:** two *upgrade sources* and three target effects for each (total six source-to-stat effects), not six upgrades. They belong to the **original pre-Titan Warp tree**, NOT tethered `warp_nodes`. Precise canonical Salvage Amount and Compute Speed stat codes are NOT yet established in Supabase; do not silently equate Compute Speed with Compute Throughput, nor create a made-up Salvage stat. Preserve these two additionally verified stat targets as documented future effect-reference work.
+
+**Supabase:** Updated two `game_bonus_source_reference` entries and the two already existing Synth Speed `game_bonus_effect_reference` rows to `verification_status='verified'`, recording user old-save measurements and game-vs-wiki discrepancy. No new Salvage/Compute effect rows until their stat identities are grounded. No player saves or React/TypeScript files changed.

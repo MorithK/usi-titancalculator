@@ -98,3 +98,18 @@ Both exports decoded by decompressing the base64-gzip save and reading newline-s
 **Initialization modeling decision (player-provided assumption, 2026-12-06):** Treat the newly unlocked `SGOverdrive` Growth as starting at **level 0** at the precise unlock moment (Strata 8 entry). The follow-up save records `level:1772.43461601217` because it was not captured instantly at unlock; this observed later level must not be used as an initial/default value. The starting level of 0 is a **working assumption**, not directly verified by a save captured at the unlock boundary. If later evidence contradicts it, revise the rule. The save pair also has changes to other Growth levels and active selection; this is an observed transition, not an isolated mutation of one field.
 
 **Mapping:** Canonical `SGOverdrive` track belongs to Compute, targets Reactor's `overdrive_charge_speed`. Track availability should depend on verified Strata progression/record presence and distinct `hidden`, `unlocked` and `active` fields, rather than a rule requiring Strata 8 completion. Earlier hypotheses in this document are superseded by this evidence.
+
+
+## In-game Strata Help confirmation (2026-12-07)
+
+Player supplied an in-game Help screenshot and confirmed **Synth Speed Base Growth +0.00125** (current displayed value; older wiki gives +0.0125, likely outdated).
+
+Help states:
+- **Strata Ticks** drive upgrades; tick progress depends on **Compute Throughput**.
+- If **Strata Expertise** is below upgrade **Complexity**, progress per tick is reduced.
+- Upgrades with at least one level completed contribute to Expertise gain every Strata Tick (exact wording: "For every upgrade you have completed at least 1 level of, you will gain Strata Tick every Expertise"; ambiguous formula).
+- Finishing all upgrades completes an **Iteration** and awards **one Iteration Point**; upgrades return with higher costs and Complexity.
+- Finishing all Iterations completes the **Strata**, unlocks the next Strata, resets Expertise and increases Growth stat caps.
+- **Growth** progress from ticks is divided evenly among *selected non-capped Growths*. A **full Growth progress completion** increases its bonus by the indicated amount.
+
+**Important:** Player calls +0.00125 "per tick", but the Help separates per-tick progress from per-completion stat increases. Treat +0.00125 as the confirmed **Base Growth** value, not proof that each tick directly adds +0.00125 to Synth Speed. Growth Multiplier, progress completion threshold, cap scaling and earned-bonus equation remain to be verified. Earned bonuses stay active regardless of which Growth is currently selected for progress.

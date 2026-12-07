@@ -413,61 +413,38 @@ There are **two distinct axes**, and they must not be conflated:
 This supersedes earlier shorthand that partitioned bonuses simply into “pre-Titan static” vs “Titan dynamic.” That shorthand was incomplete.
 
 
-## Direct Titan-entry versus later Synth Speed bonus breakdown comparison (2026-12-07)
+## AUTHORITATIVE CORRECTION: freshly EQUIPPED Titan versus current Synth Speed (2026-12-07)
 
-**Best available boundary evidence:** Player supplied two **full displayed breakdowns**, first captured **immediately after equipping the Titan vessel**, second the **current** Titan-progressed breakdown (not a save record and not necessarily at the identical configuration). Entry displayed Synth Speed **1.13e144**, base **1**, flat **+3.03** from `Synth Booster Core: S. Speed +0.03`, flat subtotal **4.03**, total multiplicative **2.81e143**. Current displayed Synth Speed **1.37e162**, base **1**, flat **+1.76** from `Synth Enhancer Core: S. Speed +0.04`, subtotal **2.76**, total multiplicative **4.96e161**. Overall roughly **×1.21238938e18** change. Do not substitute the earlier historical **1.13e162** snapshot from other comparisons.
+**Supersedes the preceding comparison that mistakenly called an *unlocked but not equipped* vessel export the Titan-entry baseline.** Player corrected the source: first historical export was taken after **unlocking** Titan but **BEFORE equipping** it. The true immediately **equipped** Titan extraction is below. This correction changes the classification of several equipment bonuses but not the displayed total of ×1.13e144.
 
-### Same named groups with changed values (observed variable candidates)
+### Correct freshly equipped Titan snapshot
 
-| Game tooltip group | At Titan equip | Current | Current / entry (rounded inputs) |
-|---|---:|---:|---:|
-| Research: Synth Speed | 26 effects ×330.87 | 31 effects ×1009.74 | ×3.0518 |
-| Residuum: Synth Speed | 2 effects ×40.85 | 3 effects ×151.69 | ×3.7133 |
-| Splicing: Synth Adaptation | 1 effect ×1.825 | 2 effects ×3.65 | ×2 |
-| Splicing Humanity: Synth Support | 2 effects ×6.25 | 3 effects ×15.63 | ×2.5008 |
-| Achievement: Synth Infinite Achievement | 17 effects ×5.05 | 19 effects ×6.12 | ×1.2119 |
-| Fleet Unstable: Unstable Synth Speed | ×225.53 | ×2006.67 | ×8.8976 |
-| Fleet: Synth Speed | 7 effects ×1205.86 | 9 effects ×8139.55 | ×6.7500 |
+- Displayed **Synth Speed = 1.13e144**, base 1; **NO Flat Value Additions section**, so flat addition = 0, subtotal = 1.
+- **Total Multiplicative Bonus = 1.13e144**, final = 1.13e144.
+- The earlier *unlocked-only* export, mistakenly treated as equipped, had flat +3.03 (subtotal 4.03), Systems Enhancer ×3, 3x Synth Booster Core ×8, Capital Utilities ×37, and Veil Piercer Siphoning ×1.52e4. **None of those appears in the true equipped baseline.**
+- Instead the equipped baseline **already has** `Ship: Titan Utilities ×5.40e7` (and not Capital Utilities). Therefore its appearance in the later current export is **NOT** a newly unlocked Titan-era bonus, and its value **does not change between these endpoints**. Ship systems do not automatically imply a varying Synth multiplier.
 
-**Evidence level:** Observed changes across Titan progression, not yet proof that every added subeffect requires a runtime formula (some may be progression milestones or static once earned). Investigate sources, gates, and player state for these first.
+### True equipped baseline vs current
 
-### Current-only group appearances
+| Group | Immediately EQUIPPED | Current | Classification from pair |
+|---|---|---|---|
+| Flat additions / Core | none, base-only subtotal 1 | Synth Enhancer Core +1.76, subtotal 2.76, and 2x Core ×4 | New/equipped/configurable Core, not permanent baseline |
+| Research Synth Speed | 26x ×330.87 | 31x ×1009.74 | Changed |
+| Residuum Synth Speed | 2x ×40.85 | 3x ×151.69 | Changed |
+| Splicing Synth Adaptation | 1x ×1.825 | 2x ×3.65 | Changed |
+| Splicing Humanity Synth Support | 2x ×6.25 | 3x ×15.63 | Changed |
+| Achievement Synth Infinite Achievement | 17x ×5.05 | 19x ×6.12 | Changed |
+| Fleet Unstable Synth Speed | ×225.53 | ×2006.67 | Changed |
+| Fleet Synth Speed | 7x ×1205.86 | 9x ×8139.55 | Changed |
+| Powercell Synth Speed | ×23.3 (1 contribution) | ×516.94 (2 contributions) | Changed |
+| Synth Shard | Shard XII ×4000 | 2x Shard XIV ×24000 | Replaced/board configuration |
+| Ship Titan Utilities | **×5.40e7 already present** | **×5.40e7** | Unchanged, not new |
+| Manifest X, Flex XI | ×6.65, ×160 | ×6.65, ×160 | Unchanged |
 
-- `Compute Strata: Growth Upgrades ×20.2`
-- `Alien Synth: Antum Concentrate ×1.94872`
-- `Module: Synth Speeder ×9`
-- `Fixture 4: Synth Speed Fixture ×410.19`
-- `Base: Base 7 Upgrade ×4.01`
-- `2x Senectus: Synth Speed ×6.25`
-- `2x Ullr: Synth Speed ×9`
-- `Spliced Materials Engineer: Enhanced Synthing ×48.61`
-- `Spliced Materials Engineer: Corrupt Synthing ×63.03`
-- `Reintegration: Reintegration ×2`
+**Later-only** tooltip lines (not present at freshly equipped moment): Compute Strata Growth ×20.2; Alien Synth Antum Concentrate ×1.94872; Module Synth Speeder ×9; Fixture 4 ×410.19; Base 7 Upgrade ×4.01; Senectus ×6.25; Ullr ×9; Spliced Materials Engineer Enhanced Synthing ×48.61 and Corrupt Synthing ×63.03; Reintegration ×2. They could represent new unlocks, equipment choices, or progression-state effects, NOT automatically continuous variables.
 
-**Interpretation:** Newly appearing in this pair of snapshots, not a claim that the underlying entire system *originated* in Titan or must continuously scale. Some additions may be fixed *after* unlocking. In particular check Fixture 4 versus the old fixed pre-Titan fixture rows and Sector progression.
+**Unchanged between equipped and current:** regular 9x Synth ×30.9; Alien Integration ×8; Fixture 1–3 ×590.67/×3657.26/×95.4; Base3 ×1e9 and Synth Knowledge ×5; Task List ×4; Titan Utilities ×5.40e7; Overdrive Synth Active ×2, Passive ×2.22e19, Tier ×1.05e6; Massive Reactor ×7.25e8; Improved Synthing 6x ×7.12, Normal Research Mastered ×3.95e9; all original Materials/Warp MK1–7/Capital Warp Synth/Synth Systems; Oizys/Quirinus/Rumina; five named Crew Synth upgrades, two Crew Mastery, both Ingenuity; AI Synth/Fleet AI Synth; Reinforce and Titan Building; Fleet Battle Clear, Void Energy Replacement and Synth Plans.
 
-### Replacements, not additive new sources
+**Important interpretation:** The unchanged ×1.13e144 displayed *total* between an unlocked-not-equipped and equipped-just-now snapshot masks huge replacement of contributions; use source-level comparison, not total-only comparison. True baseline has no flat Core contribution. The ~×1.212e18 change to current ×1.37e162 is relative to the true equipped baseline, whose multiplier = total. Do not infer that a changed source was acquired in Titan rather than simply re-equipped or changed in configuration.
 
-| Titan-entry group | Current group |
-|---|---|
-| Flat: Synth Booster Core +3.03; `Systems Enhancer Core Synth Speed ×3`; `3x Synth Booster Core Synth Speed ×8` | Flat: Synth Enhancer Core +1.76; `2x Synth Enhancer Core Synth Speed ×4` |
-| `Shard: Synth Shard XII ×4000` | `2x Shard: Synth Shard XIV ×24000` |
-| `Ship: Capital Utilities ×37` | `Ship: Titan Utilities ×5.40e7` |
-| `Powercell: Synth Speed ×23.3` | `2x Powercell: Synth Speed ×516.94` |
-| `Veil Piercer: Siphoning ×1.52e4` | No Siphoning effect listed in later tooltip |
-
-**Critical:** Different equipped Core, shard, module, ship layout and/or game mechanics mean these are not simply permanent progression increases; resolve against the actual current workspace and save, not auto-grant all historical sources. Avoid counting old and new variants simultaneously.
-
-### Directly unchanged across both exports
-
-- **Regular Synth** `9x Synth: Synth Synth Speed ×30.9`; **Alien Integration** ×8.
-- **Fixtures 1, 2, 3** ×590.67, ×3657.26, ×95.4.
-- **Manifest Shard X** ×6.65 and **Flex Shard XI** ×160.
-- **Base 3 Finalized** ×1e9, **Synth Knowledge** ×5, **Task List** ×4.
-- **All three Overdrive Synth** contributions: Active ×2, Passive ×2.22e19, Tier ×1.05e6; **Massive Reactor** ×7.25e8.
-- **Improved Synthing** six-effect group ×7.12 and **Normal Research Mastered** ×3.95e9.
-- **Both original Materials Improvements**, all **MK1–MK7**, Warp Synth Systems ×1.05, five Massive Warp Synth improvements ×1.404e4; **Oizys** ×36, **Quirinus** ×36, **Rumina** ×81.
-- **Cyber Specialist** Mathematical Materials ×2229.43, Synth Enjoyer ×1.34e4; **Materials Engineer** Steady Hand ×3343.64, Coordinated Synthing ×3343.64, Masterful Synthing ×4457.86; **both Crew Mastery** ×5 each; **both Ingenuity groups** ×15.41 and ×2.86.
-- **AI Synth**, **AI Fleet Synth** ×1.1 each; **Reinforce Bonus** ×2500 (3), **Reinforce Synth Speed** ×2e4 (4), **Titan Building** ×4; **Fleet Battle Clear Bonus** ×10.83, **Fleet Void Energy Replacement** ×2, **Fleet Synth Plans** ×10.
-
-**Architectural consequence:** This is much stronger evidence for *where variation occurred* than speculating from source-name eras. An unchanged pair is only **observationally invariant between these two points**, not universally constant over all possible Titan configurations. Use conservative classifications: confirmed pre-Titan sources are shared Titan baseline per user decision; unchanged other sources remain static candidates until checked; confirmed changed/replaced sources require dynamic, configuration or progression-gated classification. No game formula, SQL player save or React/TS code is changed by this observation.
+**Source:** Player-supplied unabridged *freshly equipped Titan* Synth Speed breakdown and earlier player-supplied current breakdown, December 7, 2026. No React/TS, player save or DB effect values changed.

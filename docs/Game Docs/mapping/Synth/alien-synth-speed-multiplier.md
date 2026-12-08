@@ -9,7 +9,7 @@ Base: Discipline Mastery Renovation: x8; captured stat total: 201.83; visible en
 | In-game label | Stage | Snapshot amount | Producer candidate | JSON mapping | Formula verification |
 |---|---|---:|---|---|---|
 | Shard: Synth Shard XIV | multiply | x1.3 | Shard | TBD | Unverified |
-| Base: Discipline Mastery Renovation | multiply | x8 | Base | TBD | Unverified |
+| Base: Discipline Mastery Renovation | multiply | x8 | Base (static) | Not required for Titan runtime | Fixed x8; static classification player-confirmed |
 | Ship: Titan Utilities | multiply | x2.3 | Ship | TBD | Unverified |
 | Splicing Corruption: Alien Synth Speed | multiply | x1.25 | Splicing Corruption | TBD | Unverified |
 | 2x Reinforce: Synth Speed | multiply | x2.25 | Reinforce | TBD | Unverified |
@@ -18,3 +18,8 @@ Base: Discipline Mastery Renovation: x8; captured stat total: 201.83; visible en
 ## Source classification
 
 **Era:** pre-Titan/Titan unverified per source. **Simulation:** static imported baseline vs mutable progression vs equipped/active conditional unverified. Prior-era sources can change between imports even if read-only within this calculator. **Ownership:** source's producing system is separate from the calculator consuming this stat. Record provenance, activation and grouped bonuses; do not treat a snapshot amount as a formula. Store reference source/stat/effect relations in Supabase and player progression in workspace. Confirm at two aligned snapshots before verifying a formula. Preserve additive, flat and multiplicative ordering, negative values and incomplete lists.
+
+
+### Titan baseline classification (2026-12-08)
+
+Player confirms Base: Discipline Mastery Renovation is static during Titan progression. Use fixed multiplier ×8 from the observed breakdown; no player-specific level or activation check required. Preserve the Base source identity for the canonical reference registry. Historical unlock/save key is not needed for the Titan runtime resolver. Remaining source classifications in the inventory are pending individual reconciliation.

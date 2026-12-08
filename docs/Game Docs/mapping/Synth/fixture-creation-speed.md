@@ -81,3 +81,27 @@ At baseline loop 0 the Titan Powercell screen displays baseline threshold 1.000e
 ### Powercell baseline threshold curve (2026-12-08)
 
 The [Reactor wiki](https://spaceidle.game-vault.net/wiki/Reactor#Powercells) confirms each next loop requires a speed multiplier of 5 times the number of unlocked cells. For threshold T(B), T(B+1)=T(B)*5*N(B), where N(B) counts cells unlocked at completed loop B. Capital starts T(0)=1e9, offsets [0,3,9], capped at loop12. Titan starts T(0)=1e22, offsets [0,2,7,16]. Titan thresholds T(2)=2.5e23, T(7)=2.5e28, T(16)=9.61083984375e38 match screenshot rounding. Capital T(3)=1.25e11, T(9)=1.25e17, T(12)=4.21875e20 match wiki. Capital Cell2 offset3 now verified. Cells fill sequentially in configurable order; completed baseline levels retained when charge speed drops, at most one extra level per effect lost. Candidate partial threshold interpolation T(B)*(5*N(B))^(j/(4*N(B))) for j=1..4*N(B), assuming equal logarithmic spacing and four upgrade positions per cell; only loop0 screenshot verifies spacing, multi-cell thresholds still need direct verification. No SQL/app changes.
+
+
+### Multi-cell Powercell threshold validation (2026-12-08)
+
+Player screenshot: Titan baseline B=17, current charge speed 3.880e36, displayed baseline threshold 1.922e40, next full loop 3.844e41; order [Cell3, Cell1, Cell4, Cell2], baseline cell levels respectively [10,17,1,15]. All four cells unlocked, 16 sequential positions. Exact baseline from recurrence 1.92216796875e40; next full loop 3.8443359375e41. Formula T_j=T_B*(5*N)^(j/(4*N)) matches ALL sixteen displayed thresholds to four significant digits in this four-cell case (also previously verified for one cell). Order controls position j=4*r+k, where r is zero-based row in unlocked cell order and k is one-based upgrade position within row. Effective level for each effect is max(0,B−unlockLoop)+indicator(currentChargeSpeed>=T_j), for an unlocked cell in an incomplete, uncapped loop; advance baseline first if next loop threshold reached. Retain earned baseline even if charge speed falls below T_B. Locked cells contribute zero levels. At the displayed speed all temporary indicators are zero, consistent with 0% loop progress. Use unrounded thresholds in implementation; intermediate two/three-cell spacing follows same generalized model but not directly screenshot-tested. Capital per-loop cap and within-cell effect count should be handled from era reference; this screenshot validates Titan four positions per cell, not Capital. No SQL/app changes.
+
+| Cell | Position | Displayed threshold | Calculated threshold (4 significant digits) |
+|---|---:|---:|---:|
+| 3 | 1 | 2.318e40 | 2.318e+40 |
+| 3 | 2 | 2.795e40 | 2.795e+40 |
+| 3 | 3 | 3.371e40 | 3.371e+40 |
+| 3 | 4 | 4.065e40 | 4.065e+40 |
+| 1 | 5 | 4.902e40 | 4.902e+40 |
+| 1 | 6 | 5.911e40 | 5.911e+40 |
+| 1 | 7 | 7.128e40 | 7.128e+40 |
+| 1 | 8 | 8.596e40 | 8.596e+40 |
+| 4 | 9 | 1.037e41 | 1.037e+41 |
+| 4 | 10 | 1.250e41 | 1.250e+41 |
+| 4 | 11 | 1.507e41 | 1.507e+41 |
+| 4 | 12 | 1.818e41 | 1.818e+41 |
+| 2 | 13 | 2.192e41 | 2.192e+41 |
+| 2 | 14 | 2.644e41 | 2.644e+41 |
+| 2 | 15 | 3.188e41 | 3.188e+41 |
+| 2 | 16 | 3.844e41 | 3.844e+41 |

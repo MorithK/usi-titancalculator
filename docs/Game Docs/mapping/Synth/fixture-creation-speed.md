@@ -8,7 +8,7 @@ Base: 1; captured stat total: 1.36e44; visible entries: 30. Missing: Missing: No
 
 | In-game label | Stage | Snapshot amount | Producer candidate | JSON mapping | Formula verification |
 |---|---|---:|---|---|---|
-| Recipes: Recipe Fixture Speed | flat_add | +9.96e5 | Recipes (classification unresolved) | Recipes.recipes_load (candidate aggregation) | Flat +9.96e5 historical; per-recipe coefficient and eligibility unresolved |
+| Recipes: Recipe Fixture Speed | flat_add | +9.96e5 | Recipes (Titan, variable) | `Recipes.recipes_load.<recipe>.level`; tier reference mapping required | Player confirms every recipe in T18/T19/T20 contributes +100/+400/+1600 per level respectively. Sum individual recipe levels weighted by tier, before multiplicative effects. Earlier tier contributions not established. |
 | Synth Enhancer Core: Fixture Speed | multiply | x1.5 | Core (variable) | CoreTitanSynthEnhancer5.amount_purchased; selected_nodes | L40 choice x1.5, mutually exclusive with Synth Speed x2; player-confirmed prior research |
 | Titan Synth: Titan Modules | multiply | x8 | Titan Synth (static baseline; transition-supported) | `TitanModules.amount_purchased` (candidate identity) | Pre-equip Fixture Intensifier x8 disappears; post-equip Titan Modules x8 appears. Strong direct evidence for inherited effect; no explicit in-game inheritance tooltip found. |
 | Module: Fixture Fixer | multiply | x3.5 | Module (variable) | Modules.modules_load.FixtureFixer | Dec8 active T3 L10; historical x3.5 not aligned; tier/level formula pending |
@@ -124,3 +124,8 @@ Player confirms VSPCFixtureSpeed is a Penumbra depth bonus. Screenshot depth20 d
 [Reinforce / Reintegrate](https://spaceidle.game-vault.net/wiki/Reinforce#Reintegrate) confirms sector155 milestone grants fixed x1.5 Fixture Creation Speed and x2 Synth Speed, not a repeated multiplier per reintegration. Sector160 milestone enables Penumbra Fixture Speed x1.1 and Antumbra Overdrive Charge Speed x1.2 starting at depth5. Thus the previously inferred depth offset4 is confirmed. Gate both new depth effects on earned sector160 reward; exact save flag still pending. No SQL/application changes.
 
 Player confirms Reintegration milestone ownership uses binary `amount_have`. Fixture Creation Speed x1.5 is gated by `R156Reintegration.amount_have=1`; Penumbra depth effect unlocked by `R161VeilRegions.amount_have=1`. Reward sectors 155 and 160 respectively. See [Veil Shift reward crosswalk](../../systems/veil-shift.md). Earlier pending-key notes superseded. No SQL/app changes.
+
+
+### Recipe Fixture Speed flat addition (2026-12-08)
+
+Player confirms every recipe in T18, T19 and T20 grants flat Fixture Creation Speed per recipe level: +100, +400 and +1600 respectively. T20 Titan Alloy tooltip independently shows +1600 per level, current level76, contribution +121600. Formula for confirmed tiers: F=100*sum(T18 recipe levels)+400*sum(T19 recipe levels)+1600*sum(T20 recipe levels). Add F to base1 before applying multiplicative modifiers. Recipe levels, not crafted quantities, output per craft, XP or Infinite milestone flags, determine this contribution. Use imported Recipes.recipes_load recipe levels with explicit tier reference data, not guessed name parsing. Do not extrapolate to other tiers without evidence. Historical flat +1.19e5 at Titan entry and +9.96e5 later are rounded observations; full recipe census and timestamp-aligned validation pending. No SQL/application changes.

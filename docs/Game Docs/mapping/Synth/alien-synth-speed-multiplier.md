@@ -10,7 +10,7 @@ Base: Discipline Mastery Renovation: x8; captured stat total: 201.83; visible en
 |---|---|---:|---|---|---|
 | Shard: Synth Shard XIV | multiply | x1.3 | Shard | TBD | Unverified |
 | Base: Discipline Mastery Renovation | multiply | x8 | Base (static) | Not required for Titan runtime | Fixed x8; static classification player-confirmed |
-| Ship: Titan Utilities | multiply | x2.3 | Ship | TBD | Unverified |
+| Ship: Titan Utilities | multiply | x2.3 | Ship (static, innate legacy utilities) | Not required for Titan runtime | Fixed x2.3; player-confirmed static; reuse shared innate Titan Utilities source identity |
 | Splicing Corruption: Alien Synth Speed | multiply | x1.25 | Splicing Corruption | TBD | Unverified |
 | 2x Reinforce: Synth Speed | multiply | x2.25 | Reinforce | TBD | Unverified |
 | Fleet: Alien Synth | multiply | x3 | Fleet | TBD | Unverified |
@@ -23,3 +23,5 @@ Base: Discipline Mastery Renovation: x8; captured stat total: 201.83; visible en
 ### Titan baseline classification (2026-12-08)
 
 Player confirms Base: Discipline Mastery Renovation is static during Titan progression. Use fixed multiplier ×8 from the observed breakdown; no player-specific level or activation check required. Preserve the Base source identity for the canonical reference registry. Historical unlock/save key is not needed for the Titan runtime resolver. Remaining source classifications in the inventory are pending individual reconciliation.
+
+Player confirms `Ship: Titan Utilities` is static ×2.3 for Alien Synth Speed Multiplier. Reuse the same canonical innate legacy Utility Core source as regular Synth Speed, with a separate target-specific effect. Do not derive from equipped Titan utility components or their levels.

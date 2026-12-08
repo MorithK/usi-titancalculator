@@ -33,11 +33,11 @@ Base: 1; captured stat total: 1.36e44; visible entries: 30. Missing: Missing: No
 | Spliced Technician: Corrupt Fixtures | multiply | x84.49 | Crew (variable) | splice_third.aspects.Verdanix.upgrade_levels.S3VFixtureSpeed2 (candidate pairing) | Reference ID22 cap50; base coefficient/formula and exact pairing pending |
 | 3x Splicing Corruption: Fixture Support | multiply | x3.38 | Crew (variable, purchase-dependent) | `Corruption3Fixtures/6Fixtures/10Fixtures.amount_purchased` | Player confirms three single purchases, each x1.5; combined 1.5^(P3+P6+P10). Entry two x2.25, later three x3.375 (display x3.38). |
 | 3x Reinforce: Fixture Speed | multiply | x67.5 | Reinforce (static candidate) | R113FixtureSpeed; R143FixtureSpeed; third unresolved | x67.5 historical; exact individual factors pending |
-| Reintegration: Reintegration | multiply | x1.5 | Reintegration (Titan, milestone-conditional) | Sector 155 reward; exact save key pending | Wiki confirms fixed x1.5 Fixture Creation Speed when sector155 Reintegration reward earned; not per Reintegration count. |
+| Reintegration: Reintegration | multiply | x1.5 | Reintegration (Titan, milestone-conditional) | `R156Reintegration.amount_have` | Wiki confirms fixed x1.5 Fixture Creation Speed when sector155 Reintegration reward earned; not per Reintegration count. |
 | Fleet: Battle Clear Bonus | multiply | x2.93 | Fleet (static candidate) | Galaxy completion/battle bonus (unresolved) | x2.93 historical; exact source and factor pending |
 | 2x Fleet: Fixtures Upgrade | multiply | x400 | Fleet (pre-Titan origin, static candidate) | galaxyN_u* (positions unresolved) | Both present at Titan entry x400 and unchanged later. Mandatory status and individual factors pending. |
 | 3x Fleet: Fixture Speed | multiply | x9.38 | Fleet (pre-Titan origin; static baseline candidate) | galaxyN_u* (positions unresolved) | Player confirms no Fixture Artifact upgrades in Galaxies 11 and 12. All three present at Titan entry; individual positions and mandatory purchase status remain open. |
-| Veil Penumbra: Fixture Speed | multiply | x3.8 | Veil (global Penumbra depth, variable) | `VSPCFixtureSpeed` effective depth level | Wiki confirms sector160 reward enables x1.1 per depth starting at depth5; 1.1^max(0,D-4) when reward earned. D20 x4.595 and D18 x3.8 match. |
+| Veil Penumbra: Fixture Speed | multiply | x3.8 | Veil (global Penumbra depth, variable) | `VSPCFixtureSpeed` effective depth level; `R161VeilRegions.amount_have` gate | Wiki confirms sector160 reward enables x1.1 per depth starting at depth5; 1.1^max(0,D-4) when reward earned. D20 x4.595 and D18 x3.8 match. |
 
 ## Source classification
 
@@ -122,3 +122,5 @@ Player confirms VSPCFixtureSpeed is a Penumbra depth bonus. Screenshot depth20 d
 ### Reintegration wiki confirmation (2026-12-08)
 
 [Reinforce / Reintegrate](https://spaceidle.game-vault.net/wiki/Reinforce#Reintegrate) confirms sector155 milestone grants fixed x1.5 Fixture Creation Speed and x2 Synth Speed, not a repeated multiplier per reintegration. Sector160 milestone enables Penumbra Fixture Speed x1.1 and Antumbra Overdrive Charge Speed x1.2 starting at depth5. Thus the previously inferred depth offset4 is confirmed. Gate both new depth effects on earned sector160 reward; exact save flag still pending. No SQL/application changes.
+
+Player confirms Reintegration milestone ownership uses binary `amount_have`. Fixture Creation Speed x1.5 is gated by `R156Reintegration.amount_have=1`; Penumbra depth effect unlocked by `R161VeilRegions.amount_have=1`. Reward sectors 155 and 160 respectively. See [Veil Shift reward crosswalk](../../systems/veil-shift.md). Earlier pending-key notes superseded. No SQL/app changes.

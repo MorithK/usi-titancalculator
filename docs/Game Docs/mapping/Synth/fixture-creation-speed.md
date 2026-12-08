@@ -31,7 +31,7 @@ Base: 1; captured stat total: 1.36e44; visible entries: 30. Missing: Missing: No
 | Spliced Materials Engineer: Fixture Enlightenment | multiply | x45.72 | Crew (variable) | splice_second.aspects.Discipline.upgrade_levels.S2DiscFixtureSpeed2 (candidate pairing) | Reference ID10 cap50; base coefficient/formula and exact pairing pending |
 | Spliced Technician: Enhanced Fixtures | multiply | x62.92 | Crew (variable) | splice_third.aspects.Verdanix.upgrade_levels.S3VFixtureSpeed (candidate pairing) | Reference ID21 cap50; base coefficient/formula and exact pairing pending |
 | Spliced Technician: Corrupt Fixtures | multiply | x84.49 | Crew (variable) | splice_third.aspects.Verdanix.upgrade_levels.S3VFixtureSpeed2 (candidate pairing) | Reference ID22 cap50; base coefficient/formula and exact pairing pending |
-| 3x Splicing Corruption: Fixture Support | multiply | x3.38 | Crew (purchase-dependent) | Corruption3Fixtures/6Fixtures/10Fixtures.amount_purchased | Titan entry two x2.25; later three x3.38. Strongly consistent with x1.5 each; individual identities at entry and purchase guarantees pending. |
+| 3x Splicing Corruption: Fixture Support | multiply | x3.38 | Crew (variable, purchase-dependent) | `Corruption3Fixtures`, `Corruption6Fixtures`, `Corruption10Fixtures` (purchase-state field pending verification) | Player confirms three single purchases, each x1.5; combined 1.5^(P3+P6+P10). Entry two x2.25, later three x3.375 (display x3.38). |
 | 3x Reinforce: Fixture Speed | multiply | x67.5 | Reinforce (static candidate) | R113FixtureSpeed; R143FixtureSpeed; third unresolved | x67.5 historical; exact individual factors pending |
 | Reintegration: Reintegration | multiply | x1.5 | Reintegration (variable) | R156Reintegration (candidate unlock record) | x1.5 historical; exact scaling/state trigger pending |
 | Fleet: Battle Clear Bonus | multiply | x2.93 | Fleet (static candidate) | Galaxy completion/battle bonus (unresolved) | x2.93 historical; exact source and factor pending |
@@ -105,3 +105,8 @@ Player screenshot: Titan baseline B=17, current charge speed 3.880e36, displayed
 | 2 | 14 | 2.644e41 | 2.644e+41 |
 | 2 | 15 | 3.188e41 | 3.188e+41 |
 | 2 | 16 | 3.844e41 | 3.844e+41 |
+
+
+### Corruption Fixture Support confirmation (2026-12-08)
+
+Player confirms Corruption3Fixtures, Corruption6Fixtures and Corruption10Fixtures are each single purchases granting x1.5 Fixture Creation Speed. Model each as a separate permanent, purchase-conditional source; combined factor 1.5^(P3+P6+P10), binary purchase states. Entry x2.25 and later x3.38 match two and three purchases respectively. Do not assume specific entry purchase identities from the aggregate alone. Treat as variable rather than guaranteed static, consistent with the optional Corruption progression model. Exact saved purchase-state field remains to verify. No SQL/application changes.

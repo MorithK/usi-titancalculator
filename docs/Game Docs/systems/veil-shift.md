@@ -64,7 +64,31 @@ Source: [Reinforce wiki, Reintegrate](https://spaceidle.game-vault.net/wiki/Rein
 | 156 | Bonus to Specimen Research x5 |
 | 157 | Compute Throughput x4 |
 | 158 | Specimen Gain Bonus x4 |
-| 159 | Strata Growth Cap Per Completion (numeric amount not given by wiki) |
+| 159 | Strata Growth Cap Per Completion x2 (player-confirmed) |
 | 160 | Unlock Antumbra Overdrive Charge Speed x1.2 per effective depth and Penumbra Fixture Creation Speed x1.1 per effective depth, starting depth5 |
 
-After sector160 reward earned, Antumbra Overdrive = 1.2^max(0,antumbra_depth−4), Penumbra Fixture = 1.1^max(0,penumbra_depth−4). Both apply globally, not only in active region, as confirmed by player screenshot. At depth20 these give x18.4884 and x4.595 respectively. Preserve separate reward-earned gating and depth levels; exact saved milestone flags require reconciliation. Sector155 also permits next galaxy unlock at151 and reduces enemy scaling from158; exact scaling amount not specified here. No SQL/application changes.
+After sector160 reward earned, Antumbra Overdrive = 1.2^max(0,antumbra_depth−4), Penumbra Fixture = 1.1^max(0,penumbra_depth−4). Both apply globally, not only in active region, as confirmed by player screenshot. At depth20 these give x18.4884 and x4.595 respectively. Preserve separate reward-earned gating and depth levels; milestone ownership uses the player-confirmed `amount_have` field (0 or 1). Sector155 also permits next galaxy unlock at151 and reduces enemy scaling from158; exact scaling amount not specified here. No SQL/application changes.
+
+
+### Reintegration save crosswalk and extended rewards (2026-12-08)
+
+Player confirms reward sectors 155–168 and exact save names. Save names use a one-sector numeric offset from the reward sector in this catalog; store both explicitly. Ownership is binary `amount_have`, not `amount_purchased`. Player quotes `USI-SaveGame-latest-decoded.json`: R168Research amount_have=1 and R169SpliceAspects amount_have=0 (sector168 Reintegration not yet earned in that snapshot). Exact named file was not located in the current search; these examples are player-supplied, not independently re-read.
+
+| Reward sector | Save name | Reward / mechanic |
+|---:|---|---|
+| 155 | `R156Reintegration` | Titan Damage x4; Titan Max Shields x4; Synth Speed x2; Overdrive Charge Speed x2; Fixture Creation Speed x1.5; Veil Fragment Gain x1.5 |
+| 156 | `R157SpecimenResearch` | Bonus to Specimen Research x5 |
+| 157 | `R158ComputeThroughput` | Compute Throughput x4 |
+| 158 | `R159SpecimenGain` | Specimen Gain Bonus x4 |
+| 159 | `R160StrataGrowthCap` | Strata Growth Cap Per Completion x2 |
+| 160 | `R161VeilRegions` | Enables additional Antumbra Overdrive and Penumbra Fixture depth effects documented above |
+| 161 | `R162Base6Production` | Base 6 Production Multiplier x100 |
+| 162 | `R163TitanCombat` | Titan Damage x6; Titan Max Shields x6 |
+| 163 | `R164Galaxy12` | Unlock Galaxy 12; reduces enemy scaling 165+ (numeric scaling change not supplied) |
+| 164 | `R165SpecimenGrowing` | Specimen Birthing: replaces kill-based generation with automatic time-based generation, base 1.5e15/s regardless of sector |
+| 165 | `R166Overdrive` | Overdrive Charge Speed x10 |
+| 166 | `R167AlignmentImprovement` | Alignment gain per sector x3 -> x4; alignment-derived Shifted Fragment Gain factor 1.25^log10(Alignment) starting at 1e10; Normal and Shifted Sector Scaling Coefficient each +1 |
+| 167 | `R168Research` | Bonus to Applied Research x50; Bonus to Fundamental Research x50 |
+| 168 | `R169SpliceAspects` | Unlock third Aspect for Technician and Phenomenologist, no longer requires unlocking via Adaptions; +1 Splice Slot each |
+
+Calculator already approximates kill-based Specimen income as a continuous rate (player clarification). R165SpecimenGrowing changes the rate source to game-defined passive base 1.5e15/s, rather than requiring a new production architecture; do not add kill-based income on top. Exact modifier applicability and alignment threshold behavior beyond supplied text remain to validate. Separate unlocks and mechanic changes from multiplicative effects. No SQL/application changes.

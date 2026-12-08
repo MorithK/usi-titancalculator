@@ -52,3 +52,19 @@ Starting with **sector 169**, progression returns to separate **Surface, Antumbr
 For the **current content update as reported by the player**, **sector 173** is considered **end of content (EOC)**. This is a content/progression milestone, **not the end of gameplay**: players can continue upgrading and maximizing other systems in preparation for later content. The EOC boundary and available reintegration rewards are **version-dependent**, not hardcoded lifetime caps.
 
 **Implementation implications:** retain per-region progress, merged-vs-separated region state, game version/content boundary and post-EOC upgrade activity as distinct concepts. The save data and the associated game version should determine which rules apply; the examples above describe the reported current run and content update, not every past or future patch.
+
+
+## Reintegration reward reference (2026-12-08)
+
+Source: [Reinforce wiki, Reintegrate](https://spaceidle.game-vault.net/wiki/Reinforce#Reintegrate). Unlock after clearing sector155 in both Antumbra and Penumbra; rewards are milestone-based, not compounded per reset.
+
+| Sector | Effects |
+|---:|---|
+| 155 | Titan Damage x4; Titan Max Shields x4; Synth Speed x2; Overdrive Charge Speed x2; Fixture Creation Speed x1.5; Veil Fragment Gain x1.5 |
+| 156 | Bonus to Specimen Research x5 |
+| 157 | Compute Throughput x4 |
+| 158 | Specimen Gain Bonus x4 |
+| 159 | Strata Growth Cap Per Completion (numeric amount not given by wiki) |
+| 160 | Unlock Antumbra Overdrive Charge Speed x1.2 per effective depth and Penumbra Fixture Creation Speed x1.1 per effective depth, starting depth5 |
+
+After sector160 reward earned, Antumbra Overdrive = 1.2^max(0,antumbra_depth−4), Penumbra Fixture = 1.1^max(0,penumbra_depth−4). Both apply globally, not only in active region, as confirmed by player screenshot. At depth20 these give x18.4884 and x4.595 respectively. Preserve separate reward-earned gating and depth levels; exact saved milestone flags require reconciliation. Sector155 also permits next galaxy unlock at151 and reduces enemy scaling from158; exact scaling amount not specified here. No SQL/application changes.

@@ -53,7 +53,7 @@ These are **source-state reconciliation statuses**, distinct from calculation-fo
 | 32 | Warp: Synth Improvement MK 7 | Static | x97.66 | WarpSynthSpeed7 | Warp pre-Titan | **direct** | MK7 source candidate. |
 | 33 | Warp: Synth Systems | Static | x1.05 | WarpSynthSystems | Warp pre-Titan | **direct** | Exact semantic save key. |
 | 34 | 5x Warp: Synth Improvement | Static | x1.404e4 | WarpSynthSpeedCapital1–5 | Warp pre-Titan | **grouped** | Five distinct records match 5x label; verify contribution membership. |
-| 35 | 3x Residuum: Synth Speed | Mixed / variable group | x151.69 | Candidate: residual/Residuum upgrade families | Warp Residuum | **unresolved** | No single 3-member Synth Speed Residuum family identified. |
+| 35 | 3x Residuum: Synth Speed | Mixed (2 static + 2 Titan maximum) | x151.69 | WRSynthSpeed1; WRSynthSpeed3; WRTitanSynthSpeed6; WRTitanSynthSpeed8 | Warp Residuum | **grouped** | Player confirms four keys, each max level 5. Static 1.4^5 × 1.5^5 = 40.84101; Titan 1.3^(L6+L8). Historical 3x group consistent with one maxed Titan upgrade. Display rounding/precision discrepancy remains; exact completion fields pending. |
 | 36 | 2x Oizys: Synth Speed | Static | x36 | OizysSynthSpeed, OizysSynthSpeed2 | Warp Oizys (pre-Titan) | **grouped** | Two nodes; absent from Titan-only warp_nodes reference. |
 | 37 | 2x Quirinus: Synth Speed | Static | x36 | QuirinusSynthSpeed1, QuirinusSynthSpeed2 | Warp Quirinus (pre-Titan) | **grouped** | Two nodes; absent from Titan-only warp_nodes reference. |
 | 38 | 2x Rumina: Synth Speed | Static | x81 | RuminaSynthSpeed, RuminaSynthSpeed2 | Warp Rumina (pre-Titan) | **grouped** | Two nodes; absent from Titan-only warp_nodes reference. |
@@ -386,3 +386,17 @@ Player confirms static Alien Integration, Manifest X/Flex XI, Improved Synthing,
 ### Fundamental Research group separation (2026-12-07)
 
 Player confirms 26 Capital Fundamental Research and 7 Titan Fundamental Research Synth Speed upgrades, each multiplicative x1.25. Static Capital factor = `1.25^26` (330.8722450212111); Titan factor = `1.25^n`, n=0–7 completed Titan contributions; maximum 4.76837158203125. Combined cap `1.25^33` = 1577.7218104420235. Historical 31x group = `1.25^31` = 1009.7419586828951 (5 Titan contributions), matching displayed x1009.74. Do not apply grouped total in addition to individual effects. Titan keys `FRTitanSynthSpeed1` through `FRTitanSynthSpeed7` are player-confirmed. Capital individual keys and completion field semantics remain to be verified. No DB/player/app changes.
+
+
+### Residuum Synth Speed group separation (2026-12-07)
+
+Player-confirmed source keys and per-level exponential factors (all maximum level 5):
+
+| Save key | Titan runtime classification | Formula | Maximum factor |
+|---|---|---|---:|
+| `WRSynthSpeed1` | Static | 1.4^L | 5.37824 |
+| `WRSynthSpeed3` | Static | 1.5^L | 7.59375 |
+| `WRTitanSynthSpeed6` | Titan era / variable | 1.3^L | 3.71293 |
+| `WRTitanSynthSpeed8` | Titan era / variable | 1.3^L | 3.71293 |
+
+Static factor = 40.84100999999998; one maxed Titan source gives 151.63981125929996; maximum Titan-only factor = 13.785849184900005; combined maximum = 563.0280044189927. Entry tooltip x40.85 and historical 3x x151.69 are close to these predictions but not exact rounding matches; do not claim exact reconciliation or identify which Titan key contributed from the aggregate alone. Preserve exact player-provided formulas and investigate discrepancy if needed. No database or application changes.

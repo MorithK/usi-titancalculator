@@ -12,7 +12,7 @@ Base: Discipline Mastery Renovation: x8; captured stat total: 201.83; visible en
 | Base: Discipline Mastery Renovation | multiply | x8 | Base (static) | Not required for Titan runtime | Fixed x8; static classification player-confirmed |
 | Ship: Titan Utilities | multiply | x2.3 | Ship (static, innate legacy utilities) | Not required for Titan runtime | Fixed x2.3; player-confirmed static; reuse shared innate Titan Utilities source identity |
 | Splicing Corruption: Alien Synth Speed | multiply | x1.25 | Splicing Corruption (pre-Titan origin, variable purchase state) | `Corruption11AlienSynth` (purchase-state field pending verification) | Player confirms single purchase x1.25, otherwise x1; row 11 of 13 |
-| 2x Reinforce: Synth Speed | multiply | x2.25 | Reinforce | TBD | Unverified |
+| 2x Reinforce: Synth Speed | multiply | x2.25 | Reinforce (static, sectors 138 and 145) | Not required for Titan runtime | Player confirms each x1.5 Alien Synth Speed and x20 regular Synth Speed; combined x2.25 |
 | Fleet: Alien Synth | multiply | x3 | Fleet | TBD | Unverified |
 
 ## Source classification
@@ -27,3 +27,5 @@ Player confirms Base: Discipline Mastery Renovation is static during Titan progr
 Player confirms `Ship: Titan Utilities` is static ×2.3 for Alien Synth Speed Multiplier. Reuse the same canonical innate legacy Utility Core source as regular Synth Speed, with a separate target-specific effect. Do not derive from equipped Titan utility components or their levels.
 
 Player confirms `Corruption11AlienSynth` is a single-purchase Corruption Point upgrade granting ×1.25 Alien Synth Speed Multiplier, available before Titan but highly unlikely to be purchased by Titan entry. It is row 11 of the currently available 13 Corruption upgrade rows. Keep origin pre-Titan and runtime contribution purchase-conditional, not guaranteed static. Formula `1+0.25*P` with binary purchase state P. Exact save purchase-state field remains to verify. No SQL or app changes.
+
+Player confirms sector 138 and sector 145 Reinforce rewards each grant ×20 regular Synth Speed and ×1.5 Alien Synth Speed Multiplier. Both are mandatory pre-Titan progression; static combined Alien Synth contribution ×2.25, regular Synth contribution ×400. Model as two distinct Reinforce sources with separate target-specific effects, not duplicated grouped contributions. Exact historical save keys not needed for Titan runtime and not confirmed by this evidence.

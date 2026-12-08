@@ -354,3 +354,17 @@ All five match at displayed precision, giving strong empirical evidence for line
 ### Versatile XV Dissonance verification constraint (2026-12-07)
 
 Player reports Surface 173 is current end of content and Versatile XV requires Antumbra 173 to earn its Antumbra Dissonance. Reaching that sector in the shifted region may be impractical in the current update; it is not established to be impossible. Defer nonzero Dissonance tooltip validation until accessible progression or a future content update. This is not a blocker for Resonance or other V-Device implementation. Retain the observed zero-Dissonance minimum x1.5, documented cap 2000 and wiki maximum x3; linear Dissonance scaling remains an unverified candidate, not a verified runtime formula.
+
+
+### Synth Shard XII–XV reference (2026-12-08)
+
+Source: [V-Device wiki, Synth Shard](https://spaceidle.game-vault.net/wiki/V-Device#Synth_Shard), retrieved 2026-12-08. Include all four tiers as selectable Titan-era board state; XII originates before Titan, XV listed at sector 175 (beyond currently reported content limit 173). Numeric bounds are wiki reference values, not all independently tested.
+
+| Tier | Drop sectors | Resonance cap | Antumbra Dissonance cap | Red Synth Speed min/max | Pink Fixture Creation Speed min/max | Blue Alien Synth Speed Multiplier min/max | Independent Dissonance Synth Speed min/max |
+|---|---|---:|---:|---|---|---|---|
+| XII | 144A, 144B, 145 | 1e8 | none | 2000 / 4000 | 24 / 48 | 1 / 1.1 | none |
+| XIII | 156A, 157A, 158 | 1e9 | none | 4000 / 8000 | 48 / 96 | 1.1 / 1.2 | none |
+| XIV | 166A, 167A, 168 | 1e10 | 1000 | 8000 / 16000 | 96 / 144 | 1.2 / 1.3 | 1 / 1.5 |
+| XV | 175 | 1e11 | 2000 | 16000 / 32000 | 144 / 250 | 1.3 / 1.5 | 1.5 / 2.5 |
+
+Color assignments use previously observed XIV tooltip; same colors across other tiers are inferred from consistent effect types, not directly verified by wiki text extraction. Candidate interpolation for each effect = min + (max-min)*clamp(progress/cap,0,1), supported by prior Versatile XV resonance and Mastery XV Dissonance observations but not independently verified at intermediate Synth Shard progress. Apply Red only when native slot or appropriate active direct link grants it (White grants all effects); Pink and Blue independently gated. Dissonance is a separate multiplier, not another shard or a color-link bonus. When Red and Dissonance are both applicable at cap, Synth Speed is 4000, 8000, 24000, 80000 for XII–XV respectively. XIV observed x24000 matches. Keep precise Dissonance activation semantics open. No SQL or application changes.

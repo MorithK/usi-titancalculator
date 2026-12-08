@@ -23,4 +23,44 @@ Track Reactor upgrades, output/storage, active boosts, powercells, and any susta
 
 Map saved keys and numeric formulas, verify against at least one game snapshot, then link the implemented calculation and its tests.
 
-**Last reviewed:** 2026-11-26.
+**Last reviewed:** 2026-12-08.
+
+
+## Powercells — complete effect catalog (2026-12-08)
+
+Capital Cells 1–3 and Titan Cells 1–3 transcribed from [Reactor wiki Powercells](https://spaceidle.game-vault.net/wiki/Reactor#Powercells), rechecked 2026-12-08. Titan Cell 4 supplied directly by player from in-game tooltips; wiki currently lists only its unlock heading. Preserve game terminology (including Adaption Speed) while mapping to canonical stat identifiers separately. Each position has one effective level shared by all its emitted effects. Each listed target receives its own multiplier `factor^effectiveLevel`; never allocate extra activation positions to multi-target upgrades.
+
+| Era | Cell | Position | Upgrade | Target stat(s) | Factor per level |
+|---|---:|---:|---|---|---:|
+| Capital | 1 | 1 | Battle | Capital Damage; Capital Max Shields | 1.25 |
+| Capital | 1 | 2 | Specimen Research | Bonus to Specimen Research | 1.25 |
+| Capital | 1 | 3 | Synth Speed | Synth Speed | 1.3 |
+| Capital | 1 | 4 | Mastery | Mastery Gain Multiplier | 1.2 |
+| Capital | 2 | 1 | Fighters | Fighter Damage; Fighter Durability | 1.1 |
+| Capital | 2 | 2 | Base 6 Production | Base 6 Production Multiplier | 1.3 |
+| Capital | 2 | 3 | Fighter Efficiency | Fighter Efficiency | 1.3 |
+| Capital | 2 | 4 | Fixture Speed | Fixture Creation Speed | 1.15 |
+| Capital | 3 | 1 | AF Research Bonus | Bonus to Applied Research; Bonus to Fundamental Research | 1.5 |
+| Capital | 3 | 2 | Specimen Gain | Specimen Gain Bonus | 1.3 |
+| Capital | 3 | 3 | Warp Discharge Speed | Warp Discharge Speed | 1.1 |
+| Capital | 3 | 4 | Battle | Capital Damage; Capital Max Shields | 1.2 |
+| Titan | 1 | 1 | Veil Fragment Gain | Veil Fragment Gain | 1.1 |
+| Titan | 1 | 2 | Synth Speed | Synth Speed | 1.2 |
+| Titan | 1 | 3 | Warp Discharge Speed | Warp Discharge Speed | 1.05 |
+| Titan | 1 | 4 | Battle | Titan Damage; Titan Max Shields | 1.25 |
+| Titan | 2 | 1 | Compute Throughput | Compute Throughput | 1.5 |
+| Titan | 2 | 2 | Resistance Rate | Resistance Rate | 1.2 |
+| Titan | 2 | 3 | Specimen Gain | Specimen Gain Bonus | 1.25 |
+| Titan | 2 | 4 | Fixture Speed | Fixture Creation Speed | 1.15 |
+| Titan | 3 | 1 | Shifted Fragment Gain | Antum Fragment Gain; Penum Fragment Gain | 1.15 |
+| Titan | 3 | 2 | Discipline Mastery | Discipline Mastery Gain Multiplier | 1.2 |
+| Titan | 3 | 3 | Strata Expertise Gain | Strata Expertise Gain | 1.15 |
+| Titan | 3 | 4 | Capital Resource Gain | Capital Resource Gain | 1.2 |
+| Titan | 4 | 1 | Battle | Titan Damage; Titan Max Shields | 1.25 |
+| Titan | 4 | 2 | Alignment Gain | Alignment Gain Multiplier | 1.15 |
+| Titan | 4 | 3 | Adaption Speed | Adaption Speed | 1.4 |
+| Titan | 4 | 4 | Base 7 Components | Base 7 Antum Components Production Multiplier; Base 7 Penum Components Production Multiplier | 1.2 |
+
+Total: 7 cells, 28 upgrade positions, 36 individual stat effects (Capital 12 positions/16 effects; Titan 16 positions/20 effects). Capital offsets [0,3,9], baseline start 1e9, max 12; Titan offsets [0,2,7,16], baseline start 1e22, cap not established. All cells have four positions. Baseline recurrence T(B+1)=T(B)*5*N(B), N unlocked cells. Permanent cell level max(0,B−unlockLoop); a partial-loop threshold at position j in reordered unlocked cells is T(B)*(5*N)^(j/(4*N)). Temporary extra level only when charge speed reaches threshold; completed baseline retained, no extra at cap. One-cell and four-cell Titan threshold spacing directly screenshot-validated; Capital and intermediate counts generalized, not independently screenshot-tested. See [Fixture Creation Speed mapping](../mapping/Synth/fixture-creation-speed.md) for numeric evidence. Save controller fields previously identified: max_loops_achieved, powercells_save_order, current_ship_class, powercells_locked. Use generic Overdrive Charge Speed, not system-specific charge rates.
+
+Reference design proposal (not deployed): cell reference (era, cell, unlock loop), upgrade reference (cell, position, name), effect reference (upgrade, target stat, factor), integrated with canonical bonus registry. Preserve distinct Cell 1 and Cell 4 Battle source identities despite matching target/factor. No database schema or application changes in this pass.

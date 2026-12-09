@@ -1,3 +1,6 @@
+// Resource-funded Crew, Compute and Reactor upgrades use system upgrade tables.
+// Legacy Crew DTO/RPC names are retained for compatibility; Humanity/Corruption
+// point purchases and Spliced Crew rank allocations are separate systems.
 import { isLosslessNumber } from "lossless-json";
 import type { USIDecodedSave } from "../types";
 import type { CrewDefinition } from "../importDefinitions";
@@ -29,9 +32,9 @@ export function extractCrewUpgrades(
       throw new Error(`Invalid Crew level: ${key}`);
     }
     return {
-      crewUpgradeId: def.crew_upgrade_id,
+      crewUpgradeId: def.system_upgrade_id,
       saveName: key,
-      name: def.crew_upgrade_name,
+      name: def.system_upgrade_name,
       level
     };
   });

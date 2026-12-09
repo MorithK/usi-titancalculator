@@ -1,3 +1,6 @@
+// Resource-funded Crew, Compute and Reactor upgrades use system upgrade tables.
+// Legacy Crew DTO/RPC names are retained for compatibility; Humanity/Corruption
+// point purchases and Spliced Crew rank allocations are separate systems.
 
 import { supabase } from "@/utils/supabase";
 
@@ -106,8 +109,8 @@ export async function loadCloudPlayerSnapshot(
       .eq("user_id", userId),
 
     supabase
-      .from("player_crew_upgrades")
-      .select("crew_upgrade_id,current_level")
+      .from("player_system_upgrades")
+      .select("system_upgrade_id,current_level")
       .eq("user_id", userId),
 
     supabase

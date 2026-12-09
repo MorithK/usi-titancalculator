@@ -1,3 +1,4 @@
+// These fixtures represent resource-funded system upgrades, not Crew point purchases.
 
 import { describe, expect, it } from "vitest";
 
@@ -135,18 +136,18 @@ function makeInput(): CloudSnapshotInput {
     ],
 
     crewUpgrades: [
-      { crew_upgrade_id: 1, current_level: 12 }
+      { system_upgrade_id: 1, current_level: 12 }
     ],
 
     crewDefinitions: [
       {
-        crew_upgrade_id: 1,
-        crew_upgrade_name: "Test Crew Upgrade",
+        system_upgrade_id: 1,
+        system_upgrade_name: "Test Crew Upgrade",
         game_save_key: "TestCrewUpgrade"
       },
       {
-        crew_upgrade_id: 2,
-        crew_upgrade_name: "Test Reactor Upgrade",
+        system_upgrade_id: 2,
+        system_upgrade_name: "Test Reactor Upgrade",
         game_save_key: "TestReactorUpgrade"
       }
     ],

@@ -4,6 +4,8 @@ import type { ImportedTitanComponent } from "../lib/saveImport/extractors/titanC
 import type { ImportedCrewUpgrade } from "../lib/saveImport/extractors/crewUpgrades";
 import type { ImportedWarps } from "../lib/saveImport/extractors/warps";
 import type { SplicedCrewMember } from "../lib/saveImport/extractors/splicedCrew";
+import type { ImportedCrewPointState } from "../lib/saveImport/extractors/crewPointUpgrades";
+
 /**
  * Represents a single resource available to the player.
  *
@@ -133,6 +135,17 @@ export interface PlayerSnapshot {
    * Null means the source has not supplied this data.
    */
   splicedCrew: SplicedCrewMember[] | null;
+
+  /**
+   * Permanent Humanity and Corruption progression.
+   *
+   * Includes purchased upgrades, unlock states,
+   * progression cutoffs and automatic purchase settings.
+   *
+   * Available point balances are stored in resources.
+   * Null means the source has not supplied this data.
+   */
+  crewPoints: ImportedCrewPointState | null;
   
   /**
    * Warp progression, Skein balances, Residuum,

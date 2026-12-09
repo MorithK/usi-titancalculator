@@ -39,7 +39,7 @@ function makeSnapshot(): PlayerSnapshot {
 
     // These tests do not load individual Spliced Crew progression.
     splicedCrew: null,
-
+    crewPoints: null,
     crewUpgrades: [{
       crewUpgradeId: 1,
       saveName: "CrewTest",

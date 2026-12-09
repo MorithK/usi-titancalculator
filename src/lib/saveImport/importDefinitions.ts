@@ -2,6 +2,7 @@
 // Legacy Crew DTO/RPC names are retained for compatibility; Humanity/Corruption
 // point purchases and Spliced Crew rank allocations are separate systems.
 import { supabase } from "@/utils/supabase";
+import type { CrewPointUpgradeDefinition } from "./extractors/crewPointUpgrades";
 
 export interface CoreDefinition {
   core_upgrade_id: number;
@@ -46,6 +47,9 @@ export interface PublicImportDefinitions {
 
   /** Crew, Compute and Reactor upgrade mappings. */
   crew: CrewDefinition[];
+  
+  /** Permanent Humanity and Corruption upgrade mappings. */
+  crewPoints: CrewPointUpgradeDefinition[];
 
   /** Supported Warp definitions and game save keys. */
   warps: WarpDefinition[];
@@ -225,23 +229,18 @@ export async function loadImportDefinitions():
 }
 
 /**
- * Loads game reference definitions without requesting
- * an authenticated player or their private progression.
+ * Loads shared game reference definitions.
  *
- * These definitions are used to translate game save
- * records into the calculator's internal identifiers.
- *
- * This function performs read-only Supabase queries.
- * Guest access also requires the corresponding database
- * tables or views to permit anonymous SELECT operations.
- *
- * No player data is read or modified.
+ * Both guest and authenticated imports use this loader.
+ * No player-specific data is accessed or modified.
  */
 export async function loadPublicImportDefinitions():
   Promise<PublicImportDefinitions> {
 
-  // Load the four sets of game reference definitions.
+  // Retrieve all five sets of reference definitions
+  // concurrently rather than making sequential requests.
   const results = await Promise.all([
+
     supabase.from("core_upgrade_cost_reference").select(
       "core_upgrade_id,core_upgrade_name,component_type,game_component_id,game_upgrade_prefix"
     ),
@@ -256,7 +255,19 @@ export async function loadPublicImportDefinitions():
 
     supabase.from("warp_nodes").select(
       "warp_node_id,warp_id,node_name,save_name,max_level"
-    )
+    ),
+
+    // Permanent Humanity and Corruption purchases.
+    supabase.from("crew_upgrade_cost_reference").select(`
+      crew_upgrade_id,
+      crew_upgrade_name,
+      game_save_key,
+      upgrade_group,
+      upgrade_row,
+      point_cost,
+      max_purchases,
+      prerequisite_rule_key
+    `).order("crew_upgrade_id")
   ]);
 
   // Stop if any reference query failed.
@@ -266,24 +277,35 @@ export async function loadPublicImportDefinitions():
     }
   }
 
-  // Give the result sets their corresponding TypeScript types.
-  const core = (results[0].data ?? []) as CoreDefinition[];
-  const crew = (results[1].data ?? []) as CrewDefinition[];
-  const warps = (results[2].data ?? []) as WarpDefinition[];
-  const nodes = (results[3].data ?? []) as WarpNodeDefinition[];
+  // Assign each result set its corresponding type.
+  const core =
+    (results[0].data ?? []) as CoreDefinition[];
 
-  // Ensure the required definitions were retrieved.
+  const crew =
+    (results[1].data ?? []) as CrewDefinition[];
+
+  const warps =
+    (results[2].data ?? []) as WarpDefinition[];
+
+  const nodes =
+    (results[3].data ?? []) as WarpNodeDefinition[];
+
+  const crewPoints =
+    (results[4].data ?? []) as CrewPointUpgradeDefinition[];
+
+  // Ensure required reference datasets were retrieved.
   if (
     core.length === 0 ||
     crew.length === 0 ||
-    nodes.length === 0
+    nodes.length === 0 ||
+    crewPoints.length === 0
   ) {
     throw new Error(
       "Game import reference definitions are missing."
     );
   }
 
-  // Check that all required import mappings are present.
+  // Validate existing component and system upgrade mappings.
   if (
     core.some(item =>
       !item.game_component_id ||
@@ -296,12 +318,34 @@ export async function loadPublicImportDefinitions():
     );
   }
 
-  // Return definitions without any player-specific state.
+  // Validate permanent Crew upgrade definitions.
+  // These purchases must have a positive integer point
+  // cost, a valid track and a maximum purchase level of 1.
+  if (
+    crewPoints.some(item =>
+      !item.game_save_key ||
+      !Number.isInteger(item.point_cost) ||
+      item.point_cost <= 0 ||
+      !Number.isInteger(item.upgrade_row) ||
+      item.upgrade_row <= 0 ||
+      item.max_purchases !== 1 ||
+      (
+        item.upgrade_group !== "Humanity" &&
+        item.upgrade_group !== "Corruption"
+      )
+    )
+  ) {
+    throw new Error(
+      "Crew point upgrade definitions are incomplete or invalid."
+    );
+  }
+
+  // Return public definitions without player-specific state.
   return {
     core,
     crew,
+    crewPoints,
     warps,
     nodes
   };
 }
-

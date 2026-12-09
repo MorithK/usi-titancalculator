@@ -21,6 +21,7 @@ import type { PlayerSnapshot, WorkspaceSource } from "@/types/playerWorkspace";
 import { extractReintegrations, suggestSaveHistoryName } from "@/lib/saveImport/saveHistoryMetadata";
 import SaveHistoryPanel from "@/components/saveImport/SaveHistoryPanel";
 import { extractSplicedCrew } from "@/lib/saveImport/extractors/splicedCrew";
+import { extractCrewPointUpgrades, type ImportedCrewPointState } from "@/lib/saveImport/extractors/crewPointUpgrades";
 
 /**
  * Displays the game-save decoder and import preview.
@@ -57,6 +58,8 @@ export default function SaveImportPanel({
   const [titanComponents, setTitanComponents] = useState<ImportedTitanComponent[]>([]);
   const [warps, setWarps] = useState<ImportedWarps | null>(null);
   const [crewUpgrades, setCrewUpgrades] = useState<ImportedCrewUpgrade[]>([]);
+  // Permanent Humanity and Corruption import preview.
+  const [crewPoints, setCrewPoints] = useState<ImportedCrewPointState | null>(null);
   const [changes, setChanges] = useState<ImportChange[]>([]);
   const [playerLastUpdated, setPlayerLastUpdated] = useState<string | null>(null);
   const [saveName, setSaveName] = useState("");
@@ -143,6 +146,7 @@ export default function SaveImportPanel({
     setTitanComponents([]);
     setWarps(null);
     setCrewUpgrades([]);
+    setCrewPoints(null);
     setChanges([]);
     setPlayerLastUpdated(null);
     setSaveName("");
@@ -185,6 +189,7 @@ export default function SaveImportPanel({
     setTitanComponents([]);
     setWarps(null);
     setCrewUpgrades([]);
+    setCrewPoints(null);
     setChanges([]);
     setPlayerLastUpdated(null);
   
@@ -351,6 +356,14 @@ if (upgrades) {
           decoded,
           definitions.crew
         );    
+      
+      // Extract permanent Humanity and Corruption purchases
+      // using the shared public reference definitions.
+      const extractedCrewPoints =
+        extractCrewPointUpgrades(
+          decoded,
+          definitions.crewPoints
+        );
   
       /*
        * Build account comparison records only when
@@ -398,6 +411,7 @@ if (upgrades) {
       setTitanComponents(extractedTitanComponents);
       setWarps(extractedWarps);
       setCrewUpgrades(extractedCrewUpgrades);
+      setCrewPoints(extractedCrewPoints);
   
     } catch (err) {
   
@@ -529,14 +543,16 @@ async function handleApplyImport() {
           resourceType: resource.resourceType,
           amount: resource.amount,
           perSecond: resource.perSecond,
-          rawPerSecond: resource.rawPerSecond          
+          rawPerSecond: resource.rawPerSecond
         })),
 
         progression,
         titanComponents,
         crewUpgrades,
         warps,
-        splicedCrew
+        splicedCrew,
+        // Permanent Crew progression extracted during preview.
+        crewPoints
       };
 
       /*
@@ -585,6 +601,7 @@ async function handleApplyImport() {
     setTitanComponents([]);
     setWarps(null);
     setCrewUpgrades([]);
+    setCrewPoints(null);
     setChanges([]);
     setPlayerLastUpdated(null);
     setSaveName("");
@@ -657,6 +674,7 @@ async function handleApplyImport() {
             setError(null);
             setImportMessage(null);
             setCrewUpgrades([]);
+            setCrewPoints(null);
             setChanges([]);
             setPlayerLastUpdated(null);
             setSaveName("");
@@ -688,6 +706,7 @@ async function handleApplyImport() {
             setError(null);
             setImportMessage(null);
             setCrewUpgrades([]);
+            setCrewPoints(null);
             setChanges([]);
             setPlayerLastUpdated(null);
             setSaveName("");
@@ -890,6 +909,7 @@ async function handleApplyImport() {
                 setError(null);
                 setImportMessage(null);      
                 setCrewUpgrades([]);
+                setCrewPoints(null);
                 setChanges([]);
                 setPlayerLastUpdated(null);
                 setSaveName("");
@@ -980,6 +1000,87 @@ async function handleApplyImport() {
             </section>
           )}
           
+          {crewPoints && (
+            <section className="rounded-lg border p-4 space-y-3">
+
+              <h3 className="font-semibold">
+                Crew Point Import Preview
+              </h3>
+
+              <div className="grid grid-cols-2 gap-4">
+
+                {(["Humanity", "Corruption"] as const).map(track => {
+
+                  // Select the corresponding progression state.
+                  const state = track === "Humanity"
+                    ? crewPoints.humanity
+                    : crewPoints.corruption;
+
+                  // Select only upgrades belonging to this track.
+                  const upgrades = crewPoints.upgrades.filter(
+                    upgrade => upgrade.track === track
+                  );
+
+                  const purchased = upgrades.filter(
+                    upgrade => upgrade.purchased
+                  ).length;
+
+                  const available = upgrades.filter(
+                    upgrade => upgrade.unlocked &&
+                              !upgrade.purchased
+                  ).length;
+
+                  const locked = upgrades.filter(
+                    upgrade => !upgrade.unlocked &&
+                              !upgrade.purchased
+                  ).length;
+
+                  // Read the point balance from our shared
+                  // resource mapping rather than duplicate it.
+                  const balance = mapping?.mapped.find(
+                    resource =>
+                      resource.gameResourceKey === `${track}Point`
+                  )?.amount ?? "Unknown";
+
+                  return (
+                    <div
+                      key={track}
+                      className="rounded-lg border p-3 space-y-2 text-sm"
+                    >
+                      <h4 className="font-semibold">
+                        {track}
+                      </h4>
+
+                      <p>Available points: {balance}</p>
+
+                      <p>Highest cutoff: {state.highestCutoff}</p>
+
+                      <p>
+                        Auto-purchase: {
+                          state.autoPurchase ? "Enabled" : "Disabled"
+                        }
+                      </p>
+
+                      <p>
+                        Purchased upgrades: {purchased} / {upgrades.length}
+                      </p>
+
+                      <p>Available upgrades: {available}</p>
+
+                      <p>Locked upgrades: {locked}</p>
+                    </div>
+                  );
+                })}
+
+              </div>
+
+              <p className="text-xs text-muted-foreground">
+                Preview only. Permanent Crew progression has not
+                yet been saved to Supabase.
+              </p>
+
+            </section>
+          )}
           {warps && (
             <section className="rounded-lg border p-4">
               <h3 className="mb-3 font-semibold">
@@ -1054,6 +1155,7 @@ async function handleApplyImport() {
               setError(null);
               setImportMessage(null);      
               setCrewUpgrades([]);
+              setCrewPoints(null);
               setChanges([]);
               setPlayerLastUpdated(null);
               setSaveName("");

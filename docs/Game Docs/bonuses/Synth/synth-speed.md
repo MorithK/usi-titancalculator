@@ -1,4 +1,4 @@
-Synth Speed: 1.13e162
+Synth Speed: 1.37e162
 Base: 1
 
 Flat Value Additions
@@ -25,7 +25,7 @@ Base: Synth Knowledge: x5
 Base: Base 7 Upgrade: x4.01
 Reinforce: Task List Upgrade: x4
 Ship: Titan Utilities: x5.40e7
-2x Powercell: Synth Speed: x430.78
+2x Powercell: Synth Speed: x516.94
 Overdrive: Synth Active: x2
 Overdrive: Synth Passive: x2.22e19
 Overdrive: Synth Tier Bonus: x1.05e6
@@ -58,9 +58,9 @@ Crew Mastery: Synth Mastery: x5
 Crew Mastery 2: Synth Mastery: x5
 15x Ingenuity: Ingenuity Synth Speed: x15.41
 4x Ingenuity: Ingenuity Savant: x2.86
-Spliced Materials Engineer: Enhanced Synthing: x49.37
-Spliced Materials Engineer: Corrupt Synthing: x62.18
-2x Splicing: Synth Adaptation: x3.6
+Spliced Materials Engineer: Enhanced Synthing: x48.61
+Spliced Materials Engineer: Corrupt Synthing: x63.03
+2x Splicing: Synth Adaptation: x3.65
 3x Splicing Humanity: Synth Support: x15.63
 19x Achievement: Synth Infinite Achievement: x6.12
 AI: AI Synth: x1.1
@@ -74,7 +74,7 @@ Fleet Unstable: Unstable Synth Speed: x2006.67
 9x Fleet: Synth Speed: x8139.55
 Fleet: Void Energy Replacement: x2
 Fleet: Synth Plans: x10
-Total Multiplicative Bonus: 4.09e161
-Stat Total: 1.13e162
+Total Multiplicative Bonus: 4.96e161
+Stat Total: 1.37e162
 
 Missing: None

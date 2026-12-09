@@ -71,7 +71,7 @@ function makeSnapshot(): PlayerSnapshot {
     titanComponents: [],
     // These tests do not load individual Spliced Crew progression.
     splicedCrew: null,
-
+    crewPoints: null,
     crewUpgrades: [
       {
         crewUpgradeId: 1,

@@ -22,7 +22,13 @@ export function isResourceActive(
     return false;
   }
 
-  // Specimens are not region-restricted.
+  // Crew points are earned through progression thresholds,
+  // not continuous resource production.
+  if (resourceType === "Crew Point") {
+    return false;
+  }
+  
+  // Other non-fragment resources are not region-restricted.
   if (resourceType !== "Fragment") {
     return true;
   }

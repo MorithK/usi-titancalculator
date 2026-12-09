@@ -1,39 +1,13 @@
 
 import type { PlayerSnapshot } from "@/types/playerWorkspace";
-import type { ResourceDefinition } from
-  "@/lib/saveImport/resourceMapping";
-import type {
-  CoreDefinition,
-  CrewDefinition,
-  WarpDefinition,
-  WarpNodeDefinition
-} from "@/lib/saveImport/importDefinitions";
+import type { ResourceDefinition } from "@/lib/saveImport/resourceMapping";
+import type { CoreDefinition, CrewDefinition, WarpDefinition, WarpNodeDefinition } from "@/lib/saveImport/importDefinitions";
 import type { CoreResourceRow } from "./core/coreResourceModel";
-
-import {
-  mapCloudResourcesToWorkspace
-} from "./cloudResourceAdapter";
-
-import {
-  mapCloudProgression,
-  type CloudRegionalProgression,
-  type CloudVeilState
-} from "./cloudProgressionAdapter";
-
-import {
-  mapCloudTitanComponents,
-  type CloudTitanComponent
-} from "./core/cloudTitanAdapter";
-
-import {
-  mapCloudCrewUpgrades,
-  type CloudCrewUpgrade
-} from "./core/cloudCrewAdapter";
-
-import {
-  mapCloudWarps,
-  type CloudWarpData
-} from "./warp/cloudWarpAdapter";
+import { mapCloudResourcesToWorkspace } from "./cloudResourceAdapter";
+import { mapCloudProgression, type CloudRegionalProgression, type CloudVeilState } from "./cloudProgressionAdapter";
+import { mapCloudTitanComponents, type CloudTitanComponent } from "./core/cloudTitanAdapter";
+import { mapCloudCrewUpgrades, type CloudCrewUpgrade } from "./core/cloudCrewAdapter";
+import { mapCloudWarps, type CloudWarpData } from "./warp/cloudWarpAdapter";
 
 export interface CloudSnapshotInput {
   resources: CoreResourceRow[];  resourceDefinitions: ResourceDefinition[];
@@ -108,6 +82,10 @@ export function buildCloudPlayerSnapshot(
     ),
 
     splicedCrew: null,
+
+    // Permanent Crew progression is not yet loaded
+    // from authenticated player storage.
+    crewPoints: null,
 
     warps: mapCloudWarps(
       input.warpData,

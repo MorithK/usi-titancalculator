@@ -1,3 +1,6 @@
+// Resource-funded Crew, Compute and Reactor upgrades use system upgrade tables.
+// Legacy Crew DTO/RPC names are retained for compatibility; Humanity/Corruption
+// point purchases and Spliced Crew rank allocations are separate systems.
 import { supabase } from "@/utils/supabase";
 
 export interface CoreDefinition {
@@ -8,8 +11,8 @@ export interface CoreDefinition {
   game_upgrade_prefix: string | null;
 }
 export interface CrewDefinition {
-  crew_upgrade_id: number;
-  crew_upgrade_name: string;
+  system_upgrade_id: number;
+  system_upgrade_name: string;
   game_save_key: string | null;
 }
 export interface WarpDefinition {
@@ -66,7 +69,7 @@ export interface ExistingImportState {
     core_upgrade_id: number | null;
     current_level: number;
   }>;
-  crew: Array<{ crew_upgrade_id: number; current_level: number }>;
+  crew: Array<{ system_upgrade_id: number; current_level: number }>;
   warps: Array<{
     warp_id: number;
     unlocked: boolean;
@@ -148,8 +151,8 @@ export async function loadImportDefinitions():
         "slot_number,core_upgrade_id,current_level"
       ).eq("user_id", uid),
 
-      supabase.from("player_crew_upgrades").select(
-        "crew_upgrade_id,current_level"
+      supabase.from("player_system_upgrades").select(
+        "system_upgrade_id,current_level"
       ).eq("user_id", uid),
 
       supabase.from("player_warps").select(`
@@ -243,8 +246,8 @@ export async function loadPublicImportDefinitions():
       "core_upgrade_id,core_upgrade_name,component_type,game_component_id,game_upgrade_prefix"
     ),
 
-    supabase.from("crew_upgrade_cost_reference").select(
-      "crew_upgrade_id,crew_upgrade_name,game_save_key"
+    supabase.from("system_upgrade_cost_reference").select(
+      "system_upgrade_id,system_upgrade_name,game_save_key"
     ),
 
     supabase.from("warps").select(

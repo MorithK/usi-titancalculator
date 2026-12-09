@@ -1,3 +1,6 @@
+// Resource-funded Crew, Compute and Reactor upgrades use system upgrade tables.
+// Legacy Crew DTO/RPC names are retained for compatibility; Humanity/Corruption
+// point purchases and Spliced Crew rank allocations are separate systems.
 
 import { Fragment, useEffect, useState } from 'react'
 import { supabase } from '../../utils/supabase'
@@ -14,8 +17,8 @@ import { getResourceImageSrc } from '../../utils/resourceImages'
 
 
 type UpgradeDefinition = {
-  crew_upgrade_id: number
-  crew_upgrade_name: string
+  system_upgrade_id: number
+  system_upgrade_name: string
   base_cost: string | number
   scale: string | number
   resource_type_id: number
@@ -78,7 +81,7 @@ export default function CrewUpgradesPanel({
     
   const selectedIds = orderedDefinitions
    .filter(definition => {
-        const id = definition.crew_upgrade_id
+        const id = definition.system_upgrade_id
         const level = levels[id] ?? 0
     
         if (
@@ -115,7 +118,7 @@ export default function CrewUpgradesPanel({
     
         return override ?? defaultSelected
   })
-  .map(definition => definition.crew_upgrade_id)
+  .map(definition => definition.system_upgrade_id)
   
   function toggleUpgrade(id: number, checked: boolean) {
     setSelection(previous => ({
@@ -175,13 +178,13 @@ export default function CrewUpgradesPanel({
 
     void Promise.all([
       supabase
-        .from('crew_upgrade_cost_reference')
+        .from('system_upgrade_cost_reference')
         .select('*')
-        .order('crew_upgrade_id'),
+        .order('system_upgrade_id'),
 
       supabase
-        .from('player_crew_upgrades')
-        .select('crew_upgrade_id, current_level')
+        .from('player_system_upgrades')
+        .select('system_upgrade_id, current_level')
         .eq('user_id', userId)
     ]).then(([referenceResult, playerResult]) => {
       if (cancelled) return
@@ -200,7 +203,7 @@ export default function CrewUpgradesPanel({
         setLevels(
           Object.fromEntries(
             (playerResult.data ?? []).map(row => [
-              row.crew_upgrade_id,
+              row.system_upgrade_id,
               row.current_level
             ])
           )
@@ -236,21 +239,21 @@ export default function CrewUpgradesPanel({
       return
     }
 
-    setSavingId(definition.crew_upgrade_id)
+    setSavingId(definition.system_upgrade_id)
     setMessage('')
 
     try {
       const { error } = await supabase.rpc(
         "save_player_crew_upgrade_with_revision",
         {
-          p_crew_upgrade_id: definition.crew_upgrade_id,
+          p_crew_upgrade_id: definition.system_upgrade_id,
           p_current_level: level
         }
       );
       setMessage(
         error
           ? `Save failed: ${error.message}`
-          : `${definition.crew_upgrade_name} saved.`
+          : `${definition.system_upgrade_name} saved.`
       )
     } catch (err) {
       setMessage(
@@ -299,13 +302,13 @@ export default function CrewUpgradesPanel({
   
       const items: PurchaseItem[] = orderedDefinitions
         .filter(definition =>
-          selectedIds.includes(definition.crew_upgrade_id)
+          selectedIds.includes(definition.system_upgrade_id)
         )
         .map(definition => ({
-          id: String(definition.crew_upgrade_id),
-          expectedUpgradeId: definition.crew_upgrade_id,
-          name: definition.crew_upgrade_name,
-          currentLevel: levels[definition.crew_upgrade_id] ?? 0,
+          id: String(definition.system_upgrade_id),
+          expectedUpgradeId: definition.system_upgrade_id,
+          name: definition.system_upgrade_name,
+          currentLevel: levels[definition.system_upgrade_id] ?? 0,
           baseCost: String(definition.base_cost),
           scale: String(definition.scale),
           resourceIds: getRequiredResourceIds(
@@ -377,7 +380,7 @@ export default function CrewUpgradesPanel({
                 {definitions
                   .filter(item => item.upgrade_group === group)
                   .map(definition => {
-                    const id = definition.crew_upgrade_id
+                    const id = definition.system_upgrade_id
                     const level = levels[id] ?? 0
 
                     const locked =
@@ -489,7 +492,7 @@ export default function CrewUpgradesPanel({
                             id,
                             e.target.checked
                           )}
-                          aria-label={`Select ${definition.crew_upgrade_name} for purchase`}
+                          aria-label={`Select ${definition.system_upgrade_name} for purchase`}
                           className="h-4 w-4 cursor-pointer
                             accent-cyan-500 disabled:opacity-40"
                         />
@@ -497,7 +500,7 @@ export default function CrewUpgradesPanel({
 
                     {/* Upgrade Name  */}       
                        <td className="py-3 pr-4 text-white">
-                          {definition.crew_upgrade_name}
+                          {definition.system_upgrade_name}
                         </td>
 
                     {/* Current Level  */}       

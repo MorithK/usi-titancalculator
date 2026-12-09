@@ -297,3 +297,8 @@ The player loaded historical saves with **no Alien Potency**, and **Tier-1 Alien
 - Technician has no level-1-Potency controlled sequence in this dataset, and Tier-2 Alien Potency and remaining Crew upgrades are not yet measured.
 
 **Next verification:** Recheck the three anomalies against the original game UI; capture level-0 and level-1 Tier-1 Potency snapshots at an identical Aspect level; compare final effect in the tooltip with Rank-Point Upgrade level and any global modifier. Only write independently validated per-Upgrade coefficients to Supabase source-of-record.
+
+
+## Fixture Discipline tooltip evidence (2026-12-09)
+
+Player screenshot explicitly states `Fixtures Speed + 0.002x per [Discipline]`, `Fixture Creation Speed x1.35438 (+0.35438 per level)`, current upgrade level 0/50 and current effect x1. Player confirms Materials Engineer Discipline level 116. The base coefficient is therefore 0.002 per individual Crew member's Discipline level. Unmodified level bonus 0.232; implied modifier on that coefficient = 0.35438/0.232 = 1.5275. This is an inferred effective potency factor, not yet confirmed against the same-time Alien Potency breakdown. Candidate final effect with R allocated rank points is 1+R*0.002*Discipline*P, rather than exponentiating the displayed per-level factor; zero allocation is directly observed neutral, nonzero allocation still requires validation. The tooltip provides the inherent coefficient without needing a cleanse or removal of potency. No SQL/application changes.

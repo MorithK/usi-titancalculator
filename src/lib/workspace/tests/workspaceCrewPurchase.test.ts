@@ -1,3 +1,4 @@
+// These fixtures represent resource-funded system upgrades, not Crew point purchases.
 
 import { describe, expect, it } from "vitest";
 
@@ -19,8 +20,8 @@ const definitions: WorkspacePurchaseDefinitions = {
   titanSlots: [],
   crew: [
     {
-      crew_upgrade_id: 1,
-      crew_upgrade_name: "Test Compute",
+      system_upgrade_id: 1,
+      system_upgrade_name: "Test Compute",
       base_cost: "10",
       scale: "1",
       resource_type_id: 1,
@@ -28,8 +29,8 @@ const definitions: WorkspacePurchaseDefinitions = {
       sector_unlock: null
     },
     {
-      crew_upgrade_id: 2,
-      crew_upgrade_name: "Test Reactor",
+      system_upgrade_id: 2,
+      system_upgrade_name: "Test Reactor",
       base_cost: "10",
       scale: "1",
       resource_type_id: 10,

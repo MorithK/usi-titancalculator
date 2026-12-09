@@ -1,3 +1,6 @@
+// Resource-funded Crew, Compute and Reactor upgrades use system upgrade tables.
+// Legacy Crew DTO/RPC names are retained for compatibility; Humanity/Corruption
+// point purchases and Spliced Crew rank allocations are separate systems.
 
 import { useState } from "react";
 import { usePlayerWorkspace } from "@/hooks/usePlayerWorkspace";
@@ -96,10 +99,10 @@ export default function WorkspaceCrewPanel({
           });
 
           return currentOverrides[
-            definition.crew_upgrade_id
+            definition.system_upgrade_id
           ] ?? defaultSelected;
         })
-        .map(definition => definition.crew_upgrade_id)
+        .map(definition => definition.system_upgrade_id)
     : [];
   const [observedSnapshot, setObservedSnapshot] = useState<PlayerSnapshot | null>(snapshot);
   const [resultMessage, setResultMessage] = useState<string | null>(null);
@@ -298,7 +301,7 @@ export default function WorkspaceCrewPanel({
                 {definitions.crew
                   .filter(def => def.upgrade_group === group)
                   .map(definition => {
-                    const id = definition.crew_upgrade_id;
+                    const id = definition.system_upgrade_id;
                     const affordability = getCrewAffordability(
                       displaySnapshot,
                       definition
@@ -351,13 +354,13 @@ export default function WorkspaceCrewPanel({
                               checked={selected}
                               disabled={locked || maxed}
                               onChange={() => toggle(id)}
-                              aria-label={`Select ${definition.crew_upgrade_name}`}
+                              aria-label={`Select ${definition.system_upgrade_name}`}
                               className="h-4 w-4 accent-cyan-500"
                             />
                           </td>
 
                           <td className="p-3 font-medium text-white">
-                            {definition.crew_upgrade_name}
+                            {definition.system_upgrade_name}
                           </td>
 
                           <td className="p-3">
@@ -442,7 +445,7 @@ export default function WorkspaceCrewPanel({
                               step={1}
                               value={affordability.level}
                               disabled={locked}
-                              aria-label={`Level for ${definition.crew_upgrade_name}`}
+                              aria-label={`Level for ${definition.system_upgrade_name}`}
                               onChange={event => {
                                 const level = Number(event.target.value);
 

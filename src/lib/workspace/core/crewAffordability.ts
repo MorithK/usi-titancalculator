@@ -1,3 +1,6 @@
+// Resource-funded Crew, Compute and Reactor upgrades use system upgrade tables.
+// Legacy Crew DTO/RPC names are retained for compatibility; Humanity/Corruption
+// point purchases and Spliced Crew rank allocations are separate systems.
 
 import Decimal from "decimal.js";
 import type { PlayerSnapshot } from "@/types/playerWorkspace";
@@ -26,12 +29,12 @@ export function getCrewAffordability(
   definition: CrewPurchaseDefinition
 ): CrewAffordability {
   const upgrade = snapshot.crewUpgrades.find(
-    item => item.crewUpgradeId === definition.crew_upgrade_id
+    item => item.crewUpgradeId === definition.system_upgrade_id
   );
 
   if (!upgrade) {
     throw new Error(
-      `Missing Crew upgrade ${definition.crew_upgrade_id}.`
+      `Missing Crew upgrade ${definition.system_upgrade_id}.`
     );
   }
 

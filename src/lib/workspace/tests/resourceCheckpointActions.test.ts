@@ -67,6 +67,9 @@ function makeSnapshot(
     },
 
     titanComponents: [],
+    // These tests do not load individual Spliced Crew progression.
+    splicedCrew: null,
+
     crewUpgrades: [],
 
     warps: {

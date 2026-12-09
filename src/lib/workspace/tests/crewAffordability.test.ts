@@ -1,3 +1,4 @@
+// These fixtures represent resource-funded system upgrades, not Crew point purchases.
 
 import { describe, expect, it } from "vitest";
 
@@ -11,8 +12,8 @@ import { getCrewAffordability } from
   "../core/crewAffordability";
 
 const definition: CrewPurchaseDefinition = {
-  crew_upgrade_id: 1,
-  crew_upgrade_name: "Test Upgrade",
+  system_upgrade_id: 1,
+  system_upgrade_name: "Test Upgrade",
   base_cost: "10",
   scale: "1.5",
   resource_type_id: 1,

@@ -41,17 +41,24 @@ Each effective Fleet-origin modifier should expose a verified value and target s
 See [Bonus Inventory](../bonuses/README.md), [Modifier Map](../modifier-map.md), and [Shared Workspace Architecture](../../Code%20Design/guest-first-architecture.md).
 
 
+
 ## Galaxy Battle Clear bonuses (2026-12-08)
 
-Separate from Artifact upgrades. Player supplied the following per-battle multipliers for Titan-relevant stats. Model candidate multiplier as factor^distinct qualifying battles cleared, not repeat clears. Galaxy 12 screenshot confirms 22/22 battles cleared, Fixture Speed x1.05 per clear; 1.05^22=2.9252607199 matches historical x2.93. Galaxy 11 screenshot confirms 23/23 and Compute Throughput x1.12 per clear, predicted maximum 1.12^23=13.5523472629. Exact saved qualifying battle-record selection remains to verify; `finished_first_time` is a candidate, not confirmed. Do not assume Artifact completion is equivalent to battle completion.
+Complete Galaxy 1–12 catalog transcribed from player screenshots. Battle Clear bonuses are distinct from Artifact upgrades. For multiplicative effects use factor^C, where C is distinct qualifying battles cleared (bounded by the total below); Galaxy 5 instead adds 0.01*C to Research Data Core Exponent. G01/G02/G10 each emit two separate effects (Capital Damage and Capital Max Shields). G04 maximum matches observed Synth Speed x10.83; G12 maximum matches observed Fixture Speed x2.93. Exact save selector remains unverified; finished_first_time is a candidate. G01–10 are Capital-origin, G11–12 Titan-origin; origin does not prove mandatory completion at Titan entry.
 
-| Galaxy | Target stat | Factor per clear | Total battles confirmed |
-|---|---|---:|---:|
-| 06 | Mastery Gain | 1.04 | Pending |
-| 07 | Base 6 Production | 1.2 | Pending |
-| 08 | Overdrive Charge Speed | 1.04 | Pending |
-| 09 | Skein Gain | 1.025 | Pending |
-| 11 | Compute Throughput | 1.12 | 23 |
-| 12 | Fixture Creation Speed | 1.05 | 22 |
+| Galaxy | Target | Per-clear operation | Maximum clears | Calculated maximum |
+|---|---|---|---:|---:|
+| 01 | Capital Damage/Shields | ×1.1 | 6 | ×1.77156100000 |
+| 02 | Capital Damage/Shields | ×1.05 | 13 | ×1.88564914232 |
+| 03 | Warp Essence Gain | ×1.2 | 17 | ×22.1861110674 |
+| 04 | Synth Speed | ×1.1 | 25 | ×10.8347059434 |
+| 05 | Research Data Core Exponent | +0.01 | 48 | +0.480000000000 |
+| 06 | Mastery Gain | ×1.04 | 49 | ×6.83334937142 |
+| 07 | Base 6 Production | ×1.2 | 15 | ×15.4070215746 |
+| 08 | Overdrive Charge Speed | ×1.04 | 18 | ×2.02581651538 |
+| 09 | Skein Gain | ×1.025 | 20 | ×1.63861644029 |
+| 10 | Capital Damage/Shields | ×1.1 | 23 | ×8.95430243255 |
+| 11 | Compute Throughput | ×1.12 | 23 | ×13.5523472629 |
+| 12 | Fixture Creation Speed | ×1.05 | 22 | ×2.92526071992 |
 
-G11/G12 are Titan-era variable progression. Earlier galaxies' mandatory completion/static status and battle counts not established by this screenshot. No SQL/application changes.
+No SQL/application changes. Save battle selection and mandatory/static status remain to reconcile.

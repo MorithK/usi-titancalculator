@@ -39,3 +39,19 @@ Each effective Fleet-origin modifier should expose a verified value and target s
 5. Test that imported Galaxy changes update dependent bonuses without requiring a Fleet battle simulator.
 
 See [Bonus Inventory](../bonuses/README.md), [Modifier Map](../modifier-map.md), and [Shared Workspace Architecture](../../Code%20Design/guest-first-architecture.md).
+
+
+## Galaxy Battle Clear bonuses (2026-12-08)
+
+Separate from Artifact upgrades. Player supplied the following per-battle multipliers for Titan-relevant stats. Model candidate multiplier as factor^distinct qualifying battles cleared, not repeat clears. Galaxy 12 screenshot confirms 22/22 battles cleared, Fixture Speed x1.05 per clear; 1.05^22=2.9252607199 matches historical x2.93. Galaxy 11 screenshot confirms 23/23 and Compute Throughput x1.12 per clear, predicted maximum 1.12^23=13.5523472629. Exact saved qualifying battle-record selection remains to verify; `finished_first_time` is a candidate, not confirmed. Do not assume Artifact completion is equivalent to battle completion.
+
+| Galaxy | Target stat | Factor per clear | Total battles confirmed |
+|---|---|---:|---:|
+| 06 | Mastery Gain | 1.04 | Pending |
+| 07 | Base 6 Production | 1.2 | Pending |
+| 08 | Overdrive Charge Speed | 1.04 | Pending |
+| 09 | Skein Gain | 1.025 | Pending |
+| 11 | Compute Throughput | 1.12 | 23 |
+| 12 | Fixture Creation Speed | 1.05 | 22 |
+
+G11/G12 are Titan-era variable progression. Earlier galaxies' mandatory completion/static status and battle counts not established by this screenshot. No SQL/application changes.

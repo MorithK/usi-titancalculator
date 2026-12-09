@@ -466,3 +466,8 @@ This supersedes earlier shorthand that partitioned bonuses simply into “pre-Ti
 - **Metadata nuance:** this source is *displayed as a Titan innate vessel bonus* but its value is inherited from **pre-Titan Veil Piercer / Utility Core progression**; keep UI/source label separate from effect-value origin / Titan-period variability.
 
 **Evidence:** player-supplied screenshots uploaded 2026-12-07, and immediately equipped/current complete Synth Speed tooltip exports. This overrides any past shorthand treating `Ship: Titan Utilities` as a selectable component or upgrade-level calculation. No React/TypeScript or player saves changed.
+
+
+### Synth Speeder tier scaling (2026-12-08)
+
+New player observations T1 L10 x3, T2 L1 x3.6 and L10 x9, T3 L1 x10.8 support T1 `1+0.2L`, T2 `3+0.6L`, T3 candidate `9+1.8L` (single transition sample). Inactive multiplier x1. See [Titan Modules](../../systems/Synth/titan-modules.md) for cross-module observations and exceptions. No SQL/app changes.

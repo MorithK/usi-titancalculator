@@ -6,6 +6,7 @@ import type { ImportedTitanComponent } from "./extractors/titanComponents";
 import type { ImportedWarps } from "./extractors/warps";
 import type { ImportedCrewUpgrade } from "./extractors/crewUpgrades";
 import type { SplicedCrewMember } from "./extractors/splicedCrew";
+import type { ImportedCrewPointState } from "./extractors/crewPointUpgrades";
 
 export interface SnapshotImportResult {
   success: boolean;
@@ -36,6 +37,7 @@ export type ApplyResourceImport = (
   warps: ImportedWarps,
   crewUpgrades: ImportedCrewUpgrade[],
   splicedCrew: SplicedCrewMember[],
+  crewPoints: ImportedCrewPointState | null,
   archive: SaveArchiveMetadata
 ) => Promise<SnapshotImportResult>;
 
@@ -45,8 +47,10 @@ export async function importPlayerSnapshot(
   titanComponents: ImportedTitanComponent[],
   warps: ImportedWarps,
   crewUpgrades: ImportedCrewUpgrade[],
+  crewPoints: ImportedCrewPointState | null,
   archive: SaveArchiveMetadata
-): Promise<SnapshotImportResult> {
+): Promise<SnapshotImportResult> 
+{ 
   if (resources.length === 0) {
     throw new Error("No mapped resources to import.");
   }
@@ -105,6 +109,9 @@ export async function importPlayerSnapshot(
         saveName: item.saveName,
         level: item.level,
       })),
+      // Permanent Humanity and Corruption progression.
+      // Null means the imported save did not supply this state.
+      p_crew_points: crewPoints,
       p_import_string: archive.importString,
       p_game_version: archive.gameVersion,
       p_compatibility_version: archive.compatibilityVersion,
@@ -125,12 +132,16 @@ export async function importPlayerSnapshot(
     data.crew_upgrades_imported !== crewUpgrades.length ||
     data.warps_imported !== warps.warps.length ||
     data.warp_nodes_imported !== warps.nodes.length ||
-    data.resources_imported !== resources.length
+    data.resources_imported !== resources.length ||
+  
+    // Verify that every permanent Crew purchase record
+    // was included in the successful import.
+    data.crew_points_imported !==
+      (crewPoints?.upgrades.length ?? 0)
   ) {
     throw new Error(
       "Game save import returned incomplete results."
     );
   }
-
   return data as SnapshotImportResult;
 }

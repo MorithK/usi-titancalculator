@@ -496,6 +496,7 @@ async function handleApplyImport() {
         warps,
         crewUpgrades,
         splicedCrew,
+        crewPoints,
         {
           importString: exportString,
           gameVersion: save.version,

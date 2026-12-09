@@ -8,6 +8,8 @@ import { mapCloudProgression, type CloudRegionalProgression, type CloudVeilState
 import { mapCloudTitanComponents, type CloudTitanComponent } from "./core/cloudTitanAdapter";
 import { mapCloudCrewUpgrades, type CloudCrewUpgrade } from "./core/cloudCrewAdapter";
 import { mapCloudWarps, type CloudWarpData } from "./warp/cloudWarpAdapter";
+import { mapCloudCrewPoints, type CloudCrewPointState, type CloudCrewPointUpgrade } from "./cloudCrewPointAdapter";
+import type { CrewPointUpgradeDefinition } from "@/lib/saveImport/extractors/crewPointUpgrades";
 
 export interface CloudSnapshotInput {
   resources: CoreResourceRow[];  resourceDefinitions: ResourceDefinition[];
@@ -20,6 +22,14 @@ export interface CloudSnapshotInput {
 
   crewUpgrades: CloudCrewUpgrade[];
   crewDefinitions: CrewDefinition[];
+  /** Permanent Humanity and Corruption progression. */
+  crewPointState: CloudCrewPointState | null;
+
+  /** Player-specific permanent purchase records. */
+  crewPointUpgrades: CloudCrewPointUpgrade[];
+
+  /** Public permanent purchase reference definitions. */
+  crewPointDefinitions: CrewPointUpgradeDefinition[];
 
   warpData: CloudWarpData;
   warpDefinitions: WarpDefinition[];
@@ -83,10 +93,14 @@ export function buildCloudPlayerSnapshot(
 
     splicedCrew: null,
 
-    // Permanent Crew progression is not yet loaded
-    // from authenticated player storage.
-    crewPoints: null,
-
+    // Restore permanent Crew progression using the same
+    // snapshot structure as the game save importer.
+    crewPoints: mapCloudCrewPoints(
+      input.crewPointState,
+      input.crewPointUpgrades,
+      input.crewPointDefinitions
+    ),
+    
     warps: mapCloudWarps(
       input.warpData,
       input.warpDefinitions,

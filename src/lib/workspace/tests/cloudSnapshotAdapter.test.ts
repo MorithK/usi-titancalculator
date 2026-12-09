@@ -152,6 +152,11 @@ function makeInput(): CloudSnapshotInput {
       }
     ],
 
+    // This fixture has not imported permanent Crew progression.
+    crewPointState: null,
+    crewPointUpgrades: [],
+    crewPointDefinitions: [],
+
     warpData: {
       warps: [{
         warp_id: 3,
@@ -296,6 +301,57 @@ describe("cloud snapshot integration", () => {
 
     expect(() =>
       buildCloudPlayerSnapshot(input)
-    ).toThrow("Missing permanent Titan slot 1");
+    ).toThrow("Missing permanent Titan slot 1");   
+  });
+
+  it("restores permanent Crew point progression", () => {
+    const input = makeInput();
+  
+    input.crewPointState = {
+      highest_humanity_cutoff: 1441,
+      highest_corruption_cutoff: 2685,
+      humanity_auto_purchase: true,
+      corruption_auto_purchase: false
+    };
+  
+    input.crewPointDefinitions = [{
+      crew_upgrade_id: 34,
+      crew_upgrade_name: "Starting Rank Points",
+      game_save_key: "Humanity9StartingRankPoints",
+      upgrade_group: "Humanity",
+      upgrade_row: 9,
+      point_cost: 3,
+      max_purchases: 1,
+      prerequisite_rule_key: "previous_track_row_complete"
+    }];
+  
+    input.crewPointUpgrades = [{
+      crew_upgrade_id: 34,
+      current_level: 1,
+      unlocked: true
+    }];
+  
+    const snapshot = buildCloudPlayerSnapshot(input);
+  
+    expect(snapshot.crewPoints?.humanity.highestCutoff)
+      .toBe(1441);
+  
+    expect(snapshot.crewPoints?.corruption.highestCutoff)
+      .toBe(2685);
+  
+    expect(snapshot.crewPoints?.humanity.autoPurchase)
+      .toBe(true);
+  
+    expect(snapshot.crewPoints?.corruption.autoPurchase)
+      .toBe(false);
+  
+    expect(snapshot.crewPoints?.upgrades).toEqual([{
+      crewUpgradeId: 34,
+      saveKey: "Humanity9StartingRankPoints",
+      track: "Humanity",
+      row: 9,
+      purchased: true,
+      unlocked: true
+    }]);
   });
 });

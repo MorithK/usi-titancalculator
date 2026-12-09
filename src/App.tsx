@@ -54,6 +54,7 @@ export default function App() {
       warps, 
       crewUpgrades,
       splicedCrew,
+      crewPoints,
       archive) => {
 
       if (
@@ -78,6 +79,7 @@ export default function App() {
           titanComponents,
           warps,
           crewUpgrades,
+          crewPoints,
           archive
         );
 

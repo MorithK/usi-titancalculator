@@ -60,7 +60,9 @@ export async function loadCloudPlayerSnapshot(
     warpsResult,
     nodesResult,
     tetherResult,
-    residiumResult
+    residiumResult,
+    crewPointStateResult,
+    crewPointUpgradesResult
   ] = await Promise.all([
     loadPublicImportDefinitions(),
     loadPublicResourceDefinitions(),
@@ -80,7 +82,13 @@ export async function loadCloudPlayerSnapshot(
         last_update
       `)
       .eq("user_id", userId)
-      .in("resource_type_id", [1, 2, 3, 4, 5, 6, 7, 8, 9]),
+      // Fragment, Specimen and permanent Crew point balances.
+      // Skein and Residiuum are loaded through the Warp system.
+      .in("resource_type_id", [
+        1, 2, 3, 4,
+        5, 6, 7, 8, 9,
+        13, 14
+      ]),
 
     supabase
       .from("player_region_progression")
@@ -141,7 +149,29 @@ export async function loadCloudPlayerSnapshot(
       .select("resource_amt::text")
       .eq("user_id", userId)
       .eq("resource_type_id", 12)
-      .maybeSingle()
+      .maybeSingle(),
+    
+    // Permanent Crew progression and automation settings.
+    supabase
+      .from("player_crew_state")
+      .select(`
+        highest_humanity_cutoff,
+        highest_corruption_cutoff,
+        humanity_auto_purchase,
+        corruption_auto_purchase
+      `)
+      .eq("user_id", userId)
+      .maybeSingle(),
+    
+    // Permanent Humanity and Corruption purchase states.
+    supabase
+      .from("player_crew_upgrades")
+      .select(`
+        crew_upgrade_id,
+        current_level,
+        unlocked
+      `)
+      .eq("user_id", userId)  
   ]);
 
   // Every private query must succeed.
@@ -155,7 +185,9 @@ export async function loadCloudPlayerSnapshot(
     warpsResult,
     nodesResult,
     tetherResult,
-    residiumResult
+    residiumResult,
+    crewPointStateResult,
+    crewPointUpgradesResult
   ]) {
     if (result.error) {
       throw new Error(result.error.message);
@@ -235,6 +267,11 @@ export async function loadCloudPlayerSnapshot(
 
     crewUpgrades: crewResult.data ?? [],
     crewDefinitions: definitions.crew,
+    
+    // Permanent Crew progression and its public definitions.
+    crewPointState: crewPointStateResult.data,
+    crewPointUpgrades: crewPointUpgradesResult.data ?? [],
+    crewPointDefinitions: definitions.crewPoints,
 
     warpData: {
       warps: warpsResult.data ?? [],
@@ -248,5 +285,15 @@ export async function loadCloudPlayerSnapshot(
     warpNodeDefinitions: definitions.nodes
   };
 
-  return buildCloudPlayerSnapshot(input);
-}
+  const snapshot = buildCloudPlayerSnapshot(input);
+
+  // Temporary diagnostic for authenticated restoration.
+  console.log("Restored Crew points:", snapshot.crewPoints);
+  
+  console.table(
+    snapshot.resources.filter(
+      resource => resource.resourceType === "Crew Point"
+    )
+  );
+  
+  return snapshot;}

@@ -1,3 +1,6 @@
+// Resource-funded Crew, Compute and Reactor upgrades use system upgrade tables.
+// Legacy Crew DTO/RPC names are retained for compatibility; Humanity/Corruption
+// point purchases and Spliced Crew rank allocations are separate systems.
 
 import Decimal from "decimal.js";
 import { supabase } from "@/utils/supabase";
@@ -29,8 +32,8 @@ export interface TitanPurchaseDefinition {
  * Purchase definition stored in the Crew reference table.
  */
 export interface CrewPurchaseDefinition {
-  crew_upgrade_id: number;
-  crew_upgrade_name: string;
+  system_upgrade_id: number;
+  system_upgrade_name: string;
   base_cost: string;
   scale: string;
   resource_type_id: number;
@@ -106,10 +109,10 @@ export async function loadPublicPurchaseDefinitions():
         `),
          
       supabase
-        .from("crew_upgrade_cost_reference")
+        .from("system_upgrade_cost_reference")
         .select(`
-          crew_upgrade_id,
-          crew_upgrade_name,
+          system_upgrade_id,
+          system_upgrade_name,
           base_cost::text,
           scale::text,
           resource_type_id,
@@ -198,12 +201,12 @@ export async function loadPublicPurchaseDefinitions():
     
         base_cost: price(
           row.base_cost,
-          `${row.crew_upgrade_name} base cost`
+          `${row.system_upgrade_name} base cost`
         ),
     
         scale: price(
           row.scale,
-          `${row.crew_upgrade_name} scaling`
+          `${row.system_upgrade_name} scaling`
         )
       }));
 
@@ -366,7 +369,7 @@ export function buildWorkspacePurchasePreview(
       }
 
       const definition = definitions.crew.find(
-        item => item.crew_upgrade_id === upgradeId
+        item => item.system_upgrade_id === upgradeId
       );
 
       if (!definition) {
@@ -380,14 +383,14 @@ export function buildWorkspacePurchasePreview(
         (definition.sector_unlock ?? 0)
       ) {
         throw new Error(
-          `${definition.crew_upgrade_name} is locked this run.`
+          `${definition.system_upgrade_name} is locked this run.`
         );
       }
 
       return {
         id: String(upgradeId),
         expectedUpgradeId: upgradeId,
-        name: definition.crew_upgrade_name,
+        name: definition.system_upgrade_name,
         currentLevel: upgrade.level,
         baseCost: definition.base_cost,
         scale: definition.scale,

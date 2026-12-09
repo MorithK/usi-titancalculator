@@ -1,3 +1,6 @@
+// Resource-funded Crew, Compute and Reactor upgrades use system upgrade tables.
+// Legacy Crew DTO/RPC names are retained for compatibility; Humanity/Corruption
+// point purchases and Spliced Crew rank allocations are separate systems.
 import Decimal from "decimal.js";
 import type { ImportDefinitions } from "./importDefinitions";
 import type { MappedResource } from "./resourceMapping";
@@ -132,7 +135,7 @@ export function buildImportChanges(
     ));
   }
 
-  const currentCrew = new Map(defs.current.crew.map(x => [x.crew_upgrade_id, x.current_level]));
+  const currentCrew = new Map(defs.current.crew.map(x => [x.system_upgrade_id, x.current_level]));
   for (const incoming of crew) {
     const old = currentCrew.get(incoming.crewUpgradeId);
     changes.push(item("Crew / Compute / Reactor", incoming.saveName, incoming.name,

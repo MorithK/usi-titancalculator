@@ -121,3 +121,7 @@ Decoded 223802 export: sector 151 cleared, all four current-run highest values 1
 
 ### Second merged clear (2026-12-10)
 Decoded Pasted text(20261210-223802).txt compared with 223510: all four current-run highest sectors 152, all four clear lists contain onehundred_fifty and onehundred_fiftyone. Historical maxima [173,171,171,169] and umbra_sector_number=171 unchanged. Six depth purchase levels increment 1->2; OD and fixture remain zero. Confirms ordinary merged clear behavior at depth 2; live multipliers not independently observed.
+
+
+### Sector 154 unlock checkpoint (2026-12-10)
+Decoded exports 231647 and 232230 confirm all four current-run highest sectors increase 153->154, all four cleared lists contain sectors 150–153, six primary depth levels 3->4 and OD/fixture remain zero. Historical maxima and umbra_sector_number=171 unchanged. Player confirms Compute Enhancer utility unlock on clearing 153; CoreTitanComputeEnhancer5 absent in prior export, present in latest with amount_have=amount_purchased=16, unlocked=true, auto_upgrade=true, persist_override=false. This is evidence of an absent-to-present component record transition, not merely a zero-to-positive level change. Live multiplier tooltips not verified. No SQL or application changes.

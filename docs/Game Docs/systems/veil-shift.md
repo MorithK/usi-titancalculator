@@ -112,3 +112,8 @@ Post-reset screenshots and decoded Pasted text(20261210-222427).txt confirm merg
 ### First merged sector clear (2026-12-10)
 
 Decoded export Pasted text(20261210-223042).txt, game 0.90.2.3 compatibility 41, verifies current_layer=3, historical highest_sector=[173,171,171,169], highest_sector_this_reinforce=[151,151,151,151], umbra_sector_number=171. All four sectors_cleared_this_run arrays contain exactly onehundred_fifty. Clearing sector 150 in Umbra therefore registers the clear and next unlock across all four regions. VSACTitanDamage, VSACAppliedResearch, VSPCTitanShields, VSPCFundamentalResearch, VSUCTitanBattle, VSUCStrataExpertise each have amount_have=amount_purchased=1; VSACOverdrive and VSPCFixtureSpeed remain 0. All eight unlocked=true, persist_override=false. Supports synchronized depth progression for ordinary merged sectors. Expected combined Veil damage/shield factor 1.32; live tooltip not captured. Next useful evidence: depth 5 (sector 155 unlocked) to verify offset bonuses, and a single A-variant clear at sector 156 to isolate variant handling. No application/database changes.
+
+
+### Second merged sector clear (2026-12-10)
+
+Decoded 223802 export: sector 151 cleared, all four current-run highest values 152, each cleared list contains onehundred_fifty and onehundred_fiftyone; historical highest [173,171,171,169], merge boundary field 171 unchanged. Six primary depth records increment 1->2, OD/fixture remain zero. Expected combined Veil battle factor 1.7424; tooltip not independently observed.

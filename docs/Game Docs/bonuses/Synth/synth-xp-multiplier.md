@@ -1,5 +1,3 @@
-**Reference:** In-game stat breakdown supplied November 26, 2026
-
 Synth XP Multiplier: 1
 Base: 1
 
@@ -14,5 +12,3 @@ Challenge: Synth Purity: x32
 Materials Engineer: Warp Core Siphoning: x2
 Total Multiplicative Bonus: 0.5
 Stat Total: 1
-
-Missing: None

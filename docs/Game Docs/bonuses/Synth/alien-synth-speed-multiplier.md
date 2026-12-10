@@ -10,5 +10,3 @@ Splicing Corruption: Alien Synth Speed: x1.25
 Fleet: Alien Synth: x3
 Total Multiplicative Bonus: 201.83
 Stat Total: 201.83
-
-Missing: None

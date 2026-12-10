@@ -1,10 +1,10 @@
-Corruption Cap Multiplier: 3.21
+Corruption Cap Multiplier: 3.27
 Base: 1
 
 Flat Value Additions
-Splicing: Corruption Cap: +1.4
-Total Flat Value Bonus: 1.4
-Stat Total: 2.4
+Splicing: Corruption Cap: +1.45
+Total Flat Value Bonus: 1.45
+Stat Total: 2.45
 
 Multiplicative Multipliers
 Synth: Synth Corruption Cap: x1.025
@@ -13,4 +13,4 @@ Phonoi: Corruption Cap: x1.1
 Splicing Humanity: Corruption Support: x1.025
 Reinforce: Splice Scaling: x1.1
 Total Multiplicative Bonus: 1.3361
-Stat Total: 3.21
+Stat Total: 3.27

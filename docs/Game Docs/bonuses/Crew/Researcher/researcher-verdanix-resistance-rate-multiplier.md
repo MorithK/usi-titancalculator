@@ -1,7 +1,7 @@
-Researcher Verdanix Resistance Rate Multiplier: 10.97
+Researcher Verdanix Resistance Rate Multiplier: 17.98
 Base: 1
 
 Multiplicative Multipliers
-Splicing: Verdanix Infusion: x10.97
-Total Multiplicative Bonus: 10.97
-Stat Total: 10.97
+Splicing: Verdanix Infusion: x17.98
+Total Multiplicative Bonus: 17.98
+Stat Total: 17.98

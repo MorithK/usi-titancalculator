@@ -1,8 +1,8 @@
-Technician Base Corruption Cap: 197
+Technician Base Corruption Cap: 208
 Base: 5
 
 Flat Value Additions
 Tiberinus: Technician Corruption Cap: +10
-2x Splicing: Corruption Tolerance: +182
-Total Flat Value Bonus: 192
-Stat Total: 197
+2x Splicing: Corruption Tolerance: +193
+Total Flat Value Bonus: 203
+Stat Total: 208

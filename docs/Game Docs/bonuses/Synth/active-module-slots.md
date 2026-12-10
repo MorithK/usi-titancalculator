@@ -13,5 +13,3 @@ Crew Mastery 2: Module Mastery: +1
 Splicing Humanity: Module Slot: +1
 Total Flat Value Bonus: 5
 Stat Total: 8
-
-Missing: None

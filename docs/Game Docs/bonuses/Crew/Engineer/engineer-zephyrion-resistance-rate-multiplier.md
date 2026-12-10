@@ -1,7 +1,7 @@
-Engineer Zephyrion Resistance Rate Multiplier: 15.5
+Engineer Zephyrion Resistance Rate Multiplier: 15.89
 Base: 1
 
 Multiplicative Multipliers
-Splicing: Zephyrion Infusion: x15.5
-Total Multiplicative Bonus: 15.5
-Stat Total: 15.5
+Splicing: Zephyrion Infusion: x15.89
+Total Multiplicative Bonus: 15.89
+Stat Total: 15.89

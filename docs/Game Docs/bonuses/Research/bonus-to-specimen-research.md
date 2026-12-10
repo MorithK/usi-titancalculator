@@ -1,4 +1,4 @@
-Bonus to Specimen Research: 1.24e50
+Bonus to Specimen Research: 1.25e50
 Base: 1
 
 Multiplicative Multipliers
@@ -18,8 +18,8 @@ Phonoi: Specimen Research: x3.5
 2x Rumina: Specimen Research: x9
 Senectus: Specimen Research: x2
 Ullr: Specimen Research: x3.5
-Spliced Researcher: Alien Study: x108.14
-Spliced Researcher: Alien Corruption: x126.75
+Spliced Researcher: Alien Study: x102.42
+Spliced Researcher: Alien Corruption: x135.71
 5x Splicing Corruption: Specimen Research Support: x243
 7x Achievement: Specimen Research Achievement: x1.4071
 AI Fleet: AI Specimen Research: x1.25
@@ -29,5 +29,5 @@ Reinforce: Research Improvement: x8
 Reinforce: Titan Building: x4
 Reintegration: Specimen Research: x5
 5x Fleet: Specimen Research: x1168.75
-Total Multiplicative Bonus: 1.24e50
-Stat Total: 1.24e50
+Total Multiplicative Bonus: 1.25e50
+Stat Total: 1.25e50

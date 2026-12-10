@@ -1,7 +1,7 @@
-Researcher Xyloquant Resistance Rate Multiplier: 10.97
+Researcher Xyloquant Resistance Rate Multiplier: 16.29
 Base: 1
 
 Multiplicative Multipliers
-Splicing: Xyloquant Infusion: x10.97
-Total Multiplicative Bonus: 10.97
-Stat Total: 10.97
+Splicing: Xyloquant Infusion: x16.29
+Total Multiplicative Bonus: 16.29
+Stat Total: 16.29

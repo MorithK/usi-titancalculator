@@ -13,7 +13,7 @@ import { usePlayerWorkspace } from '@/hooks/usePlayerWorkspace'
 import WorkspaceCorePanel from '@/components/core/WorkspaceCorePanel'
 import { loadCloudPlayerSnapshot } from '@/lib/workspace/loadCloudPlayerSnapshot'
 import { currentImportTimestamp } from "@/lib/workspace/workspaceSource";
-import SplicedCrewPanel from "@/components/crew/SplicedCrewPanel";
+import CrewPanel from "@/components/crew/CrewPanel";
 
 export default function App() {
   const [user, setUser] = useState<User | null>(null)
@@ -298,8 +298,7 @@ export default function App() {
               </div>
             ),
 
-            crew: <SplicedCrewPanel />,
-    
+            crew: <CrewPanel />,    
             /**
             * Guest imports initialize the local workspace.
             * Omitting onApplyResourceImport prevents the
@@ -420,7 +419,7 @@ export default function App() {
             revision={resourceRevision}
           />
         ),
-        crew: <SplicedCrewPanel />,
+        crew: <CrewPanel />,
       }}
     />
   )

@@ -1,7 +1,4 @@
-**Reference:** In-game stat breakdown supplied November 26, 2026
-
-
-Warp Core Charge Speed: 2.35e8
+Warp Core Charge Speed: 2.77e14
 Base: 1
 
 Flat Value Additions
@@ -22,35 +19,23 @@ Stat Total: 2.50e5
 Multiplicative Multipliers
 Ship: Titan Utilities: x1.05e4
 Overdrive: Warp Active: x2.5
-10x Research: Warp Charge Speed: x6.19
+11x Research: Warp Charge Speed: x7.43
 Research: Warp Tech: x304.48
 Capital: Massive Warp Drive: x0.015
 3x Warp: Warp Size Increase: x1.0e-6
-2x Residuum: Warp Charge Speed: x2.06
+3x Residuum: Warp Charge Speed: x15.61
 2x Oizys: Warp Charge Speed: x1.44
 Quirinus: Warp Charge Speed: x1.4
 Rumina: Warp Charge Speed: x1.2
 Senectus: Warp Charge Speed: x1.25
-Spliced Researcher: Warp Study: x1.88416
-2x Splicing: Warp Adaptation: x2.46
+Spliced Researcher: Warp Study: x22.16
+Spliced Researcher: Warp Corruption: x27.94
+Spliced Phenomenologist: Warp Discipline: x22.08
+Spliced Phenomenologist: Warp Enlightenment: x15.19
+2x Splicing: Warp Adaptation: x2.89
 2x Splicing Humanity: Warp Support: x1.5625
 8x Achievement: Warp Achievement: x1.17166
 Reinforce: Reinforce Bonus: x2
 2x Fleet: Warp Charge Speed: x12
-Total Multiplicative Bonus: 938.44
-Stat Total: 2.35e8
-
-Potentially Missing:
-Spliced Researcher: Warp Corruption
-Spliced Phenomenologist: Warp Discipline
-Spliced Phenomenologist: Warp Enlightenment
-
----
-
-## Mapping notes (2026-11-26)
-
-**Observed stat, not an equation.** This breakdown has three distinct stages: flat additions, additive multipliers and multiplicative multipliers. Preserve each stage before trying to reproduce the final charge speed.
-
-The [wiki's Massive Warp Drive section](https://spaceidle.game-vault.net/wiki/Warp_Drive) confirms that upgrading the Massive Warp Drive includes a **×0.015** Warp Core charge-speed factor, matching the snapshot's `Capital: Massive Warp Drive: x0.015`. This confirms the **effect factor**, not the full charge-duration equation or its save key. The later Titan tether section says charge duration depends on this effective speed.
-
-**Validation:** Determine exact additive-stage math; map active source records; test derived duration for Senectus, Tiberinus and Ullr. The listed *potentially missing* sources remain unresolved.
+Total Multiplicative Bonus: 1.11e9
+Stat Total: 2.77e14

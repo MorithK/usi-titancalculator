@@ -1,8 +1,8 @@
-Phenomenologist Base Corruption Cap: 192
+Phenomenologist Base Corruption Cap: 203
 Base: 5
 
 Flat Value Additions
 Tiberinus: Phenomenologist Corruption Cap: +10
-2x Splicing: Corruption Tolerance: +177
-Total Flat Value Bonus: 187
-Stat Total: 192
+2x Splicing: Corruption Tolerance: +188
+Total Flat Value Bonus: 198
+Stat Total: 203

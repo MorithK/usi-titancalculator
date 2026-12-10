@@ -1,7 +1,7 @@
-Phenomenologist Xyloquant Resistance Rate Multiplier: 6.22
+Phenomenologist Xyloquant Resistance Rate Multiplier: 10.19
 Base: 1
 
 Multiplicative Multipliers
-Splicing: Xyloquant Infusion: x6.22
-Total Multiplicative Bonus: 6.22
-Stat Total: 6.22
+Splicing: Xyloquant Infusion: x10.19
+Total Multiplicative Bonus: 10.19
+Stat Total: 10.19

@@ -1,17 +1,13 @@
-**Reference:** In-game stat breakdown supplied November 26, 2026
-
-Antum Fragment Gain: 5302.17
+Antum Fragment Gain: 5.03e5
 Base: 1
 
 Multiplicative Multipliers
-Compute Strata: Strata Nodes: x6.4
-Powercell: Shifted Fragment Gain: x3.06
-Research: S. Fragment Tech: x22.19
-Residuum: Shifted Fragment Gain: x1.95312
+Compute Strata: Strata Nodes: x11.8
+Shard: Resource Shard XV: x12
+Powercell: Shifted Fragment Gain: x4.05
+Research: S. Fragment Tech: x46.01
+Residuum: Shifted Fragment Gain: x3.05
 Ullr: Shifted Fragment Gain: x2.5
 Splicing Corruption: Shifted Fragment Gain: x2.5
-Total Multiplicative Bonus: 5302.17
-Stat Total: 5302.17
-
-Missing: 
-Resource Shard XIV
+Total Multiplicative Bonus: 5.03e5
+Stat Total: 5.03e5

@@ -1,8 +1,8 @@
-Phenomenologist Resistance Rate Multiplier: 625.63
+Phenomenologist Resistance Rate Multiplier: 1017.5
 Base: 1
 
 Multiplicative Multipliers
 Tiberinus: Phenomenologist Resistance Rate: x5
-2x Splicing: Resistance Rate: x125.13
-Total Multiplicative Bonus: 625.63
-Stat Total: 625.63
+2x Splicing: Resistance Rate: x203.5
+Total Multiplicative Bonus: 1017.5
+Stat Total: 1017.5

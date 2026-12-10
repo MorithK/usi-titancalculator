@@ -117,3 +117,7 @@ Decoded export Pasted text(20261210-223042).txt, game 0.90.2.3 compatibility 41,
 ### Second merged sector clear (2026-12-10)
 
 Decoded 223802 export: sector 151 cleared, all four current-run highest values 152, each cleared list contains onehundred_fifty and onehundred_fiftyone; historical highest [173,171,171,169], merge boundary field 171 unchanged. Six primary depth records increment 1->2, OD/fixture remain zero. Expected combined Veil battle factor 1.7424; tooltip not independently observed.
+
+
+### Second merged clear (2026-12-10)
+Decoded Pasted text(20261210-223802).txt compared with 223510: all four current-run highest sectors 152, all four clear lists contain onehundred_fifty and onehundred_fiftyone. Historical maxima [173,171,171,169] and umbra_sector_number=171 unchanged. Six depth purchase levels increment 1->2; OD and fixture remain zero. Confirms ordinary merged clear behavior at depth 2; live multipliers not independently observed.

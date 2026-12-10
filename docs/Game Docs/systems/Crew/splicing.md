@@ -385,3 +385,6 @@ Authenticated import succeeded; SQL readback confirmed 96 purchase rows, no unkn
 ### Crew calculator interface (2026-12-09)
 
 User reports fixed-cost purchase engine tests and full regression successful, GitHub updated. Existing App Crew navigation renders SplicedCrewPanel in guest and authenticated modes. Next local implementation wraps it in CrewPanel with Spliced Crew, Humanity and Corruption subsections. A shared CrewPointPanel loads public definitions, filters by track and groups by row; player balances and purchased/unlocked state come from simulatedState. Uses pure preview/apply engine; commitPreparedPurchase with expected workspace and updateSimulation ensures stale workspace cannot overwrite newer changes. Initial UI purchases are simulation-only for both account modes; no database writes, ledger integration, automatic row unlocks or stat recalculation yet. User applies TypeScript/React changes manually. Runtime UI verification pending.
+
+
+Crew UI refinement: user requested an optional Hide purchased rows filter. Default off; hide only fully purchased rows, retain all cards in partially purchased rows and full-track summary totals. Display-only local React state; no changes to progression, balances or database. Local implementation and verification pending.

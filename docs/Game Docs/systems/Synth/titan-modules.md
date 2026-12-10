@@ -37,3 +37,7 @@ Direct decoded save comparison: 214749 pre-reset, 222427 reset, 223042 and 22351
 ### S152 unlock recipe checkpoint (2026-12-10)
 
 Decoded 223510 and 223802 exports: NanoFluidT18 L18->80, time 3.2e149->1.6181728395061726e148, ingredients 8/4->4/2, result_amount 0->3. RelayT18 L0->71, time 3e150->1.9418074074074078e149 (~15.45x reduction), Regulator cost 10->4, result_amount 0->3, next_level_at 8758, num_crafted_this_level 900. Output and full 60% material reductions therefore acquired before L80. Additional ~2x time reduction by L80 is a prediction, not observed for Relay. CombinationMaterialT18 L0->1, next_level_at=-1, time 2e151 and both ingredient costs 200 unchanged, result_amount=0; apparent mastery cap 1. ControlSurfaceT18 unlocks at L0. Recipe-specific caps and milestone effects required; no universal L80 assumption.
+
+
+### Sector 152 unlock Synth checkpoint (2026-12-10)
+Decoded 223510 -> 223802: NanoFluidT18 L18->80, time 3.2e149->1.6181728395061726e148, ingredients 8/4->4/2, result_amount 0->3, next_level_at -1. RelayT18 L0->71, time 3e150->1.9418074074074078e149 (15.45x reduction), Regulator cost 10->4, result_amount 3, next_level_at 8758, num_crafted_this_level 900. CombinationMaterialT18 L0->1, next_level_at 100->-1, costs unchanged (2e151 time, 200 Regulator, 200 NanoFluid), result_amount remains 0. Supports recipe-specific mastery caps and milestone schedules; exact milestone levels not established. FixturePoint 209246500->222546500. No SQL/TS changes.

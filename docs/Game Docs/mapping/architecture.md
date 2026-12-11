@@ -241,3 +241,8 @@ Player and assistant agreed to distinguish provenance from verification in game 
 - **Hypothesis:** inferred or proposed mechanics awaiting adequate validation (additional category proposed by assistant). Do not treat as established rules.
 
 Categories can coexist: community-derived provenance is retained after independent verification. Record conflicts and unresolved edge cases, and distinguish player-reported observations from directly inspected exports. Do not invent source links or silently upgrade evidence status. Existing database registry mapping statuses remain unchanged; these documentation categories supplement rather than replace them. Apply prospectively and when revisiting existing mappings; no blanket retrospective reclassification performed.
+
+
+## Offline save analysis utility (2026-12-11)
+
+Standalone Python 3.10+ utility under `tools/save_analysis/` separates structural save decoding and recursive differences from system-specific report paths. It is read-only, preserves JSON decimal precision, distinguishes missing fields from null, and reports optional schema gaps and per-record errors rather than silently dropping comparisons. Full diff retains unknown fields; grouped sections may overlap. No game formula changes, React integration or Supabase writes. Local validation: 55 historical exports decoded, 54 chronological adjacent comparisons with zero warnings/exceptions, 10 synthetic unit tests passed. Raw player exports remain local. See the utility README for commands, format boundaries and limitations. MewBoard DOC-2 tracks this work.

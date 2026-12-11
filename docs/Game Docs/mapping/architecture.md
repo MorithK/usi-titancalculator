@@ -229,3 +229,15 @@ Within existing resource-funded upgrade code, replace table strings `crew_upgrad
 #### Frontend cutover completed (2026-12-09)
 
 With player permission for this cross-system refactor, migrated all 14 identified React/TypeScript/test files to the renamed system tables and snake_case fields. Added comments explaining resource-funded upgrades versus point purchases and rank allocations. Preserved legacy RPC contracts including p_crew_upgrade_id, p_crew_upgrades, crewUpgradeId and purchase type crew. Reopened all 14 files and verified zero exact obsolete table/column tokens. Code commit range 4a573d11–02f7433b. GitHub Actions Pages workflow 48341745629 was in progress at initial inspection. No local TypeScript/Vitest execution or authenticated/guest live regression performed. New point purchase tables remain empty. This supersedes earlier manual migration instructions.
+
+
+## Game mechanics evidence standard (2026-12-10)
+
+Player and assistant agreed to distinguish provenance from verification in game documentation:
+
+- **Community-derived:** player-reported mechanics or formulas (e.g. Discord); retain source attribution and link/date when available.
+- **Developer-confirmed:** explicit game developer statements; retain original context and applicable game version when known.
+- **Independently verified:** reproduced using save exports, controlled gameplay tests or in-game tooltips; document inputs, expected and observed results, precision and limitations. A match at one input does not establish the entire formula domain.
+- **Hypothesis:** inferred or proposed mechanics awaiting adequate validation (additional category proposed by assistant). Do not treat as established rules.
+
+Categories can coexist: community-derived provenance is retained after independent verification. Record conflicts and unresolved edge cases, and distinguish player-reported observations from directly inspected exports. Do not invent source links or silently upgrade evidence status. Existing database registry mapping statuses remain unchanged; these documentation categories supplement rather than replace them. Apply prospectively and when revisiting existing mappings; no blanket retrospective reclassification performed.

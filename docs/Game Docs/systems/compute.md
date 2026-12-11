@@ -137,3 +137,18 @@ Player explicitly confirms that the annotated top-to-bottom, left-to-right node 
 
 ### Completed Strata Expertise freezes (2026-12-11)
 All 17 locally available decoded saves with embedded timestamps 1796974568.107 to 1796978648.186 (4080.079 seconds apart) have exactly unchanged `strata_data.one.expertise=97.4657298923516`, `two.expertise=503.164397188486`, `three.expertise=9074.74936194174`, with `completed_this_time=true` for each. Active `four.expertise` increases from 6631.75879651173 to 33787.2223883158, iterations 4 to 5, completed_this_time=false. Strong evidence completed Strata do not accumulate Expertise while another Strata progresses. Node complexity thresholds are not established by these records; behavior on subsequent reintegration not isolated. Also confirmed top-level `strata_prioritize_expertise=true` in latest three saves, consistent with enabled checkbox; false-state mapping awaits toggle test. Decoder strips trailing null padding before parsing newline-separated JSON. Use embedded timestamps for elapsed-time comparisons.
+
+
+### Iteration Point modifier save mappings (2026-12-11)
+Direct comparison of exports named 084412 and 090724 (embedded timestamps 1796978648.186 and 1796980040.303; elapsed 1392.117 seconds) confirms six standalone upgrade records:
+
+| Modifier | save_name | Before level | After level |
+|---|---|---:|---:|
+| Titan Damage | CITitanDamage | 4 | 4 |
+| Titan Max Shields | CITitanShields | 3 | 3 |
+| Titan Array Capacity | CITitanCapacityCap | 0 | 0 |
+| Throughput Tradeoff | CITitanThroughputTradeoff | 2 | 0 |
+| Expertise Tradeoff | CITitanExpertiseTradeoff | 0 | 2 |
+| Growth Tradeoff | CITitanGrowthTradeoff | 0 | 0 |
+
+All six records have amount_have equal to amount_purchased, effect_multiplier=1.0, persist_override=false, unlocked=true in both exports. Use purchased level with documented modifier formula; effect_multiplier is not the resulting stat bonus. Player confirms only deliberate Compute configuration change was switching tradeoffs; Compute Enhancer already set to Strata Expertise Gain. Natural progression and automatic purchases may occur between captures. Exact switch instant and isolated nonzero Capacity/Growth tests remain outstanding. Preserve individual save_name records when parsing; merging all records into one dictionary loses repeated upgrade fields.

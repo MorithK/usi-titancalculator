@@ -26,3 +26,33 @@ Veil Antumbra: Titan Damage: x7.4
 Veil Umbra: Titan Battle: x31.95
 Total Multiplicative Bonus: 1.64e24
 Stat Total: 6.55e24
+
+## Fixture level-20 milestone live checkpoint (2026-12-11)
+
+Titan Damage: 114000000000000000
+Base: 4
+
+Multiplicative Multipliers
+Compute Strata: Strata Nodes: x41.73
+2x Shard: Titan Shard XIV: x5.07
+Powercell: Battle: x14.55
+5x Research: Battle Tech: x10.36
+2x Residuum: Titan Battle: x6.2
+4x Splicing: Combat Adaptation: x5.55
+5x Splicing Corruption: Titan Battle: x7.59
+Reintegration: Reintegration: x4
+Reintegration: Titan Combat: x6
+Fleet: Titan Battle: x2
+Veil Umbra: Titan Battle: x15.41
+Compute Iteration: Titan Damage: x1.4
+Module: Titan Damage Amplifier: x36
+Fixture 4: Titan Damage: x38.34
+3x Research: Titan Damage: x3.19
+2x Senectus: Titan Damage: x9
+Tiberinus: Titan Damage: x2.5
+3x Fleet: Titan Damage: x8
+Veil Antumbra: Titan Damage: x4.18
+Total Multiplicative Bonus: 28500000000000000
+Stat Total: 114000000000000000
+
+Product using rounded displayed inputs: 1.14296129e+17 (0.260% relative to displayed stat). Player supplied live breakdown during the level-20 Fixture milestone discussion; exact level of every fixture and capture time not independently verified. Not a controlled comparison against historical snapshots.

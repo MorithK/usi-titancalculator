@@ -49,3 +49,26 @@ Decoded exports 20261210-233703 and 20261211-044610 span 5h 9m 7s, with player-r
 
 ### 0.90.2.4 patch context
 Player supplied Sylv's patch notes: improved Strata Growth stat text; fixed Resistance time-to-level after retrofit; fixed Splice automation visibility; fixed occasional useless shots with Keep Target; fixed Umbra resources carrying over to other regions in some cases; fixed Powercell upgrades failing to trigger stat visibility in Stats & Info. These notes do not establish changed multiplier formulas or explain the observed legacy Base purchase-count changes. Revalidate post-retrofit Resistance timing, regional resource transitions, and missing stat displays on the patched version. The missing Discipline Mastery Gain Multiplier display may be related to the Powercell visibility fix, but this is not confirmed.
+
+
+### T19 recipe tooltip milestones (2026-12-11)
+
+Source: ten player-supplied in-game tooltips, 08:02–08:05. All ten show +400 Fixture Speed per level, XP per craft 1, final milestone L80. Regular Titan recipes unlock from Synth progression, not sector transitions.
+
+| Recipe | Unlock milestones | Observed level | Current time cost | Current ingredients | Current output |
+|---|---|---:|---:|---|---:|
+| Titan Alloy | L2 Dense Alloy, Circuitry | 69 | 1.21e153 | none | 2 |
+| Dense Alloy | L2 Focuser, Booster | 53 | 2.91e153 | 3 Titan Alloy | 2 |
+| Circuitry | L2 Hardened Processor, Housing | 56 | 2.91e153 | 2 Titan Alloy | 2 |
+| Focuser | L27 Stabilizer | 30 | 2.62e154 | 4 Dense Alloy | 1 |
+| Booster | L27 Void Resistor | 30 | 2.62e154 | 4 Dense Alloy | 1 |
+| Hardened Processor | L27 Dense Container | 31 | 2.62e154 | 4 Circuitry | 1 |
+| Housing | L27 Stabilizer | 30 | 2.62e154 | 4 Circuitry | 1 |
+| Stabilizer | none shown | 1 | 5e155 | 10 Housing + 10 Focuser | 1 |
+| Void Resistor | L27 Nano Fluid | 1 | 5e155 | 20 Booster | 1 |
+| Dense Container | L27 Regulator | 1 | 5e155 | 20 Hardened Processor | 1 |
+
+Both Focuser and Housing list Stabilizer at L27; AND versus OR semantics not yet isolated. Ingredient dependencies are separate from unlock dependencies.
+
+**Milestone schedules:** Titan Alloy: time cost reductions at L5/10/20/30/40/50/60/70/80, respectively 2e153, 1.6e153, 1.28e153, 1.02e153, 1.37e153, 9.10e152, 6.07e152, 4.05e152, 4.05e152 (rounded UI); output tooltip +1 at L37, +2 at L75 (interpretation of +2 as incremental versus cumulative requires verification).
+Other nine: time reductions L5/10/20/25/30/45/50/65/70/80; output +1 at L40/60/75; ingredient reductions L15/35/55. Dense Alloy and Circuitry time reduction amounts respectively 4e153, 3.2e153, 2.56e153, 2.05e153, 1.64e153, 2.18e153, 1.46e153, 9.71e152, 6.47e152, 6.47e152. Focuser/Booster/Hardened Processor/Housing amounts respectively 1.6e154, 1.28e154, 1.02e154, 8.19e153, 6.55e153, 8.74e153, 5.83e153, 3.88e153, 2.59e153, 2.59e153. Stabilizer/Void Resistor/Dense Container amounts respectively 1e155, 8e154, 6.4e154, 5.12e154, 4.10e154, 5.46e154, 3.64e154, 2.43e154, 1.62e154, 1.62e154. Ingredient reductions per milestone: first six non-root recipes -1 each; Stabilizer -2 of each ingredient; Void Resistor and Dense Container -4 each of their single ingredient. Time amounts are displayed rounded values, not exact constants. Do not infer universal schedules for unseen recipes or other tiers. Nano Fluid and Regulator own tooltips not yet supplied. No SQL or application changes.

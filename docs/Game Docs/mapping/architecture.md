@@ -250,3 +250,7 @@ Standalone Python 3.10+ utility under `tools/save_analysis/` separates structura
 
 ### Concurrent Specimen Gain and Research (2026-12-11)
 Player confirms that during specimen research they retain Materials Engineer specimen gain and the equipped Specimen Shard. Specimen Gain and Specimen Research are not mutually exclusive simulation modes: independently resolve both rates from the active configuration and evolve specimen balances and research investment concurrently. Observed increasing balances during research do not establish whether research consumes specimens; exact balance-to-research formula and consumption semantics require separate validation. Do not assume fixed stockpiles or zero specimen production during research.
+
+
+#### Specimen consumption clarification (2026-12-11)
+Player confirms Specimen Research does not consume specimens. Supersedes the consumption uncertainty above. Resolve specimen research production from accumulated specimen balances and applicable research multipliers, independently of ongoing specimen gain. Research investment and completion do not debit specimen balances. Infusions consume specimens; player recalls these are the only Titan-era specimen sink, but exclusivity is not yet verified. Exact balance-to-research rate formula and infusion costs remain separate mapping work.

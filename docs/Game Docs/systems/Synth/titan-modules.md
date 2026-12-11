@@ -72,3 +72,15 @@ Both Focuser and Housing list Stabilizer at L27. Player confirms either recipe r
 
 **Milestone schedules:** Titan Alloy: time cost reductions at L5/10/20/30/40/50/60/70/80, respectively 2e153, 1.6e153, 1.28e153, 1.02e153, 1.37e153, 9.10e152, 6.07e152, 4.05e152, 4.05e152 (rounded UI); output tooltip +1 at L37, +2 at L75 (interpretation of +2 as incremental versus cumulative requires verification).
 Other nine: time reductions L5/10/20/25/30/45/50/65/70/80; output +1 at L40/60/75; ingredient reductions L15/35/55. Dense Alloy and Circuitry time reduction amounts respectively 4e153, 3.2e153, 2.56e153, 2.05e153, 1.64e153, 2.18e153, 1.46e153, 9.71e152, 6.47e152, 6.47e152. Focuser/Booster/Hardened Processor/Housing amounts respectively 1.6e154, 1.28e154, 1.02e154, 8.19e153, 6.55e153, 8.74e153, 5.83e153, 3.88e153, 2.59e153, 2.59e153. Stabilizer/Void Resistor/Dense Container amounts respectively 1e155, 8e154, 6.4e154, 5.12e154, 4.10e154, 5.46e154, 3.64e154, 2.43e154, 1.62e154, 1.62e154. Ingredient reductions per milestone: first six non-root recipes -1 each; Stabilizer -2 of each ingredient; Void Resistor and Dense Container -4 each of their single ingredient. Time amounts are displayed rounded values, not exact constants. Do not infer universal schedules for unseen recipes or other tiers. Nano Fluid and Regulator own tooltips not yet supplied. No SQL or application changes.
+
+
+### T19 Relay and Serum unlock checkpoint (2026-12-11)
+Sources: screenshots 094242 and 094411 and decoded export 094427 (3258 records). RelayT19 and SerumT19 both unlocked at L0, next_level_at 30, crafts 0. Relay consumes 10 RegulatorT19; Serum consumes 10 NanoFluidT19; both cost 3e157 Time, tooltip output 1, XP/craft 1, +400 Fixture Speed per level, final milestone L80. Saved result_amount=0 is not tooltip output. RegulatorT19 is L4, costs 5e156 Time +10 DenseContainerT19 +5 StabilizerT19; NanoFluidT19 L3, costs 5e156 Time +10 VoidResistorT19 +5 StabilizerT19. Their precise unlock milestones for Relay/Serum are not established by this snapshot.
+
+Shared Relay/Serum milestones (rounded tooltip values):
+- Time reductions at L5/10/20/30/40/50/60/65/70/80: 6e156, 4.8e156, 3.84e156, 3.07e156, 2.46e156, 3.28e156, 2.18e156, 1.46e156, 9.71e155, 9.71e155 respectively.
+- Ingredient reduction -3 at L25 and L45 (10 -> 7 -> 4).
+- Output per craft +1 at L15/35/55, +2 at L75; cumulative versus incremental semantics not yet verified.
+- Relay L27 unlocks ControlSurfaceT19; Serum L27 unlocks LiminalTinctureT19. Both downstream recipes currently locked at L0, next_level_at 30; cost 2e158 Time plus 30 of RelayT19 or SerumT19 respectively, directly decoded. Their own tooltip milestones not yet observed.
+- At capture, one Synth predicts L1 in 6:35 (300 ingredients), L27 in 5:27:55, L80 in 3d 16:38:44 (8.27e5 ingredients). Dynamic estimates, not static recipe data.
+No SQL or application changes.

@@ -246,3 +246,7 @@ Categories can coexist: community-derived provenance is retained after independe
 ## Offline save analysis utility (2026-12-11)
 
 Standalone Python 3.10+ utility under `tools/save_analysis/` separates structural save decoding and recursive differences from system-specific report paths. It is read-only, preserves JSON decimal precision, distinguishes missing fields from null, and reports optional schema gaps and per-record errors rather than silently dropping comparisons. Full diff retains unknown fields; grouped sections may overlap. No game formula changes, React integration or Supabase writes. Local validation: 55 historical exports decoded, 54 chronological adjacent comparisons with zero warnings/exceptions, 10 synthetic unit tests passed. Raw player exports remain local. See the utility README for commands, format boundaries and limitations. MewBoard DOC-2 tracks this work.
+
+
+### Concurrent Specimen Gain and Research (2026-12-11)
+Player confirms that during specimen research they retain Materials Engineer specimen gain and the equipped Specimen Shard. Specimen Gain and Specimen Research are not mutually exclusive simulation modes: independently resolve both rates from the active configuration and evolve specimen balances and research investment concurrently. Observed increasing balances during research do not establish whether research consumes specimens; exact balance-to-research formula and consumption semantics require separate validation. Do not assume fixed stockpiles or zero specimen production during research.

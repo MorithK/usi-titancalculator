@@ -125,3 +125,7 @@ Player screenshots image(20261211-072624).webp, image(20261211-072651).webp and 
 
 ### Prioritize Expertise automation (2026-12-11)
 Player tooltip screenshot `image(20261211-085153).webp` (Strata 4, iteration 6/6) confirms that when enabled, automation first obtains one level in every upgrade in each iteration, then falls back to cheapest-upgrade-first, prioritizing upgrades with no complexity penalty. Model as an iteration-local purchasing policy, not a direct stat modifier. Exact ordering among zero-level nodes, eligibility constraints, cost comparison metric, tie-breaking, and save field mapping remain unverified.
+
+
+### Expertise node ordering (2026-12-11)
+Player confirms purchase order is top to bottom by row, left to right within row, annotated screenshot `image(20261211-085606).webp`, Strata 4 iteration 6/6. Ordered nodes: 1 Damage, 2 Shields, 3 Shields, 4 Damage, 5 Damage, 6 Shields, 7 Damage, 8 Shields, 9 Battle. Displayed complexities by row 7.56e4, 1.06e5, 1.36e5, 1.67e5, 1.97e5 (first five nodes maxed, last four level 1). Node 6 active, progress 2.50e7/6.71e7; node 7 cost 1.01e8; node 8 cost 3.36e7; node 9 cost 1.34e8. Expertise 4.21e4, throughput 1.26e13. Node 8 has lower raw cost than active node 6 but higher complexity. This suggests raw price alone does not determine fallback selection; effective completion time, selection persistence and eligibility remain to isolate. Do not assume screenshot complexities are independent of node level or fixed across iterations. Save ID mapping not verified.

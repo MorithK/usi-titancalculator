@@ -152,3 +152,7 @@ Directly decoded 172500 and 172546 exports, each 3258 records/304 unique keys. E
 
 ### Craft cancellation refund (2026-12-11)
 Player explicitly confirms cancelling an in-progress Synth craft refunds its ingredients. Combined with paired Control Surface reservation evidence, model deduction at start, output and mastery XP on completion, and refund of reserved finite ingredients on cancellation. Track reservation independently per slot; do not deduct inputs again when importing active crafts. Cancellation refund confirmed by player report, not independently measured in paired exports. Whether partial work is discarded or retained, and whether changing goals always cancels an active craft, remain unverified. No SQL/application changes.
+
+
+### Manual goal switch cancellation semantics (2026-12-11)
+Player explicitly confirms changing the selected Synth production goal immediately cancels the active craft, refunds its ingredients and discards accumulated craft progress. Supersedes the open cancellation questions above. No output or mastery XP from incomplete cancelled craft. Model manual goal switching as cancellation/refund/reset followed by scheduling the new goal, with per-slot reservations and lost invested work as an optimisation cost. Player-confirmed, not independently measured in paired saves. Do not assume automatic Smarter Crafting reassignment uses identical cancellation semantics without evidence. No SQL/application changes.

@@ -1,6 +1,6 @@
 # Fixtures — Synth Subsystem
 
-**Status:** Titan Row 4 effect catalog and level caps player-confirmed; exact time costs and remaining save mappings require verification.
+**Status:** Titan Row 4 effect catalog and level caps player-confirmed; shared creation cost curve and all seven save keys established; effective creation timing requires validation.
 
 Fixtures are a **time-cost** upgrade system associated with Synth, but **not powered by regular Synth Speed**. Their timing uses the separate **Fixture Creation Speed** statistic. Fixture upgrades contribute multipliers to Titan damage/shields, Synth Speed, Reactor Speed, Strata Speed, Specimen Gain, Crew Adaptions and other targets depending on tier/progression.
 
@@ -53,7 +53,7 @@ Outputs: time to next fixture level, time to max a fixture, resource/time implic
 
 ## Titan Fixtures — Row 4 (2026-12-08)
 
-Player confirms seven Titan Fixtures, all levels 0–50, with exponential multiplier `factor^level` and neutral factor 1 at level 0. Row 4 Synth Speed is independently verified against save `FixtureTitanSynthSpeed1.amount_purchased=33` and displayed ×410.19 (1.2^33). Other save keys are not inferred from names.
+Player confirms seven Titan Fixtures, all levels 0–50, with exponential multiplier `factor^level` and neutral factor 1 at level 0. Row 4 Synth Speed is independently verified against save `FixtureTitanSynthSpeed1.amount_purchased=33` and displayed ×410.19 (1.2^33). All seven save keys are now identified from recovery exports.
 
 | Fixture | Target stat | Per-level factor | Maximum level | Maximum effect |
 |---|---|---:|---:|---:|
@@ -65,4 +65,7 @@ Player confirms seven Titan Fixtures, all levels 0–50, with exponential multip
 | Specimen Gain | Specimen Gain Bonus | 1.2 | 50 | 9100.438150002134 |
 | Adaptation Speed | Adaptation Speed | 1.3 | 50 | 497929.22297912795 |
 
-All seven are Titan-era variable progression effects. Distinguish these output multipliers from Fixture Creation Speed, which controls time to create/upgrade fixtures. Do not assume Row 4 time costs from legacy rows. Remaining individual save keys and timing curves need reconciliation with existing save/reference data before implementing. No SQL or application changes.
+All seven are Titan-era variable progression effects. Distinguish these output multipliers from Fixture Creation Speed, which controls time to create/upgrade fixtures. Do not assume Row 4 time costs from legacy rows. The recovery evidence below resolves the individual save keys and shared cost curve. No SQL or application changes.
+
+### Row 4 creation requirements (2026-12-11 UTC)
+All seven share player-confirmed C(L)=7e38*2^L for current level L=0..49. Total for n additional levels is 7e38*2^L*(2^n-1), with L+n<=50. Base derived from saved requirements at levels 4 and 7; level 8 requirement also matches. Keys in table order: FixtureTitanDamage1, FixtureTitanDefense1, FixtureTitanSynthSpeed1, FixtureTitanOverdrive1, FixtureStrataExpertise, FixtureSpecimenGain, FixtureAdaptationSpeed. Use amount_purchased for observed upgrade levels. See [creation speed mapping](../../mapping/Synth/fixture-creation-speed.md). Effective creation rate remains to be validated; requirements are not elapsed seconds. No SQL/application changes.

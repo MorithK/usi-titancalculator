@@ -137,3 +137,7 @@ Player screenshot image(20261210-233122).webp shows current sector 155 Umbra, me
 
 ### Numbered sector depth versus variant completion (2026-12-11 UTC)
 Player explicitly confirms clearing 156B does not grant another depth after 156A. Model depth progression by numbered sector advancement, not count of A/B clear records; retain distinct variant completion flags. Screenshot 054645 at sector 156 shows all three depths 6, merged through 170; damage/shields 1.77156, applied/fundamental research 64, OD 1.44, fixture 1.21, battle 2.986, expertise 3.8147, matching existing formulas. Global and regional sector alignment gain bonuses 4096, alignment 2.35e8 each, gain 1.10e5/s, enemy reduction up to 137.12x, enemy stats bonus 640–1280, shifted fragment gain 1, array charge 1.1/capacity 1.2. A/B rule player-confirmed; paired post-156A/B save validation pending. No SQL/application changes.
+
+
+### 156A clear verification
+Decoded 2026-12-11 055008 -> 055053 UTC exports: highest_sector_this_reinforce [156,156,156,156] -> [157,157,157,157]; all four clear arrays add only onehundred_fiftysix_a, not B. All six primary Veil upgrades 6->7 and both offset upgrades 2->3 (amount_have and amount_purchased). Merged boundary unchanged (umbra_sector_number=171). Independently verifies first variant alone grants numbered sector advancement and depth. Second variant no additional depth remains player-confirmed, not independently tested in this pair.

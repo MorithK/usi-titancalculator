@@ -102,3 +102,18 @@ Directly decoded exports 07:05:40 and 07:15:57: `TitanComputeController.strata_d
 
 ### Node Complexity penalty (2026-12-11 UTC)
 In-game tooltip screenshot `image(20261211-072016).webp`, Strata 4: Titan Max Shields +0.06, level 1/10, progress 0/8.39e6, Complexity displayed 1.15e4, Low Expertise Penalty `(1750.8389/1.15e4)^7=0x`, time to no penalty ~00:36:31, progress per tick 8.74e6, time to level ~00:00:08, time to max ~00:00:49, first level bonus Expertise +0.001/tick. Compute Throughput displayed 4.61e12, tick progress 1/9. Direct numerical check using rounded C=11500 and E=1750.8389 gives `(E/C)^7=1.896000413446606e-6`; throughput times penalty = 8740561.905988853, matching displayed 8.74e6. Displayed 0x is rounding, not zero actual throughput. Below complexity the seventh-power formula is independently corroborated. Candidate full-domain clamp `min(1,(E/C)^7)` is not independently tested at/above complexity. Time estimates are observed only; exact tick timing, expertise growth during estimates, level costs and time-to-max algorithm are not established by this screenshot. No SQL or application changes.
+
+
+### Iteration Point modifiers (2026-12-11 UTC)
+Six in-game tooltips (images 072201, 072219, 072234, 072300, 072319, 072335) establish the following configurable modifiers, separate from node-earned bonuses. L is allocated level.
+
+| Modifier | Cap | Formula | Observed next cost |
+|---|---:|---|---|
+| Titan Damage | 10 | 1+0.1L multiplicative source | 4 at L3 |
+| Titan Max Shields | 10 | 1+0.1L multiplicative source | 4 at L3 |
+| Titan Array Capacity | 5 | +L flat | 2 at L0 |
+| Throughput Tradeoff | 2 | Throughput 1+0.25L; Expertise Gain 0.75^L | maxed at L2; cost not directly shown |
+| Expertise Tradeoff | 2 | Expertise Gain 1+0.25L; Throughput 0.75^L | 3 at L0 |
+| Growth Tradeoff | 2 | Growth Multiplier 1+0.1L; Throughput 0.8^L; Expertise Gain 0.8^L | 3 at L0 |
+
+Damage and Shields at L3 display 1.3; Throughput Tradeoff L2 displays 1.5 and 0.5625, independently confirming linear positive and exponential negative scaling. Other formulas follow tooltip wording; nonzero-level checks outstanding. Prior iteration point display 2/23 with allocations 3/3/0/2/0/0 suggests 21 spent; candidate combat costs 1,2,3,... and Throughput Tradeoff 3,6 would reproduce 21, but not unique and not verified. Do not infer cost curves from single marginal prices. Reset All, +/- and six loadout controls observed; refund and loadout persistence rules still need verification. Shift/right-click purchases 10 subject to limits per tooltip. Save field mappings, unlock thresholds and modifier stacking with node effects still require direct confirmation. No SQL or application changes.

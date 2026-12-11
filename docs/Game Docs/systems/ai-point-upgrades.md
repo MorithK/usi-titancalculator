@@ -64,3 +64,17 @@ Observed screenshots 2026-12-11 173110/173135/173152; mapped by matching names/o
 |  | Fighter Spec Point Loadouts | AIFighterSpecPointLoadouts | 6 loadouts |
 |  | Titan Array Loadouts | AITitanArrayLoadouts | 6 loadouts |
 |  | Iteration Point Loadouts | AIIterationPointLoadouts | 6 loadouts |
+
+
+## AI consumables (2026-12-11)
+Screenshot 173414, AI balance 1520. Five visible one-use consumables; purchase and use confirmation checkboxes both unchecked. Costs and owned counts are observed, not inferred.
+
+| Consumable | AI cost | Owned | Effect and availability |
+|---|---:|---:|---|
+| Extra Retrofit | 50 | 14 | +1 retrofit for current run, requires retrofits unlocked, lost on prestige; unusable due to unlimited retrofits |
+| 6 Hour Time Skip | 125 | 0 | Six hours of offline-equivalent resource progression; purchase available |
+| Base Prestige | 300 | 0 | Gain pending base benefits and unlock new slots as if prestiged; unusable due to Base 7 |
+| Splice Upgrades Respec | 400 | 6 | Reset Humanity or Corruption Point upgrades; may disable modules and shard links; same resource as Crew Mastery Respec |
+| Splice Rank Upgrades Respec | 100 | 9 | Reset all spliced crew rank points; same resource as Crew Sleeve Respec |
+
+Model static consumable definitions and conditional availability separately from player balances; shared legacy/Titan resource identity rather than duplicate inventories. Time skip should use offline progression rules, not assume identical to active simulation. Respec may invalidate dependent configurations and requires recomputation. Save identifiers, exact refund mechanics and offline progression details not verified in this screenshot. No SQL/application changes.

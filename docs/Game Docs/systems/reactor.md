@@ -68,3 +68,7 @@ Reference design proposal (not deployed): cell reference (era, cell, unlock loop
 
 ### Titan loop 10 recovery checkpoint (2026-12-11 UTC)
 Decoded 055053 -> 055640 exports: ReactorController.max_loops_achieved['3'] 9 -> 10; Capital ['2'] remains 12; current_ship_class=3, powercells_locked=false, Titan order titan_cell1/2/3/4 unchanged. Existing unlock offsets imply permanent Titan cell levels 10/8/3/locked (previously 9/7/2/locked). This directly confirms saved loop progression; individual displayed cell levels, current partial-loop thresholds and charge speed were not independently checked in this pair. No SQL/application changes.
+
+
+### Three-cell partial-loop threshold verification (2026-12-11 UTC)
+Screenshot image(20261211-055759).webp confirms Titan baseline loop 10 at 8.438e31, permanent levels 10/8/3, Cell 4 locked until loop 16 at 9.61e38. Exact model T(10)=1e22*5^2*10^5*15^3=8.4375e31; T(11)=1.265625e33; T(16)=9.61083984375e38. All twelve displayed thresholds match T(10)*15^(j/12), j=1..12, within display rounding. Current OD charge 9.037e31 below first threshold 1.057e32; no temporary bonus levels. UI loop progress 7% is consistent with fractional position count 12*log_15(charge/T(10))/12 only if additional UI scaling applies; simple logarithmic full-loop fraction is 2.53%, so do not equate displayed progress percentage to that fraction. UI percentage calculation remains unresolved. No SQL/application changes.

@@ -141,3 +141,7 @@ Player explicitly confirms clearing 156B does not grant another depth after 156A
 
 ### 156A clear verification
 Decoded 2026-12-11 055008 -> 055053 UTC exports: highest_sector_this_reinforce [156,156,156,156] -> [157,157,157,157]; all four clear arrays add only onehundred_fiftysix_a, not B. All six primary Veil upgrades 6->7 and both offset upgrades 2->3 (amount_have and amount_purchased). Merged boundary unchanged (umbra_sector_number=171). Independently verifies first variant alone grants numbered sector advancement and depth. Second variant no additional depth remains player-confirmed, not independently tested in this pair.
+
+
+### Alignment production reconstruction (2026-12-11 UTC)
+Player stat breakdown: base 1, Splicing Humanity x1.5, 2x Fleet x4.38 (rounded), total x6.56. Candidate unrounded Fleet aggregate 4.375 gives global 6.5625. Screenshots at numbered sectors 155/156/157 show Surface and regional gain bonuses each 1024/4096/16384 (last rounded), and gain/s 6881.28/1.10e5/1.76e6. Candidate production model 0.001 * global Alignment Gain Multiplier * Surface bonus * regional bonus; each sector bonus 4^(S-150) in observed merged run with Reintegration improvement. Using candidate exact global 6.5625 predicts 6881.28,110100.48,1761607.68/s, matching display. Base rate inferred, not directly confirmed; exact Fleet factors and independent regional/Surface progression effects remain to reconcile. No SQL/application changes.

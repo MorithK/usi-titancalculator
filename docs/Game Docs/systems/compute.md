@@ -121,3 +121,7 @@ Damage and Shields at L3 display 1.3; Throughput Tradeoff L2 displays 1.5 and 0.
 
 ### Iteration Point marginal cost evidence (2026-12-11 UTC)
 Player screenshots image(20261211-072624).webp, image(20261211-072651).webp and image(20261211-072715).webp show next-level prices at current L=0/1/2: Damage and Shields 1/2/3 (earlier L3 price 4), Array Capacity 2/6/10, all three tradeoffs 3/6 (cap 2). Candidate marginal costs Damage/Shields L+1, Array 4L+2, tradeoffs 3(L+1). Cumulative costs to allocated level L: L(L+1)/2, 2L^2, 3L(L+1)/2 respectively. Tradeoff cost curves fully observed; Damage/Shields beyond L3 and Array beyond L2 extrapolated. Predicted max costs 55/55/50/9/9/9, total 187. Earlier 2/23 available with allocations 3/3/0/2/0/0 reconciles exactly (6+6+9=21 spent). Refund mechanics and higher marginal prices remain unverified. No SQL or frontend changes.
+
+
+### Prioritize Expertise automation (2026-12-11)
+Player tooltip screenshot `image(20261211-085153).webp` (Strata 4, iteration 6/6) confirms that when enabled, automation first obtains one level in every upgrade in each iteration, then falls back to cheapest-upgrade-first, prioritizing upgrades with no complexity penalty. Model as an iteration-local purchasing policy, not a direct stat modifier. Exact ordering among zero-level nodes, eligibility constraints, cost comparison metric, tie-breaking, and save field mapping remain unverified.

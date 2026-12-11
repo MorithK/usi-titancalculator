@@ -152,3 +152,7 @@ Direct comparison of exports named 084412 and 090724 (embedded timestamps 179697
 | Growth Tradeoff | CITitanGrowthTradeoff | 0 | 0 |
 
 All six records have amount_have equal to amount_purchased, effect_multiplier=1.0, persist_override=false, unlocked=true in both exports. Use purchased level with documented modifier formula; effect_multiplier is not the resulting stat bonus. Player confirms only deliberate Compute configuration change was switching tradeoffs; Compute Enhancer already set to Strata Expertise Gain. Natural progression and automatic purchases may occur between captures. Exact switch instant and isolated nonzero Capacity/Growth tests remain outstanding. Preserve individual save_name records when parsing; merging all records into one dictionary loses repeated upgrade fields.
+
+
+### Expertise Tradeoff level 2 verification (2026-12-11)
+Screenshot `image(20261211-091635).webp` directly displays Expertise Tradeoff level 2/2, Strata Expertise Gain x1.5 and Compute Throughput x0.5625. Tooltip specifies +0.25 per level for Expertise Gain and x0.75 per level for Throughput, confirming formulas 1+0.25L and 0.75^L at nonzero level. Save identifier CITitanExpertiseTradeoff previously mapped; costs 3 and 6 established from earlier screenshots. No SQL or application changes.

@@ -69,3 +69,7 @@ All seven are Titan-era variable progression effects. Distinguish these output m
 
 ### Row 4 creation requirements (2026-12-11 UTC)
 All seven share player-confirmed C(L)=7e38*2^L for current level L=0..49. Total for n additional levels is 7e38*2^L*(2^n-1), with L+n<=50. Base derived from saved requirements at levels 4 and 7; level 8 requirement also matches. Keys in table order: FixtureTitanDamage1, FixtureTitanDefense1, FixtureTitanSynthSpeed1, FixtureTitanOverdrive1, FixtureStrataExpertise, FixtureSpecimenGain, FixtureAdaptationSpeed. Use amount_purchased for observed upgrade levels. See [creation speed mapping](../../mapping/Synth/fixture-creation-speed.md). Effective creation rate remains to be validated; requirements are not elapsed seconds. No SQL/application changes.
+
+
+### Paused Fixture creation progress (2026-12-11 UTC)
+Compared post-resplice Pasted text (2)(4).txt with 054119 export after player reset for Synth. Fixture controller selected_upgrade FixtureTitanDamage1 -> empty, progress 2.47767854859806e41 -> 0, progress_needed 7.168e41 -> 1. Individual FixtureTitanDamage1.progress 0 -> 2.477682266650248e41, purchased/have remain 10. This directly establishes storage of interrupted creation progress on individual upgrade records, rather than discarding it. Preserve per-upgrade stored progress separately from active controller progress; avoid double-counting. Resume transfer not yet observed. All seven Titan Fixture levels remain 10. FixturePoint balance 283846500 -> 285846500. No SQL or application changes.

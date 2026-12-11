@@ -39,3 +39,44 @@ Fleet: Battle Clear Bonus: x2.93
 Veil Penumbra: Fixture Speed: x5.05
 Total Multiplicative Bonus: 1.38e39
 Stat Total: 2.68e45
+
+---
+
+## Live post-Reintegration baseline before active Fixture Crew assignment (2026-12-11)
+
+Player reports another Adaptation run first, maxed T2 Fixture Fixer (x3.5). Passive Crew Mastery and Splicing Corruption remain present; this is not a crew-free baseline. Nearby 08:27:22 export sector 165, distance 131943.379190625, stats_for_load.fixture_speed = 1.32e44; not equivalent to live UI stat. Exact save/UI alignment and refresh semantics unverified. Product of 23 rounded factors = 8.715246466e29, reconstructed total approximately 3.6517e35 (0.32% above displayed total). Preserve previous snapshot.
+
+Fixture Creation Speed: 3.64e35
+Base: 1
+
+Flat Value Additions
+Recipes: Recipe Fixture Speed: +4.19e5
+Total Flat Value Bonus: 4.19e5
+Stat Total: 4.19e5
+
+Multiplicative Multipliers
+Titan Synth: Titan Modules: x8
+Module: Fixture Fixer: x3.5
+4x Synth: Synth Fixture Speed: x16
+Shard: Versatile Shard XIV: x3
+Shard: Synth Shard XIII: x96
+Ship: Titan Utilities: x2.62e4
+2x Powercell: Fixture Speed: x14.24
+17x Research: Fixture Speed: x95.62
+2x Research: Fixture Tech: x1.117e6
+2x Warp: Fixture Speed: x2.7
+3x Residuum: Fixture Speed: x23.16
+2x Oizys: Fixture Speed: x2.25
+2x Quirinus: Fixture Speed: x3.06
+Rumina: Fixture Speed: x3
+2x Senectus: Fixture Speed: x3.06
+Crew Mastery 2: Fixture Mastery: x4
+3x Splicing Corruption: Fixture Support: x3.38
+3x Reinforce: Fixture Speed: x67.5
+Reintegration: Reintegration: x1.5
+Fleet: Battle Clear Bonus: x2.93
+2x Fleet: Fixtures Upgrade: x400
+3x Fleet: Fixture Speed: x9.38
+Veil Penumbra: Fixture Speed: x2.85
+Total Multiplicative Bonus: 8.70e29
+Stat Total: 3.64e35

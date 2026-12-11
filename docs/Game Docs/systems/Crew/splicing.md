@@ -417,3 +417,7 @@ Player explicitly confirms that adaptation progress does not accumulate while co
 
 ### First Tier 2 adaptation recovery (2026-12-10)
 Decoded 231029 -> 231209, 106.687 seconds apart, S152 unlocked unchanged. Researcher AMasteryGain2 amount_have 0->5, progress 5.413617695902161e24->4.536630802677602e25; Engineer level 0, progress 3.367686077410699e24->9.810966772292064e24; Technician and Phenomenologist levels/progress unchanged. Researcher and Engineer current Aspect levels drop while all historical highest levels remain unchanged, consistent with player-confirmed Cleanse/resplice lifecycle. Exact award and level threshold formulas remain unknown. Researcher and Technician automation_mode 2->3. SpliceCorruptionCap 19->20; SpliceDisciplineMasteryTitan remains 108. No SQL/TS changes.
+
+
+### Adaptation excess progress persistence (2026-12-11 UTC)
+Player explicitly confirms excess Adaptation progress remains between Cleanse/Splice cycles, including progress beyond a level threshold. Model Adaptation progression cumulatively; do not discard surplus when crossing a level threshold or on ordinary Cleanse/Splice. Existing Tier 1 retention and Tier 2 Reintegration reset rules remain unchanged. Exact award and threshold formulas, and whether the saved progress field represents lifetime cumulative or residual progress, remain to be established. No SQL or application changes.

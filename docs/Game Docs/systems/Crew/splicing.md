@@ -421,3 +421,7 @@ Decoded 231029 -> 231209, 106.687 seconds apart, S152 unlocked unchanged. Resear
 
 ### Adaptation excess progress persistence (2026-12-11 UTC)
 Player explicitly confirms excess Adaptation progress remains between Cleanse/Splice cycles, including progress beyond a level threshold. Model Adaptation progression cumulatively; do not discard surplus when crossing a level threshold or on ordinary Cleanse/Splice. Existing Tier 1 retention and Tier 2 Reintegration reset rules remain unchanged. Exact award and threshold formulas, and whether the saved progress field represents lifetime cumulative or residual progress, remain to be established. No SQL or application changes.
+
+
+### Individual Adaptation Speed tooltip (2026-12-11 UTC)
+Researcher screenshot 052235 shows `1.1925^(261-1) x6.53e9 = 4.94e29x`. Individual adaptation speed is exponential in the resistance input, multiplied by global Adaptation Speed. Existing game help identifies total member Resistance as input; exact aggregation of saved resistance_level versus resistance_upgrade_level and origin of effective base 1.1925 remain to reconcile against simultaneous save and tooltip. Do not assume universal base across progression or derive Cleanse award from speed alone. Displayed factors are rounded. No SQL/TS changes.

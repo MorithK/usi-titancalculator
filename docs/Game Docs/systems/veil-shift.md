@@ -153,3 +153,7 @@ Screenshot image(20261211-055422).webp explicitly states Alignment/s = 0.001 * 4
 
 ### Alignment enemy stat reduction tooltip (2026-12-11 UTC)
 Screenshot image(20261211-055541).webp directly gives maximum enemy stat reduction = 1.8^log10(Alignment), with displayed Alignment 7.83e8 and reduction 186.37x. Earlier screenshots at 2.05e6, 2.35e8 and 3.95e8 corroborate the formula within rounding. Tooltip says 'up to'; exact application to individual enemies and handling of zero Alignment remain unverified. For a simulator, guard log10 at zero; a neutral factor of 1 at zero is a proposed boundary convention, not a verified game formula. No SQL/application changes.
+
+
+### Sector 159 Fragment Gain checkpoint (2026-12-11 UTC)
+060736 screenshot shows alignment 2.30e10, shifted fragment gain 1.08613, depth 9, rate 4.51e8/s. Candidate 1.25^max(0,log10(A)-10) predicts 1.084064 at displayed balance; discrepancy ~0.19%, not explained by rounding of 2.30e10 alone. Tooltip or simultaneous exact balance required. 060743 save seven seconds later has alignment 30764025776.0693 in both regions, all four run highest 159 and sector 158 cleared, primary depths 9 and offset levels 5. Do not pair screenshot multiplier with later balance. Tiberinus unlocked and selected in Warps.tether_target and TetherWarpCore.current_target; status Discharging. Four mastery upgrades and first damage/shield upgrades level 10, PAcclimation 4, all potency upgrades locked at 0. No SQL/application changes.

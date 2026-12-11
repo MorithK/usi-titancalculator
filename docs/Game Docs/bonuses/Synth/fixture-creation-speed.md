@@ -85,3 +85,8 @@ Stat Total: 3.64e35
 ## Controlled active Crew comparison (2026-12-11, 08:40:04–08:41:15)
 
 Post-Adaptation and shard-switch live baseline 3.65e35; after Crew configuration 1.39e42. All 23 prior displayed factors and flat recipe bonus unchanged. Four new factors: Spliced Materials Engineer Fixture Discipline x42.38, Fixture Enlightenment x28.66; Spliced Technician Enhanced Fixtures x49.63, Corrupt Fixtures x63.1. Combined rounded product 3,803,739.56; predicted 1.38836e42, consistent with live result. Displayed total multiplier 3.31e36. Save comparison: splice_second selected_aspect Yttaldar -> Wraithtex, automation_mode 3 -> 2; splice_third Wraithtex -> Verdanix, auto_reapply_upgrades true -> false; upgrade orders changed across all four splice records. Adaptation progress and aspect levels also changed, so individual skill scaling is not isolated. stats_for_load.fixture_speed remains 1.32e44; fixture_total remains zero. Parser extracted 303 keys, one final record has trailing data and was not parsed. Do not treat this as an isolated Adaptation upgrade test.
+
+
+### Researcher and Pheno Discipline configuration (2026-12-11)
+
+Player switched Researcher and Pheno to Discipline. Live Fixture Creation Speed 1.39e42 -> 1.82e42; displayed total multiplicative bonus 3.31e36 -> 4.35e36. Fixture Discipline x42.38 -> x42.93; Fixture Enlightenment x28.66 -> x36.79; Enhanced Fixtures x49.63 -> x50.13; Corrupt Fixtures unchanged x63.1. All other displayed factors unchanged. Combined ratio of changed rounded factors 1.313430. Evidence of cross-specialist configuration dependencies; individual causal paths and concurrent leveling not isolated. No paired save supplied for this specific switch.

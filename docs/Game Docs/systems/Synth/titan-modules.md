@@ -41,3 +41,7 @@ Decoded 223510 and 223802 exports: NanoFluidT18 L18->80, time 3.2e149->1.6181728
 
 ### Sector 152 unlock Synth checkpoint (2026-12-10)
 Decoded 223510 -> 223802: NanoFluidT18 L18->80, time 3.2e149->1.6181728395061726e148, ingredients 8/4->4/2, result_amount 0->3, next_level_at -1. RelayT18 L0->71, time 3e150->1.9418074074074078e149 (15.45x reduction), Regulator cost 10->4, result_amount 3, next_level_at 8758, num_crafted_this_level 900. CombinationMaterialT18 L0->1, next_level_at 100->-1, costs unchanged (2e151 time, 200 Regulator, 200 NanoFluid), result_amount remains 0. Supports recipe-specific mastery caps and milestone schedules; exact milestone levels not established. FixturePoint 209246500->222546500. No SQL/TS changes.
+
+
+### Mixed offline/online recovery checkpoint (2026-12-11 UTC)
+Decoded exports 20261210-233703 and 20261211-044610 span 5h 9m 7s, with player-reported offline gains. Version changes 0.90.2.3 to 0.90.2.4, compatibility 41 unchanged. Current-run sector remains 155, depth 5. T18 mastery Control Surface 44->80, Growth Plating 21->80, Liminal Tincture 49->80, Mach Gear 16->80, Super Material 0->1; T19 Titan Alloy 0->49 (saved time cost 2.7306666666666672e153, result_amount 1, crafts 392/1153). This interval is not a controlled online-rate measurement; exact offline duration and allocation of gains remain unverified. Separately, 28 legacy Base upgrade records show amount_purchased 2->1 while amount_have remains 1 for Base1Start; do not infer a lost bonus or patch cause without further verification.

@@ -53,3 +53,8 @@ Victoria confirms screenshots 202305–202408 were taken during one continuous e
 
 ## Enhancement Field target scope clarification (2026-12-11)
 Victoria confirms 'smaller ships' means all non-Colossal enemies, irrespective of physical size. In Umbra 167B this includes Hulk and Armored Assailer. Enhancement Field's x1.5 buff applies to this enemy group and is removed when the field is destroyed; the Colossal itself is excluded. Model recipient eligibility by non-Colossal classification rather than hard-coded ship names. The specific attributes affected by the multiplier (damage, durability, or other stats) remain to be verified. No SQL/application changes.
+
+
+## Combat focus and Mastery distance (2026-12-11)
+Victoria clarifies that for her current Titan combat progression, the only active Crew contribution she uses is Technician Reactor focus to obtain a Battle node in a partial Powercell loop. Other productive Crew activities can continue; permanent Adaptation and Crew upgrade bonuses are distinct from active focus. Titan Shard is retained in her V Device configuration to maintain high sector position for resource gains. Treat these as player strategy preferences, not mandatory restrictions or universal absence of other combat effects.
+In-game Mastery tooltip: base Mastery per second depends on best Colossal kill distance; grows x3 per sector, two thirds of growth during sector and final third at start of next sector; sectors below113 grant zero. Screenshot kill distance135975, base1.16e24/s, multiplier2.13e18, effective2.46e42/s, corruption cap2.94. Do not substitute current ship distance for best kill distance. Exact interpolation and save-field mapping remain unverified; rounded display product differs slightly. No SQL/application changes.

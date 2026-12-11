@@ -4259,3 +4259,8 @@ Calculations should be compared with the actual game.
 **Player-confirmed Titan Task List prerequisite:** Complete regular Synth materials **through Tier 17 (T17)** to Infinite, **all Tier 1 (T1) Alien Synth materials**, and **Fixtures Rows 1–3**. Regular Synth materials are organized in **tiers**; Fixtures are organized in **rows**. Do not say “Fixtures through T17”, and do not imply Tier 2 Alien Synth is a prerequisite.
 
 **Wiki cross-check:** [Synth](https://spaceidle.game-vault.net/wiki/Synth) separates regular recipes from Alien Synth recipes and identifies Fixture Rows 1–3 separately from Row 4. The wiki says Fixture Row 4 unlocks at sector 150 upon completing the second task list, consistent with Rows 1–3 being the relevant pre-Titan set. The exact Task List requirements above were supplied by the player, not independently transcribed from a Task List page.
+
+
+## Regular Titan Synth recipe unlocks (2026-12-11)
+
+Player confirms regular Synth recipes unlock through Synth progression alone, not by reaching additional sectors. The 07:54:25 to 07:58:45 checkpoint comparison at sector 165 was reported to show StabilizerT19 and VoidResistorT19 becoming available for Overdrive Booster and Parts Refiner progression. Exact recipe-to-module pairing and unlock thresholds remain unverified. Model the saved recipe lock state and progression-triggered availability separately from ingredient consumption and external speed modifiers; do not impose sector gates on individual regular Titan Synth recipes. This rule does not establish unlock conditions for Alien Synth or initial access to the Synth system.

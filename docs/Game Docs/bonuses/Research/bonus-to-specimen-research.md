@@ -31,3 +31,6 @@ Reintegration: Specimen Research: x5
 5x Fleet: Specimen Research: x1168.75
 Total Multiplicative Bonus: 1.25e50
 Stat Total: 1.25e50
+
+## 2026-12-12 live pre-dissonance-completion baseline (Victoria)
+Base 1; displayed total 1.46e44. Multiplicative factors: Alien Integration 41; Fixture 2 8.40e7; 2x Capital Research Shard XIV 35.71; Task List 4; Ship Titan Utilities 8; Powercell 14.55; 7x Research 128; Research Tech 4.91e9; 3x Warp 1.698e5; 2x Residuum 18.89; Oizys 3; Phonoi 3.5; 2x Rumina 9; Senectus 2; Ullr 3.5; 5x Splicing Corruption 243; 7x Achievement 1.4071; AI Fleet 1.25; Reinforce Bonus 2; 2x Reinforce Specimen 12; Research Improvement 8; Titan Building 4; Reintegration 5; 5x Fleet 1168.75. Product of rounded factors 1.4647078752840856e44 (0.3225% above display); excluding grouped shard factor 4.101674251705644e42. White-slot Research XIV is still accumulating dissonance per player; grouped shard factor is not isolated dissonance. Compare subsequent live breakdown, controlling for all other changing factors. No exact dissonance formula inferred.

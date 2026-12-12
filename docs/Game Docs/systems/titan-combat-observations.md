@@ -62,3 +62,7 @@ In-game Mastery tooltip: base Mastery per second depends on best Colossal kill d
 
 ### Mastery kill-distance save mapping
 Decoded 20261211-224822 export (embedded 2026-12-11 22:48:09.832 UTC): `colossal_mastery_kill_distance` = 135975, matching the earlier live Mastery tooltip; `distance` = 136000, independently stored. Previous 211120 export also stores kill distance135975 while distance135943.742790625. This verifies the best Colossal kill distance mapping, not the exact Mastery interpolation formula. No SQL/application changes.
+
+
+## Enhancement Field affected statistics (2026-12-12)
+Victoria supplied candidate before/after field destruction screenshots 060011, 060120, 060137, 060158 during sector168 progression. Armored Assailer damage5.49e18→3.66e18 (ratio1.5), armour1.46e20→9.76e19 (ratio1.496, consistent with rounding); Barrier Titan damage7.32e19→4.88e19 and hull7.32e20→4.88e20 (both ratio1.5). Assailer one turret, fire rate1, range10000; Barrier Titan one turret, fire rate0.5, range12000; unchanged across respective snapshots. Strong evidence Enhancement Field x1.5 affects non-Colossal damage, armour and hull, not observed turret count/fire rate/range. Shield durability and other attributes not directly tested. Player believes screenshots bracket field destruction; exact encounter timing and matched spawn scaling not independently controlled. Preserve attribution to Victoria for observations and SanctumExt for earlier targeting guidance. No SQL/application changes.

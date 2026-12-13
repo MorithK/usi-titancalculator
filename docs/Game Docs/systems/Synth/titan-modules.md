@@ -232,3 +232,7 @@ Screenshot 035632 shows eight modules with TIER+ action after T1 L10. All eight 
 
 ### Synth Speeder upper-level T1 cost validation (2026-12-12 local)
 Screenshot 042714 shows Synth Speeder T1 L9->10 requiring 1.18e5 each Growth Plating and Mach Gear (T18), consistent with predicted exact quantities 6*3^9=118098 each. Together with earlier checkpoints this supplies upper-level evidence for all nine T1 modules (Adaptation Engine previously L8->9). Other eight modules show TIER+ and unchanged T19 entry costs6/3. Active module capacity now6/6; cause of increase not isolated. Synth Speeder T2 entry cost remains unobserved. No SQL/application changes.
+
+
+### Sixth active module slot attribution (2026-12-12 local)
+Player stat extract confirms capacity6 versus prior5, with all previous flat contributions unchanged and new Research: Module Slot +1. Base3 and net flat+3. Existing systems/research.md identifies Module Slot among Fundamental Research rewards; exact threshold and save key not established in this pass. Fifth slot previously attributed to Senectus. No SQL/application changes.

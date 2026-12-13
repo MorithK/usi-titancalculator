@@ -373,3 +373,7 @@ Color assignments use previously observed XIV tooltip; same colors across other 
 ### Dissonance activation rule (2026-12-08)
 
 Player confirms a shard's Dissonance bonus is active if and only if the shard is equipped and has gained some Dissonance for the relevant effect. No color link is required. For multiplicative Dissonance effects use 1 when unequipped or relevant Dissonance is zero; otherwise evaluate the effect formula at the relevant Dissonance progress. A minimum value displayed in a tooltip at zero progress (e.g. Versatile XV x1.5) is a reference bound, not evidence of an applied bonus. The candidate linear interpolation between minimum and maximum remains subject to per-shard validation. This clarification supersedes earlier unresolved activation statements; do not infer that colored effects share this gate.
+
+
+### Specimen Shard XIV zero-Dissonance reference (2026-12-12 local)
+Screenshot 050953 shows Specimen Shard XIV in Pink, full resonance1e10, Penumbra Dissonance0/1000, tooltip global Specimen Gain x1. Fully resonant colored effects each x402: Red Zephyrion, Orange Link Yttaldar, Pink Xyloquant, Blue Link Wraithtex, Green Verdanix. Dissonance rate .01679/s, ETA16:32:32, white slot x2, x1.4 per sector above161 with smooth distance scaling; listed sectors161/162/163. Zero-point evidence only; intermediate slope and cap effect not established by this screenshot. Do not infer activation of every colored effect from tooltip listing. No SQL/application changes.

@@ -336,3 +336,6 @@ In response to the explicit question whether an unavailable-resource failure rem
 
 #### Self-filtering queue strategy (player confirmation, 2026-12-13)
 Player confirms failed entries permanently reduce the queue and describes deliberately adding one of every available module when unsure which modules are currently craftable, allowing the game to remove unfulfillable entries. Treat removal as normal automation behavior, not an exceptional simulator error. Proposed calculator convenience (not a confirmed game UI feature): populate a queue with one upgrade per unlocked module, then apply normal queue removal rules and report removed entries/reasons. Preserve custom queue order and repeat settings. Exact failure predicate and treatment of separate duplicate entries remain open. No SQL/application changes.
+
+
+Player confirms the game has no Add All Modules button. Proposed calculator-only conveniences: Add All Modules (one upgrade per unlocked module, including inactive modules) and Add All Craftable Modules (filter using verified feasibility rules). These are proposed UI enhancements, not game mechanics; feasibility filtering depends on verification of the queue's exact removal predicate.

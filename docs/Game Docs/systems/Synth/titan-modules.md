@@ -188,3 +188,7 @@ Screenshots 032931/033132/033338/033448/033504 show all five L0, output1, XP/cra
 
 ### Recipe unlock OR rule and additional T1 module costs (2026-12-12 local)
 Player explicitly confirms multiple recipe unlock paths always use OR semantics, superseding prior uncertainty for T18 Stabilizer (Focuser L27 OR Housing L27), Combination Material (Regulator L37 OR Nano Fluid L37), and Super Material (Mach Gear L80 OR Growth Plating L80). Crafting ingredient requirements remain AND. This confirmation specifically concerns recipes; do not automatically extend it to module unlock conditions without evidence. Screenshot 033625 confirms initial T1 L0->1 Research Assistor costs 6 Relay +3 Regulator, Adaptation Engine costs 6 Serum +3 Nano Fluid (T18). Previous six initial module costs unchanged. Eight initial module costs now captured; Synth Speeder cost outstanding. No SQL/application changes.
+
+
+### Module unlock OR rule and final T18 initial module cost (2026-12-12 local)
+Player explicitly confirms module unlocks also use OR semantics, superseding earlier uncertainty. Alternative recipe and module unlock paths use OR, crafting ingredient requirements use AND. Screenshot 034019 confirms Synth Speeder T1 L0->1 costs 6 Growth Plating +6 Mach Gear (T18), unlike the other eight initial modules' 6:3 ratios. Unlock Mach Gear L1 OR Growth Plating L1. All nine T18 initial module creation costs now collected; later module upgrade costs and scaling remain separate. T18 recipe tooltip coverage remains 19/20 (Super Material outstanding). No SQL/application changes.

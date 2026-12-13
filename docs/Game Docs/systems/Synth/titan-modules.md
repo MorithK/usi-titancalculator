@@ -220,3 +220,7 @@ Screenshot 034942 confirms all nine modules at L3: six early modules next cost48
 
 ### T1 module level 4 to 5 checkpoint (2026-12-12 local)
 Screenshot 035031 confirms six early modules at L4 next cost96/48, Research Assistor and Adaptation Engine at L4 next cost486/243. Synth Speeder remains L3 with next cost162/162. All observed costs match previously documented exponential models; Synth Speeder L4->5 predicted486/486, not yet observed. No SQL/application changes.
+
+
+### T1 upper-level cost validation (2026-12-12 local)
+Screenshot 035351 confirms all six early modules L9->10 exact displayed costs3072/1536, matching 6*2^9 and 3*2^9. Research Assistor L9->10 displays1.18e5/5.90e4, matching predicted118098/59049 within rounding. Adaptation Engine L8->9 displays3.94e4/1.97e4, matching39366/19683 within rounding. Synth Speeder remains L3 next162/162. All observations corroborate assigned exponential T1 cost models. Upper-end evidence for six early modules and Research Assistor, near-upper-end for Adaptation Engine; Synth Speeder higher levels remain extrapolated. Tier transition and T2 costs outstanding. No SQL/application changes.

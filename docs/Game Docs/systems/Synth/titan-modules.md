@@ -228,3 +228,7 @@ Screenshot 035351 confirms all six early modules L9->10 exact displayed costs307
 
 ### T1 to T2 module transition costs (2026-12-12 local)
 Screenshot 035632 shows eight modules with TIER+ action after T1 L10. All eight require 6 primary +3 secondary of the corresponding T19 materials: Damage Dense Alloy/Focuser, Shield Dense Alloy/Booster, Compute Circuitry/Hardened Processor, Overdrive Void Resistor/Stabilizer, Parts Dense Container/Stabilizer, Fixture Circuitry/Housing, Research Relay/Regulator, Adaptation Serum/Nano Fluid. This confirms cost quantities reset on transition and ingredient tier advances. Synth Speeder remains T1 L3 next162/162 T18, transition unobserved. Model tier-specific initial ingredient requirements and scaling with exponent zero for entry into target tier; T2 within-tier scaling not yet observed. No SQL/application changes.
+
+
+### Synth Speeder upper-level T1 cost validation (2026-12-12 local)
+Screenshot 042714 shows Synth Speeder T1 L9->10 requiring 1.18e5 each Growth Plating and Mach Gear (T18), consistent with predicted exact quantities 6*3^9=118098 each. Together with earlier checkpoints this supplies upper-level evidence for all nine T1 modules (Adaptation Engine previously L8->9). Other eight modules show TIER+ and unchanged T19 entry costs6/3. Active module capacity now6/6; cause of increase not isolated. Synth Speeder T2 entry cost remains unobserved. No SQL/application changes.

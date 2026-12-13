@@ -204,3 +204,7 @@ Screenshot 034417 confirms L2->3 costs for Damage Amplifier, Shield Amplifier, C
 
 ### Synth Speeder T1 cost scaling corroboration (2026-12-12 local)
 Screenshot 034526 shows Synth Speeder L2->3 costs 54 Growth Plating +54 Mach Gear, completing three consecutive observations (6/6,18/18,54/54). All nine T1 modules now corroborate C(L)=C0*r^L for current levels 0–2, with r=2 for six early modules and r=3 for Research Assistor, Adaptation Engine and Synth Speeder. Predicted L9->10 costs 3072/1536,118098/59049,118098/118098 respectively, pending higher-level validation. Screenshot also shows active modules4/5, but cause of capacity increase not isolated. No SQL/application changes.
+
+
+### Active Module Slots breakdown (2026-12-12 local)
+Player live extract: base3; Titan Synth Titan Modules flat -14; Alien Synth Veil Concentrate +1; 11x Synth Active Module Slot +11; Senectus +1; Crew Mastery Module Mastery +1; Crew Mastery 2 Module Mastery +1; Splicing Humanity Module Slot +1. Net flat +2, total5. Capacity is a derived integer stat, not fixed at four; preserve negative Titan contribution and prior-era positive effects. This snapshot does not isolate which source changed between earlier 4-slot and 5-slot screenshots or establish exact source activation/save mappings. No SQL/application changes.

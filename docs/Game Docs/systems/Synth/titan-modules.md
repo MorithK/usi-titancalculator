@@ -224,3 +224,7 @@ Screenshot 035031 confirms six early modules at L4 next cost96/48, Research Assi
 
 ### T1 upper-level cost validation (2026-12-12 local)
 Screenshot 035351 confirms all six early modules L9->10 exact displayed costs3072/1536, matching 6*2^9 and 3*2^9. Research Assistor L9->10 displays1.18e5/5.90e4, matching predicted118098/59049 within rounding. Adaptation Engine L8->9 displays3.94e4/1.97e4, matching39366/19683 within rounding. Synth Speeder remains L3 next162/162. All observations corroborate assigned exponential T1 cost models. Upper-end evidence for six early modules and Research Assistor, near-upper-end for Adaptation Engine; Synth Speeder higher levels remain extrapolated. Tier transition and T2 costs outstanding. No SQL/application changes.
+
+
+### T1 to T2 module transition costs (2026-12-12 local)
+Screenshot 035632 shows eight modules with TIER+ action after T1 L10. All eight require 6 primary +3 secondary of the corresponding T19 materials: Damage Dense Alloy/Focuser, Shield Dense Alloy/Booster, Compute Circuitry/Hardened Processor, Overdrive Void Resistor/Stabilizer, Parts Dense Container/Stabilizer, Fixture Circuitry/Housing, Research Relay/Regulator, Adaptation Serum/Nano Fluid. This confirms cost quantities reset on transition and ingredient tier advances. Synth Speeder remains T1 L3 next162/162 T18, transition unobserved. Model tier-specific initial ingredient requirements and scaling with exponent zero for entry into target tier; T2 within-tier scaling not yet observed. No SQL/application changes.

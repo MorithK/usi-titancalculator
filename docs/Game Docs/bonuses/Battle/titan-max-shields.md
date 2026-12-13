@@ -56,3 +56,7 @@ Total Multiplicative Bonus: 39800000000000000
 Stat Total: 1190000000000000000
 
 Product using rounded displayed inputs: 1.19273872e+18 (0.230% relative to displayed stat). Player supplied live breakdown during the level-20 Fixture milestone discussion; exact level of every fixture and capture time not independently verified. Not a controlled comparison against historical snapshots.
+
+
+## Live post-Specimen Research checkpoint (2026-12-12 local)
+Victoria supplied live total 3.07e20, base 30. Multipliers: Strata Nodes 116.55; Iteration 1.5; Amplifier 36; Fixture 4 38.34; 2x Titan Shard XIV 6; Powercell Battle 22.74; regular Research 4.78; 5x Battle Tech 25.38; 2x Residuum 6.2; 2x Senectus 9; 2x Tiberinus 6.25; Ullr 1.5; 4x Combat Adaptation 11.35; 5x Splicing Corruption 7.59; Reintegration 4; Titan Combat 6; 3x Fleet 8; Fleet Battle 2; Veil Penumbra 5.56; Umbra 26.62. Product of rounded factors with base: 306900648340164200000. Earlier post-reintegration live baseline (Dec 11) differs across numerous factors, so not an isolated Battle Tech experiment. No SQL/application changes.

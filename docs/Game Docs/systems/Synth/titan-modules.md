@@ -200,3 +200,7 @@ Screenshot 034218 shows all nine modules at T1 L1, next upgrade L1->2. Same T18 
 
 ### T1 module level 2 to 3 costs (2026-12-12 local)
 Screenshot 034417 confirms L2->3 costs for Damage Amplifier, Shield Amplifier, Compute Throughputter, Overdrive Booster, Parts Refiner and Fixture Fixer each 24 primary +12 secondary; Research Assistor and Adaptation Engine each 54 primary +27 secondary. Together with prior L0 and L1 costs these corroborate exponential cost formulas C(L)=C0*2^L and C(L)=C0*3^L respectively over current levels 0–2. Synth Speeder remains L1 with 18 Growth Plating +18 Mach Gear next cost, so factor3 remains candidate for that module. Higher levels and tier transitions remain untested; do not assume universal scaling across tiers. No SQL/application changes.
+
+
+### Synth Speeder T1 cost scaling corroboration (2026-12-12 local)
+Screenshot 034526 shows Synth Speeder L2->3 costs 54 Growth Plating +54 Mach Gear, completing three consecutive observations (6/6,18/18,54/54). All nine T1 modules now corroborate C(L)=C0*r^L for current levels 0–2, with r=2 for six early modules and r=3 for Research Assistor, Adaptation Engine and Synth Speeder. Predicted L9->10 costs 3072/1536,118098/59049,118098/118098 respectively, pending higher-level validation. Screenshot also shows active modules4/5, but cause of capacity increase not isolated. No SQL/application changes.

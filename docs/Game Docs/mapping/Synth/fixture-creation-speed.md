@@ -157,3 +157,7 @@ Save checkpoint 050333: FixtureAdaptationSpeed current level 4, target 5, progre
 
 ### Titan Row 4 Fixture initial creation cost (2026-12-12 local)
 Screenshot 041241 shows Titan Damage Fixture L0/50, next creation requirement7e38, effect x1.2 per level, current x1, estimated creation time257 days21:43:10. Player explicitly confirms all Row4 fixtures share this base cost. Seven previously mapped fixtures: FixtureTitanDamage1, FixtureTitanDefense1, FixtureTitanSynthSpeed1, FixtureTitanOverdrive1, FixtureStrataExpertise, FixtureSpecimenGain, FixtureAdaptationSpeed. Prior observed effect factors respectively1.2/1.2/1.2/1.2/1.05/1.2/1.3. Shared initial creation requirement7e38, individual effect factors separate; cost scaling not established from L0 alone. Max50 directly shown for Damage and previously Adaptation; other caps not independently verified by this screenshot. No SQL/application changes.
+
+
+### Row 4 Fixture cost scaling corroboration (2026-12-12 local)
+Screenshot 041739 confirms Titan Damage L1/50, next creation requirement1.40e39, current effect x1.2, estimated creation time5s. Prior L0 requirement7e38 establishes first cost ratio2. Candidate shared Row4 cost C(L)=7e38*2^L independently matches earlier Adaptation Speed L20 requirement7.34e44 (prediction7.340032e44). Shared base cost confirmed by player; shared scaling strongly supported for Damage and Adaptation, not independently verified for remaining five. No SQL/application changes.

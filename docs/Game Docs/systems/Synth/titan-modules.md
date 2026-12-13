@@ -402,3 +402,6 @@ Use Queue and Repeat checked; editor now [MasteryImbuer x1, SpecimenExaminer x1,
 
 
 Player clarification: the reduced one-upgrade-per-entry rotation at 213505 was a deliberate manual research configuration to capture intervening module bonus tooltips, not an efficiency optimization. Do not use the observed queue weighting as evidence of an optimal progression strategy.
+
+
+Research queue reorder (213629 screenshot, 2026-12-13 UTC): player explicitly confirms manual rearrangement to capture next effect tooltips. Use Queue and Repeat checked; [SpecimenExaminer x1, ResearchAssistor x1, MasteryImbuer x1], three entries. This is a manual edit, not an observed successful purchase rotation. Expected next effects x9 Specimen Research (T1L8), x111 each Applied/Fundamental Research (T2L10), x3 Mastery Gain (T1L10, previously observed). Screenshot does not establish purchase completion or whether reordering immediately changes the active crafting target. No SQL/application changes.

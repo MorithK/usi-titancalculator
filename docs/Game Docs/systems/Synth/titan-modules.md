@@ -399,3 +399,6 @@ Research Assistor T2L9 inactive, actual Applied and Fundamental Research multipl
 
 #### Revised equal-weight queue (213505 screenshot, 2026-12-13 UTC)
 Use Queue and Repeat checked; editor now [MasteryImbuer x1, SpecimenExaminer x1, ResearchAssistor x1], 3/20 entries and three total requested upgrades. Latest preceding tooltips show Imbuer T1L9, Examiner T1L7, Assistor T2L9. Synth Speed2.92e159. Compared with earlier seven-upgrade weighted queue, this is a changed configuration, not explainable by successful Repeat rotations alone; exact manual edits/intervening events not supplied. Illustrates value of editable per-entry counts and preflight ETA as costs grow. No new save, SQL or application changes.
+
+
+Player clarification: the reduced one-upgrade-per-entry rotation at 213505 was a deliberate manual research configuration to capture intervening module bonus tooltips, not an efficiency optimization. Do not use the observed queue weighting as evidence of an optimal progression strategy.

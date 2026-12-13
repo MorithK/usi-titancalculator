@@ -405,3 +405,7 @@ Player clarification: the reduced one-upgrade-per-entry rotation at 213505 was a
 
 
 Research queue reorder (213629 screenshot, 2026-12-13 UTC): player explicitly confirms manual rearrangement to capture next effect tooltips. Use Queue and Repeat checked; [SpecimenExaminer x1, ResearchAssistor x1, MasteryImbuer x1], three entries. This is a manual edit, not an observed successful purchase rotation. Expected next effects x9 Specimen Research (T1L8), x111 each Applied/Fundamental Research (T2L10), x3 Mastery Gain (T1L10, previously observed). Screenshot does not establish purchase completion or whether reordering immediately changes the active crafting target. No SQL/application changes.
+
+
+#### Applying a reordered queue (player confirmation, 2026-12-13)
+Clicking Start Queue Now after rearranging the queue immediately switches the active module crafting target to the new head, without waiting for the previous module upgrade to complete. Model explicit application of the revised queue as a target interruption. Reordering alone or closing the editor without Start Queue Now is not independently verified. Preserve accumulated shared inventory; exact handling of in-flight material crafts, reserved ingredients, progress and refunds on switching remains unverified. No SQL/application changes.

@@ -377,3 +377,7 @@ Player confirms a shard's Dissonance bonus is active if and only if the shard is
 
 ### Specimen Shard XIV zero-Dissonance reference (2026-12-12 local)
 Screenshot 050953 shows Specimen Shard XIV in Pink, full resonance1e10, Penumbra Dissonance0/1000, tooltip global Specimen Gain x1. Fully resonant colored effects each x402: Red Zephyrion, Orange Link Yttaldar, Pink Xyloquant, Blue Link Wraithtex, Green Verdanix. Dissonance rate .01679/s, ETA16:32:32, white slot x2, x1.4 per sector above161 with smooth distance scaling; listed sectors161/162/163. Zero-point evidence only; intermediate slope and cap effect not established by this screenshot. Do not infer activation of every colored effect from tooltip listing. No SQL/application changes.
+
+
+### Specimen Shard XIV intermediate Dissonance evidence (2026-12-12 local)
+Screenshot 051017 shows fully resonant Specimen XIV in White, Penumbra Dissonance0.43573/1000, global Specimen Gain x1.00022. Candidate linear effect 1+0.0005D predicts1.000217865, matching display rounding and earlier zero baseline. Predicted cap x1.5 remains unobserved; one small nonzero point does not uniquely establish the entire curve. White acquisition rate .03389/s, ETA8:11:32, compared with prior Pink .01679/s. Ratio approximately2.0185 consistent with white x2 and possible distance progression; exact distance change not captured. No SQL/application changes.

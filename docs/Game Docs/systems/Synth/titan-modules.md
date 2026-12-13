@@ -208,3 +208,7 @@ Screenshot 034526 shows Synth Speeder L2->3 costs 54 Growth Plating +54 Mach Gea
 
 ### Active Module Slots breakdown (2026-12-12 local)
 Player live extract: base3; Titan Synth Titan Modules flat -14; Alien Synth Veil Concentrate +1; 11x Synth Active Module Slot +11; Senectus +1; Crew Mastery Module Mastery +1; Crew Mastery 2 Module Mastery +1; Splicing Humanity Module Slot +1. Net flat +2, total5. Capacity is a derived integer stat, not fixed at four; preserve negative Titan contribution and prior-era positive effects. This snapshot does not isolate which source changed between earlier 4-slot and 5-slot screenshots or establish exact source activation/save mappings. No SQL/application changes.
+
+
+### Module capacity increase attribution
+Player confirms the observed increase from four to five active module slots came from Senectus automatically levelling in the background. Supersedes the earlier unresolved attribution. Warp progression can change module capacity during Synth focus; simulator should recalculate capacity when the relevant Warp upgrade becomes effective. Exact node save identifier and acquisition threshold not independently checked here. No SQL/application changes.

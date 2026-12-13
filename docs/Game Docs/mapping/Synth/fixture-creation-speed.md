@@ -169,3 +169,7 @@ Screenshot 041818 confirms Titan Damage L2/50, next creation requirement2.80e39,
 
 ### Shared Fixture cost rule confirmed (2026-12-12 local)
 Player confirms all fixtures have the same cost at every level. In the immediate Row 4 context this confirms the shared creation requirement C(L)=7e38*2^L for all seven Titan fixtures, superseding earlier pending individual cost-curve validation. Individual effect multipliers remain separate. Do not extrapolate the Row 4 base cost to earlier rows without checking their reference data. No SQL/application changes.
+
+
+### Titan Damage Fixture level 5 checkpoint
+Screenshot 042030 confirms L5/50, next creation requirement2.24e40, damage multiplier2.4883, estimated creation time22s. Matches shared cost7e38*2^5 and individual effect1.2^5=2.48832 at displayed precision. No new formula or SQL/application changes.

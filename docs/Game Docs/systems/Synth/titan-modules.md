@@ -332,3 +332,7 @@ Player confirms that the Module Queue removes an item for which it does not have
 
 #### Queue failure removal scope (player clarification, 2026-12-13)
 In response to the explicit question whether an unavailable-resource failure removes all remaining requested upgrades in the current multi-count entry or only one, the player confirms it removes all remaining entries. Therefore drop the full outstanding count of the failed entry, not decrement by one as for a successful purchase. Do not treat failed upgrades as successful repeat rotations. Whether separate entries for the same module elsewhere in the queue are purged immediately, and exact failure predicate, empty-queue behavior and tier crossing remain unverified. No SQL/application changes.
+
+
+#### Self-filtering queue strategy (player confirmation, 2026-12-13)
+Player confirms failed entries permanently reduce the queue and describes deliberately adding one of every available module when unsure which modules are currently craftable, allowing the game to remove unfulfillable entries. Treat removal as normal automation behavior, not an exceptional simulator error. Proposed calculator convenience (not a confirmed game UI feature): populate a queue with one upgrade per unlocked module, then apply normal queue removal rules and report removed entries/reasons. Preserve custom queue order and repeat settings. Exact failure predicate and treatment of separate duplicate entries remain open. No SQL/application changes.

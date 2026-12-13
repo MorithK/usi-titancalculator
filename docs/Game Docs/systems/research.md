@@ -67,3 +67,7 @@ Screenshots show the older completed research layout with Applied items such as 
 
 
 **Branch confirmation (2026-12-06):** The player explicitly confirmed that the entire mapped 16-upgrade Crew Research set belongs to **Fundamental**, not Applied. Other Titan Research targets must still be classified separately.
+
+
+### Fundamental Module Slot threshold confirmation (2026-12-12 local)
+Screenshot 042928 confirms Fundamental Research Module Slot at 1e103, completed, granting +1 Active Module Slot per preceding live breakdown. Also shows completed Resistance Rate and Synth Speed at 1e104 each, Titan Shields, Veil Fragment Gain and Warp Charge Speed at 1e105 each. Fundamental Research rate 1.99e102/s at capture. Exact save identifier and latter five reward magnitudes not established by this screenshot. No SQL/application changes.

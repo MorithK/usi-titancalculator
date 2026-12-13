@@ -16,7 +16,7 @@ Values are multipliers; L is the current tier level (observed 1–10). T1 interc
 | Synth Speeder | Synth Speed | T1: 10=3; T2: 1=3.6, 10=9; T3: 1=10.8 | 1+0.2L | 3+0.6L | 9+1.8L (single sample) |
 | Fixture Fixer | Fixture Creation Speed | T1: 1=1.1, 10=2; T2: 1=2.15, 10=3.5; T3: 1=4, 8=7.5, 9=8, 10=8.5 | 1+0.1L | 2+0.15L | 3.5+0.5L |
 | Research Assister | Bonus to Applied Research; Bonus to Fundamental Research | T1: 4=5, 5=6, 6=7, 10=11; T2: 1=21, 10=111; T3: 1=201, 2=301 | 1+L | 11+10L | Conflicting: T3 L1=201, L2=301 implies 101+100L, not 111+100L |
-| Specimen Examiner | Bonus to Specimen Research | T1: 10=11; T2: 1=15 | 1+L | 11+4L (single sample) | Unknown |
+| Specimen Examiner | Bonus to Specimen Research | T1: 6=7, 7=8 (next-effect tooltip), 10=11; T2: 1=15 | 1+L | 11+4L (single sample) | Unknown |
 | Adaption Engine | Adaption Speed | T1: 4=3, 5=3.5, 6=4, 7=4.5, 6=5 (conflicting duplicate), 10=6; T2: 1=9, 10=36; T3: 1=54 | 1+0.5L | 6+3L | 36+18L (single sample) |
 | Mastery Imbuer | Mastery Gain Multiplier | T1: 10=3; T2: 1=3.6 | 1+0.2L | 3+0.6L (single sample) | Unknown |
 
@@ -379,3 +379,7 @@ Queue editor shows Repeat enabled, ordered [SpecimenExaminer x5, MasteryImbuer x
 
 #### Specimen Examiner T1L5 and full entry rotation (212910/212937 screenshots, 2026-12-13 UTC)
 Player reports first five Examiner purchases completed almost immediately (not timed). Previous editor [SpecimenExaminer x5, MasteryImbuer x1, ResearchAssistor x1]; new editor [MasteryImbuer x1, ResearchAssistor x1, SpecimenExaminer x5], Repeat enabled, 3/20 entries and seven requested upgrades. Examiner T1L5 inactive (red outline), active modules7/7; L5->6 costs1458 Sensor and486 Mach Gear, exactly6*3^5 and2*3^5, with inventory3621/2 in first screenshot. Direct L0 and L5 costs support factor3 candidate; intermediate costs and individual purchase duration not measured. Active crafting target Imbuer T1L9->10, ETA~16:47, Synth Speed2.91e159, Alien Synth Speed1.78e18. This corroborates per-purchase repeat consolidation and queue advancement, not single-entry repeat or tier transition. Player approved live pre-execution ETA preview in intervening conversation; preserve as accepted calculator feature, with next-upgrade, entry and initial-rotation estimates recalculated after edits. No new save, SQL or application changes.
+
+
+#### Specimen Examiner effect and T1L6 cost validation (213022/213046 screenshots, 2026-12-13 UTC)
+Tooltip explicitly names the target Bonus to Specimen Research (not Specimen Gain); T1 L6/10 x7, next effect x8, right click to activate. Inactive red outline, seven active modules remain equipped. Confirms existing T1 candidate 1+L at L6 and previews L7; existing earlier observations T1L10 x11 and T2L1 x15 support candidate T2 11+4L (single sample, not full verification). Next L6->7 costs4374 Sensor and1458 Mach Gear, matching6*3^6 and2*3^6; inventory2163/0. Direct cost checkpoints L0,L5,L6. Correct any earlier planning references to Specimen Gain: Examiner contributes to Specimen Research when active, not specimen production. Research Assistor L8->9 is affordable in this screenshot but no purchase or queue order change is established. Screenshot evidence only; no SQL/application changes.

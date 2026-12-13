@@ -216,3 +216,7 @@ Player confirms the observed increase from four to five active module slots came
 
 ### T1 module level 3 to 4 cost validation (2026-12-12 local)
 Screenshot 034942 confirms all nine modules at L3: six early modules next cost48/24, Synth Speeder162/162, Research Assistor and Adaptation Engine162/81, using previously mapped T18 ingredients. All four observations at current levels0–3 match C(L)=C0*r^L, r2 or3 as previously assigned. Predicted cumulative creation through L10 costs C0*(r^10-1)/(r-1): early modules each6138/3069, Research and Adaptation each177144/88572, Synth Speeder177144/177144. These totals are extrapolations pending higher-level validation. Active modules5/5, with Synth Speeder active alongside Damage, Shield, Compute and Overdrive. No SQL/application changes.
+
+
+### T1 module level 4 to 5 checkpoint (2026-12-12 local)
+Screenshot 035031 confirms six early modules at L4 next cost96/48, Research Assistor and Adaptation Engine at L4 next cost486/243. Synth Speeder remains L3 with next cost162/162. All observed costs match previously documented exponential models; Synth Speeder L4->5 predicted486/486, not yet observed. No SQL/application changes.

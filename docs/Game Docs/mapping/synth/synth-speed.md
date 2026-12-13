@@ -360,3 +360,7 @@ The initial Supabase identity seed now has **28 canonical sources** and **30 eff
 ## First formula verification pass (2026-12-07)
 
 See [Synth Speed formula and activation evidence](./synth-speed-formula-evidence.md). Candidate Titan Synth Enhancer flat formula `0.04 * amount_purchased` matches level 44 → +1.76; grouped milestone ×4 has no proven per-milestone coefficients. Synth Shard XIV combines Red-linked ×16000 with complete Antumbra Dissonance ×1.5 = ×24000 when correctly placed/linked. Compute `SGSynthSpeed.active=false` in the later export does **not** establish that earned Growth's ×20.2 contribution should be disabled; its meaning still requires verification. Synth Speeder has a level/tier/active state but its ×9 formula is not established. Six provenance rows added to Supabase evidence; formula keys remain NULL.
+
+
+### Synth Enhancer tooltip cross-check (2026-12-12 local)
+Victoria's screenshots 004358–004520 corroborate existing core reference ID8 and bonus registry effect values: initial cost 1e8 Antum Fragments (resource identity from existing reference); flat Synth Speed +0.04 per purchased level; L20 Synth x2, L40 top Synth x2 or bottom Fixture Creation x1.5, L60 Synth x2, L80 Alien Synth x1.25, L100 Synth x2. All values match the preceding registry readback. No database changes required. Screenshots do not independently establish cost scaling, level cap or runtime activation and stacking. No application changes.

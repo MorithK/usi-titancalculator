@@ -15,7 +15,7 @@ Values are multipliers; L is the current tier level (observed 1–10). T1 interc
 | Parts Refiner | Capital Resource Gain | T1: 10=8.5; T2: 1=13.5, 10=58.5; T3: 1=88.5, 8=298.5, 9=328.5 | 1+0.75L | 8.5+5L | 58.5+30L |
 | Synth Speeder | Synth Speed | T1: 10=3; T2: 1=3.6, 10=9; T3: 1=10.8 | 1+0.2L | 3+0.6L | 9+1.8L (single sample) |
 | Fixture Fixer | Fixture Creation Speed | T1: 1=1.1, 10=2; T2: 1=2.15, 10=3.5; T3: 1=4, 8=7.5, 9=8, 10=8.5 | 1+0.1L | 2+0.15L | 3.5+0.5L |
-| Research Assister | Bonus to Applied Research; Bonus to Fundamental Research | T1: 4=5, 5=6, 6=7, 10=11; T2: 1=21, 10=111; T3: 1=201, 2=301 | 1+L | 11+10L | Conflicting: T3 L1=201, L2=301 implies 101+100L, not 111+100L |
+| Research Assistor | Bonus to Applied Research; Bonus to Fundamental Research | T1: 4=5, 5=6, 6=7, 10=11; T2: 1=21, 8=91, 9=101 (next-effect tooltip), 10=111; T3: 1=201, 2=301 | 1+L | 11+10L | Conflicting: T3 L1=201, L2=301 implies 101+100L, not 111+100L |
 | Specimen Examiner | Bonus to Specimen Research | T1: 6=7, 7=8 (next-effect tooltip), 10=11; T2: 1=15 | 1+L | 11+4L (single sample) | Unknown |
 | Adaption Engine | Adaption Speed | T1: 4=3, 5=3.5, 6=4, 7=4.5, 6=5 (conflicting duplicate), 10=6; T2: 1=9, 10=36; T3: 1=54 | 1+0.5L | 6+3L | 36+18L (single sample) |
 | Mastery Imbuer | Mastery Gain Multiplier | T1: 10=3; T2: 1=3.6 | 1+0.2L | 3+0.6L (single sample) | Unknown |
@@ -383,3 +383,7 @@ Player reports first five Examiner purchases completed almost immediately (not t
 
 #### Specimen Examiner effect and T1L6 cost validation (213022/213046 screenshots, 2026-12-13 UTC)
 Tooltip explicitly names the target Bonus to Specimen Research (not Specimen Gain); T1 L6/10 x7, next effect x8, right click to activate. Inactive red outline, seven active modules remain equipped. Confirms existing T1 candidate 1+L at L6 and previews L7; existing earlier observations T1L10 x11 and T2L1 x15 support candidate T2 11+4L (single sample, not full verification). Next L6->7 costs4374 Sensor and1458 Mach Gear, matching6*3^6 and2*3^6; inventory2163/0. Direct cost checkpoints L0,L5,L6. Correct any earlier planning references to Specimen Gain: Examiner contributes to Specimen Research when active, not specimen production. Research Assistor L8->9 is affordable in this screenshot but no purchase or queue order change is established. Screenshot evidence only; no SQL/application changes.
+
+
+#### Research Assistor T2 effect checkpoint (213227 screenshot, 2026-12-13 UTC)
+Tooltip spells Research Assistor (save key ResearchAssistor), T2L8 inactive, right click to activate. Applied Research and Fundamental Research each x91; next effect each x101. Corroborates existing T2 formula 11+10L and distinct target stats; do not multiply the two effects together or apply to Specimen Research. Existing T1 1+L evidence and T2L10 x111 retained. T3 observations x201 at L1 and x301 at L2 fit 101+100L, not a continuation from T2 cap x111; transition discrepancy remains unresolved. L8->9 material costs displayed3.94e4 Relay T19 and1.97e4 Regulator T19, consistent with 39366/19683; available4.50e4/5.73e4 respectively, so immediately affordable at capture. Exact quantities inferred from previously established cost scaling, UI rounded. No purchase or queue ordering change established. No new save, SQL or application changes.

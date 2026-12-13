@@ -41,3 +41,19 @@ Hovering Antum Components exposes Current Level 45 and Next Level, Building Stat
 
 ### Umbra 169 regional booster checkpoint
 Player explicitly confirms still in Umbra sector 169 when supplying the regional booster/next-level tooltip evidence. Both permanent boosters display x6.96, consistent with 1+1.25^8=6.9604644775390625, not 1+1.25^(169-160)=8.450580596923828. Thus the naive current displayed sector minus 160 exponent does not match this checkpoint. Candidate N=current sector-161 or completed-sector/progression index above 160; a single sector observation cannot distinguish them. Both tooltips displaying the same multiplier in Umbra does not alone prove actual production activation; validate with component producers adjacent to each permanent booster, and capture a new sector transition when convenient. No SQL/application changes.
+
+
+### Complete upgradeable building next-level preview coverage (194233–194403 screenshots, 2026-12-13 UTC)
+Seven additional tooltips complete 8/8 upgradeable building type preview coverage including earlier Antum L45. Rates below are unboosted per-building UI rates including global production multiplier, not aggregate layout rates. Each pair is current -> next level (preview only; no purchases):
+| Building | Current level | Output or effect | Input drain/sec | Current upgrade cost |
+|---|---:|---|---|---|
+| Mats | 74 | 2.32e4 -> 2.55e4 /s | none | 1.98e10 Mats |
+| Mats Booster | 5 | x2.52 -> x2.69 | none | 1e12 Mats |
+| Parts | 69 | 1.44e4 -> 1.58e4 /s | 2.16e4 -> 2.37e4 Mats | 1.35e10 Mats |
+| Parts Booster | 5 | x2.52 -> x2.69 | none | 1e12 Parts |
+| Assemblies | 58 | 5038.35 -> 5542.27 /s | 7557.52 -> 8313.41 Parts | 1.90e9 Parts |
+| Assemblies Booster | 4 | x2.37 -> x2.52 | none | 1e10 Parts |
+| Antum Components (prior tooltip) | 45 | 5159.26 -> 5932.99 /s | 4346.56 -> 4824.71 Assemblies | 1.16e8 Assemblies |
+| Penum Components | 50 | 1.04e4 -> 1.19e4 /s | 7324.28 -> 8129.94 Assemblies | 3.40e8 Assemblies |
+
+Mats/Parts/Assemblies production growth x1.10 supported; Parts and Assemblies drain x1.10 with 1.5 input/output ratio. Antum/Penum output growth x1.15, drain x1.11 supported; Penum drain ratio 1.10999852545. Assembly output ratio 1.10001687060 and drain ratio 1.10001825996, small residuals beyond two-decimal display rounding; exact internal precision/rounding or refresh timing remains open. Scientific notation UI readings have limited precision. Component output per input improves by 1.15/1.11=1.036036... per level assuming same local/global boosts apply to both. All three regular boosters support B(L)=1+1.11^(L-1): exact candidate L4=2.367631, L5=2.51807041, L6=2.6850581551, matching previews. The x1.11 growth applies to the additive term B-1, not the full multiplier B. Current costs corroborate earlier level-specific costs, but previews do not show next upgrade cost; successive cost transition and early-level base constants not directly tested. Regional booster tests remain separate. No SQL/application changes.

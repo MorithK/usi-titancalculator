@@ -381,3 +381,7 @@ Screenshot 050953 shows Specimen Shard XIV in Pink, full resonance1e10, Penumbra
 
 ### Specimen Shard XIV intermediate Dissonance evidence (2026-12-12 local)
 Screenshot 051017 shows fully resonant Specimen XIV in White, Penumbra Dissonance0.43573/1000, global Specimen Gain x1.00022. Candidate linear effect 1+0.0005D predicts1.000217865, matching display rounding and earlier zero baseline. Predicted cap x1.5 remains unobserved; one small nonzero point does not uniquely establish the entire curve. White acquisition rate .03389/s, ETA8:11:32, compared with prior Pink .01679/s. Ratio approximately2.0185 consistent with white x2 and possible distance progression; exact distance change not captured. No SQL/application changes.
+
+
+### Titan Shard XIV intermediate Dissonance reference (2026-12-12 local)
+Screenshot 052438 shows Titan XIV equipped in Pink, resonance1e10/1e10, Orange Titan Damage and Max Shields each x4, Pink Array Capacity+1. Antumbra Dissonance4.37/1000 gives Damage and Max Shields each x1.00219, consistent with 1+0.0005D (prediction1.002185 using rounded progress). Earlier fully developed grouped Titan XIV Damage/Shields x6 is consistent with Orange x4 times capped Dissonance x1.5 when Orange effect active. Rate .01695/s, ETA16:19:12, white slot x2, x1.4 per sector above162 with smooth distance scaling, listed drop sectors162/163/164. Separate equipped-positive-dissonance gate and color/link activation apply. Exact acquisition interpolation remains unresolved. No SQL/application changes.

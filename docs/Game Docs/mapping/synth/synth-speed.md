@@ -364,3 +364,7 @@ See [Synth Speed formula and activation evidence](./synth-speed-formula-evidence
 
 ### Synth Enhancer tooltip cross-check (2026-12-12 local)
 Victoria's screenshots 004358–004520 corroborate existing core reference ID8 and bonus registry effect values: initial cost 1e8 Antum Fragments (resource identity from existing reference); flat Synth Speed +0.04 per purchased level; L20 Synth x2, L40 top Synth x2 or bottom Fixture Creation x1.5, L60 Synth x2, L80 Alien Synth x1.25, L100 Synth x2. All values match the preceding registry readback. No database changes required. Screenshots do not independently establish cost scaling, level cap or runtime activation and stacking. No application changes.
+
+
+### Live Synth Enhancer and Synth Speeder cross-check (2026-12-13)
+Player-supplied [2.48e159 live breakdown](../../bonuses/Synth/synth-speed.md) at equipped Synth Enhancer L35 and active Synth Speeder T2L8 confirms flat +1.4 = 0.04*35 and separate x2 L20 milestone; base 1 -> flat subtotal 2.4 -> core-only effective x4.8 at this state. Do not implement level growth as 1.04^L or generally multiply the flat contribution separately from other flat additions. Reported aggregate multiplier 1.04e159 is rounded; displayed total 2.48e159 need not exactly match product of displayed factors. Active Speeder x7.8 at T2L8 is additional direct effect evidence. Compute Growth x7.49, Fixture 4 x38.34, Powercell aggregate x299.15, Ullr x3 and other dynamic factors are live observations, not newly derived formulas. Earlier snapshots retained. No SQL or app changes.

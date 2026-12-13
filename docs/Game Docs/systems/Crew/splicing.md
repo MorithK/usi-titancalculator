@@ -469,3 +469,7 @@ Player confirms all 12 Infusions use the same exponential Resistance Rate multip
 
 ### Additional Base Production and Alignment tooltip evidence (2026-12-12 local)
 Screenshots 005936–010027 reconfirm existing IDs29–32: S3XBaseSeven coefficient0.000025 per Xyloquant Total, observed per-point0.04585; S3XBaseSeven2 coefficient0.00005 per owning Corruption, observed0.04734 at C524; S4VAlignmentGain coefficient0.000025 per Verdanix Total, observed0.04522; S4VAlignmentGain2 coefficient0.00005 per owning Corruption, observed0.04625 at C512. All allocation0/50, current effect x1. Player explicitly confirms displayed per-point values include Alien Potency. Implied effective potency Technician1.806870229, Phenomenologist1.806640625 assuming existing formula and screenshot current corruption. Do not apply potency twice or overwrite static coefficient with observed per-point values. Prior definitions already documented; no SQL changes, current database rows not independently reread this pass. No app changes.
+
+
+### Third-aspect Infusion initial costs (2026-12-12 local)
+Screenshots 030023 and 030053 confirm Technician Xyloquant and Phenomenologist Verdanix Infusions at level0 each cost1e50 of their respective specimen, with current effect x1 and exponential resistance multiplier 1.025^L. Available balances5.39e45 and1.13e46 respectively. Cost scaling remains unknown from these screenshots alone; obtain consecutive costs or reconcile higher-level save evidence. Correct third-aspect identity for Technician is Xyloquant, not Zephyrion. No SQL/application changes.

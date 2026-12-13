@@ -19,3 +19,7 @@ Base: 1; captured stat total: 1.12875; visible entries: 2. Missing: not specifie
 ## Alien Aspect calculation stage (2026-12-11)
 
 Player confirms Alien Potency Adaptation directly modifies the Per Level bonus of Alien Aspect skills, not their final stat modifier. Resolve the effective per-level coefficient before evaluating the skill's level and scaling formula. Do not apply the same potency again to the resulting stat. Exact combination of global, specialist-specific and adaptation potency, and individual skill formulas, remain to be validated.
+
+
+### Technician and Phenomenologist Adaptation checkpoint (2026-12-12 local)
+Screenshots 010246 and 010302 show both Alien Potency Adaptations at L7, +0.01 per level and current effect x1.07 (not x1.7). Next cost5.00e41 for both, creation time approximately 8s Technician and 212s Phenomenologist. These are individual member multipliers. Prior corruption tooltips imply total effective potency 1.806870229 and 1.806640625 respectively; dividing by 1.07 gives approximately 1.688664 and 1.688449 remaining combined factors, subject to rounding and snapshot alignment. No new cost curve inferred. No SQL/application changes.

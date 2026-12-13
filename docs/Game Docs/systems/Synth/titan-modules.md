@@ -15,8 +15,8 @@ Values are multipliers; L is the current tier level (observed 1–10). T1 interc
 | Parts Refiner | Capital Resource Gain | T1: 10=8.5; T2: 1=13.5, 10=58.5; T3: 1=88.5, 8=298.5, 9=328.5 | 1+0.75L | 8.5+5L | 58.5+30L |
 | Synth Speeder | Synth Speed | T1: 10=3; T2: 1=3.6, 10=9; T3: 1=10.8 | 1+0.2L | 3+0.6L | 9+1.8L (single sample) |
 | Fixture Fixer | Fixture Creation Speed | T1: 1=1.1, 10=2; T2: 1=2.15, 10=3.5; T3: 1=4, 8=7.5, 9=8, 10=8.5 | 1+0.1L | 2+0.15L | 3.5+0.5L |
-| Research Assistor | Bonus to Applied Research; Bonus to Fundamental Research | T1: 4=5, 5=6, 6=7, 10=11; T2: 1=21, 8=91, 9=101 (next-effect tooltip), 10=111; T3: 1=201, 2=301 | 1+L | 11+10L | Conflicting: T3 L1=201, L2=301 implies 101+100L, not 111+100L |
-| Specimen Examiner | Bonus to Specimen Research | T1: 6=7, 7=8 (next-effect tooltip), 10=11; T2: 1=15 | 1+L | 11+4L (single sample) | Unknown |
+| Research Assistor | Bonus to Applied Research; Bonus to Fundamental Research | T1: 4=5, 5=6, 6=7, 10=11; T2: 1=21, 8=91, 9=101, 10=111; T3: 1=201, 2=301 | 1+L | 11+10L | Conflicting: T3 L1=201, L2=301 implies 101+100L, not 111+100L |
+| Specimen Examiner | Bonus to Specimen Research | T1: 6=7, 7=8, 8=9 (next-effect tooltip), 10=11; T2: 1=15 | 1+L | 11+4L (single sample) | Unknown |
 | Adaption Engine | Adaption Speed | T1: 4=3, 5=3.5, 6=4, 7=4.5, 6=5 (conflicting duplicate), 10=6; T2: 1=9, 10=36; T3: 1=54 | 1+0.5L | 6+3L | 36+18L (single sample) |
 | Mastery Imbuer | Mastery Gain Multiplier | T1: 10=3; T2: 1=3.6 | 1+0.2L | 3+0.6L (single sample) | Unknown |
 
@@ -391,3 +391,7 @@ Tooltip spells Research Assistor (save key ResearchAssistor), T2L8 inactive, rig
 
 #### Downstream queue affordability changes during upstream crafting (213319 screenshot, 2026-12-13 UTC)
 Research Assistor remains T2L8. Previously displayed Relay T19 inventory4.50e4 against required3.94e4; now2.30e4 against same requirement, while Regulator remains displayed5.73e4 against1.97e4. Thus previously affordable Assistor is no longer affordable before its queued turn. Relay depletion ~22000 and shortfall ~16366 (rounded displayed inventory, exact cost39366 inferred from established scaling). Relay is an upstream ingredient for Control Surface and hence Sensor/Mach Gear; exact consumption path not isolated by screenshots. Specimen Examiner remains T1L6, Sensor inventory3987/4374, Mach Gear0/1458; Imbuer T1L9 remains. Simulator must project shared inventory, upstream consumption and reservations through preceding queue entries and recompute downstream purchase feasibility/ETA at execution time; do not treat initial affordability as guaranteed or confuse temporary craftable shortage with unfulfillable entry. No new save, SQL/application changes.
+
+
+#### Research Assistor L9 and Specimen Examiner L7 (213347/213406 screenshots, 2026-12-13 UTC)
+Research Assistor T2L9 inactive, actual Applied and Fundamental Research multipliers each x101, next each x111, corroborating 11+10L. L9->10 displays1.18e5 Relay and5.90e4 Regulator T19, consistent with118098 and59049 (6*3^9 and3*3^9); inventory266/~14500. The prior Relay shortage did not prevent eventual L9 progression; exact purchase mechanism, intervening queue edits and production allocation not established by these screenshots. Specimen Examiner T1L7 inactive, actual Specimen Research x8, next x9, corroborating 1+L. L7->8 displays1.31e4 Sensor and4374 Mach Gear T19, consistent with13122/4374; inventory1/2. Mastery Imbuer remains T1L9 active. Effect values previously shown as next-effect predictions now directly observed at purchased levels. No new save, SQL or application changes.

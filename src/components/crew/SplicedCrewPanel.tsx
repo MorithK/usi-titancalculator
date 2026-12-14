@@ -6,6 +6,7 @@ import type { SplicedAspect, SplicedCrewMember, CrewAdaptation } from "@/lib/sav
 import { getResourceImageSrc } from "@/utils/resourceImages";
 import { formatScientific } from "@/utils/resourceMath";
 import { supabase } from "@/utils/supabase";
+import { adaptationBonus, adaptationSeconds, formatAdaptationDuration, type AdaptationReference } from "@/lib/workspace/crew/adaptationProjection";
 
 const COLORS: Record<string,string> = {
   Discipline:"#cbd5e1", Zephyrion:"#f87171", Yttaldar:"#fb923c",
@@ -43,45 +44,41 @@ function AspectCard({aspect,selected,references}:{aspect:SplicedAspect;selected:
   const previous=rank ? rank.currentRank*(rank.currentRank+1)/2 : 0;
   const pct=rank?Math.max(0,Math.min(100,100*(aspect.level-previous)/(rank.nextRankLevel-previous))):0;
   const target=TARGET[aspect.automationMode]??"Unknown";
-  return <article className="rounded-lg border bg-slate-950/30 p-3 space-y-2"
+  return <article className="rounded-lg border bg-slate-950/30 p-2 grid grid-cols-1 gap-2 sm:grid-cols-[minmax(0,0.95fr)_minmax(0,1.05fr)] items-center"
+    title={"Highest level: "+aspect.highestLevel+" · Mastery: "+formatScientific(aspect.mastery)+(discipline?"":" · Resistance progress: "+formatScientific(aspect.resistance))}
     style={{borderColor:selected?color:"#334155","--aspect-color":color} as CSSProperties}>
-    <div className="flex items-center justify-between gap-2">
-      <div className="flex min-w-0 items-center gap-2 font-semibold" style={{color}}>
-        {image?<span className="grid size-7 shrink-0 place-items-center rounded-md" style={{backgroundColor:color+"26"}}><img src={image} className="size-5 brightness-0 invert" alt=""/></span>:<FlaskConical className="size-5"/>}
+    <div className="min-w-0 space-y-1.5">
+    <div className="flex flex-wrap items-center justify-between gap-1">
+      <div className="flex min-w-0 items-center gap-1.5 text-sm font-semibold" style={{color}}>
+        {image?<span className="grid size-5 shrink-0 place-items-center rounded-md" style={{backgroundColor:color+"26"}}><img src={image} className="size-4 brightness-0 invert" alt=""/></span>:<FlaskConical className="size-4"/>}
         {aspect.name}
         {selected&&<Check className="size-4 shrink-0" aria-label="Selected"/>}
         {aspect.locked&&<Lock className="size-3 text-slate-400" aria-label="Locked"/>}
       </div>
-      {!discipline&&<span className="text-xs text-slate-300">Target: {target}{aspect.automationMode===1?" · "+aspect.automationSpecific:""}</span>}
+      {!discipline&&<span className="text-[10px] text-slate-400"> {target}{aspect.automationMode===1?" · "+aspect.automationSpecific:""}</span>}
     </div>
-    <div className="grid grid-cols-2 gap-x-2 gap-y-2 sm:grid-cols-4">
+    <div className={discipline?"grid grid-cols-1":"grid grid-cols-4 gap-1"}>
       <Metric label="Level" value={aspect.level}/>
-      <Metric label="Rank" value={rank?.currentRank??"—"}/>
-      <Metric label="Resistance" value={discipline?"—":aspect.resistanceLevel}/>
-      <Metric label="Infusion" value={discipline?"—":aspect.infusionLevel}/>
+      {!discipline&&<><Metric label="Rank" value={rank?.currentRank??"—"}/>
+      <Metric label="Res." value={aspect.resistanceLevel}/>
+      <Metric label="Inf." value={aspect.infusionLevel}/></>}
     </div>
     {rank&&<div>
       <div className="h-1.5 overflow-hidden rounded-full bg-slate-800" role="progressbar" aria-label={aspect.name+" progress to next rank"} aria-valuenow={Math.round(pct)} aria-valuemin={0} aria-valuemax={100}>
         <div className="h-full rounded-full" style={{width:pct+"%",backgroundColor:color}}/>
       </div>
-      <div className="mt-1 flex justify-between text-[11px] text-slate-400"><span>{rank.levelsToNextRank} levels to rank {rank.nextRank}</span><span>Highest: {aspect.highestLevel}</span></div>
+      <div className="mt-1 flex flex-wrap justify-between gap-x-2 text-[10px] text-slate-400"><span>{rank.levelsToNextRank} levels to rank {rank.nextRank}</span></div>
     </div>}
-    <div className="grid grid-cols-2 gap-2">
+    </div>
+    <div className="grid grid-cols-1 gap-1">
       {Object.entries(aspect.upgradeLevels).sort(([a],[b])=>Number(references[a]?.corrupted??a.endsWith("2"))-Number(references[b]?.corrupted??b.endsWith("2"))||a.localeCompare(b)).map(([key,level])=>{
         const def=references[key];const max=def?.max_rank_points;
-        return <div key={key} className="rounded-md border border-slate-800 bg-slate-900/70 p-2" title={key}>
+        return <div key={key} className="rounded-md border border-slate-800 bg-slate-900/70 px-2 py-1" title={key}>
           <div className="flex items-start justify-between gap-2"><span className="text-xs text-slate-300 break-words">{def?.upgrade_name??key}</span><span className="shrink-0 font-mono text-xs" style={{color}}>{level}{max!==undefined?"/"+max:""}</span></div>
-          {max!==undefined&&max>0&&<div className="mt-1.5 h-1 rounded-full bg-slate-800"><div className="h-full rounded-full" style={{width:Math.min(100,level/max*100)+"%",backgroundColor:color,opacity:def.corrupted?0.55:1}}/></div>}
+          {max!==undefined&&max>0&&<div className="mt-1 h-0.5 rounded-full bg-slate-800"><div className="h-full rounded-full" style={{width:Math.min(100,level/max*100)+"%",backgroundColor:color,opacity:def.corrupted?0.55:1}}/></div>}
         </div>;
       })}
     </div>
-    <details className="text-xs text-slate-400">
-      <summary className="cursor-pointer hover:text-slate-200">Saved progress details</summary>
-      <div className="mt-2 grid grid-cols-2 gap-2">
-        <Metric label="Mastery" value={formatScientific(aspect.mastery)}/>
-        <Metric label="Resistance progress" value={discipline?"—":formatScientific(aspect.resistance)}/>
-      </div>
-    </details>
   </article>;
 }
 function AdaptationValue({record,memberActive}:{record?:CrewAdaptation;memberActive:boolean}) {
@@ -90,29 +87,35 @@ function AdaptationValue({record,memberActive}:{record?:CrewAdaptation;memberAct
     {record.level}{record.selected&&<span className="ml-1 text-cyan-300">●</span>}
   </span>;
 }
-function Adaptations({member}:{member:SplicedCrewMember}) {
+type AdaptationRefs=Record<string,AdaptationReference>;
+function Adaptations({member,references,globalSpeed,coefficient}:{member:SplicedCrewMember;references:AdaptationRefs;globalSpeed:string;coefficient:string}) {
   const d=member.details;
   if(!d)return <p className="text-xs text-slate-400">Adaptation details were not captured in this older snapshot.</p>;
-  const byKey=new Map(d.adaptations.map(a=>[a.saveKey,a]));
-  const keys=[...new Set([...Object.keys(ADAPTATION_NAMES).filter(k=>byKey.has(k)||byKey.has(k+"2")),...d.adaptations.map(a=>a.saveKey.replace(/2$/,""))])];
-  const selected=d.adaptations.filter(a=>a.selected);
-  return <div className="space-y-2">
-    <div className="flex flex-wrap items-center justify-between gap-2"><h4 className="text-sm font-semibold text-slate-200">Adaptations</h4><span className="text-xs text-slate-400">Tier {d.adaptationTier} · {member.active?"Spliced":"Cleansed"}</span></div>
-    <div className="grid grid-cols-[minmax(0,1fr)_3rem_3rem] gap-x-2 gap-y-1.5 rounded-md border border-slate-800 bg-slate-950/30 p-2 text-xs">
-      <span className="text-slate-500">Adaptation</span><span className="text-right text-slate-400">T1</span><span className="text-right text-slate-400">T2</span>
-      {keys.map(key=><div className="contents" key={key}>
-        <span className="min-w-0 break-words text-slate-300" title={key}>{ADAPTATION_NAMES[key]??key.replace(/^S[1-4]A/,"").replace(/Unlock$/," unlock")}</span>
-        <span className="text-right"><AdaptationValue record={byKey.get(key)} memberActive={member.active}/></span>
-        <span className="text-right"><AdaptationValue record={byKey.get(key+"2")} memberActive={member.active}/></span>
-      </div>)}
+  const records=d.adaptations.filter(a=>a.saveKey.endsWith("2"));
+  const keys=Object.keys(ADAPTATION_NAMES);
+  records.sort((a,b)=>keys.indexOf(a.saveKey.slice(0,-1))-keys.indexOf(b.saveKey.slice(0,-1)));
+  const resistanceTotal=member.aspects.filter(a=>a.name!=="Discipline").reduce((n,a)=>n+a.resistanceLevel,0);
+  return <div className="space-y-1.5">
+    <div className="flex flex-wrap items-center justify-between gap-2"><h4 className="text-sm font-semibold text-slate-200">Adaptations</h4><span className="text-[10px] text-slate-400">Tier 2 · {member.active?"Paused":"Cleansed"}</span></div>
+    <div className="overflow-x-auto rounded-md border border-slate-800 bg-slate-950/30">
+      <table className="w-full text-xs">
+        <thead className="text-[10px] text-slate-400"><tr><th className="px-2 py-1.5 text-left">Adaptation</th><th className="px-1 py-1.5 text-right">Lvl</th><th className="px-1 py-1.5 text-left">Bonus</th><th className="px-1 py-1.5 text-right">Effect</th><th className="px-2 py-1.5 text-right">Time to Level</th></tr></thead>
+        <tbody>{records.map(record=>{
+          const ref=references[record.saveKey];
+          const seconds=ref&&d.adaptationTier>=2?adaptationSeconds(ref,record,resistanceTotal,globalSpeed,coefficient):null;
+          return <tr key={record.saveKey} className="border-t border-slate-800" title={"Saved progress: "+formatScientific(record.progress)+(member.active?" · Time assumes Cleansed training":"")}>
+            <td className="px-2 py-1.5 text-slate-300">{ref?.adaptation_name??ADAPTATION_NAMES[record.saveKey.slice(0,-1)]??record.saveKey}</td>
+            <td className="px-1 py-1.5 text-right"><AdaptationValue record={record} memberActive={member.active}/></td>
+            <td className="px-1 py-1.5 text-slate-400">{ref?.bonus_name??"—"}</td>
+            <td className="whitespace-nowrap px-1 py-1.5 text-right font-mono text-cyan-300" title={ref?.bonus_verified?"Tier 2 contribution":"Provisional workbook formula; Tier 2 only"}>{ref?(ref.bonus_verified?"":"~")+adaptationBonus(ref,record.level):"—"}</td>
+            <td className="whitespace-nowrap px-2 py-1.5 text-right font-mono text-slate-300" title="Estimated training time at the supplied speed; not a live countdown">{d.adaptationTier<2?"Locked":seconds?"~"+formatAdaptationDuration(seconds):"—"}</td>
+          </tr>;
+        })}</tbody>
+      </table>
     </div>
-    {selected.length>0&&<details className="text-xs text-slate-400">
-      <summary className="cursor-pointer hover:text-slate-200">Selected adaptation progress</summary>
-      {selected.map(a=><div key={a.saveKey} className="mt-1 flex justify-between gap-2"><span>{ADAPTATION_NAMES[a.saveKey.replace(/2$/,"")]??a.saveKey} · T{a.saveKey.endsWith("2")?2:1}</span><span className="font-mono">{formatScientific(a.progress)}</span></div>)}
-    </details>}
   </div>;
 }
-function MemberCard({member,references}:{member:SplicedCrewMember;references:ReferenceMap}) {
+function MemberCard({member,references,adaptationRefs,globalSpeed,coefficient}:{member:SplicedCrewMember;references:ReferenceMap;adaptationRefs:AdaptationRefs;globalSpeed:string;coefficient:string}) {
   const d=member.details;
   const allocated=member.aspects.reduce((sum,a)=>sum+Object.values(a.upgradeLevels).reduce((x,y)=>x+y,0),0);
   const discipline=member.aspects.find(a=>a.name==="Discipline");
@@ -120,18 +123,18 @@ function MemberCard({member,references}:{member:SplicedCrewMember;references:Ref
   const order=d?.aspectOrder??alien.map(a=>a.name);
   const ordered=[...(discipline?[discipline]:[]),...alien.slice().sort((a,b)=>(order.includes(a.name)?order.indexOf(a.name):999)-(order.includes(b.name)?order.indexOf(b.name):999))];
   const earned=alien.reduce((n,a)=>n+calculateAspectRank(a.level).currentRank,0);
-  return <section className="min-w-0 rounded-xl border border-slate-700 bg-[#111827] p-4 space-y-4">
+  return <section className="min-w-0 rounded-xl border border-slate-700 bg-[#111827] p-3 space-y-2.5">
     <header className="flex flex-wrap items-start justify-between gap-2">
       <div><h3 className="text-lg font-semibold text-cyan-400">{member.name}</h3>
       <p className="text-xs text-slate-400">{member.active?"Spliced · Aspect training":"Cleansed · Adaptations"}</p></div>
       <span className="rounded-md border border-slate-700 px-2 py-1 text-xs text-slate-300">{member.active?"Spliced":"Cleansed"}</span>
     </header>
-    <div className="grid grid-cols-3 gap-2 rounded-lg border border-slate-800 bg-slate-950/40 p-3">
+    <div className="grid grid-cols-3 gap-2 rounded-lg border border-slate-800 bg-slate-950/40 p-2">
       <Metric label="Rank points from levels" value={earned}/>
       <Metric label="Allocated points" value={allocated}/>
       <Metric label="Highest corruption" value={d?.highestCorruption??"—"}/>
     </div>
-    <div className="rounded-lg border border-slate-800 p-3 space-y-2">
+    <div className="rounded-lg border border-slate-800 p-2 space-y-1">
       <div className="flex items-center justify-between"><h4 className="text-sm font-semibold">Automation</h4>{!member.active&&<span className="text-xs text-slate-500">Inactive while cleansed</span>}</div>
       <div className="grid grid-cols-2 gap-2">
         <Metric label="Focus" value={d?FOCUS[d.automationFocus]??"Unknown":"—"}/>
@@ -146,7 +149,7 @@ function MemberCard({member,references}:{member:SplicedCrewMember;references:Ref
     <div className="space-y-2"><h4 className="text-sm font-semibold text-slate-200">Discipline & Alien Aspects</h4>
       {ordered.map(aspect=><AspectCard key={aspect.name} aspect={aspect} selected={member.active&&(aspect.live||member.selectedAspect===aspect.name)} references={references}/>)}
     </div>
-    <Adaptations member={member}/>
+    <Adaptations member={member} references={adaptationRefs} globalSpeed={globalSpeed} coefficient={coefficient}/>
   </section>;
 }
 export default function SplicedCrewPanel() {
@@ -154,12 +157,21 @@ export default function SplicedCrewPanel() {
   const members=workspace?.simulatedState.splicedCrew;
   const [references,setReferences]=useState<ReferenceMap>({});
   const [referenceError,setReferenceError]=useState(false);
+  const [adaptationRefs,setAdaptationRefs]=useState<AdaptationRefs>({});
+  const [adaptationError,setAdaptationError]=useState(false);
+  const [globalSpeed,setGlobalSpeed]=useState("");
+  const [coefficient,setCoefficient]=useState("1.1925");
   useEffect(()=>{
     let cancelled=false;
     void supabase.from("crew_alien_aspect_upgrade_reference").select("game_save_key,upgrade_name,max_rank_points,corrupted").then(({data,error})=>{
       if(cancelled)return;
       if(error){setReferenceError(true);return;}
       setReferences(Object.fromEntries((data??[]).filter(row=>row.game_save_key).map(row=>[row.game_save_key,row])));
+    });
+    void supabase.from("crew_adaptation_reference").select("game_save_key,adaptation_name,bonus_name,base_cost::text,cost_scale::text,bonus_per_level::text,bonus_operation,bonus_verified,cost_verified").then(({data,error})=>{
+      if(cancelled)return;
+      if(error){setAdaptationError(true);return;}
+      setAdaptationRefs(Object.fromEntries(((data??[]) as AdaptationReference[]).map(row=>[row.game_save_key,row])));
     });
     return()=>{cancelled=true;};
   },[]);
@@ -168,8 +180,14 @@ export default function SplicedCrewPanel() {
     <div className="flex flex-wrap items-center justify-between gap-2"><div><h2 className="text-lg font-semibold text-white">Spliced Crew</h2><p className="text-xs text-slate-400">Imported progression · Rank bars show level progress toward the next rank.</p></div><span className="text-xs text-slate-400">Read-only</span></div>
     {members.some(m=>!m.details)&&<p className="rounded-lg border border-slate-700 p-3 text-sm text-slate-400">Some extra Crew details are missing from the saved snapshot. Load the corresponding archived game save to capture them.</p>}
     {referenceError&&<p className="text-xs text-amber-300">Upgrade labels could not be loaded; saved keys are shown instead.</p>}
-    <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-      {members.map(member=><MemberCard key={member.id} member={member} references={references}/>)}
+    {adaptationError&&<p className="text-xs text-amber-300">Adaptation references unavailable.</p>}
+    <div className="flex flex-wrap items-end gap-3 rounded-lg border border-slate-700 p-2 text-xs">
+      <label className="space-y-1"><span className="block text-slate-400">Global Adaptation Speed</span><input value={globalSpeed} onChange={e=>setGlobalSpeed(e.target.value)} placeholder="e.g. 1.65e14" className="w-36 rounded border border-slate-700 bg-slate-900 px-2 py-1 font-mono"/></label>
+      <label className="space-y-1"><span className="block text-slate-400">Resistance coefficient</span><input value={coefficient} onChange={e=>setCoefficient(e.target.value)} className="w-24 rounded border border-slate-700 bg-slate-900 px-2 py-1 font-mono"/></label>
+      <span className="text-slate-400">Enter the current global speed for ETA estimates. ~ = estimate; effects show Tier 2 only.</span>
+    </div>
+    <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
+      {members.map(member=><MemberCard key={member.id} member={member} references={references} adaptationRefs={adaptationRefs} globalSpeed={globalSpeed} coefficient={coefficient}/>)}
     </div>
     <details className="rounded-lg border border-slate-700 p-3 text-xs text-slate-400"><summary className="flex cursor-pointer items-center gap-2"><ChevronDown className="size-4"/>About these values</summary><p className="mt-2">Rank points from levels exclude starting rank point bonuses and are not the available point balance. Highest corruption is the saved historical maximum, not current corruption or its cap. Adaptation dots indicate the saved selection, not guaranteed live progress. Automation settings are displayed, not executed.</p></details>
   </div>;

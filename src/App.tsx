@@ -14,6 +14,7 @@ import WorkspaceCorePanel from '@/components/core/WorkspaceCorePanel'
 import { loadCloudPlayerSnapshot } from '@/lib/workspace/loadCloudPlayerSnapshot'
 import { currentImportTimestamp } from "@/lib/workspace/workspaceSource";
 import CrewPanel from "@/components/crew/CrewPanel";
+import CalculatorLab from "@/components/calculatorLab/CalculatorLab";
 
 export default function App() {
   const [user, setUser] = useState<User | null>(null)
@@ -298,7 +299,9 @@ export default function App() {
               </div>
             ),
 
-            crew: <CrewPanel />,    
+            crew: <CrewPanel />,
+            synth: <CalculatorLab initial="synth" />,
+            simulation: <CalculatorLab />,    
             /**
             * Guest imports initialize the local workspace.
             * Omitting onApplyResourceImport prevents the
@@ -420,6 +423,8 @@ export default function App() {
           />
         ),
         crew: <CrewPanel />,
+        synth: <CalculatorLab initial="synth" />,
+        simulation: <CalculatorLab />,
       }}
     />
   )

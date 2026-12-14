@@ -14,6 +14,7 @@ import { formatTimeToAfford } from "@/utils/timeToAfford";
 import { applyRecordedPurchase } from "@/lib/workspace/core/workspacePurchaseLedger";
 import { Fragment } from "react";
 import AffordabilityProgress from "@/components/AffordabilityProgress";
+import BuySelectionToggle from "./BuySelectionToggle";
 import { getResourceImageSrc } from "@/utils/resourceImages";
 import { calculateAffordableLevels, AFFORDABLE_LEVEL_LIMIT } from "@/utils/upgradeMath";
 import { isResourceActive } from "@/lib/workspace/core/resourceActivity";
@@ -68,17 +69,14 @@ export default function WorkspaceCrewPanel({
       ? selection.overrides
       : {};
 
+  const eligibleDefinitions = snapshot
+    ? definitions.crew.filter(definition =>
+        GROUPS.includes(definition.upgrade_group) &&
+        getCrewAffordability(snapshot, definition).status === "priced"
+      )
+    : [];
   const selectedIds = snapshot
-    ? definitions.crew
-        .filter(definition => {
-          const affordability = getCrewAffordability(
-            snapshot,
-            definition
-          );
-
-          if (affordability.status !== "priced") {
-            return false;
-          }
+    ? eligibleDefinitions.filter(definition => {
 
           const resourceIds =
             definition.resource_type_id === 10
@@ -156,6 +154,23 @@ export default function WorkspaceCrewPanel({
       }
     });
   
+    setPreview(null);
+    setPending(null);
+    setError(null);
+    setResultMessage(null);
+  }
+
+  function toggleAll() {
+    if (!snapshot || !baseline || pending !== null) return;
+    const selectAll = selectedIds.length !== eligibleDefinitions.length;
+    setSelection({
+      regionId: snapshot.farmingRegionId,
+      baseline,
+      overrides: Object.fromEntries(definitions.crew.map(definition => [
+        definition.system_upgrade_id,
+        selectAll && eligibleDefinitions.includes(definition)
+      ]))
+    });
     setPreview(null);
     setPending(null);
     setError(null);
@@ -276,10 +291,18 @@ export default function WorkspaceCrewPanel({
         <table className="w-full min-w-237.5 text-sm">
           <thead className="bg-slate-900 text-slate-400">
             <tr>
-              <th className="p-3 text-center">Select</th>
+              <th className="p-3 text-center">
+                <BuySelectionToggle
+                  panelName="Crew, Compute and Reactor"
+                  eligibleCount={eligibleDefinitions.length}
+                  selectedCount={selectedIds.length}
+                  disabled={pending !== null}
+                  onToggle={toggleAll}
+                />
+              </th>
               <th className="p-3 text-left">Upgrade</th>
               <th className="p-3 text-left">Level</th>
-              <th className="p-3 text-right">Next Cost</th>
+              <th className="p-3 text-right">Cost</th>
               <th className="p-3 text-right">Remaining</th>
               <th className="p-3 text-right">Time to Afford</th>
             </tr>
@@ -351,7 +374,7 @@ export default function WorkspaceCrewPanel({
                             <input
                               type="checkbox"
                               checked={selected}
-                              disabled={locked || maxed}
+                              disabled={locked || maxed || pending !== null}
                               onChange={() => toggle(id)}
                               aria-label={`Select ${definition.system_upgrade_name}`}
                               className="h-4 w-4 accent-cyan-500"

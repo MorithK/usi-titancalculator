@@ -1,273 +1,242 @@
-
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import {
   listSaveHistory,
   getSaveHistoryString,
   renameSaveHistory,
+  updateSaveHistoryNotes,
   deleteSaveHistory,
+  MAX_SAVE_NOTES_LENGTH,
   type SaveHistoryEntry
 } from "@/lib/saveImport/saveHistoryApi";
 
 interface SaveHistoryPanelProps {
   refreshKey: number;
-  onSelect: (exportString: string) => void;
+  disabled?: boolean;
+  onSelect: (exportString: string, entry: SaveHistoryEntry) => void;
 }
 
 export default function SaveHistoryPanel({
   refreshKey,
+  disabled = false,
   onSelect
 }: SaveHistoryPanelProps) {
-
-  const [entries, setEntries] =
-    useState<SaveHistoryEntry[]>([]);
-
+  const [entries, setEntries] = useState<SaveHistoryEntry[]>([]);
+  const [selectedId, setSelectedId] = useState<number | null>(null);
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState<number | null>(null);
-  const [editingId, setEditingId] = useState<number | null>(null);
+  const [editing, setEditing] = useState<"name" | "notes" | null>(null);
   const [editedName, setEditedName] = useState("");
+  const [editedNotes, setEditedNotes] = useState("");
   const [error, setError] = useState<string | null>(null);
+  const entry = entries.find(item => item.id === selectedId);
+  const locked = disabled || loading || busyId !== null;
 
   useEffect(() => {
     let cancelled = false;
-
     async function load() {
       setLoading(true);
       setError(null);
-
+      setEditing(null);
       try {
         const result = await listSaveHistory();
-
         if (!cancelled) {
           setEntries(result);
+          setSelectedId(current =>
+            result.some(item => item.id === current)
+              ? current
+              : result[0]?.id ?? null
+          );
         }
       } catch (err) {
         if (!cancelled) {
-          setError(
-            err instanceof Error
-              ? err.message
-              : "Unable to load save history."
-          );
+          setError(err instanceof Error ? err.message : "Unable to load save history.");
         }
       } finally {
         if (!cancelled) setLoading(false);
       }
     }
-
     void load();
-
-    return () => {
-      cancelled = true;
-    };
+    return () => { cancelled = true; };
   }, [refreshKey]);
 
-  async function handleSelect(id: number) {
-    setBusyId(id);
+  async function handleLoad(item: SaveHistoryEntry) {
+    setBusyId(item.id);
     setError(null);
-
     try {
-      const exportString =
-        await getSaveHistoryString(id);
-
-      onSelect(exportString);
+      const exportString = await getSaveHistoryString(item.id);
+      onSelect(exportString, item);
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Unable to retrieve archived save."
-      );
+      setError(err instanceof Error ? err.message : "Unable to retrieve archived save.");
     } finally {
       setBusyId(null);
     }
   }
 
-  async function handleRename(id: number) {
-    setBusyId(id);
+  async function handleEdit(item: SaveHistoryEntry) {
+    const field = editing;
+    if (!field) return;
+    setBusyId(item.id);
     setError(null);
-
     try {
-      await renameSaveHistory(id, editedName);
-
-      setEntries(current =>
-        current.map(entry =>
-          entry.id === id
-            ? { ...entry, label: editedName.trim() }
-            : entry
-        )
-      );
-
-      setEditingId(null);
-    } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Unable to rename save."
-      );
-    } finally {
-      setBusyId(null);
-    }
-  }
-
-  async function handleDelete(entry: SaveHistoryEntry) {
-    const confirmed = window.confirm(
-      `Delete "${entry.label ?? "Unnamed save"}" ` +
-      "from your save history?\n\n" +
-      "This cannot be undone. Your active cloud save " +
-      "will not be affected."
-    );
-
-    if (!confirmed) return;
-
-    setBusyId(entry.id);
-    setError(null);
-
-    try {
-      await deleteSaveHistory(entry.id);
-
-      setEntries(current =>
-        current.filter(item => item.id !== entry.id)
-      );
-
-      if (editingId === entry.id) {
-        setEditingId(null);
+      if (field === "name") {
+        await renameSaveHistory(item.id, editedName);
+        setEntries(current => current.map(row =>
+          row.id === item.id ? { ...row, label: editedName.trim() } : row
+        ));
+      } else {
+        await updateSaveHistoryNotes(item.id, editedNotes);
+        setEntries(current => current.map(row =>
+          row.id === item.id ? { ...row, player_notes: editedNotes.trim() || null } : row
+        ));
       }
+      setEditing(null);
     } catch (err) {
-      setError(
-        err instanceof Error
-          ? err.message
-          : "Unable to delete save."
-      );
+      setError(err instanceof Error ? err.message : "Unable to update saved details.");
+    } finally {
+      setBusyId(null);
+    }
+  }
+
+  async function handleDelete(item: SaveHistoryEntry) {
+    if (!window.confirm(
+      `Delete "${item.label ?? "Unnamed save"}" from your save history?\n\n` +
+      "This cannot be undone. Your active cloud save will not be affected."
+    )) return;
+
+    setBusyId(item.id);
+    setError(null);
+    try {
+      await deleteSaveHistory(item.id);
+      const remaining = entries.filter(row => row.id !== item.id);
+      setEntries(remaining);
+      setSelectedId(remaining[0]?.id ?? null);
+      setEditing(null);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Unable to delete save.");
     } finally {
       setBusyId(null);
     }
   }
 
   return (
-    <section className="space-y-4 rounded-lg border p-4">
-      <div>
-        <h3 className="text-lg font-semibold">
-          Save History
-        </h3>
+    <details className="group rounded-lg border border-slate-700">
+      <summary className="flex cursor-pointer list-none items-center gap-3 rounded-lg p-4 hover:bg-slate-800/50 focus-visible:outline-2 focus-visible:outline-cyan-400 [&::-webkit-details-marker]:hidden">
+        <span aria-hidden="true" className="text-slate-400 transition-transform group-open:rotate-90">▸</span>
+        <span className="flex-1 font-semibold">Save History</span>
+        <span className="text-sm text-slate-400">
+          {loading ? "Loading…" : `${entries.length} saved ${entries.length === 1 ? "import" : "imports"}`}
+        </span>
+      </summary>
+
+      <div className="space-y-4 border-t border-slate-700 p-4">
         <p className="text-sm text-slate-400">
-          Select an archived import to decode and preview it.
-          Your cloud save will not change until you apply it.
+          Choose a save to inspect its details. Load for Preview places it in the import field
+          without changing your active cloud save.
         </p>
-      </div>
 
-      {loading && (
-        <p className="text-sm text-slate-400">
-          Loading saved imports...
-        </p>
-      )}
+        {loading && <p className="text-sm text-slate-400">Loading saved imports…</p>}
+        {error && <p role="alert" className="text-sm text-red-400">{error}</p>}
+        {!loading && entries.length === 0 && !error && (
+          <p className="text-sm text-slate-400">No archived imports yet.</p>
+        )}
 
-      {error && (
-        <p role="alert" className="text-red-400">
-          {error}
-        </p>
-      )}
+        {entries.length > 0 && (
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="min-w-0 space-y-3">
+              <label className="block space-y-1 text-sm font-medium">
+                <span>Saved game</span>
+                <select
+                  aria-label="Select archived save"
+                  value={selectedId ?? ""}
+                  disabled={locked}
+                  onChange={event => {
+                    setSelectedId(Number(event.target.value));
+                    setEditing(null);
+                    setError(null);
+                  }}
+                  className="w-full rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 text-sm"
+                >
+                  {entries.map(item => (
+                    <option key={item.id} value={item.id}>
+                      {item.label ?? "Unnamed save"}
+                    </option>
+                  ))}
+                </select>
+              </label>
 
-      {!loading && entries.length === 0 && (
-        <p className="text-sm text-slate-400">
-          No archived imports yet.
-        </p>
-      )}
-
-      {!loading && entries.map(entry => (
-        <div
-          key={entry.id}
-          className="space-y-3 rounded-lg border
-            border-slate-700 p-3"
-        >
-          {editingId === entry.id ? (
-            <div className="flex flex-wrap gap-2">
-              <input
-                aria-label="Edit save name"
-                value={editedName}
-                maxLength={120}
-                onChange={event =>
-                  setEditedName(event.target.value)
-                }
-                disabled={busyId !== null}
-                className="min-w-0 flex-1 rounded border
-                  border-slate-600 bg-slate-900 px-3 py-2"
-              />
-
-              <Button
-                disabled={
-                  busyId !== null ||
-                  !editedName.trim()
-                }
-                onClick={() =>
-                  void handleRename(entry.id)
-                }
-              >
-                Save Name
-              </Button>
-
-              <Button
-                variant="outline"
-                disabled={busyId !== null}
-                onClick={() => setEditingId(null)}
-              >
-                Cancel
-              </Button>
+              {entry && <>
+                {editing === "name" && (
+                  <label className="block space-y-1 text-sm">
+                    <span>Edit save name</span>
+                    <input
+                      value={editedName}
+                      maxLength={120}
+                      disabled={locked}
+                      onChange={event => setEditedName(event.target.value)}
+                      className="w-full rounded border border-slate-600 bg-slate-900 px-3 py-2"
+                    />
+                  </label>
+                )}
+                <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
+                  <dt className="text-slate-400">Sector</dt><dd>{entry.sector_id ?? "Unknown"}</dd>
+                  <dt className="text-slate-400">Reintegrations</dt><dd>{entry.reintegrations ?? "Unknown"}</dd>
+                  <dt className="text-slate-400">Game version</dt><dd>{entry.game_version}</dd>
+                  <dt className="text-slate-400">Imported</dt><dd>{new Date(entry.imported_at).toLocaleString()}</dd>
+                </dl>
+              </>}
             </div>
-          ) : (
-            <p className="font-medium break-all">
-              {entry.label ?? "Unnamed save"}
-            </p>
-          )}
 
-          <div className="text-xs text-slate-400">
-            <p>Sector: {entry.sector_id ?? "Unknown"}</p>
-            <p>
-              Reintegrations: {
-                entry.reintegrations ?? "Unknown"
-              }
-            </p>
-            <p>Game version: {entry.game_version}</p>
-            <p>
-              Imported: {
-                new Date(entry.imported_at).toLocaleString()
-              }
-            </p>
+            {entry && (
+              <div className="min-w-0 space-y-2">
+                <p className="text-sm font-medium">Player notes</p>
+                {editing === "notes" ? (
+                  <textarea
+                    aria-label="Edit player notes"
+                    value={editedNotes}
+                    maxLength={MAX_SAVE_NOTES_LENGTH}
+                    rows={5}
+                    disabled={locked}
+                    onChange={event => setEditedNotes(event.target.value)}
+                    className="w-full resize-y rounded-lg border border-slate-700 bg-slate-900 p-3 text-sm"
+                  />
+                ) : (
+                  <div className="min-h-24 max-h-48 overflow-y-auto whitespace-pre-wrap break-words rounded-lg border border-slate-700 bg-slate-900/50 p-3 text-sm">
+                    {entry.player_notes || <span className="text-slate-400">No description added.</span>}
+                  </div>
+                )}
+              </div>
+            )}
           </div>
+        )}
 
+        {entry && (
           <div className="flex flex-wrap gap-2">
-            <Button
-              disabled={busyId !== null}
-              onClick={() =>
-                void handleSelect(entry.id)
-              }
-            >
-              {busyId === entry.id
-                ? "Working..."
-                : "Load for Preview"}
-            </Button>
-
-            <Button
-              variant="outline"
-              disabled={busyId !== null}
-              onClick={() => {
-                setEditingId(entry.id);
+            {editing ? <>
+              <Button
+                disabled={locked || (editing === "name" && !editedName.trim())}
+                onClick={() => void handleEdit(entry)}
+              >
+                {busyId !== null ? "Working…" : editing === "name" ? "Save Name" : "Save Notes"}
+              </Button>
+              <Button variant="outline" disabled={locked} onClick={() => setEditing(null)}>Cancel</Button>
+            </> : <>
+              <Button disabled={locked} onClick={() => void handleLoad(entry)}>
+                {busyId !== null ? "Working…" : "Load for Preview"}
+              </Button>
+              <Button variant="outline" disabled={locked} onClick={() => {
                 setEditedName(entry.label ?? "");
-              }}
-            >
-              Rename
-            </Button>
-
-            <Button
-              variant="outline"
-              disabled={busyId !== null}
-              onClick={() =>
-                void handleDelete(entry)
-              }
-            >
-              Delete
-            </Button>
+                setEditing("name");
+              }}>Rename</Button>
+              <Button variant="outline" disabled={locked} onClick={() => {
+                setEditedNotes(entry.player_notes ?? "");
+                setEditing("notes");
+              }}>Edit Notes</Button>
+              <Button variant="outline" disabled={locked} onClick={() => void handleDelete(entry)}>Delete</Button>
+            </>}
           </div>
-        </div>
-      ))}
-    </section>
+        )}
+      </div>
+    </details>
   );
 }

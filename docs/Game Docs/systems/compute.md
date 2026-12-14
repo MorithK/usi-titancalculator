@@ -274,3 +274,20 @@ Cost constants ITERATION_GROWTH=2, STRATA_GROWTH=4; max iterations S1/S2=5, S3â€
 
 ### BKazooie interactive Strata reference tool
 Player supplied [BKazooie's JS Bin Strata tool](https://jsbin.com/vadibexuku/edit?output) on 2026-12-13 local. Editor, output and direct JavaScript URLs could not be retrieved during this review. Record as external community reference, implementation unreviewed; obtain HTML/JS source before comparing complexity offset, cost weights, scheduler, and expertise/ETA calculations. No formulas promoted or app/SQL changes based on this link.
+
+
+### Strata 9 iteration 1 layout (2026-12-14 UTC, 060124 screenshot)
+Direct screenshot: Strata9 iteration1/6, tick8/9, Throughput5.27e15, Expertise Gain2.78e5, accumulated Expertise2.88e5, +555.66/tick. Both automatic purchases and Prioritize Expertise enabled. Next throughput +0.25 costs5.71e93; next Expertise x1.05 costs1.91e14. Nine nodes, all cap10 and first-level Expertise +.001/tick. Four-column visual grid:
+| Row | Column | Effect | Per-level addition | Display complexity | Display cost | Level | Current progress |
+|---:|---:|---|---:|---:|---:|---:|---:|
+|1|4|Titan Battle|0.2|1|1.44e17|1|0|
+|2|1|Veil Fragment Gain|0.09|3.91e5|3.60e16|1|0|
+|2|3|Penum Fragment Gain|0.09|3.91e5|1.08e17|0|9.87e16 (active)|
+|2|4|Antum Fragment Gain|0.09|3.91e5|1.44e17|0|0|
+|3|2|Titan Battle|0.2|7.81e5|7.21e16|0|0|
+|4|1|Titan Battle|0.2|1.17e6|3.60e16|0|0|
+|5|1|Titan Damage|0.4|1.56e6|3.60e16|0|0|
+|5|2|Titan Max Shields|0.4|1.56e6|7.21e16|0|0|
+|5|3|Titan Battle|0.2|1.56e6|1.08e17|0|0|
+
+BKazooie cost formula S9 I1 yields base 2^55=36028797018963968; all nine costs fit w=visual column at display precision (w1/2/3/4 =3.6028797e16/7.2057594e16/1.0808639e17/1.4411519e17). Weight sum21; full 90-level gross work 210*2^55=7566047373982433280, excluding progress/penalties. Complexity candidate with +1 gives [1,390626,781251,1171876,1562501]; clamp-only gives [1,390625,781250,1171875,1562500]; both match rounded UI, cannot resolve offset. Two activated nodes give .001*2*277830=555.66/tick; implied Expertise Gain277830 agrees with displayed2.78e5. Iteration points5/50, Damage6/10 (next7), Shields5/10 (next6), Capacity0/5 (next2), Throughput0/2 (next3), Expertise2/2, Growth0/2 (next3). Spent21+15+9=45, consistent with known marginal costs. Per-iteration additive stat totals at all L10: Battle+8, Damage+4, Max Shields+4, Veil/Penum/Antum Fragment Gain +.9 each; not total cross-iteration multipliers. Layout coverage9/10, only S6 outstanding. Exact node IDs and unrounded complexity/cost not captured; no save or controlled tick timing. No SQL or application changes, experimental branch unchanged.

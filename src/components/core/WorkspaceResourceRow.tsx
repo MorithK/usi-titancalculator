@@ -16,24 +16,26 @@ export default function WorkspaceResourceRow({
   const [editing, setEditing] = useState(false);
   const [amount, setAmount] = useState("");
   const [rate, setRate] = useState("");
-  const [amountChanged, setAmountChanged] = useState(false);
-  const [rateChanged, setRateChanged] = useState(false);
+  const [initialAmount, setInitialAmount] = useState("");
+  const [initialRate, setInitialRate] = useState("");
   const [error, setError] = useState("");
   const src = getResourceImageSrc(resource.resourceName);
   const inputClass = "w-full min-w-0 rounded-md border border-cyan-500/60 bg-slate-700 px-2 py-1.5 font-mono text-sm text-white focus:outline-none focus:ring-2 focus:ring-cyan-400/50";
   function begin() {
-    setAmount(resource.amount);
-    setRate(resource.perSecond ?? "");
-    setAmountChanged(false);
-    setRateChanged(false);
+    const formattedAmount = formatScientific(resource.amount, 2);
+    const formattedRate = resource.perSecond === null ? "" : formatScientific(resource.perSecond, 2);
+    setAmount(formattedAmount);
+    setRate(formattedRate);
+    setInitialAmount(formattedAmount);
+    setInitialRate(formattedRate);
     setError("");
     setEditing(true);
   }
   function save() {
     try {
       onSave(resource.resourceTypeId, {
-        ...(amountChanged ? { amount } : {}),
-        ...(rateChanged ? { perSecond: rate.trim() === "" ? null : rate } : {})
+        ...(amount.trim() !== initialAmount ? { amount } : {}),
+        ...(rate.trim() !== initialRate ? { perSecond: rate.trim() === "" ? null : rate } : {})
       });
       setError("");
       setEditing(false);
@@ -52,7 +54,7 @@ export default function WorkspaceResourceRow({
           {!editing && <div className="text-right font-mono text-sm">
             <div className="text-cyan-400">{formatScientific(resource.amount)}</div>
             <div className="text-xs text-slate-400">
-              {resource.perSecond === null ? "Rate unavailable" : `${formatScientific(resource.perSecond)}/s`}
+              {resource.perSecond === null ? "Rate unavailable" : `${active ? "" : "Last known: "}${formatScientific(resource.perSecond)}/s`}
               {!active && " · Inactive"}
             </div>
           </div>}
@@ -65,13 +67,13 @@ export default function WorkspaceResourceRow({
       {editing && <form onSubmit={event=>{event.preventDefault();save();}} className="grid gap-2 sm:grid-cols-2">
         <label className="min-w-0 space-y-1 text-xs text-slate-300">
           <span>Current amount</span>
-          <input aria-label={`${resource.resourceName} amount`} value={amount} onChange={e=>{setAmount(e.target.value);setAmountChanged(true);}} className={inputClass} autoComplete="off" spellCheck={false}/>
+          <input aria-label={`${resource.resourceName} amount`} value={amount} onChange={e=>setAmount(e.target.value)} className={inputClass} autoComplete="off" spellCheck={false}/>
         </label>
         <label className="min-w-0 space-y-1 text-xs text-slate-300">
-          <span>Gain per second</span>
-          <input aria-label={`${resource.resourceName} gain per second`} value={rate} onChange={e=>{setRate(e.target.value);setRateChanged(true);}} className={inputClass} placeholder="Unknown" autoComplete="off" spellCheck={false}/>
+          <span>{active ? "Gain per second" : "Last known gain per second"}</span>
+          <input aria-label={`${resource.resourceName} gain per second`} value={rate} onChange={e=>setRate(e.target.value)} className={inputClass} placeholder="Unknown" autoComplete="off" spellCheck={false}/>
         </label>
-        <p className="text-xs text-slate-400 sm:col-span-2">Scientific notation supported. Blank rate = unknown. Changes affect this workspace only.</p>
+        <p className="text-xs text-slate-400 sm:col-span-2">Scientific notation supported. Blank rate = unknown. {!active && "Inactive resources do not accrue. "}Changes affect this workspace only.</p>
         {error && <p role="alert" className="text-xs text-red-400 sm:col-span-2">{error}</p>}
       </form>}
     </div>

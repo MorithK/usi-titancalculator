@@ -2,7 +2,7 @@
 // Legacy Crew DTO/RPC names are retained for compatibility; Humanity/Corruption
 // point purchases and Spliced Crew rank allocations are separate systems.
 
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { usePlayerWorkspace } from "@/hooks/usePlayerWorkspace";
 import type { PlayerSnapshot } from "@/types/playerWorkspace";
 import type { PurchaseSimulation } from "@/utils/purchaseMath";
@@ -22,6 +22,7 @@ import { isResourceActive } from "@/lib/workspace/core/resourceActivity";
 interface Props {
   definitions: WorkspacePurchaseDefinitions;
   displaySnapshot: PlayerSnapshot;
+  saveControl?: ReactNode;
 }
 
 interface CrewPreview {
@@ -38,7 +39,8 @@ const GROUPS = ["Crew", "Compute", "Reactor"];
 
 export default function WorkspaceCrewPanel({
   definitions,
-  displaySnapshot
+  displaySnapshot,
+  saveControl
 }: Props) {
   const { 
     workspace, 
@@ -278,9 +280,10 @@ export default function WorkspaceCrewPanel({
       border-slate-800 bg-[#111827] p-6">
 
       <div>
-        <h3 className="text-lg font-semibold text-white">
-          Crew, Compute & Reactor
-        </h3>
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <h3 className="text-lg font-semibold text-white">Crew, Compute & Reactor</h3>
+          {saveControl}
+        </div>
 
         <p className="mt-1 text-sm text-slate-400">
           Manual level edits adjust the workspace without spending resources. Use purchase preview to simulate resource costs.

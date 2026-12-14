@@ -82,6 +82,7 @@ export default function App() {
           titanComponents,
           warps,
           crewUpgrades,
+          splicedCrew,
           crewPoints,
           archive
         );
@@ -97,10 +98,7 @@ export default function App() {
         try {
           const snapshot = await loadCloudPlayerSnapshot();
 
-          loadSnapshot({
-            ...snapshot,
-            splicedCrew
-          }, {            
+          loadSnapshot(snapshot, {            
             gameVersion: "cloud",
             compatibilityVersion: 0,
             gameSaveTimestamp: null,

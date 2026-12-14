@@ -488,3 +488,7 @@ Paired saves 011853 (embedded timestamp 1797211126.066) and 015917 (1797213550.4
 | Specialist (S1AAFResearch2/S2ASynth2/S3AOverdrive2/S4AWarpChargeSpeed2) | 28→34 | 27→32 | 24→30 | 22→27 |
 
 Total +388 levels across these records, including +29 Combat Support and +229 Mastery Gain. Multiple simultaneous changes; not an isolated adaptation-rate or combat multiplier test. Synth goal SuperMaterialT19 remains in all four slots, actual selections all GravityPlateT19; Super Material XP remains6/100, Gravity Plate L45 XP613→L46 XP278, Veil Refractor L46 XP1058→1124. Mixed-focus interval not suitable for timing a dedicated Synth run. No SQL or application changes.
+
+
+### Mixed progression checkpoint 015917 → 025400 (2026-12-14 UTC)
+Paired saves v0.90.2.4 compat41 timestamps1797213550.412→1797216823.285 (3272.873s). Player reports adaptations, AF research and fixtures run completed. U170 distance140131.0883→141338.8806, no U170 clear; recorded colossal mastery/sec1.046695266e25→2.669072928e25, alignment each side5.390650577e25→8.467979507e25. All adaptation_upgrades amount_have unchanged across all four crew in this interval; do not count earlier +388 again. Discipline highest levels first/second/third/fourth312→356,310→357,293→349,297→341; SpliceDisciplineMasteryTitan136→142. Slot6 Splicing Lab L72 replaced; end save slot5 Splicing Lab L60 and slot6 Synth Enhancer L40. Multiple changes, no isolated rate inference.

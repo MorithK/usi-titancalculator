@@ -1,6 +1,7 @@
 
 import {
   useState,
+  useCallback,
   type ReactNode
 } from "react";
 
@@ -51,14 +52,17 @@ export function WorkspaceProvider({
    * createPlayerWorkspace creates independent baseline
    * and simulated copies of the imported data.
    */
-  function loadSnapshot(
+  const loadSnapshot = useCallback((
     snapshot: PlayerSnapshot,
-    source: WorkspaceSource
-  ) {
-    setWorkspace(
-      createPlayerWorkspace(snapshot, source)
+    source: WorkspaceSource,
+    onlyIfEmpty = false
+  ) => {
+    setWorkspace(current =>
+      onlyIfEmpty && current !== null
+        ? current
+        : createPlayerWorkspace(snapshot, source)
     );
-  }
+  }, []);
 
   /**
    * Applies an immutable update to the simulated state.

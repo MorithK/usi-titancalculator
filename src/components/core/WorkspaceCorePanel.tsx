@@ -2,13 +2,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { usePlayerWorkspace } from "@/hooks/usePlayerWorkspace";
 import type { PlayerSnapshot } from "@/types/playerWorkspace";
-import { formatScientific } from "@/utils/resourceMath";
+import WorkspaceResourceRow from "@/components/core/WorkspaceResourceRow";
+import { editWorkspaceResource, type ResourceEdit } from "@/lib/workspace/core/resourceEditActions";
+import { isResourceActive } from "@/lib/workspace/core/resourceActivity";
 import type { PurchaseSimulation } from "@/utils/purchaseMath";
 import { loadPublicPurchaseDefinitions, type WorkspacePurchaseDefinitions } from "@/lib/workspace/core/workspacePurchasePreview";
 import { prepareWorkspacePurchasePreview } from "@/lib/workspace/core/timedPurchasePreview";
 import { buildTitanPanelModel } from "@/lib/workspace/core/titanPanelModel";
 import TitanComponentsPanel from "@/components/core/TitanComponentsPanel";
-import { getResourceImageSrc } from '../../utils/resourceImages'
 import { setTitanComponentLevel, setTitanEquipment } from "@/lib/workspace/core/titanActions";
 import { setFarmingRegion } from "@/lib/workspace/core/regionActions";
 import WorkspaceCrewPanel from "@/components/core/WorkspaceCrewPanel";
@@ -266,6 +267,17 @@ export default function WorkspaceCorePanel() {
    * A stale preview therefore becomes unavailable
    * without needing to modify state in an effect.
    */
+  function handleResourceEdit(resourceId: number, edit: ResourceEdit) {
+    if (!snapshot) throw new Error("No workspace loaded.");
+    const updated = editWorkspaceResource(snapshot, resourceId, edit, Date.now());
+    if (updated === snapshot) return;
+    setPurchasePreview(null);
+    setPendingPurchase(null);
+    setError(null);
+    setMessage(null);
+    applySimulation(current => current === snapshot ? updated : current);
+  }
+
   const activePreview =
     snapshot !== null &&
     purchasePreview?.source === snapshot
@@ -560,8 +572,8 @@ export default function WorkspaceCorePanel() {
       * Purchases update this same snapshot, so displayed
       * balances change automatically without reloading data.
       *
-      * This is intentionally read-only. Resource editing will
-      * be connected to workspace actions separately.
+      * Manual resource edits update only simulatedState. The
+      * imported baseline and database remain unchanged.
       */}
       <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
         {(["Fragment", "Specimen"] as const).map(resourceType => {
@@ -586,40 +598,12 @@ export default function WorkspaceCorePanel() {
 
               <div className="space-y-2">
                 {resources.map(resource => (
-                  <div
+                  <WorkspaceResourceRow
                     key={resource.resourceTypeId}
-                    className="flex items-center justify-between
-                      gap-4 border-b border-slate-800 py-2"
-                  >
-                  <div className="flex items-center gap-2 ">
-                  
-                    {getResourceImageSrc(resource.resourceName) && (
-                      <img
-                        src={getResourceImageSrc(resource.resourceName)}
-                        alt=""
-                        aria-hidden="true"
-                        className={`h-6 w-6 shrink-0 object-contain ${
-                          resourceType === 'Specimen' ? 'brightness-0 invert' : ''
-                        }`}
-                        />
-                      )}
-                  
-                    <span>{resource.resourceName}</span>
-                  
-                    </div>
-
-                    <div className="text-right font-mono text-sm">
-                      <div className="text-cyan-400">
-                        {formatScientific(resource.amount)}
-                      </div>
-
-                      <div className="text-xs text-slate-500">
-                        {resource.perSecond === null
-                          ? "Rate unavailable"
-                          : `${formatScientific(resource.perSecond)}/s`}
-                      </div>
-                    </div>
-                  </div>
+                    resource={resource}
+                    active={isResourceActive(resource.resourceTypeId, resource.resourceType, snapshot.farmingRegionId)}
+                    onSave={handleResourceEdit}
+                  />
                 ))}
 
                 {resources.length === 0 && (

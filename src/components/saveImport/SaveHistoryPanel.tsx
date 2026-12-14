@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
+import { Pencil, Save, X } from "lucide-react";
 import {
   listSaveHistory,
   getSaveHistoryString,
@@ -193,7 +194,56 @@ export default function SaveHistoryPanel({
 
             {entry && (
               <div className="min-w-0 space-y-2">
-                <p className="text-sm font-medium">Player notes</p>
+                <div className="flex min-h-7 items-center justify-between gap-2">
+                  <p className="text-sm font-medium">Player notes</p>
+                  <div className="flex items-center gap-1">
+                    {editing === "notes" ? (
+                      <>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          aria-label="Save player notes"
+                          title="Save notes"
+                          disabled={locked}
+                          className="text-cyan-300 hover:bg-cyan-900/50 hover:text-cyan-100"
+                          onClick={() => void handleEdit(entry)}
+                        >
+                          <Save aria-hidden="true" className="size-4" />
+                        </Button>
+                        <Button
+                          type="button"
+                          variant="ghost"
+                          size="icon"
+                          aria-label="Cancel editing player notes"
+                          title="Cancel editing"
+                          disabled={locked}
+                          className="text-slate-400 hover:text-white"
+                          onClick={() => setEditing(null)}
+                        >
+                          <X aria-hidden="true" className="size-4" />
+                        </Button>
+                      </>
+                    ) : (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="icon"
+                        aria-label="Edit player notes"
+                        title="Edit notes"
+                        disabled={locked || editing !== null}
+                        className="text-slate-400 hover:text-cyan-300"
+                        onClick={() => {
+                          setEditedNotes(entry.player_notes ?? "");
+                          setEditing("notes");
+                          setError(null);
+                        }}
+                      >
+                        <Pencil aria-hidden="true" className="size-4" />
+                      </Button>
+                    )}
+                  </div>
+                </div>
                 {editing === "notes" ? (
                   <textarea
                     aria-label="Edit player notes"
@@ -202,7 +252,7 @@ export default function SaveHistoryPanel({
                     rows={5}
                     disabled={locked}
                     onChange={event => setEditedNotes(event.target.value)}
-                    className="w-full resize-y rounded-lg border border-slate-700 bg-slate-900 p-3 text-sm"
+                    className="w-full resize-y rounded-lg border border-cyan-500/70 bg-slate-700 p-3 text-sm text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-400/50"
                   />
                 ) : (
                   <div className="min-h-24 max-h-48 overflow-y-auto whitespace-pre-wrap break-words rounded-lg border border-slate-700 bg-slate-900/50 p-3 text-sm">
@@ -216,27 +266,23 @@ export default function SaveHistoryPanel({
 
         {entry && (
           <div className="flex flex-wrap gap-2">
-            {editing ? <>
+            {editing === "name" ? <>
               <Button
-                disabled={locked || (editing === "name" && !editedName.trim())}
+                disabled={locked || !editedName.trim()}
                 onClick={() => void handleEdit(entry)}
               >
-                {busyId !== null ? "Working…" : editing === "name" ? "Save Name" : "Save Notes"}
+                {busyId !== null ? "Working…" : "Save Name"}
               </Button>
               <Button variant="outline" disabled={locked} onClick={() => setEditing(null)}>Cancel</Button>
             </> : <>
-              <Button disabled={locked} onClick={() => void handleLoad(entry)}>
+              <Button disabled={locked || editing !== null} onClick={() => void handleLoad(entry)}>
                 {busyId !== null ? "Working…" : "Load for Preview"}
               </Button>
-              <Button variant="outline" disabled={locked} onClick={() => {
+              <Button variant="outline" disabled={locked || editing !== null} onClick={() => {
                 setEditedName(entry.label ?? "");
                 setEditing("name");
               }}>Rename</Button>
-              <Button variant="outline" disabled={locked} onClick={() => {
-                setEditedNotes(entry.player_notes ?? "");
-                setEditing("notes");
-              }}>Edit Notes</Button>
-              <Button variant="outline" disabled={locked} onClick={() => void handleDelete(entry)}>Delete</Button>
+              <Button variant="outline" disabled={locked || editing !== null} onClick={() => void handleDelete(entry)}>Delete</Button>
             </>}
           </div>
         )}

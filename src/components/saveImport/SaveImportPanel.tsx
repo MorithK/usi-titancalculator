@@ -1,30 +1,27 @@
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { decodeUSISave } from "@/lib/saveImport/decoder";
+import { prepareGameImport } from "@/lib/saveImport/prepareGameImport";
 import type { USIDecodedSave } from "@/lib/saveImport/types";
-import { extractResources } from "@/lib/saveImport/extractors/resources";
-import {mapResources, mapImportedResources, loadPublicResourceDefinitions, type ResourceMappingResult } from "@/lib/saveImport/resourceMapping";
+import type { ResourceMappingResult } from "@/lib/saveImport/resourceMapping";
 import ResourceImportPreview from "@/components/saveImport/ResourceImportPreview";
 import type { ApplyResourceImport } from "@/lib/saveImport/importApi";
-import { extractProgression, type ImportedProgression } from "@/lib/saveImport/extractors/progression";
+import type { ImportedProgression } from "@/lib/saveImport/extractors/progression";
 import ProgressionImportPreview from "@/components/saveImport/ProgressionImportPreview";
-import { extractTitanComponents, type ImportedTitanComponent } from "@/lib/saveImport/extractors/titanComponents";
-import { extractWarps, type ImportedWarps} from "@/lib/saveImport/extractors/warps";
-import { requireTitanStage } from "@/lib/saveImport/stage";
-import { loadImportDefinitions, loadPublicImportDefinitions, type PublicImportDefinitions, type ImportDefinitions } from "@/lib/saveImport/importDefinitions";
-import { extractCrewUpgrades, type ImportedCrewUpgrade, } from "@/lib/saveImport/extractors/crewUpgrades";
-import { buildImportChanges, type ImportChange, } from "@/lib/saveImport/buildImportChanges";
+import type { ImportedTitanComponent } from "@/lib/saveImport/extractors/titanComponents";
+import type { ImportedWarps } from "@/lib/saveImport/extractors/warps";
+import type { ImportedCrewUpgrade } from "@/lib/saveImport/extractors/crewUpgrades";
+import type { ImportChange } from "@/lib/saveImport/buildImportChanges";
 import SnapshotDiffPreview from "@/components/saveImport/SnapshotDiffPreview";
 import { usePlayerWorkspace } from "@/hooks/usePlayerWorkspace";
 import { rateForGuestImport } from "@/lib/workspace/core/resourceImportRate";
 import { setFarmingRegion } from "@/lib/workspace/core/regionActions";
 import type { PlayerSnapshot, WorkspaceSource } from "@/types/playerWorkspace";
-import { extractReintegrations, suggestSaveHistoryName } from "@/lib/saveImport/saveHistoryMetadata";
+import { suggestSaveHistoryName } from "@/lib/saveImport/saveHistoryMetadata";
 import SaveHistoryPanel from "@/components/saveImport/SaveHistoryPanel";
 import { MAX_SAVE_NOTES_LENGTH, type SaveHistoryEntry } from "@/lib/saveImport/saveHistoryApi";
 import { extractSplicedCrew } from "@/lib/saveImport/extractors/splicedCrew";
-import { extractCrewPointUpgrades, type ImportedCrewPointState } from "@/lib/saveImport/extractors/crewPointUpgrades";
+import type { ImportedCrewPointState } from "@/lib/saveImport/extractors/crewPointUpgrades";
 
 /**
  * Displays the game-save decoder and import preview.
@@ -201,224 +198,23 @@ export default function SaveImportPanel({
   
     try {
   
-      // Decode the exported game save.
-      const decoded = await decodeUSISave(exportString);
-      
-      // Validate the Spliced Crew structure during decoding.
-      extractSplicedCrew(decoded);
-
-      const spliceRecord = decoded.data["Splice"];
-
-      const crewSave = spliceRecord?.crew_save as
-        Record<string, unknown> | undefined;
-      
-      const researcher = crewSave?.splice_first as
-        Record<string, unknown> | undefined;
-      
-      if (researcher) {
-        for (const field of [
-          "aspects",
-          "adaptation_upgrades"
-        ]) {
-          const value = researcher[field];
-      
-          console.log(`${field} structure:`, {
-            type: Array.isArray(value)
-              ? "array"
-              : typeof value,
-      
-            keys:
-              value !== null && typeof value === "object"
-                ? Object.keys(value)
-                : []
-          });
-          
-        }
-        const adaptations = researcher?.adaptation_upgrades as
-  Record<string, unknown> | undefined;
-
-if (adaptations) {
-  console.table(
-    Object.entries(adaptations).map(([key, value]) => {
-      const item = value as Record<string, unknown>;
-
-      const level = item.amount_have as
-        { value?: string } | undefined;
-
-      const progress = item.progress as
-        { value?: string } | undefined;
-
-      return {
-        key,
-        active: item.active,
-        level: level?.value ?? "Unknown",
-        hasProgress:
-          progress?.value !== undefined &&
-          Number(progress.value) > 0
-      };
-    })
-  );
-  const aspects = researcher?.aspects as
-  Record<string, unknown> | undefined;
-
-if (aspects) {
-  console.log("Discipline:", aspects.Discipline);
-  console.log("Verdanix:", aspects.Verdanix);
-}
-
-const verdanix = aspects?.Verdanix as
-  Record<string, unknown> | undefined;
-
-const upgrades = verdanix?.upgrade_levels as
-  Record<string, unknown> | undefined;
-
-if (upgrades) {
-  console.log(
-    "Verdanix upgrade allocations:",
-    upgrades
-  );
-}
-}
-      }      
-      // Reject saves that have not reached the Titan stage.
-      requireTitanStage(decoded);
-  
-      /*
-       * Load reference definitions.
-       *
-       * Only authenticated imports require private
-       * player-state information.
-       */
-      let definitions: PublicImportDefinitions;
-      let authenticatedDefinitions: ImportDefinitions | null =
-        null;
-  
+      const prepared = await prepareGameImport(exportString, !!onApplyResourceImport);
       if (onApplyResourceImport) {
-  
-        // Retrieve references plus existing account state.
-        authenticatedDefinitions =
-          await loadImportDefinitions();
-  
-        definitions = authenticatedDefinitions;
-  
-      } else {
-  
-        // Guests need only the public game definitions.
-        definitions = await loadPublicImportDefinitions();
+        setChanges(prepared.changes);
+        setPlayerLastUpdated(prepared.playerLastUpdated);
+        setReintegrationCount(prepared.reintegrations);
+        setSaveName(archivedName || suggestSaveHistoryName(
+          prepared.save, prepared.progression, prepared.reintegrations
+        ));
       }
-  
-      // Extract progression and resource values.
-      const extractedProgression =
-        extractProgression(decoded);
-  
-      const extractedResources =
-        extractResources(decoded);
-  
-      /*
-       * Map the extracted resources.
-       *
-       * Signed-in users receive existing account balances
-       * for comparison.
-       *
-       * Guests use public resource definitions and the
-       * pure in-memory mapper.
-       */
-      let resourceMapping: ResourceMappingResult;
-  
-      if (onApplyResourceImport) {
-  
-        resourceMapping =
-          await mapResources(extractedResources);
-  
-      } else {
-  
-        const resourceDefinitions =
-          await loadPublicResourceDefinitions();
-  
-        resourceMapping = mapImportedResources(
-          extractedResources,
-          resourceDefinitions
-        );
-      }
-  
-      // Extract Titan components using shared definitions.
-      const extractedTitanComponents =
-        extractTitanComponents(
-          decoded,
-          definitions.core
-        );
-  
-      // Extract Warp progression and purchased nodes.
-      const extractedWarps =
-        extractWarps(
-          decoded,
-          definitions.warps,
-          definitions.nodes
-        );
-  
-      // Extract Crew, Compute and Reactor upgrades.
-      const extractedCrewUpgrades =
-        extractCrewUpgrades(
-          decoded,
-          definitions.crew
-        );    
-      
-      // Extract permanent Humanity and Corruption purchases
-      // using the shared public reference definitions.
-      const extractedCrewPoints =
-        extractCrewPointUpgrades(
-          decoded,
-          definitions.crewPoints
-        );
-  
-      /*
-       * Build account comparison records only when
-       * authenticated player data was loaded.
-       *
-       * Guests do not have a previous cloud state.
-       */
-      if (authenticatedDefinitions !== null) {
-  
-        const extractedChanges = buildImportChanges(
-          resourceMapping.mapped,
-          extractedTitanComponents,
-          extractedCrewUpgrades,
-          extractedWarps,
-          authenticatedDefinitions
-        );
-  
-        setChanges(extractedChanges);
-  
-        setPlayerLastUpdated(
-          authenticatedDefinitions.current.playerUpdatedAt
-        );
+      setProgression(prepared.progression);
+      setMapping(prepared.mapping);
+      setSave(prepared.save);
+      setTitanComponents(prepared.titanComponents);
+      setWarps(prepared.warps);
+      setCrewUpgrades(prepared.crewUpgrades);
+      setCrewPoints(prepared.crewPoints);
 
-        const reintegrations = extractReintegrations(decoded);
-        setReintegrationCount(reintegrations);
-        
-        setSaveName(
-          archivedName || suggestSaveHistoryName(
-            decoded,
-            extractedProgression,
-            reintegrations
-          )
-        );
-      }
-  
-      /*
-       * All validation has passed.
-       *
-       * Populate the preview only after every required
-       * extractor has completed successfully.
-       */
-      setProgression(extractedProgression);
-      setMapping(resourceMapping);
-      setSave(decoded);
-      setTitanComponents(extractedTitanComponents);
-      setWarps(extractedWarps);
-      setCrewUpgrades(extractedCrewUpgrades);
-      setCrewPoints(extractedCrewPoints);
-  
     } catch (err) {
   
       // Surface errors to the user and the console.
@@ -465,8 +261,7 @@ async function handleApplyImport() {
     titanComponents.length < 5 ||
     titanComponents.length > 7 ||
     !warps ||
-    crewUpgrades.length === 0 ||
-    (onApplyResourceImport && changes.length === 0)
+    crewUpgrades.length === 0
   ) {
     return;
   }
@@ -637,6 +432,52 @@ async function handleApplyImport() {
 }
 
 
+  async function handleRestoreArchivedSave(archivedString: string, entry: SaveHistoryEntry) {
+    if (!onApplyResourceImport) throw new Error("Sign in to restore an archived save.");
+    setImporting(true);
+    setError(null);
+    setImportMessage(null);
+    try {
+      const prepared = await prepareGameImport(archivedString, false);
+      const result = await onApplyResourceImport(
+        prepared.mapping.mapped, prepared.progression, prepared.titanComponents,
+        prepared.warps, prepared.crewUpgrades, prepared.splicedCrew, prepared.crewPoints,
+        {
+          importString: archivedString,
+          gameVersion: prepared.save.version,
+          compatibilityVersion: prepared.save.compatibilityVersion,
+          gameTimestamp: prepared.save.timestamp,
+          saveName: entry.label?.trim() || suggestSaveHistoryName(prepared.save, prepared.progression, prepared.reintegrations),
+          // Keep existing archive notes untouched when restoring.
+          reintegrations: prepared.reintegrations,
+          restoreFromHistory: true
+        }
+      );
+      setSave(null);
+      setMapping(null);
+      setExportString("");
+      setPlayerNotes("");
+      setArchivedName(null);
+      setProgression(null);
+      setTitanComponents([]);
+      setWarps(null);
+      setCrewUpgrades([]);
+      setCrewPoints(null);
+      setChanges([]);
+      setPlayerLastUpdated(null);
+      setSaveName("");
+      setReintegrationCount(null);
+      setHistoryRefresh(previous => previous + 1);
+      if (result.workspaceRestored === false) {
+        setError("The archived save was applied to your account, but the workspace could not be refreshed. Reload Cloud Workspace from Core & Upgrades.");
+      } else {
+        setImportMessage(`"${entry.label ?? "Archived save"}" loaded into your workspace.`);
+      }
+    } finally {
+      setImporting(false);
+    }
+  }
+
   const battleArea = save?.data.BattleArea;
   const playerInfo = save?.data.PlayerInfo;
 
@@ -656,6 +497,7 @@ async function handleApplyImport() {
           disabled={loading || importing || archiveLoading}
           onArchiveLoadingChange={setArchiveLoading}
           onSelect={handleSelectArchivedSave}
+          onRestore={handleRestoreArchivedSave}
         />
       )}
       

@@ -31,7 +31,7 @@ const neutral=(op:string)=>op==='multiply'?'1':'0'
 const bool=(s:StateRecord,k:string)=>{if(typeof s[k]!=='boolean')throw Error('Missing explicit '+k+' state');return s[k]===true}
 function condition(rule:string|null,s:StateRecord,p:StateRecord):boolean {
  if(!rule||rule==='growth_earned_bonus_always_applies')return true
- if(rule==='synth_module_active_and_equipped')return bool(s,'active')
+ if(rule==='synth_module_active_and_equipped'||rule==='crew_member_active')return bool(s,'active')
  if(rule==='shard_equipped')return bool(s,'equipped')
  if(rule==='titan_core_utility_installed'||rule.startsWith('titan_core_utility_installed_and_milestone_')){
   if(!bool(s,'installed'))return false
@@ -48,8 +48,9 @@ function condition(rule:string|null,s:StateRecord,p:StateRecord):boolean {
 }
 function evalFormula(e:Effect,s:StateRecord):{value:Decimal;inactive?:boolean;candidate?:boolean}{
  const p=e.formula_parameters??{}
- const lv=()=>level(at(s,String(p.level_field??p.level_property??'amount_purchased')),'level',p.max_level??p.max_tier)
+ const lv=()=>level(p.static_level??at(s,String(p.level_field??p.level_property??'amount_purchased')),'level',p.max_level??p.max_tier)
  const d=(v:unknown,l:string)=>dec(v,l)
+ if(p.titan_static_value!==undefined)return {value:d(p.titan_static_value,'Titan static value')}
  switch(e.formula_key){
  case 'fixed_multiplier':return {value:d(p.value,'value')}
  case 'power_from_level':return {value:d(p.base??p.factor_per_level,'factor').pow(lv())}
@@ -66,6 +67,34 @@ function evalFormula(e:Effect,s:StateRecord):{value:Decimal;inactive?:boolean;ca
     if(selected!==p.selected_node_id)return {value:new D(neutral(e.operation)),inactive:true}
    }
    return {value:d(p.multiplier,'milestone effect')}
+ }
+ case 'milestone_count_power':{
+   if(!Array.isArray(p.thresholds))throw Error('Missing mastery thresholds')
+   const l=lv();const count=p.thresholds.filter(t=>l.gte(d(t,'threshold'))).length
+   return {value:d(p.base,'milestone multiplier').pow(count)}
+ }
+ case 'crew_rank_linear':{
+   const ranks=level(s.ranks,'rank points',p.max_rank_points,true)
+   if(p.coefficient===undefined||p.max_rank_points===undefined)throw Error('Owning Crew rank reference missing')
+   if(ranks.isZero())return {value:new D(1),inactive:true}
+   const scope=level(s.scope_level,'scope level')
+   const potency=d(s.potency,'effective potency')
+   if(potency.lt(0))throw Error('Negative potency')
+   return {value:new D(1).plus(ranks.mul(d(p.coefficient,'coefficient')).mul(scope).mul(potency))}
+ }
+ case 'full_resonance_slot':{
+   let matches=false
+   if(typeof p.slot==='string'){
+    if(typeof s.slot!=='string')throw Error('Missing shard slot')
+    matches=s.slot===p.slot
+   }else if(typeof p.link==='string'){
+    if(!Array.isArray(s.links))throw Error('Missing active shard link list')
+    matches=s.links.includes(p.link)
+   }else throw Error('Missing resonance activation definition')
+   if(!matches)return {value:new D(neutral(e.operation)),inactive:true}
+   const resonance=level(s.resonance,'resonance')
+   if(resonance.lt(d(p.resonance_cap,'resonance cap')))throw Error('Partial resonance effect not yet mapped')
+   return {value:d(p.value,'full resonance effect')}
  }
  case 'tier_linear_multiplier':{
    const l=level(at(s,String(p.level_field??'level')),'module level',10,true)
@@ -109,7 +138,10 @@ export function evaluateEffect(e:Effect,source:Source|undefined,scenario:Scenari
  const fail=(reason:string):EffectResult=>({effect:e,status:'unresolved',reason})
  if(!source)return fail('Missing source definition')
  try{
-  const s=record(scenario[source.source_code])
+  const s=source.state_mode==='static'?{}:record(scenario[source.source_code])
+  const p=e.formula_parameters??{}
+  if(source.state_mode==='static'&&p.titan_static_value===undefined&&p.static_level===undefined&&e.formula_key!=='fixed_multiplier')throw Error('Static Titan-entry value is not registered')
+  if(source.state_mode!=='static'&&(p.static_level!==undefined||p.titan_static_value!==undefined))throw Error('Static value on non-static source; check registry')
   if(!condition(source.activation_rule_key,s,e.formula_parameters)||!condition(e.condition_rule_key,s,e.formula_parameters))return {effect:e,status:'inactive',value:neutral(e.operation)}
   if(!['flat_add','additive_multiplier','multiply'].includes(e.operation))throw Error('Unsupported operation '+e.operation)
   if(!['verified','candidate'].includes(e.verification_status))throw Error('Formula not verified or candidate')
@@ -197,7 +229,7 @@ export function projectObserved(registry:Registry,statCode:string,before:Scenari
 export function importDirectState(registry:Registry,save:StateRecord):Scenario{
  const scenario:Scenario={}
  for(const source of registry.sources){
-  if(!source.game_save_key||source.source_code==='compute.strata_nodes'||source.source_code.startsWith('void_device.'))continue
+  if(source.state_mode==='static'||!source.game_save_key||source.source_code==='compute.strata_nodes'||source.source_code.startsWith('void_device.'))continue
   const raw=at(save,source.game_save_key)
   if(raw===undefined||raw===null||typeof raw!=='object'||Array.isArray(raw))continue
   const s={...record(raw)}

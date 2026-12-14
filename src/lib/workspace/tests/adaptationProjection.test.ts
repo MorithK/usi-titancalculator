@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { adaptationBonus, adaptationSeconds, formatAdaptationDuration, type AdaptationReference } from "../crew/adaptationProjection";
+import { adaptationBonus, adaptationSeconds, formatAdaptationDuration, individualAdaptationSpeed, type AdaptationReference } from "../crew/adaptationProjection";
 const ref:AdaptationReference={game_save_key:"AMasteryGain2",adaptation_name:"Mastery Gain",bonus_name:"Mastery Gain Multiplier",base_cost:"4.35e25",cost_scale:"1.15",bonus_per_level:"0.1",bonus_operation:"linear",bonus_verified:false,cost_verified:true};
 const record={saveKey:"AMasteryGain2",level:0,progress:"1.35e25",selected:true};
 describe("adaptation next-level estimates",()=>{
@@ -23,4 +23,11 @@ describe("adaptation next-level estimates",()=>{
     const huge=adaptationSeconds(ref,{...record,level:999},1,"1","1.1925")!;
     expect(formatAdaptationDuration(huge)).toContain("e+");
   });
+});
+
+it("uses the same individual speed in the header and training ETA",()=>{
+  expect(individualAdaptationSpeed(3,"1e25","2")?.toString()).toBe("4e+25");
+  expect(adaptationSeconds(ref,record,3,"1e25","2")?.toString()).toBe("0.75");
+  expect(individualAdaptationSpeed(3,"","2")).toBeNull();
+  expect(individualAdaptationSpeed(3,"1e25","NaN")).toBeNull();
 });

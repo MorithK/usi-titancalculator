@@ -7,6 +7,7 @@ import type { PlayerSnapshot } from
 import { settleResourceCheckpoint } from
   "../core/resourceCheckpointActions";
 
+import { editWorkspaceResource, parseResourceValue } from "../core/resourceEditActions";
 import { setFarmingRegion } from
   "../core/regionActions";
   
@@ -233,4 +234,34 @@ describe("resource checkpoint actions", () => {
     expect(original.titanComponents[0].level).toBe(0);
   });
   
+});
+
+describe("manual resource edits", () => {
+  it("settles at old rate before changing gain without resetting the amount", () => {
+    const original = makeSnapshot();
+    const changed = editWorkspaceResource(original, 2, { perSecond: "20" }, start + 30_000);
+    expect(changed.resources[0].amount).toBe("1300");
+    expect(changed.resources[0].perSecond).toBe("20");
+    expect(settleResourceCheckpoint(changed, start + 40_000).resources[0].amount).toBe("1500");
+    expect(original.resources[0].perSecond).toBe("10");
+    expect(original.resources[0].amount).toBe("1000");
+  });
+  it("supports huge amounts and unknown rates without native number conversion", () => {
+    const changed = editWorkspaceResource(makeSnapshot(), 2, { amount: "1.234567890123456789e400", perSecond: null }, start + 30_000);
+    expect(changed.resources[0].amount).toBe("1.234567890123456789e+400");
+    expect(changed.resources[0].perSecond).toBeNull();
+    expect(settleResourceCheckpoint(changed, start + 40_000).resources[0].amount).toBe(changed.resources[0].amount);
+  });
+  it("does not retroactively accrue inactive regions or start a static clock", () => {
+    const changed = editWorkspaceResource(makeSnapshot(), 4, { perSecond: "20" }, start + 30_000);
+    expect(changed.resources[1].amount).toBe("1000");
+    expect(settleResourceCheckpoint(changed, start + 40_000).resources[1].amount).toBe("1000");
+    expect(editWorkspaceResource(makeSnapshot(false), 2, { amount: "2000" }, start + 30_000).resourcesAsOfMs).toBeNull();
+  });
+  it("rejects invalid numbers and leaves unchanged rates untouched", () => {
+    for (const value of ["", "-1", "Infinity", "NaN", "0xff", "1,000"]) expect(() => parseResourceValue(value)).toThrow();
+    const original = makeSnapshot();
+    expect(editWorkspaceResource(original, 2, { perSecond: "1e1" }, start + 30_000)).toBe(original);
+    expect(() => editWorkspaceResource(original, 999, { amount:"1" }, start)).toThrow();
+  });
 });

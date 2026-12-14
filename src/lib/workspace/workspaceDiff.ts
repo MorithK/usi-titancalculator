@@ -128,6 +128,19 @@ export function compareWorkspace(
         after: resource.amount
       });
     }
+    const rateChanged = before.perSecond === null || resource.perSecond === null
+      ? before.perSecond !== resource.perSecond
+      : !new Decimal(before.perSecond).eq(resource.perSecond);
+    if (rateChanged) {
+      changes.push({
+        category: "resource",
+        id: resource.resourceTypeId,
+        name: resource.resourceName,
+        field: "gain per second",
+        before: before.perSecond ?? "Unknown",
+        after: resource.perSecond ?? "Unknown"
+      });
+    }
   }
 
   return {

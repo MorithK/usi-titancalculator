@@ -1,5 +1,6 @@
 
 import { useState, type ReactNode } from 'react'
+import { Popover } from '@base-ui/react/popover'
 import {
   LayoutDashboard,
   Layers,
@@ -8,6 +9,7 @@ import {
   FlaskConical,
   GitCompareArrows,
   LogOut,
+  LogIn,
   FileUp,
   type LucideIcon
 } from 'lucide-react'
@@ -50,6 +52,7 @@ type AppShellProps = {
   userEmail?: string
   onSignOut?: () => void
   guest?: boolean
+  guestLogin?: ReactNode
   initialSection?: Section
   sections: Partial<Record<Section, ReactNode>>
   navigationDisabled?: boolean
@@ -66,6 +69,7 @@ export default function AppShell({
   userEmail,
   onSignOut,
   guest = false,
+  guestLogin,
   initialSection = 'core',
   sections,
   navigationDisabled = false
@@ -134,9 +138,40 @@ export default function AppShell({
              * Guest sessions do not have an authenticated
              * account or cloud persistence.
              */
-            <span className="text-sm text-slate-400">
-              Guest Workspace
-            </span>
+            <>
+              <span className="text-sm text-slate-400">
+                Guest Workspace
+              </span>
+              {guestLogin && (
+                <Popover.Root>
+                  <Popover.Trigger
+                    className="flex shrink-0 items-center gap-2 rounded-lg
+                      border border-slate-700 px-3 py-2 text-sm hover:bg-slate-800
+                      focus-visible:outline-2 focus-visible:outline-cyan-400
+                      data-[popup-open]:bg-slate-800"
+                    aria-label="Log in"
+                  >
+                    <LogIn size={16} aria-hidden="true" />
+                    <span className="hidden sm:inline">Log in</span>
+                  </Popover.Trigger>
+                  <Popover.Portal>
+                    <Popover.Positioner side="bottom" align="end" sideOffset={8} className="z-50">
+                      <Popover.Popup
+                        initialFocus={true}
+                        className="w-80 max-w-[calc(100vw-2rem)] rounded-xl border
+                          border-slate-700 bg-[#111827] p-4 text-slate-200 shadow-xl
+                          outline-none"
+                      >
+                        <Popover.Title className="mb-3 text-base font-semibold text-white">
+                          Log in to your account
+                        </Popover.Title>
+                        {guestLogin}
+                      </Popover.Popup>
+                    </Popover.Positioner>
+                  </Popover.Portal>
+                </Popover.Root>
+              )}
+            </>
           ) : (
             <>
               {/* Display the signed-in account. */}

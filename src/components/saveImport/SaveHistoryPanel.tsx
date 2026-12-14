@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Pencil, Save, X } from "lucide-react";
+import { decodeUSISave } from "@/lib/saveImport/decoder";
+import { extractProgression } from "@/lib/saveImport/extractors/progression";
+import { formatArchivedSector } from "@/lib/saveImport/saveHistoryMetadata";
 import {
   listSaveHistory,
   getSaveHistoryString,
@@ -26,6 +29,9 @@ export default function SaveHistoryPanel({
 }: SaveHistoryPanelProps) {
   const [entries, setEntries] = useState<SaveHistoryEntry[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
+  const [expanded, setExpanded] = useState(false);
+  // Cache only display labels, never the complete archived export.
+  const [sectorLabels, setSectorLabels] = useState<Record<number, string>>({});
   const [loading, setLoading] = useState(true);
   const [busyId, setBusyId] = useState<number | null>(null);
   const [editing, setEditing] = useState<"name" | "notes" | null>(null);
@@ -34,6 +40,7 @@ export default function SaveHistoryPanel({
   const [error, setError] = useState<string | null>(null);
   const entry = entries.find(item => item.id === selectedId);
   const locked = disabled || loading || busyId !== null;
+  const selectedSector = selectedId === null ? undefined : sectorLabels[selectedId];
 
   useEffect(() => {
     let cancelled = false;
@@ -62,6 +69,26 @@ export default function SaveHistoryPanel({
     void load();
     return () => { cancelled = true; };
   }, [refreshKey]);
+
+  // Legacy history stores only the raw sector ID. Decode the selected archive
+  // locally to recover its actual region, even after a custom rename.
+  useEffect(() => {
+    if (!expanded || selectedId === null || selectedSector !== undefined || loading) return;
+    let cancelled = false;
+    const id = selectedId;
+    async function readSector() {
+      let label = "Unknown";
+      try {
+        const save = await decodeUSISave(await getSaveHistoryString(id));
+        label = formatArchivedSector(extractProgression(save));
+      } catch {
+        // A missing or incompatible archive must not guess a region.
+      }
+      if (!cancelled) setSectorLabels(current => ({ ...current, [id]: label }));
+    }
+    void readSector();
+    return () => { cancelled = true; };
+  }, [expanded, selectedId, selectedSector, loading]);
 
   async function handleLoad(item: SaveHistoryEntry) {
     onArchiveLoadingChange?.(true);
@@ -125,7 +152,7 @@ export default function SaveHistoryPanel({
   }
 
   return (
-    <details className="group rounded-lg border border-slate-700">
+    <details className="group rounded-lg border border-slate-700" onToggle={event => setExpanded(event.currentTarget.open)}>
       <summary className="flex cursor-pointer list-none items-center gap-3 rounded-lg p-4 hover:bg-slate-800/50 focus-visible:outline-2 focus-visible:outline-cyan-400 [&::-webkit-details-marker]:hidden">
         <span aria-hidden="true" className="text-slate-400 transition-transform group-open:rotate-90">▸</span>
         <span className="flex-1 font-semibold">Save History</span>
@@ -184,7 +211,7 @@ export default function SaveHistoryPanel({
                   </label>
                 )}
                 <dl className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1.5 text-sm">
-                  <dt className="text-slate-400">Sector</dt><dd>{entry.sector_id ?? "Unknown"}</dd>
+                  <dt className="text-slate-400">Sector</dt><dd>{selectedSector ?? "Loading…"}</dd>
                   <dt className="text-slate-400">Reintegrations</dt><dd>{entry.reintegrations ?? "Unknown"}</dd>
                   <dt className="text-slate-400">Game version</dt><dd>{entry.game_version}</dd>
                   <dt className="text-slate-400">Imported</dt><dd>{new Date(entry.imported_at).toLocaleString()}</dd>

@@ -123,3 +123,10 @@ const checks = [
   ]
 ] as const;
 describe('calculator lab evidence checks', () => { for (const [id,input,label,expected] of checks) it(id, () => { const result = calculate(id,input).find((row: {label:string}) => row.label===label)?.value; if(typeof expected==='number') expect(Number(result)/expected).toBeCloseTo(1,8); else expect(result).toBe(expected); }); });
+
+ describe('recipe dependencies',()=>{
+ const input={speed:10,slots:2,targets:'MachGearT19: 10\nGrowthPlatingT19: 4',recipes:{MachGearT19:{cost:[{resource:'Time',amount:10},{resource:'ControlSurfaceT19',amount:2}],result_amount:1},GrowthPlatingT19:{cost:[{resource:'Time',amount:5},{resource:'ControlSurfaceT19',amount:2}],result_amount:1},ControlSurfaceT19:{cost:[{resource:'Time',amount:2}],result_amount:0}},stocks:{ControlSurfaceT19:6},infinite:[]};
+ it('shares inventory across both goals',()=>{const rows=calculate('chain',input);expect(rows.find(r=>r.label==='Total planned crafts')?.value).toBe(15);expect(rows.find(r=>r.label==='Ideal aggregate slot-work ETA')?.value).toBeCloseTo(3.8)});
+ it('does not fabricate an ETA when a required recipe is locked',()=>{const rows=calculate('chain',{...input,recipes:{...input.recipes,MachGearT19:{...input.recipes.MachGearT19,locked:true}}});expect(rows.some(r=>r.label==='Blocker')).toBe(true);expect(rows.some(r=>r.label==='Ideal aggregate slot-work ETA')).toBe(false)});
+ it('respects explicit infinite flags rather than finite balances',()=>{const rows=calculate('chain',{...input,infinite:['ControlSurfaceT19']});expect(rows.find(r=>r.label==='Total planned crafts')?.value).toBe(7)});
+ });

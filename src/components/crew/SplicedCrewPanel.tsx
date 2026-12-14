@@ -6,7 +6,7 @@ import type { SplicedAspect, SplicedCrewMember, CrewAdaptation } from "@/lib/sav
 import { getResourceImageSrc } from "@/utils/resourceImages";
 import { formatScientific } from "@/utils/resourceMath";
 import { supabase } from "@/utils/supabase";
-import { adaptationBonus, adaptationSeconds, formatAdaptationDuration, type AdaptationReference } from "@/lib/workspace/crew/adaptationProjection";
+import { adaptationBonus, adaptationSeconds, formatAdaptationDuration, individualAdaptationSpeed, type AdaptationReference } from "@/lib/workspace/crew/adaptationProjection";
 
 const COLORS: Record<string,string> = {
   Discipline:"#cbd5e1", Zephyrion:"#f87171", Yttaldar:"#fb923c",
@@ -90,30 +90,38 @@ function AdaptationValue({record,memberActive}:{record?:CrewAdaptation;memberAct
 type AdaptationRefs=Record<string,AdaptationReference>;
 function Adaptations({member,references,globalSpeed,coefficient}:{member:SplicedCrewMember;references:AdaptationRefs;globalSpeed:string;coefficient:string}) {
   const d=member.details;
-  if(!d)return <p className="text-xs text-slate-400">Adaptation details were not captured in this older snapshot.</p>;
-  const records=d.adaptations.filter(a=>a.saveKey.endsWith("2"));
+  const records=(d?.adaptations??[]).filter(a=>a.saveKey.endsWith("2"));
   const keys=Object.keys(ADAPTATION_NAMES);
   records.sort((a,b)=>keys.indexOf(a.saveKey.slice(0,-1))-keys.indexOf(b.saveKey.slice(0,-1)));
   const resistanceTotal=member.aspects.filter(a=>a.name!=="Discipline").reduce((n,a)=>n+a.resistanceLevel,0);
-  return <div className="space-y-1.5">
-    <div className="flex flex-wrap items-center justify-between gap-2"><h4 className="text-sm font-semibold text-slate-200">Adaptations</h4><span className="text-[10px] text-slate-400">Tier 2 · {member.active?"Paused":"Cleansed"}</span></div>
-    <div className="overflow-x-auto rounded-md border border-slate-800 bg-slate-950/30">
+  const speed=individualAdaptationSpeed(resistanceTotal,globalSpeed,coefficient);
+  return <details className="group rounded-lg border border-slate-800 bg-slate-950/30">
+    <summary className="flex cursor-pointer list-none flex-wrap items-center gap-x-3 gap-y-1 p-2 text-xs focus-visible:outline-2 focus-visible:outline-cyan-400 [&::-webkit-details-marker]:hidden">
+      <span className="flex items-center gap-1.5 text-sm font-semibold text-slate-200">
+        <ChevronDown className="size-4 shrink-0 -rotate-90 text-slate-400 transition-transform group-open:rotate-0" aria-hidden="true"/>
+        Adaptations
+      </span>
+      <span className="text-slate-400">Auto cheapest: <b className={d?.autoCheapestAdaptation?"text-cyan-300":"text-slate-300"}>{d?d.autoCheapestAdaptation?"On":"Off":"—"}</b></span>
+      <span className="ml-auto text-slate-400" title="Potential individual training speed at the supplied global speed and resistance coefficient. Adaptations do not progress while Spliced.">Speed: <b className="font-mono text-cyan-300">{speed?formatScientific(speed.toString())+"×":"—"}</b></span>
+      <span className="text-[10px] text-slate-400">{member.active?"Paused":"Cleansed"}</span>
+    </summary>
+    {!d?<p className="px-3 pb-3 text-xs text-slate-400">Adaptation details were not captured in this older snapshot.</p>:
+    <div className="overflow-x-auto border-t border-slate-800">
       <table className="w-full text-xs">
-        <thead className="text-[10px] text-slate-400"><tr><th className="px-2 py-1.5 text-left">Adaptation</th><th className="px-1 py-1.5 text-right">Lvl</th><th className="px-1 py-1.5 text-left">Bonus</th><th className="px-1 py-1.5 text-right">Effect</th><th className="px-2 py-1.5 text-right">Time to Level</th></tr></thead>
+        <thead className="text-[10px] text-slate-400"><tr><th className="px-2 py-1.5 text-left">Adaptation</th><th className="px-1 py-1.5 text-right">Lvl</th><th className="px-1 py-1.5 text-right">Effect</th><th className="px-2 py-1.5 text-right">Time to Level</th></tr></thead>
         <tbody>{records.map(record=>{
           const ref=references[record.saveKey];
           const seconds=ref&&d.adaptationTier>=2?adaptationSeconds(ref,record,resistanceTotal,globalSpeed,coefficient):null;
           return <tr key={record.saveKey} className="border-t border-slate-800" title={"Saved progress: "+formatScientific(record.progress)+(member.active?" · Time assumes Cleansed training":"")}>
             <td className="px-2 py-1.5 text-slate-300">{ref?.adaptation_name??ADAPTATION_NAMES[record.saveKey.slice(0,-1)]??record.saveKey}</td>
             <td className="px-1 py-1.5 text-right"><AdaptationValue record={record} memberActive={member.active}/></td>
-            <td className="px-1 py-1.5 text-slate-400">{ref?.bonus_name??"—"}</td>
-            <td className="whitespace-nowrap px-1 py-1.5 text-right font-mono text-cyan-300" title={ref?.bonus_verified?"Tier 2 contribution":"Provisional workbook formula; Tier 2 only"}>{ref?(ref.bonus_verified?"":"~")+adaptationBonus(ref,record.level):"—"}</td>
+            <td className="whitespace-nowrap px-1 py-1.5 text-right font-mono text-cyan-300" title={ref?ref.bonus_name+" · "+(ref.bonus_verified?"Tier 2 contribution":"Provisional workbook formula; Tier 2 only"):"Unknown effect"}>{ref?(ref.bonus_verified?"":"~")+adaptationBonus(ref,record.level):"—"}</td>
             <td className="whitespace-nowrap px-2 py-1.5 text-right font-mono text-slate-300" title="Estimated training time at the supplied speed; not a live countdown">{d.adaptationTier<2?"Locked":seconds?"~"+formatAdaptationDuration(seconds):"—"}</td>
           </tr>;
         })}</tbody>
       </table>
-    </div>
-  </div>;
+    </div>}
+  </details>;
 }
 function MemberCard({member,references,adaptationRefs,globalSpeed,coefficient}:{member:SplicedCrewMember;references:ReferenceMap;adaptationRefs:AdaptationRefs;globalSpeed:string;coefficient:string}) {
   const d=member.details;
@@ -143,7 +151,6 @@ function MemberCard({member,references,adaptationRefs,globalSpeed,coefficient}:{
       {d&&<div className="flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-400">
         <span>Auto reapply: <b className={d.autoReapply?"text-cyan-300":"text-slate-300"}>{d.autoReapply?"On":"Off"}</b></span>
         <span>Auto infusion: <b className={d.autoInfusion?"text-cyan-300":"text-slate-300"}>{d.autoInfusion?"On":"Off"}</b></span>
-        <span>Auto cheapest: <b className={d.autoCheapestAdaptation?"text-cyan-300":"text-slate-300"}>{d.autoCheapestAdaptation?"On":"Off"}</b></span>
       </div>}
     </div>
     <div className="space-y-2"><h4 className="text-sm font-semibold text-slate-200">Discipline & Alien Aspects</h4>
@@ -186,7 +193,7 @@ export default function SplicedCrewPanel() {
       <label className="space-y-1"><span className="block text-slate-400">Resistance coefficient</span><input value={coefficient} onChange={e=>setCoefficient(e.target.value)} className="w-24 rounded border border-slate-700 bg-slate-900 px-2 py-1 font-mono"/></label>
       <span className="text-slate-400">Enter the current global speed for ETA estimates. ~ = estimate; effects show Tier 2 only.</span>
     </div>
-    <div className="grid grid-cols-1 gap-3 xl:grid-cols-2">
+    <div className="grid grid-cols-1 items-start gap-3 xl:grid-cols-2">
       {members.map(member=><MemberCard key={member.id} member={member} references={references} adaptationRefs={adaptationRefs} globalSpeed={globalSpeed} coefficient={coefficient}/>)}
     </div>
     <details className="rounded-lg border border-slate-700 p-3 text-xs text-slate-400"><summary className="flex cursor-pointer items-center gap-2"><ChevronDown className="size-4"/>About these values</summary><p className="mt-2">Rank points from levels exclude starting rank point bonuses and are not the available point balance. Highest corruption is the saved historical maximum, not current corruption or its cap. Adaptation dots indicate the saved selection, not guaranteed live progress. Automation settings are displayed, not executed.</p></details>

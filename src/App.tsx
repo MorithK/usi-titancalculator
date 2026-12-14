@@ -61,11 +61,12 @@ export default function App() {
       archive) => {
 
       if (
-        workspace?.hasUnsavedChanges &&
+        (archive.restoreFromHistory || workspace?.hasUnsavedChanges) &&
         !window.confirm(
-          "Importing this game save will replace your current " +
-          "calculator simulation and discard unsaved changes.\n\n" +
-          "Continue?"
+          archive.restoreFromHistory
+            ? `Load "${archive.saveName}" directly into your workspace?\n\nThis replaces your current cloud player state and local workspace, including any unsaved changes or import drafts. The archived export remains unchanged.\n\nContinue?`
+            : "Importing this game save will replace your current " +
+              "calculator simulation and discard unsaved changes.\n\nContinue?"
         )
       ) {
         throw new Error("Import cancelled.");
@@ -76,6 +77,8 @@ export default function App() {
       }
   
       try {
+        const {data: auth, error: authError} = await supabase.auth.getUser();
+        if (authError || !user || auth.user?.id !== user.id) throw new Error('Your account changed. Sign in again before importing.');
         const result = await importPlayerSnapshot(
           resources,
           progression,
@@ -93,17 +96,19 @@ export default function App() {
         setResourceRevision(previous => previous + 1);
         setProgressionRevision(previous => previous + 1);
 
+        let workspaceRestored = false;
         // The database import has succeeded.
         // Refresh the shared calculator's imported baseline.
         try {
           const snapshot = await loadCloudPlayerSnapshot();
 
           loadSnapshot(snapshot, {            
-            gameVersion: "cloud",
-            compatibilityVersion: 0,
-            gameSaveTimestamp: null,
+            gameVersion: archive.gameVersion,
+            compatibilityVersion: archive.compatibilityVersion,
+            gameSaveTimestamp: archive.gameTimestamp,
             importedAt: currentImportTimestamp()          
           });
+          workspaceRestored = true;
           setCloudMessage(
             "Game save imported and calculator workspace refreshed."
           );
@@ -118,7 +123,7 @@ export default function App() {
           );
         }
 
-        return result;
+        return { ...result, workspaceRestored };
 
       } finally {
         writeGuard.end();

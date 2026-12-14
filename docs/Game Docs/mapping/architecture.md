@@ -254,3 +254,26 @@ Player confirms that during specimen research they retain Materials Engineer spe
 
 #### Specimen consumption clarification (2026-12-11)
 Player confirms Specimen Research does not consume specimens. Supersedes the consumption uncertainty above. Resolve specimen research production from accumulated specimen balances and applicable research multipliers, independently of ongoing specimen gain. Research investment and completion do not debit specimen balances. Infusions consume specimens; player recalls these are the only Titan-era specimen sink, but exclusivity is not yet verified. Exact balance-to-research rate formula and infusion costs remain separate mapping work.
+
+
+## Live bonus registry coverage audit (2026-12-14)
+Read-only Supabase census: 138 stats, 140 sources, 200 effects, 4 aliases, 20 evidence records and 2 aggregation profiles. Effect statuses: 171 verified, 11 candidate, 18 identified; 184 non-null formula keys, 16 null. Source statuses: 27 verified, 111 identified, 2 candidate. Stat statuses: 24 identified, 114 unmapped. 59/138 stats have at least one effect, formula key and verified effect; 79 have no linked effects. Neither effect verification percentage nor stat presence represents complete stat reconstruction or runtime evaluation. Formula families registered: power_from_level126, fixed_multiplier_on_milestone18, flat_per_purchased_level13, one_plus_rate_times_level13, one_plus_base_growth_times_level6, fixed_multiplier_on_milestone_choice6, fixed_multiplier2. Source state modes: imported120, conditional8, simulated6, static6; era: pre_titan75, titan45, unknown20. These are registry classifications, not proof all imported sources have working player-state bindings.
+
+| Target domain | Stats | Stats with formula | Effects | Formula keys | Verified effects |
+|---|---:|---:|---:|---:|---:|
+| Base |5|5|6|6|6|
+| Battle |7|4|24|24|24|
+| Compute |6|6|22|22|14|
+| Cores |4|0|0|0|0|
+| Crew |61|13|32|32|31|
+| Fleet |5|5|22|22|22|
+| Reactor |9|9|13|13|13|
+| Research |14|4|14|14|14|
+| Resource |5|4|4|4|4|
+| Synth |8|4|51|35|32|
+| Titan Array |1|1|4|4|4|
+| Veil Shift |3|1|1|1|1|
+| Void Device |5|0|0|0|0|
+| Warp |5|3|7|7|6|
+
+Synth Speed 44 registered effects/28 keys/25 verified; Fixture Creation Speed 4/4/4; Titan Damage and Max Shields each 5/5/5; Overdrive Speed 5/5/5; Compute Throughput 9/9/7; Strata Expertise Gain 3/3/1; global Specimen Gain 3/3/3; Specimen Research 5/5/5; Alignment Gain Multiplier 1/1/1. Domain is target owner, not source producer: zero Void Device or Core-owned effects does not mean no shard or core effects into other domains. Most recent indexed raw-label census is still 2026-12-06: 116 raw stat docs, 805 observations, 531 exact labels, 125 shared labels, 26 files explicitly noting missing modifiers. Not rerun across current files; no denominator for total canonical game effects. Two Battle stats were player-confirmed modifier-empty in that census. GitHub main search for registry table names and power_from_level found docs, not a shared runtime evaluator; experimental Lab has independent formula functions, not authoritative registry integration. Recommend next: refresh observational census; reconcile newly validated Compute nodes, Veil, Powercells, fixtures, modules, shards and Crew formulas with registry, stable save keys and conditions; prioritize full rate paths for Synth, Overdrive, Compute, Mastery/Adaptation and research; implement shared Decimal resolver with missing-source diagnostics and scenario deltas against a known baseline. Do not silently substitute x1 for missing effects or double-count grouped contributions. Record evidence and distinguish formula verified from state binding/runtime tested. ARCH-20 and DOC-1 descriptions still reflect early architecture/inventory stages; audit comment updates status context without closing tasks. No SQL or application changes; spreadsheet/AppsScript and wiki mechanics not re-audited for this database census.

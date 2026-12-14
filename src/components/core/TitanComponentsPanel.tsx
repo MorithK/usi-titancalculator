@@ -1,5 +1,5 @@
 
-import { useEffect, useState } from 'react'
+import { useEffect, useState, type ReactNode } from 'react'
 import { supabase } from '../../utils/supabase'
 import { formatScientific, calculateCurrentAmountExact, getEffectiveGainRate } from '../../utils/resourceMath'
 import { calculateNextLevelCost, calculateAffordableLevels, AFFORDABLE_LEVEL_LIMIT,  calculateNextMilestone,  calculateCostToLevel } from '../../utils/upgradeMath'
@@ -69,7 +69,7 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
     highestSector,
     resourceState,
     resourceRevision = 0,
-    writeGuard,
+    saveControl,
     onApplyPurchases,
     workspaceModel,
     onWorkspaceLevelChange,
@@ -87,6 +87,7 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
     resourceState?: ReturnType<typeof usePlayerResources>
     resourceRevision?: number
     writeGuard?: WriteGuard
+    saveControl?: ReactNode
     onApplyPurchases?: ApplyPurchases
     workspaceModel?: TitanPanelModel
 
@@ -238,7 +239,6 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState('')
   const [message, setMessage] = useState('')
-  const [savingSlot, setSavingSlot] = useState<number | null>(null)
   
   /**
    * Determines which Titan components are selected for purchasing.
@@ -565,135 +565,6 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
     setMessage('')
   }
 
-  async function saveSlot(slot: ComponentSlot) {
-    // Guest mode never saves directly to player tables.
-    if (
-      workspaceReadOnly ||
-      !userId ||
-      !writeGuard ||
-      savingSlot !== null
-    ) {
-      return
-    }   
-    /**
-     * Resolve the slot's configuration and currently selected component.
-     *
-     * Slot rules come from titan_slot_reference rather than
-     * relying on hard-coded slot numbers.
-     */
-    const config = slotDefinitions.find(
-      item => item.slot_number === slot.slot_number
-    )
-    
-    const definition = definitions.find(
-      item => item.core_upgrade_id === slot.core_upgrade_id
-    )
-    
-    /**
-     * Utility slots may legitimately be empty.
-     *
-     * The player can leave utilities unequipped before unlocking them
-     * or deliberately remove an equipped utility later.
-     *
-     * Empty slots must have level 0 and are exempt from the normal
-     * component compatibility and unlock checks.
-     */
-    const isEmptyUtility =
-      config?.component_type === 'Utility' &&
-      slot.core_upgrade_id === null
-    
-    /**
-     * Reject invalid component configurations before writing to Supabase.
-     *
-     * Equipped components must:
-     * - Match the physical slot's supported component type.
-     * - Meet the required sector unlock.
-     * - Have a valid non-negative integer level.
-     *
-     * Empty utility slots are permitted only at level 0.
-     */
-
-    if (
-      !config ||
-      !Number.isSafeInteger(slot.current_level) ||
-      slot.current_level < 0 ||
-      slot.current_level > 2147483647 ||
-      (isEmptyUtility && slot.current_level !== 0) ||
-      (!isEmptyUtility && (
-        !definition ||
-        highestSector < definition.sector_unlock ||
-        definition.component_type !== config.component_type
-      ))
-    ) {
-      setMessage('Invalid component configuration or level.')
-      return
-    }
-    
-    /**
-     * Each utility component may only be equipped once.
-     *
-     * Both utility slots are interchangeable, but the player cannot
-     * equip two copies of the same utility.
-     *
-     * Empty slots are ignored because multiple empty utility slots
-     * are valid.
-     *
-     * Determine utility slots from their reference definitions rather
-     * than assuming they always occupy slots 6 and 7.
-     */
-    if (
-      config.component_type === 'Utility' &&
-      slot.core_upgrade_id !== null &&
-      slots.some(other =>
-        other.slot_number !== slot.slot_number &&
-        slotDefinitions.some(otherConfig =>
-          otherConfig.slot_number === other.slot_number &&
-          otherConfig.component_type === 'Utility'
-        ) &&
-        other.core_upgrade_id === slot.core_upgrade_id
-      )
-    ) {
-      setMessage('Utilities must be unique.')
-      return
-    }
-    
-
-    if (!writeGuard.begin()) {
-      setMessage('Another save is in progress.')
-      return
-    }
-
-    setSavingSlot(slot.slot_number)
-    setMessage('')
-
-    try {
-      const { error } = await supabase.rpc(
-        "save_player_titan_layout_with_revision",
-        {
-          p_slots: [
-            {
-              slot_number: slot.slot_number,
-              core_upgrade_id: slot.core_upgrade_id,
-              current_level: slot.current_level
-            }
-          ]
-        }
-      );
-      setMessage(
-        error
-          ? `Save failed: ${error.message}`
-          : `${config.slot_name} saved.`
-      )
-    } catch (err) {
-      setMessage(
-        err instanceof Error ? err.message : 'Save failed.'
-      )
-    } finally {
-      setSavingSlot(null)
-      writeGuard.end()
-    }
-  }
-  
   function previewPurchases() {
     setMessage('')
     setPurchasePreview(null)
@@ -857,9 +728,10 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
     <section className="rounded-xl border border-slate-800
       bg-[#111827] p-6">
 
-      <h3 className="mb-2 text-lg font-semibold text-white">
-        Titan Cores & Utilities
-      </h3>
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-2">
+        <h3 className="text-lg font-semibold text-white">Titan Cores & Utilities</h3>
+        {saveControl}
+      </div>
 
       <p className="mb-5 text-sm text-slate-400">
         Configure component levels and weapon slots.
@@ -882,7 +754,6 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
                 Next Milestone
               </th>
 
-              <th></th>
             </tr>
 
             <tr>
@@ -891,7 +762,7 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
                   panelName="Titan"
                   eligibleCount={eligibleSlots.length}
                   selectedCount={selectedSlots.length}
-                  disabled={savingSlot !== null || (workspaceReadOnly && !onWorkspacePreviewPurchases)}
+                  disabled={(workspaceReadOnly && !onWorkspacePreviewPurchases)}
                   onToggle={toggleAllSlots}
                 />
               </th>
@@ -908,7 +779,6 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
               <th className="pb-3 text-right">Remaining</th>
               <th className="pb-3 text-right">Time to Afford</th>
 
-              <th className="pb-3"></th>
             </tr>
           </thead>       
 
@@ -1063,8 +933,7 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
 
                       // Only valid, unlocked components are eligible.
                       locked ||
-                      !validLevel ||
-                      savingSlot !== null
+                      !validLevel 
                     }
                     onChange={() => toggleSlot(slot.slot_number)}
                     aria-label={`Select ${config.slot_name} for purchase`}
@@ -1089,7 +958,6 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
                        */
                       value={slot.core_upgrade_id ?? ''}
                       disabled={
-                        savingSlot !== null ||
                         (workspaceReadOnly && !onWorkspaceEquipmentChange)
                       }                      
                       onChange={event => {
@@ -1160,8 +1028,6 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
                           slot.core_upgrade_id === null ||
 
                           // Prevent edits during an authenticated save.
-                          savingSlot !== null ||
-
                           // Locked components cannot be edited.
                           locked ||
 
@@ -1315,24 +1181,6 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
                       : '—'}
                   </td>
                 
-                {/* Save Button */}  
-                  <td className="py-3 pl-4 text-right">
-                    <button
-                      type="button"
-                      disabled={
-                        workspaceReadOnly ||
-                        savingSlot !== null || 
-                        locked}
-                      onClick={() => void saveSlot(slot)}
-                      className="rounded-md bg-cyan-500 px-4 py-2
-                        font-medium text-slate-950
-                        hover:bg-cyan-400 disabled:opacity-50"
-                    >
-                      {savingSlot === slot.slot_number
-                        ? 'Saving...'
-                        : 'Save'}
-                    </button>
-                  </td>
                 </tr>
               )
             })}
@@ -1347,7 +1195,6 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
             selectedSlots.length === 0 ||
             resourcesLoading ||
             !!resourcesError ||
-            savingSlot !== null ||
             (workspaceReadOnly &&
               !onWorkspacePreviewPurchases)
           }

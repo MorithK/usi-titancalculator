@@ -71,3 +71,7 @@ Screenshots show the older completed research layout with Applied items such as 
 
 ### Fundamental Module Slot threshold confirmation (2026-12-12 local)
 Screenshot 042928 confirms Fundamental Research Module Slot at 1e103, completed, granting +1 Active Module Slot per preceding live breakdown. Also shows completed Resistance Rate and Synth Speed at 1e104 each, Titan Shields, Veil Fragment Gain and Warp Charge Speed at 1e105 each. Fundamental Research rate 1.99e102/s at capture. Exact save identifier and latter five reward magnitudes not established by this screenshot. No SQL/application changes.
+
+
+### U170 AF research mixed run checkpoint (025400 save, 2026-12-14 UTC)
+Paired 015917→025400 saves (3272.873s). Eight Applied and eight Fundamental records amount_have0→1. Applied: ARAlignmentGain3 (1e115); ARTitanComputeThroughput4, ARTitanCapitalResourceGain4 (1e116 each); ARTitanDamage4, ARTitanODSpeed4, ARFixtureSpeed4 (1e117 each); ARTitanSpecimenResearch4, ARStrataExpertiseGain4 (1e118 each). Fundamental: FRTitanDiscplineScalingDelay4 (1e115); FRTitanVeilFragmentGain4, FRTitanWarpSpeed4 (1e116 each); FRTitanResiduumGain5, FRAdaptationSpeed5, FRTitanAcclimationRate5 (1e117 each); FRTitanSynthSpeed5, FRTitanMaxShields5 (1e118 each). Parenthetical amounts are saved resources_in rounded to nominal scientific values, not independently measured cost formulas. ResearchArea focus AllResearch at both endpoints. Mixed focus; no isolated research rate validation.

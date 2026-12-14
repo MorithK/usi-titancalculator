@@ -47,6 +47,9 @@ export async function loadCloudPlayerSnapshot(
   }
 
   const userId = auth.user.id;
+  const initial = await supabase.from('player_saves').select('save_revision::text').eq('user_id', userId).maybeSingle();
+  if (initial.error) throw new Error(initial.error.message);
+  if (!initial.data) throw new Error('Import a game save first.');
 
   const [
     definitions,
@@ -286,6 +289,13 @@ export async function loadCloudPlayerSnapshot(
   };
 
   const snapshot = buildCloudPlayerSnapshot(input);
+  const final = await supabase.from("player_saves").select("save_revision::text").eq("user_id", userId).maybeSingle();
+  if (final.error) throw new Error(final.error.message);
+  const revision = String(initial.data.save_revision);
+  if (!/^\d+$/.test(revision) || String(final.data?.save_revision) !== revision) {
+    throw new Error("Cloud data changed while loading. Retry the cloud load.");
+  }
+  snapshot.cloudCheckpoint = { userId, revision };
 
   // Temporary diagnostic for authenticated restoration.
   console.log("Restored Crew points:", snapshot.crewPoints);

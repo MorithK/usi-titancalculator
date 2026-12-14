@@ -1,5 +1,6 @@
 
 import { supabase } from "@/utils/supabase";
+import { rateForImport } from "@/lib/workspace/core/resourceImportRate";
 import type { MappedResource } from "./resourceMapping";
 import type { ImportedProgression } from "./extractors/progression";
 import type { ImportedTitanComponent } from "./extractors/titanComponents";
@@ -78,7 +79,7 @@ export async function importPlayerSnapshot(
   const payload = resources.map(resource => ({
     game_resource_key: resource.gameResourceKey,
     resource_amt: resource.amount,
-    resource_gain_rate: resource.perSecond,
+    resource_gain_rate: rateForImport(resource, progression.currentRegionId),
   }));
 
   const progressionPayload = {

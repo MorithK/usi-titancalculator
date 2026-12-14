@@ -19,7 +19,8 @@ export interface WorkspaceContextValue {
   /** Creates a workspace from imported game data. */
   loadSnapshot: (
     snapshot: PlayerSnapshot,
-    source: WorkspaceSource
+    source: WorkspaceSource,
+    onlyIfEmpty?: boolean
   ) => void;
 
   /** Applies an immutable simulated-state update. */

@@ -17,6 +17,23 @@ export interface SplicedAspect {
   upgradeLevels: Record<string, number>;
 }
 
+export interface CrewAdaptation {
+  saveKey: string;
+  level: number;
+  progress: string;
+  selected: boolean;
+}
+export interface SplicedCrewDetails {
+  automationFocus: number;
+  aspectPriority: number;
+  autoReapply: boolean;
+  autoInfusion: boolean;
+  autoCheapestAdaptation: boolean;
+  highestCorruption: number;
+  adaptationTier: number;
+  aspectOrder: string[];
+  adaptations: CrewAdaptation[];
+}
 export interface SplicedCrewMember {
   id: number;
   saveKey: string;
@@ -24,6 +41,7 @@ export interface SplicedCrewMember {
   active: boolean;
   selectedAspect: string | null;
   aspects: SplicedAspect[];
+  details?: SplicedCrewDetails;
 }
 
 const MEMBERS = [
@@ -152,6 +170,30 @@ export function extractSplicedCrew(
       );
     }
 
+    const detailFields = ["automation_mode","automation_aspect_priority","auto_reapply_upgrades",
+      "auto_purchase_infusion","auto_cheapest_adaptation","highest_corruption","aspects_order","adaptation_upgrades"];
+    let details: SplicedCrewDetails | undefined;
+    if (detailFields.every(key => data[key] !== undefined) && splice.adaptation_tier !== undefined) {
+      const order = data.aspects_order;
+      if (!Array.isArray(order) || !order.every(name => typeof name === "string")) {
+        throw new Error("Invalid Crew aspect order: " + path);
+      }
+      details = {
+        automationFocus: integer(data.automation_mode, path+".automation_mode"),
+        aspectPriority: integer(data.automation_aspect_priority, path+".automation_aspect_priority"),
+        autoReapply: boolean(data.auto_reapply_upgrades,path+".auto_reapply_upgrades"),
+        autoInfusion: boolean(data.auto_purchase_infusion,path+".auto_purchase_infusion"),
+        autoCheapestAdaptation: boolean(data.auto_cheapest_adaptation,path+".auto_cheapest_adaptation"),
+        highestCorruption: integer(data.highest_corruption,path+".highest_corruption"),
+        adaptationTier: integer(splice.adaptation_tier,"Splice.adaptation_tier"),
+        aspectOrder: [...order],
+        adaptations: Object.entries(object(data.adaptation_upgrades,path+".adaptation_upgrades")).map(([saveKey,raw])=>{
+          const a=object(raw,path+".adaptation_upgrades."+saveKey);
+          return {saveKey,level:integer(a.amount_have,saveKey+".amount_have"),
+            progress:decimal(a.progress,saveKey+".progress"),selected:boolean(a.active,saveKey+".active")};
+        })
+      };
+    }
     const selectedAspect = data.selected_aspect;
 
     return {
@@ -167,7 +209,8 @@ export function extractSplicedCrew(
           ? selectedAspect
           : null,
 
-      aspects: extractedAspects
+      aspects: extractedAspects,
+      ...(details ? {details} : {})
     };
   });
 }

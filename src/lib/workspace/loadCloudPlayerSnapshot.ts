@@ -24,6 +24,7 @@ import {
 } from "./cloudSnapshotAdapter";
 
 import { isResourceActive } from "./core/resourceActivity";
+import { restoreSplicedCrew } from "./cloudSplicedCrewAdapter";
 
 /**
  * Loads an authenticated player's current cloud state
@@ -161,7 +162,10 @@ export async function loadCloudPlayerSnapshot(
         highest_humanity_cutoff,
         highest_corruption_cutoff,
         humanity_auto_purchase,
-        corruption_auto_purchase
+        corruption_auto_purchase,
+        last_update,
+        spliced_crew,
+        spliced_crew_imported_at
       `)
       .eq("user_id", userId)
       .maybeSingle(),
@@ -289,6 +293,13 @@ export async function loadCloudPlayerSnapshot(
   };
 
   const snapshot = buildCloudPlayerSnapshot(input);
+  try {
+    snapshot.splicedCrew = await restoreSplicedCrew(userId, crewPointStateResult.data,
+      snapshot.crewPoints, definitions.crewPoints, snapshot.progression);
+  } catch (cause) {
+    // A missing or malformed optional Crew snapshot must not block Core restoration.
+    console.warn('Unable to restore Spliced Crew:', cause instanceof Error ? cause.message : 'Unknown error');
+  }
   const final = await supabase.from("player_saves").select("save_revision::text").eq("user_id", userId).maybeSingle();
   if (final.error) throw new Error(final.error.message);
   const revision = String(initial.data.save_revision);
@@ -297,13 +308,5 @@ export async function loadCloudPlayerSnapshot(
   }
   snapshot.cloudCheckpoint = { userId, revision };
 
-  // Temporary diagnostic for authenticated restoration.
-  console.log("Restored Crew points:", snapshot.crewPoints);
-  
-  console.table(
-    snapshot.resources.filter(
-      resource => resource.resourceType === "Crew Point"
-    )
-  );
-  
-  return snapshot;}
+  return snapshot;
+}

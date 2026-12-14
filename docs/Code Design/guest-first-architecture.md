@@ -159,3 +159,15 @@ This is an incremental migration order, not a promise that existing unfinished d
 MewBoard **USI-Titan Calculator / Platform Architecture** is the implementation tracker. Existing issues retain their history; new shared-Core and domain-state work items are linked through this document. Track completion based on tested acceptance, not just rendered UI.
 
 **This document is architecture guidance only. It does not modify application code or Supabase SQL.**
+
+
+## Save History and private player notes (2026-12-14)
+
+Product direction: prioritize a usable current-state view and feedback from early users before expanding simulation/optimization. At the player's request, implementation changes may be made directly for the current delivery work.
+
+- Save History is collapsed by default, with a count, one newest-first selector, selected metadata beneath, and notes beside it (stacked on narrow screens). Archive strings are loaded only by the explicit Load for Preview action; selection does not alter the active workspace or cloud save.
+- Fetch archive metadata in pages, excluding the raw export string. Retain selected record across refresh when present; otherwise select the newest available archive.
+- Optional player_notes (nullable text, 2000 characters) lives on player_save_history, not player_saves. Existing archives have null notes. Authenticated users can edit or explicitly clear the notes on their own archive. RLS and restricted column grants retain ownership; guest imports do not access private history.
+- Migration add_private_save_history_notes adds the column/check, grants UPDATE on that column only, and introduces SECURITY INVOKER import_player_snapshot_with_notes. The new RPC delegates to the existing Crew-aware transactional importer and updates notes by returned history_id and auth.uid() within the same transaction. Legacy RPCs remain unchanged. An identical export reuses its archive; a nonblank submitted note updates it, while an empty note preserves the existing description. Edit Notes in history explicitly clears it if desired.
+- Archived name/notes are restored with the export text; a new import clears stale archived metadata, successful apply and Clear reset the draft. Loading an archived export disables import controls to avoid conflicting decode/apply actions.
+- Database readback: 18 pre-existing archives retained; zero notes populated by migration. Guest SELECT/RPC execution denied; authenticated note update and new RPC granted. Rollback-only unrelated-account RLS check passed. Live browser import/reload and mobile layout review remain to be performed.

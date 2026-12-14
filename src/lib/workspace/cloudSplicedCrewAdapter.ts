@@ -38,6 +38,21 @@ export function validateSplicedCrewSnapshot(value:unknown):SplicedCrewMember[] {
       names.add(a.name);
     }
     if (!names.has("Discipline")) throw Error("Missing stored Discipline aspect.");
+    if (member.details !== undefined) {
+      const d = obj(member.details);
+      if (!["automationFocus","aspectPriority","highestCorruption","adaptationTier"].every(k=>integer(d[k])) ||
+          !["autoReapply","autoInfusion","autoCheapestAdaptation"].every(k=>typeof d[k]==="boolean") ||
+          !Array.isArray(d.aspectOrder) || !d.aspectOrder.every(n=>typeof n==="string") ||
+          !Array.isArray(d.adaptations)) throw Error("Invalid stored Crew details.");
+      const keys = new Set<string>();
+      for (const rawAdaptation of d.adaptations) {
+        const a = obj(rawAdaptation);
+        if (typeof a.saveKey !== "string" || !a.saveKey || keys.has(a.saveKey) ||
+            !integer(a.level) || !decimal(a.progress) || typeof a.selected !== "boolean")
+          throw Error("Invalid stored Adaptation.");
+        keys.add(a.saveKey);
+      }
+    }
   }
   return (value as SplicedCrewMember[]).slice().sort((a,b)=>a.id-b.id);
 }
@@ -66,10 +81,11 @@ export async function restoreSplicedCrew(
   progression:{currentRegionId:number;currentSectorId:string;currentSector:number}
 ):Promise<SplicedCrewMember[]|null> {
   if (!state) return null;
-  if (hasCurrentSplicedSnapshot(state)) return validateSplicedCrewSnapshot(state.spliced_crew);
-  if (!state.last_update || !points) return null;
+  const persisted = hasCurrentSplicedSnapshot(state) ? validateSplicedCrewSnapshot(state.spliced_crew) : null;
+  if (persisted?.every(member=>member.details)) return persisted;
+  if (!state.last_update || !points) return persisted;
   const importedAt = Date.parse(state.last_update);
-  if (!Number.isFinite(importedAt)) return null;
+  if (!Number.isFinite(importedAt)) return persisted;
   const {data,error}=await supabase.from("player_save_history")
     .select("id,import_string")
     .eq("user_id",userId)
@@ -77,14 +93,23 @@ export async function restoreSplicedCrew(
     .lte("imported_at",state.last_update)
     .order("imported_at",{ascending:false})
     .limit(2);
-  if (error) throw Error(error.message);
-  if (data?.length !== 1) return null;
+  if (error) { if (persisted) return persisted; throw Error(error.message); }
+  if (data?.length !== 1) return persisted;
+  try {
   const save = await decodeUSISave(data[0].import_string);
   const archivePoints = extractCrewPointUpgrades(save,definitions);
-  if (JSON.stringify(archivePoints) !== JSON.stringify(points)) return null;
+  if (JSON.stringify(archivePoints) !== JSON.stringify(points)) return persisted;
   const p = extractProgression(save);
   if (p.currentRegionId !== progression.currentRegionId ||
       p.currentSector !== progression.currentSector ||
-      p.currentSectorId !== progression.currentSectorId) return null;
-  return validateSplicedCrewSnapshot(extractSplicedCrew(save));
+      p.currentSectorId !== progression.currentSectorId) return persisted;
+  const recovered = validateSplicedCrewSnapshot(extractSplicedCrew(save));
+  if (!persisted) return recovered;
+  // Only enrich existing snapshots when the original member and aspect state agrees.
+  const stable = (v:unknown):string => Array.isArray(v) ? "["+v.map(stable).join(",")+"]" : v && typeof v==="object" ? "{"+Object.entries(v).filter(([k])=>k!=="details").sort(([a],[b])=>a.localeCompare(b)).map(([k,x])=>JSON.stringify(k)+":"+stable(x)).join(",")+"}" : JSON.stringify(v) ?? "undefined";
+  return stable(persisted) === stable(recovered) ? recovered : persisted;
+  } catch (cause) {
+    if (persisted) return persisted;
+    throw cause;
+  }
 }

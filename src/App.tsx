@@ -21,6 +21,8 @@ export default function App() {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
   const [error, setError] = useState('')
+  const [loginPending, setLoginPending] = useState(false)
+  const loginLock = useRef(false)
   const [highestSector, setHighestSector] = useState(150)
   const [savedRegion, setSavedRegion] = useState(1)
   const [resourceRevision, setResourceRevision] = useState(0)
@@ -171,15 +173,22 @@ export default function App() {
     }, [userId])
 
     async function handleLogin() {
+      if (loginLock.current || !email.trim() || !password) return
+      loginLock.current = true
+      setLoginPending(true)
       setError('')
-
-      const { error } = await supabase.auth.signInWithPassword({
-        email,
-        password
-      })
-
-      if (error) {
-        setError(error.message)
+      try {
+        const { error } = await supabase.auth.signInWithPassword({
+          email: email.trim(),
+          password
+        })
+        if (error) setError(error.message)
+        else setPassword('')
+      } catch (cause) {
+        setError(cause instanceof Error ? cause.message : 'Unable to sign in.')
+      } finally {
+        loginLock.current = false
+        setLoginPending(false)
       }
     }
   
@@ -256,7 +265,18 @@ export default function App() {
         <AppShell
           guest
           initialSection="saveImport"
-    
+          guestLogin={
+            <Login
+              email={email}
+              password={password}
+              error={error}
+              pending={loginPending}
+              onEmailChange={setEmail}
+              onPasswordChange={setPassword}
+              onLogin={handleLogin}
+            />
+          }
+
           sections={{
             /**
             * Account access remains available without forcing
@@ -266,14 +286,18 @@ export default function App() {
             * existing guest workspace.
             */
             overview: (
-              <Login
-                email={email}
-                password={password}
-                error={error}
-                onEmailChange={setEmail}
-                onPasswordChange={setPassword}
-                onLogin={handleLogin}
-              />
+              <section className="rounded-xl border border-slate-800 bg-[#111827] p-6">
+                <h3 className="font-semibold text-white">Guest Workspace</h3>
+                <p className="mt-2 text-sm text-slate-400">
+                  {workspace
+                    ? 'A game save is loaded in your local calculator workspace.'
+                    : 'Import a game save from Save Game Import to view your progression.'}
+                </p>
+                <p className="mt-2 text-sm text-slate-400">
+                  You can use the calculator without an account. Log in using the header
+                  to access your cloud saves and save history.
+                </p>
+              </section>
             ),
     
             /**

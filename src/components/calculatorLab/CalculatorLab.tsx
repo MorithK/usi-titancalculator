@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import BonusResolverPanel from './BonusResolverPanel'
 import { calculate } from '@/lib/calculatorLab/engine.mjs'
 import { decodeUSISave } from '@/lib/saveImport/decoder'
 import type { USIDecodedSave } from '@/lib/saveImport/types'
@@ -104,9 +105,11 @@ export default function CalculatorLab({initial='focus'}:{initial?:string}) {
   {status&&<p role="status" className="rounded-md border border-slate-700 bg-slate-900 px-4 py-3 text-sm text-cyan-200">{status}</p>}
   <div className="grid gap-4 xl:grid-cols-[220px_minmax(0,1fr)]">
    <nav aria-label="Calculators" className={cardClass+' space-y-4 self-start'}>
+    <button type="button" className={'w-full rounded-md px-3 py-2 text-left text-sm '+(selected==='bonus-resolver'?'bg-cyan-400/10 text-cyan-200':'text-slate-300 hover:bg-slate-800')} onClick={()=>setSelected('bonus-resolver')}>Bonus resolver</button>
     {groups.map(group=><div key={group}><p className="mb-1 text-[11px] font-semibold uppercase tracking-wider text-slate-500">{group}</p><div className="grid grid-cols-2 gap-1 xl:grid-cols-1">{panels.filter(p=>p.group===group).map(p=><button type="button" key={p.id} aria-current={selected===p.id?'page':undefined} onClick={()=>{setSelected(p.id);setStatus('')}} className={'rounded-md px-3 py-2 text-left text-sm '+(selected===p.id?'bg-cyan-400/10 text-cyan-200':'text-slate-300 hover:bg-slate-800')}>{p.name}</button>)}</div></div>)}
    </nav>
    <main className="min-w-0 space-y-4">
+    {selected==='bonus-resolver'?<BonusResolverPanel save={save}/>:<>
     <div className={cardClass}><div className="flex flex-wrap items-center justify-between gap-2"><h2 className="text-xl font-semibold text-white">{panel.name}</h2><span className="rounded bg-slate-800 px-2 py-1 text-xs text-slate-300">{panel.confidence}</span></div><p className="mt-2 text-sm text-slate-300">{panel.description}</p><p className="mt-2 text-xs leading-relaxed text-amber-200/90">{panel.limits}</p></div>
     <div className="grid gap-4 2xl:grid-cols-2">
      <section className={cardClass+' min-w-0 space-y-4'}>
@@ -121,6 +124,7 @@ export default function CalculatorLab({initial='focus'}:{initial?:string}) {
      <section className={cardClass+' min-w-0'} aria-live="polite"><h3 className="mb-3 font-semibold text-white">Projected results</h3>{error?<p className="text-sm text-rose-300">{error}</p>:<div className="divide-y divide-slate-800">{results.map((r,i)=><div key={r.label+i} className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 py-2.5"><span className="text-sm text-slate-400">{r.label}</span><strong className="break-all font-mono text-sm text-cyan-200">{fmt(r.value,r.unit)}</strong></div>)}</div>}</section>
     </div>
     {compare.length>0&&<section className={cardClass}><h3 className="font-semibold">Comparison: {current.mode==='quantity'?'pre-master first':'produce only to demand'}</h3><p className="mb-3 text-xs text-slate-400">Independent alternative from the same initial state, excluding upstream work.</p><div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">{compare.filter(r=>['Final mastery','Crafts','Produced units','Surplus over requested quantity','Ideal slot-work ETA','Primary inputs'].includes(r.label)).map(r=><div key={r.label} className="rounded-lg border border-slate-800 p-3"><div className="text-xs text-slate-400">{r.label}</div><div className="mt-1 break-all font-mono text-lg text-cyan-200">{fmt(r.value,r.unit)}</div></div>)}</div></section>}
+    </>}
    </main>
   </div>
   <footer className="text-xs leading-relaxed text-slate-500">Prototype based on project game documentation. Editable example inputs are not authoritative reference data. Supabase remains the source of record; this experiment does not create a competing persistence layer.</footer>

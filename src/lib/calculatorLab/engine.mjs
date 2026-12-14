@@ -7,6 +7,7 @@ export function calculate(id, input) {
  const sum=(base,g,count)=>g===1?base*count:base*Math.expm1(count*Math.log(g))/(g-1);
  const penalty=(e,c)=>Math.min(1,(e/c)**7);
  switch(id){
+ case "chain": return planRecipes(input);
  case "resource":{const stock=n("stock"),rate=n("rate"),cost=positive("cost"),growth=n("growth",1,1e10),count=l("count");const total=sum(cost,growth,count);add("Total requirement",total);add("Additional resources",Math.max(0,total-stock));add("Time to afford",eta(total-stock,rate),"s");add("Immediately affordable levels",Array.from({length:count},(_,i)=>i+1).filter(i=>sum(cost,growth,i)<=stock).length);break}
  case "stats":{const raw=String(input.extract??"");const base=raw.match(/^Base:\s*([\d.eE+-]+)\s*$/m);if(!base)throw Error("Paste a complete game stat extract with Base:");let flat=0,mult=1,mode="",factors=0;for(const line of raw.split(/\r?\n/)){if(line.trim()==="Flat Value Additions")mode="flat";else if(line.trim()==="Multiplicative Multipliers")mode="mult";else if(/^Total |^Stat Total:/.test(line))continue;else if(mode==="flat"){const m=line.match(/:\s*([+-][\d.eE+-]+)\s*$/);if(m)flat+=Number(m[1])}else if(mode==="mult"){const m=line.match(/:\s*x([\d.eE+-]+)\s*$/);if(m){mult*=Number(m[1]);factors++}}}const result=(Number(base[1])+flat)*mult;const reported=[...raw.matchAll(/^Stat Total:\s*([\d.eE+-]+)\s*$/gm)].at(-1);add("Base + flat",Number(base[1])+flat);add("Grouped factors",factors);add("Multiplier",mult,"×");add("Reconstructed stat",result);if(reported){add("Game stat",Number(reported[1]));if(Number(reported[1])!==0)add("Difference",(result/Number(reported[1])-1)*100,"%")}break}
  case "focus":{const base=positive("base"),rate=positive("rate"),duration=n("duration"),factor=positive("factor"),setup=n("setup");const usable=Math.max(0,duration-setup);add("Current output",rate*duration);add("Focused output",rate*factor*usable);add("Focused stat",base*factor);add("Relative output",duration?factor*usable/duration:0,"×");add("Break-even session",factor>1?setup*factor/(factor-1):setup===0&&factor===1?0:Infinity,"s");break}
@@ -23,4 +24,36 @@ export function calculate(id, input) {
  case "research":{const cost=positive("cost"),progress=n("progress"),rate=n("rate"),factor=positive("factor"),count=l("count",1000),per=positive("per");add("Remaining work",Math.max(0,cost-progress));add("Current ETA",eta(cost-progress,rate),"s");add("Focused ETA",eta(cost-progress,rate*factor),"s");add("Combined research effect",per**count,"×");add("Next completed upgrade relative effect",per,"×");break}
  default:throw Error("Unknown calculator");
  }return rows;
+}
+
+function planRecipes(input) {
+ const speed=Number(input.speed),slots=Number(input.slots);
+ if(!Number.isFinite(speed)||speed<=0||!Number.isInteger(slots)||slots<1||slots>4)throw Error("Enter positive Synth Speed and 1–4 slots");
+ const recipes=input.recipes??{},stocks=input.stocks??{},infinite=new Set(input.infinite??[]);
+ if(!Object.keys(recipes).length)throw Error("Decode a save first to use its recipe graph.");
+ const balances=new Map(),counts=new Map(),blocked=new Set(),path=new Set();let work=0;
+ const balance=(key)=>balances.has(key)?balances.get(key):Math.max(0,Number(stocks[key]??0));
+ function consume(key,qty){
+  if(!Number.isSafeInteger(qty)||qty<0)throw Error("Material demand exceeds safe integer range for "+key);
+  if(infinite.has(key)||qty===0)return;
+  const avail=balance(key);if(!Number.isFinite(avail))throw Error("Invalid stock for "+key);
+  const fromStock=Math.min(avail,qty);balances.set(key,avail-fromStock);
+  const missing=qty-fromStock;if(missing<=0)return;
+  const recipe=recipes[key];
+  if(!recipe||recipe.locked||!/T(18|19|20)$/.test(key)){blocked.add(key+" · "+(recipe?.locked?"locked":"no supported recipe")+" · missing "+missing);return}
+  if(path.has(key))throw Error("Cyclic recipe dependency: "+key);
+  const output=1+Number(recipe.result_amount??0),costs=recipe.cost??[],time=Number(costs.find(c=>c.resource==="Time")?.amount);
+  if(!Number.isFinite(time)||time<=0||!Number.isSafeInteger(output)||output<=0)throw Error("Unsupported recipe data for "+key);
+  const crafts=Math.ceil(missing/output);if(!Number.isSafeInteger(crafts))throw Error("Too many crafts for "+key);
+  path.add(key);for(const c of costs){if(c.resource!=="Time")consume(String(c.resource),crafts*Number(c.amount))}path.delete(key);
+  counts.set(key,(counts.get(key)??0)+crafts);work+=crafts*time;balances.set(key,balance(key)+crafts*output-missing);
+ }
+ const lines=String(input.targets??"").split(/\r?\n/).filter(x=>x.trim());
+ if(!lines.length)throw Error("Enter one or more recipe targets.");
+ for(const line of lines){const m=line.match(/^\s*([A-Za-z0-9_]+)\s*:\s*(\d+)\s*$/);if(!m)throw Error("Use recipe ID: quantity on each line.");consume(m[1],Number(m[2]))}
+ const out=[{label:"Plan status",value:blocked.size?"Blocked — partial work only":"All requirements currently obtainable",unit:""},{label:"Distinct recipes to craft",value:counts.size,unit:""},{label:"Total planned crafts",value:[...counts.values()].reduce((a,b)=>a+b,0),unit:""},{label:"Total work at current mastery",value:work,unit:""}];
+ if(!blocked.size)out.push({label:"Ideal aggregate slot-work ETA",value:work/speed/slots,unit:"s"});
+ for(const b of blocked)out.push({label:"Blocker",value:b,unit:""});
+ for(const [key,qty] of counts)out.push({label:key+" · crafts",value:qty,unit:""});
+ return out;
 }

@@ -1,5 +1,9 @@
 
 import { useEffect, useMemo, useState } from "react";
+import { Save } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { persistCoreWorkspace } from "@/lib/workspace/core/saveCoreWorkspace";
+import type { WriteGuard } from "@/utils/writeGuard";
 import { usePlayerWorkspace } from "@/hooks/usePlayerWorkspace";
 import type { PlayerSnapshot } from "@/types/playerWorkspace";
 import WorkspaceResourceRow from "@/components/core/WorkspaceResourceRow";
@@ -51,7 +55,7 @@ interface PendingGuestPurchase {
  *
  * No authenticated data or database writes are used.
  */
-export default function WorkspaceCorePanel() {
+export default function WorkspaceCorePanel({ userId, writeGuard, writing = false, onSaved }: { userId?: string; writeGuard?: WriteGuard; writing?: boolean; onSaved?: (regionId:number) => void } = {}) {
 
   const {
     workspace,
@@ -103,6 +107,8 @@ export default function WorkspaceCorePanel() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
   const [message, setMessage] = useState<string | null>(null);
+  const [saveMessage, setSaveMessage] = useState<string | null>(null);
+  const [saveError, setSaveError] = useState<string | null>(null);
 
   /**
    * Load the public upgrade definitions once.
@@ -163,7 +169,23 @@ export default function WorkspaceCorePanel() {
    * workspace checkpoint or invalidating purchase previews.
    */
   const displaySnapshot = useMemo(() => {
-    if (!snapshot) return null;
+    async function handleSaveCore() {
+    if (!userId || !workspace || !writeGuard || writing || !writeGuard.begin()) return;
+    setSaveError(null);
+    setSaveMessage(null);
+    try {
+      const saved = await persistCoreWorkspace(workspace, userId);
+      commitPreparedPurchase(workspace, saved);
+      setPurchasePreview(null);
+      setPendingPurchase(null);
+      onSaved?.(saved.simulatedState.farmingRegionId);
+      setSaveMessage('Core workspace saved to your account.');
+    } catch (cause) {
+      setSaveError(cause instanceof Error ? cause.message : 'Unable to save Core workspace.');
+    } finally { writeGuard.end(); }
+  }
+
+  if (!snapshot) return null;
 
     const asOfMs = snapshot.resourcesAsOfMs;
 
@@ -526,8 +548,17 @@ export default function WorkspaceCorePanel() {
     setError(null);
   }
 
+  const canSave = workspace?.importedBaseline.cloudCheckpoint?.userId === userId;
+  const saveControl = userId ? (
+    <Button type="button" disabled={writing || !canSave || pendingPurchase !== null}
+      title={canSave ? 'Save all Core levels, equipment, resources and farming region' : 'Load or import your cloud workspace first'}
+      onClick={() => void handleSaveCore()} className="bg-cyan-500 text-slate-950 hover:bg-cyan-400">
+      <Save className="size-4" aria-hidden="true" /> {writing ? 'Saving…' : 'Save'}
+    </Button>
+  ) : null;
+
   return (
-    <section className="space-y-4 rounded-lg border
+    <fieldset disabled={writing} className="min-w-0 space-y-4 rounded-lg border
       border-slate-700 p-4">
       
       {/* Active farming region for the guest calculator. */}
@@ -629,6 +660,7 @@ export default function WorkspaceCorePanel() {
       
       {titanModel && (
         <TitanComponentsPanel
+          saveControl={saveControl}
           workspaceModel={titanModel}
           highestSector={
             snapshot.progression.regions.find(
@@ -648,6 +680,7 @@ export default function WorkspaceCorePanel() {
       )}
       <WorkspaceCrewPanel 
         definitions={definitions}
+        saveControl={saveControl}
         displaySnapshot={displaySnapshot ?? snapshot}
        />
       <WorkspaceChangesPanel />
@@ -656,6 +689,12 @@ export default function WorkspaceCorePanel() {
           {error}
         </p>
       )}
-    </section>
+      {userId && <div className="space-y-1 text-xs text-slate-400">
+        Either Save button persists both Core panels, resource balances and farming region.
+        {!canSave && <p>Load or import your cloud workspace before saving.</p>}
+      </div>}
+      {saveMessage && <p role="status" className="text-sm text-green-400">{saveMessage}</p>}
+      {saveError && <p role="alert" className="text-sm text-red-400">{saveError}</p>}
+    </fieldset>
   );
 }

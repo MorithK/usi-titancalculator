@@ -68,6 +68,7 @@ export default function SaveImportPanel({
   const [archivedName, setArchivedName] = useState<string | null>(null);
   const [reintegrationCount, setReintegrationCount] = useState<number | null>(null);
   const [historyRefresh, setHistoryRefresh] = useState(0);
+  const [archiveLoading, setArchiveLoading] = useState(false);
 
   /**
    * Changes the calculator's simulated farming region.
@@ -142,7 +143,7 @@ export default function SaveImportPanel({
     // Place the archived string into the normal import field.
     setExportString(archivedString);
     setPlayerNotes(entry.player_notes ?? "");
-    setArchivedName(entry.label);
+    setArchivedName(entry.label ?? "");
   
     // Discard the previous preview and its derived metadata.
     setSave(null);
@@ -396,7 +397,7 @@ if (upgrades) {
         setReintegrationCount(reintegrations);
         
         setSaveName(
-          archivedName ?? suggestSaveHistoryName(
+          archivedName || suggestSaveHistoryName(
             decoded,
             extractedProgression,
             reintegrations
@@ -651,7 +652,8 @@ async function handleApplyImport() {
       {onApplyResourceImport && (
         <SaveHistoryPanel
           refreshKey={historyRefresh}
-          disabled={loading || importing}
+          disabled={loading || importing || archiveLoading}
+          onArchiveLoadingChange={setArchiveLoading}
           onSelect={handleSelectArchivedSave}
         />
       )}
@@ -701,7 +703,7 @@ async function handleApplyImport() {
           rows={5}
           spellCheck={false}
           autoComplete="off"
-          disabled={loading || importing}
+          disabled={loading || importing || archiveLoading}
           className="w-full resize-y rounded-lg border border-slate-700
             bg-slate-900 p-3 font-mono text-xs text-slate-200
             placeholder:text-slate-600 focus:border-cyan-400
@@ -719,7 +721,7 @@ async function handleApplyImport() {
               placeholder="e.g. Before reintegration, Synth focus, or testing a new build"
               rows={5}
               maxLength={MAX_SAVE_NOTES_LENGTH}
-              disabled={loading || importing}
+              disabled={loading || importing || archiveLoading}
               className="w-full resize-y rounded-lg border border-slate-700 bg-slate-900 p-3 text-sm text-slate-200 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
             />
             <span className="block text-xs font-normal text-slate-400">
@@ -732,7 +734,7 @@ async function handleApplyImport() {
       <div className="flex justify-end gap-2">
         <Button
           variant="outline"
-          disabled={loading || importing || (!exportString && !playerNotes)}
+          disabled={loading || importing || archiveLoading || (!exportString && !playerNotes)}
           onClick={() => {
             setExportString("");
             setPlayerNotes("");
@@ -757,7 +759,7 @@ async function handleApplyImport() {
         </Button>
 
         <Button
-          disabled={loading || importing || !exportString.trim()}
+          disabled={loading || importing || archiveLoading || !exportString.trim()}
           onClick={() => void handleImport()}
         >
           {loading ? "Decoding..." : "Decode & Preview"}
@@ -938,7 +940,7 @@ async function handleApplyImport() {
 
             <Button
               variant="outline"
-              disabled={importing}
+              disabled={importing || archiveLoading}
               onClick={() => {
                 setSave(null);
                 setMapping(null);
@@ -962,7 +964,7 @@ async function handleApplyImport() {
             {/* Apply to account or load into guest workspace. */}
             <Button
             disabled={
-              importing ||
+              importing || archiveLoading ||
               !mapping ||
               !progression ||
               mapping.mapped.length === 0 ||
@@ -1184,7 +1186,7 @@ async function handleApplyImport() {
 
           <Button
             variant="outline"
-            disabled={importing}
+            disabled={importing || archiveLoading}
             onClick={() => {
               setSave(null);
               setMapping(null);
@@ -1208,7 +1210,7 @@ async function handleApplyImport() {
           {/* Apply to account or load into guest workspace. */}
           <Button
           disabled={
-            importing ||
+            importing || archiveLoading ||
             !mapping ||
             !progression ||
             mapping.mapped.length === 0 ||

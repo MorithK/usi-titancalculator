@@ -75,6 +75,8 @@ export interface WorkspaceResource {
  * and Fleet, will be added as their importers are built.
  */
 export interface PlayerSnapshot {
+  /** Owner and optimistic revision of the loaded cloud baseline, if any. */
+  cloudCheckpoint?: { userId: string; revision: string };
 
   /** Resource balances and production rates. */
   resources: WorkspaceResource[];

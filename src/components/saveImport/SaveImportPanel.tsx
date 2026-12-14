@@ -704,7 +704,7 @@ async function handleApplyImport() {
           spellCheck={false}
           autoComplete="off"
           disabled={loading || importing || archiveLoading}
-          className="w-full resize-y rounded-lg border border-slate-700
+          className="block h-32 w-full resize-none overflow-y-auto rounded-lg border border-slate-700
             bg-slate-900 p-3 font-mono text-xs text-slate-200
             placeholder:text-slate-600 focus:border-cyan-400
             focus:outline-none"
@@ -722,7 +722,7 @@ async function handleApplyImport() {
               rows={5}
               maxLength={MAX_SAVE_NOTES_LENGTH}
               disabled={loading || importing || archiveLoading}
-              className="w-full resize-y rounded-lg border border-slate-700 bg-slate-900 p-3 text-sm text-slate-200 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+              className="block h-32 w-full resize-none overflow-y-auto rounded-lg border border-slate-700 bg-slate-900 p-3 text-sm text-slate-200 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
             />
             <span className="block text-xs font-normal text-slate-400">
               Private description saved with your archive. {playerNotes.length}/{MAX_SAVE_NOTES_LENGTH}

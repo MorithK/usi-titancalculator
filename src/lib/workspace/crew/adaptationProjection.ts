@@ -18,15 +18,23 @@ export function adaptationBonus(reference:AdaptationReference,level:number):stri
   const amount=new D(reference.bonus_per_level).times(level);
   return reference.bonus_operation==="flat" ? "+"+amount.toFixed() : "×"+amount.plus(1).toSignificantDigits(5).toString();
 }
-export function adaptationSeconds(reference:AdaptationReference,record:CrewAdaptation,resistanceTotal:number,globalSpeed:string,coefficient:string):Decimal|null {
+/** Potential training rate if the member is cleansed, not live production. */
+export function individualAdaptationSpeed(resistanceTotal:number,globalSpeed:string,coefficient:string):Decimal|null {
   try {
     if(!globalSpeed.trim()||!coefficient.trim())return null;
     const speed=new D(globalSpeed), scale=new D(coefficient);
     if(!speed.isFinite()||speed.lte(0)||!scale.isFinite()||scale.lt(1)||!Number.isSafeInteger(resistanceTotal)||resistanceTotal<0)return null;
+    const result=speed.times(scale.pow(Math.max(0,resistanceTotal-1)));
+    return result.isFinite()&&result.gt(0)?result:null;
+  }catch{return null;}
+}
+export function adaptationSeconds(reference:AdaptationReference,record:CrewAdaptation,resistanceTotal:number,globalSpeed:string,coefficient:string):Decimal|null {
+  try {
+    const memberSpeed=individualAdaptationSpeed(resistanceTotal,globalSpeed,coefficient);
+    if(memberSpeed===null)return null;
     const base=new D(reference.base_cost);
     const cost=record.level===0?base:base.times(new D(reference.cost_scale).pow(record.level+1));
     const remaining=D.max(0,cost.minus(record.progress));
-    const memberSpeed=speed.times(scale.pow(Math.max(0,resistanceTotal-1)));
     const seconds=remaining.div(memberSpeed);
     return seconds.isFinite()?seconds:null;
   }catch{return null;}

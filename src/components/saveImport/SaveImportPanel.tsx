@@ -20,6 +20,7 @@ import { usePlayerWorkspace } from "@/hooks/usePlayerWorkspace";
 import type { PlayerSnapshot, WorkspaceSource } from "@/types/playerWorkspace";
 import { extractReintegrations, suggestSaveHistoryName } from "@/lib/saveImport/saveHistoryMetadata";
 import SaveHistoryPanel from "@/components/saveImport/SaveHistoryPanel";
+import { MAX_SAVE_NOTES_LENGTH, type SaveHistoryEntry } from "@/lib/saveImport/saveHistoryApi";
 import { extractSplicedCrew } from "@/lib/saveImport/extractors/splicedCrew";
 import { extractCrewPointUpgrades, type ImportedCrewPointState } from "@/lib/saveImport/extractors/crewPointUpgrades";
 
@@ -63,6 +64,8 @@ export default function SaveImportPanel({
   const [changes, setChanges] = useState<ImportChange[]>([]);
   const [playerLastUpdated, setPlayerLastUpdated] = useState<string | null>(null);
   const [saveName, setSaveName] = useState("");
+  const [playerNotes, setPlayerNotes] = useState("");
+  const [archivedName, setArchivedName] = useState<string | null>(null);
   const [reintegrationCount, setReintegrationCount] = useState<number | null>(null);
   const [historyRefresh, setHistoryRefresh] = useState(0);
 
@@ -120,12 +123,12 @@ export default function SaveImportPanel({
   }
   
   
-  function handleSelectArchivedSave(archivedString: string) {
+  function handleSelectArchivedSave(archivedString: string, entry: SaveHistoryEntry) {
   
     // Avoid silently replacing the current pasted string
     // or a decoded preview.
     if (
-      (exportString.trim() || save !== null) &&
+      (exportString.trim() || playerNotes.trim() || save !== null) &&
       !window.confirm(
         "Replace the current import text and preview " +
         "with this archived save?\n\n" +
@@ -138,6 +141,8 @@ export default function SaveImportPanel({
   
     // Place the archived string into the normal import field.
     setExportString(archivedString);
+    setPlayerNotes(entry.player_notes ?? "");
+    setArchivedName(entry.label);
   
     // Discard the previous preview and its derived metadata.
     setSave(null);
@@ -149,7 +154,7 @@ export default function SaveImportPanel({
     setCrewPoints(null);
     setChanges([]);
     setPlayerLastUpdated(null);
-    setSaveName("");
+    setSaveName(entry.label ?? "");
     setReintegrationCount(null);
     setError(null);
     setImportMessage(
@@ -391,7 +396,7 @@ if (upgrades) {
         setReintegrationCount(reintegrations);
         
         setSaveName(
-          suggestSaveHistoryName(
+          archivedName ?? suggestSaveHistoryName(
             decoded,
             extractedProgression,
             reintegrations
@@ -503,6 +508,7 @@ async function handleApplyImport() {
           compatibilityVersion: save.compatibilityVersion,
           gameTimestamp: save.timestamp,
           saveName: saveName,
+          playerNotes,
           reintegrations: reintegrationCount
         } 
       );
@@ -598,6 +604,8 @@ async function handleApplyImport() {
     setSave(null);
     setMapping(null);
     setExportString("");
+    setPlayerNotes("");
+    setArchivedName(null);
     setProgression(null);
     setTitanComponents([]);
     setWarps(null);
@@ -643,6 +651,7 @@ async function handleApplyImport() {
       {onApplyResourceImport && (
         <SaveHistoryPanel
           refreshKey={historyRefresh}
+          disabled={loading || importing}
           onSelect={handleSelectArchivedSave}
         />
       )}
@@ -662,11 +671,17 @@ async function handleApplyImport() {
           Paste the copied save string below.
         </p>
 
+        <div className={onApplyResourceImport ? "grid gap-4 md:grid-cols-2" : "grid gap-4"}>
+        <label className="min-w-0 space-y-1 text-sm font-medium">
+          <span>Exported game save</span>
         <textarea
           aria-label="Exported game save"
           value={exportString}
           onChange={(event) => {
             setExportString(event.target.value);
+            // Notes from a different archive must not carry over to a new export.
+            if (archivedName !== null) setPlayerNotes("");
+            setArchivedName(null);
             setSave(null);
             setMapping(null);
             setProgression(null);
@@ -692,13 +707,36 @@ async function handleApplyImport() {
             placeholder:text-slate-600 focus:border-cyan-400
             focus:outline-none"
         />
+        </label>
+
+        {onApplyResourceImport && (
+          <label className="min-w-0 space-y-1 text-sm font-medium">
+            <span>Player notes <span className="font-normal text-slate-400">(optional)</span></span>
+            <textarea
+              aria-label="Player notes"
+              value={playerNotes}
+              onChange={event => setPlayerNotes(event.target.value)}
+              placeholder="e.g. Before reintegration, Synth focus, or testing a new build"
+              rows={5}
+              maxLength={MAX_SAVE_NOTES_LENGTH}
+              disabled={loading || importing}
+              className="w-full resize-y rounded-lg border border-slate-700 bg-slate-900 p-3 text-sm text-slate-200 placeholder:text-slate-500 focus:border-cyan-400 focus:outline-none"
+            />
+            <span className="block text-xs font-normal text-slate-400">
+              Private description saved with your archive. {playerNotes.length}/{MAX_SAVE_NOTES_LENGTH}
+            </span>
+          </label>
+        )}
+        </div>
 
       <div className="flex justify-end gap-2">
         <Button
           variant="outline"
-          disabled={loading || importing || !exportString}
+          disabled={loading || importing || (!exportString && !playerNotes)}
           onClick={() => {
             setExportString("");
+            setPlayerNotes("");
+            setArchivedName(null);
             setSave(null);
             setMapping(null);
             setProgression(null);

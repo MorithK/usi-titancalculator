@@ -291,3 +291,21 @@ Direct screenshot: Strata9 iteration1/6, tick8/9, Throughput5.27e15, Expertise G
 |5|3|Titan Battle|0.2|1.56e6|1.08e17|0|0|
 
 BKazooie cost formula S9 I1 yields base 2^55=36028797018963968; all nine costs fit w=visual column at display precision (w1/2/3/4 =3.6028797e16/7.2057594e16/1.0808639e17/1.4411519e17). Weight sum21; full 90-level gross work 210*2^55=7566047373982433280, excluding progress/penalties. Complexity candidate with +1 gives [1,390626,781251,1171876,1562501]; clamp-only gives [1,390625,781250,1171875,1562500]; both match rounded UI, cannot resolve offset. Two activated nodes give .001*2*277830=555.66/tick; implied Expertise Gain277830 agrees with displayed2.78e5. Iteration points5/50, Damage6/10 (next7), Shields5/10 (next6), Capacity0/5 (next2), Throughput0/2 (next3), Expertise2/2, Growth0/2 (next3). Spent21+15+9=45, consistent with known marginal costs. Per-iteration additive stat totals at all L10: Battle+8, Damage+4, Max Shields+4, Veil/Penum/Antum Fragment Gain +.9 each; not total cross-iteration multipliers. Layout coverage9/10, only S6 outstanding. Exact node IDs and unrounded complexity/cost not captured; no save or controlled tick timing. No SQL or application changes, experimental branch unchanged.
+
+
+### Strata 6 layout — BKazooie community tool (2026-12-14, screenshot 060245)
+Player supplied BKazooie's Grid 6 screenshot from community tool, not a direct in-game capture. Layout coverage now 10/10 (nine in-game layouts and one community-supplied, pending independent Strata6 confirmation). Screenshot is consistent with iteration1; iteration selector not visible. Ten nodes in five rows/four columns:
+| Row | Column | Effect | Per-level addition | Display progress cost | Display complexity |
+|---:|---:|---|---:|---:|---:|
+|1|1|Capital Resource Gain|0.04|1.72e10|1|
+|1|3|Titan Max Shields|0.15|5.15e10|1|
+|1|4|Titan Max Shields|0.15|6.87e10|1|
+|2|1|Titan Damage|0.15|1.72e10|3126|
+|2|3|Titan Damage|0.15|5.15e10|3126|
+|3|4|Titan Battle|0.075|6.87e10|6251|
+|4|1|Capital Resource Gain|0.04|1.72e10|9376|
+|4|2|Veil Fragment Gain|0.03|3.44e10|9376|
+|5|2|Titan Damage|0.15|3.44e10|1.25e4|
+|5|4|Titan Max Shields|0.15|6.87e10|1.25e4|
+
+S6 I1 cost formula predicts base 2^34=17179869184, weights equal visual column for all ten nodes in tool, sum25. Assuming ten levels each, gross work per iteration1=250*2^34=4294967296000, excluding starting progress and penalties. Complexity formula with +1 predicts [1,3126,6251,9376,12501], matching tool output precision, whereas alternative clamp-only gives [1,3125,6250,9375,12500]. This is internal consistency with BKazooie's supplied formula, NOT independent in-game validation or resolution of offset discrepancy. Projected additive totals at L10 each: damage+4.5, shields+4.5, battle+.75, capital resource gain+.8, veil fragment gain+.3. Assuming standard first-level .001 Expertise/tick and six iterations, ten nodes contribute .01 times Expertise Gain per completed iteration, .06 across six iterations while active, subject to established completed-Strata freeze rule. Node cap, first-level expertise and iteration count are inherited model assumptions not displayed in this screenshot. Saved IDs, unlock/dependency semantics and exact values remain to verify. No SQL or application changes; experimental branch unchanged.

@@ -19,7 +19,7 @@ export function at(v:unknown,path:string):unknown {
 }
 function dec(v:unknown,label:string):Decimal {
  // Numeric game inputs must be supplied as strings for arbitrary-precision values.
- if(typeof v!=='string'&&typeof v!=='number'&&typeof v!=='bigint')throw Error('Missing '+label)
+ if(!Decimal.isDecimal(v)&&typeof v!=='string'&&typeof v!=='number'&&typeof v!=='bigint')throw Error('Missing '+label)
  if(typeof v==='number'&&(!Number.isFinite(v)||(Number.isInteger(v)&&!Number.isSafeInteger(v))))throw Error('Unsafe numeric '+label+'; use a decimal string')
  if(typeof v==='string'&&!v.trim())throw Error('Missing '+label)
  const n=new D(String(v));if(!n.isFinite())throw Error('Non-finite '+label);return n
@@ -128,7 +128,7 @@ export function resolveStat(registry:Registry,statCode:string,scenario:Scenario,
  const effects=registry.effects.filter(e=>e.stat_code===statCode)
  const issues:string[]=[];const rows:EffectResult[]=[];const seen=new Set<string>()
  let flat=new D(0),additive=new D(0),product=new D(1)
- const profile=options.profile??stat?.aggregation_profile_code
+ const profile=options.profile??stat?.aggregation_profile_code??undefined
  const base=options.base??(!stat?.base_formula_key?stat?.base_value_text:undefined)
  let b:Decimal|null=null
  try{b=dec(base,'base stat')}catch(e){issues.push(String(e))}
@@ -155,7 +155,7 @@ export function resolveStat(registry:Registry,statCode:string,scenario:Scenario,
 // remain unchanged. Flat changes require a separately known full flat subtotal.
 export function projectObserved(registry:Registry,statCode:string,before:Scenario,after:Scenario,observed:string,options:{allowCandidates?:boolean;excludedUnchanged:boolean;observedFlatSubtotal?:string;observedAdditiveSubtotal?:string;profile?:string}){
  const stat=registry.stats.find(s=>s.stat_code===statCode)
- const profile=options.profile??stat?.aggregation_profile_code
+ const profile=options.profile??stat?.aggregation_profile_code??undefined
  const a=resolveStat(registry,statCode,before,{allowCandidates:options.allowCandidates,profile})
  const b=resolveStat(registry,statCode,after,{allowCandidates:options.allowCandidates,profile})
  const result={value:null as string|null,ratio:null as string|null,issues:[] as string[],included:[] as string[],excluded:[] as string[]}

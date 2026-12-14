@@ -60,3 +60,36 @@ Product using rounded displayed inputs: 1.14296129e+17 (0.260% relative to displ
 
 ## Live post-Specimen Research checkpoint (2026-12-12 local)
 Victoria supplied live total 2.73e19, base 4. Multipliers: Strata Nodes 116.55; Iteration 1.5; Amplifier 36; Fixture 4 38.34; 2x Titan Shard XIV 6; Powercell Battle 22.74; regular Research 3.19; 5x Battle Tech 25.38; 2x Residuum 6.2; 2x Senectus 9; 2x Tiberinus 6.25; Ullr 1.5; 4x Combat Adaptation 11.35; 5x Splicing Corruption 7.59; Reintegration 4; Titan Combat 6; 3x Fleet 8; Fleet Battle 2; Veil Antumbra 5.56; Umbra 26.62. Product of rounded factors with base: 27308593255373040000. Earlier post-reintegration live baseline (Dec 11) differs across numerous factors, so not an isolated Battle Tech experiment. No SQL/application changes.
+
+
+## U170 mixed-run follow-up (2026-12-14 UTC)
+Player-provided stat extract, following 025400 save; no new synchronized export.
+
+```text
+Titan Damage: 3.68e21
+Base: 4
+
+Multiplicative Multipliers
+Compute Strata: Strata Nodes: x160.32
+Compute Iteration: Titan Damage: x1.6
+Module: Titan Damage Amplifier: x36
+Fixture 4: Titan Damage: x95.4
+2x Shard: Titan Shard XV: x22.39
+Powercell: Battle: x35.53
+4x Research: Titan Damage: x3.98
+5x Research: Battle Tech: x25.38
+2x Residuum: Titan Battle: x6.2
+2x Senectus: Titan Damage: x9
+2x Tiberinus: Titan Damage: x6.25
+2x Ullr: Titan Damage: x3
+4x Splicing: Combat Adaptation: x16.59
+5x Splicing Corruption: Titan Battle: x7.59
+Reintegration: Reintegration: x4
+Reintegration: Titan Combat: x6
+3x Fleet: Titan Damage: x8
+Fleet: Titan Battle: x2
+Veil Antumbra: Titan Damage: x6.73
+Veil Umbra: Titan Battle: x38.34
+Total Multiplicative Bonus: 9.21e20
+Stat Total: 3.68e21
+```

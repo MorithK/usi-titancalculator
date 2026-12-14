@@ -453,3 +453,39 @@ Decoded gzip/base64 save v0.90.2.4 compat41, 3258 JSON records incl final timest
 
 #### Mixed-focus U170 checkpoint (025400 save, 2026-12-14 UTC)
 Super Material remains XP6/100, T20 Titan Alloy locked. Gravity Plate L46 XP278→890; Veil Refractor L46 XP1124 unchanged; Cryogenic Modulator L71 XP7297→L72 XP440; Growth Plating L70 XP5198→6176. Four Smart Craft goals unchanged SuperMaterialT19, actual selections CryogenicModulatorT19 twice and GravityPlateT19 twice. End equipment Splicing Lab slot5 L60 and Synth Enhancer slot6 L40; fixture Synth Speed L20→25; FRTitanSynthSpeed5 purchased. Exclude interval from dedicated Synth ETA comparison; no isolated speed multiplier measured.
+
+
+#### T20 unlock and T19 demand-driven mastery confirmation (035038 save, 2026-12-14 UTC)
+Decoded gzip/base64 export v0.90.2.4 compat41, 8-byte binary header stripped, 3258 JSON records incl timestamp1797220230.108. U170 distance141717.506372657. Prior 025400 timestamp1797216823.285 (Super Material XP6) to current elapsed3406.823s (56m46.823s); mixed configuration and exact unlock instant unknown, so not a controlled timing or complete run ETA. SuperMaterialT19 L1/max, locked=false, result_amount0, stock103; TitanAlloyT20 L0 unlocked, XP0/30, stock0. All 24 T19 recipe IDs explicitly present in PlayerInfo.infinite_resources, confirming predicted 13 additions beyond Combination Material's 11: RegulatorT19, NanoFluidT19, RelayT19, SerumT19, ControlSurfaceT19, LiminalTinctureT19, MachGearT19, GrowthPlatingT19, SensorT19, CryogenicModulatorT19, VeilRefractorT19, GravityPlateT19, SuperMaterialT19. Finite serialized stock may be zero or positive independently of infinite flag; do not infer infinity from quantity. Twenty ordinary T19 recipes L80; two milestone recipes Combination/Super L1; final ingredients Veil Refractor and Gravity Plate both L75 as predicted in 231641 planning analysis. Veil XP2560/13137 stock6066; Gravity XP1152/13137 stock0. Both result_amount5 (base1 +5=6), time7.767229629629631e158, primary8 secondary4. Current slots all VeilRefractorT19 target and selection, queue disabled and empty; post-unlock crafting may have occurred. At L75, remaining crafts to L80 =5*13137-current XP (assuming same threshold across L75–79), Veil63125 and Gravity64533, output378750/387198 at6 per craft, no further mastery output milestones. Remaining +2000 flat Fixture Speed per recipe (400 per level); infinite upstream inputs mean no prerequisite material production needed. Strategy prediction corroborated, not a controlled counterfactual showing exact time saved. Stock103 Super Material exceeds100 required crafts; exact source of surplus not isolated.
+
+T20 registry contains 27 recipe records, not 24 (correct earlier count); only TitanAlloyT20 unlocked at checkpoint. All L0/result_amount0. Regular recipes next_level_at30, Combination/Super/Ultra next_level_at100. L0 serialized time and material costs:
+| Recipe (T20 suffix) | Time | Ingredients (all T20) |
+|---|---:|---|
+| TitanAlloy | 1e162 | none |
+| DenseAlloy | 2e162 | 5 TitanAlloy |
+| Circuitry | 2e162 | 5 TitanAlloy |
+| Focuser | 8e162 | 5 DenseAlloy |
+| Booster | 8e162 | 5 DenseAlloy |
+| Housing | 8e162 | 5 Circuitry |
+| HardenedProcessor | 8e162 | 5 Circuitry |
+| Stabilizer | 5e163 | 10 Housing + 10 Focuser |
+| VoidResistor | 5e163 | 20 Booster |
+| DenseContainer | 5e163 | 20 HardenedProcessor |
+| Regulator | 5e164 | 10 DenseContainer + 5 Stabilizer |
+| NanoFluid | 5e164 | 10 VoidResistor + 5 Stabilizer |
+| Relay | 3e165 | 10 Regulator |
+| Serum | 3e165 | 10 NanoFluid |
+| CombinationMaterial | 2e166 | 200 Regulator + 200 NanoFluid |
+| ControlSurface | 2e166 | 30 Relay |
+| LiminalTincture | 2e166 | 30 Serum |
+| MachGear | 8e166 | 30 ControlSurface |
+| GrowthPlating | 8e166 | 30 LiminalTincture |
+| Sensor | 2e167 | 30 ControlSurface |
+| CryogenicModulator | 2e167 | 30 LiminalTincture |
+| VeilRefractor | 8e167 | 20 Sensor + 10 MachGear |
+| GravityPlate | 8e167 | 20 CryogenicModulator + 10 GrowthPlating |
+| SuperMaterial | 1e169 | 1000 VeilRefractor + 1000 GravityPlate |
+| FoldedMass | 1e169 | 10 VeilRefractor |
+| HexConnector | 1e169 | 10 GravityPlate |
+| UltraMaterial | 1e170 | 5000 HexConnector + 5000 FoldedMass |
+Nominal time constants rounded from serialized floating point. These are ingredient edges, not necessarily unlock prerequisites. New T20 Super Material costs one fifth the T19 quantities per craft, and Ultra Material adds a later convergence; precise unlock/mastery/infinity rewards of T20 still require tooltips and follow-up saves. No SQL or application changes.

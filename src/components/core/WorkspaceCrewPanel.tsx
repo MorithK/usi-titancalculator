@@ -268,7 +268,7 @@ export default function WorkspaceCrewPanel({
         </h3>
 
         <p className="mt-1 text-sm text-slate-400">
-          Shared workspace simulation. No database writes.
+          Manual level edits adjust the workspace without spending resources. Use purchase preview to simulate resource costs.
         </p>
       </div>
       
@@ -278,11 +278,10 @@ export default function WorkspaceCrewPanel({
             <tr>
               <th className="p-3 text-center">Select</th>
               <th className="p-3 text-left">Upgrade</th>
-              <th className="p-3 text-left">Level / Available</th>
+              <th className="p-3 text-left">Level</th>
               <th className="p-3 text-right">Next Cost</th>
               <th className="p-3 text-right">Remaining</th>
               <th className="p-3 text-right">Time to Afford</th>
-              <th className="p-3 text-right">Action</th>
             </tr>
           </thead>
 
@@ -291,7 +290,7 @@ export default function WorkspaceCrewPanel({
               <Fragment key={group}>
                 <tr className="bg-slate-800/50">
                   <td
-                    colSpan={7}
+                    colSpan={6}
                     className="px-3 py-2 font-semibold text-cyan-400"
                   >
                     {group}
@@ -365,12 +364,48 @@ export default function WorkspaceCrewPanel({
 
                           <td className="p-3">
                             <div className="flex items-center gap-2">
-                              <span className="font-mono text-cyan-300">
-                                {affordability.level}
-                              </span>
+                              <input
+                              type="number"
+                              min={0}
+                              max={2147483647}
+                              step={1}
+                              value={affordability.level}
+                              disabled={locked || pending !== null}
+                              onFocus={event => event.currentTarget.select()}
+                              aria-label={`Level for ${definition.system_upgrade_name}`}
+                              onChange={event => {
+                                if (event.target.value.trim() === "") return;
+                                const level = Number(event.target.value);
+
+                                if (
+                                  !Number.isSafeInteger(level) ||
+                                  level < 0 ||
+                                  level > 2147483647
+                                ) {
+                                  return;
+                                }
+
+                                setPreview(null);
+                                setPending(null);
+                                setError(null);
+                                setResultMessage(null);
+
+                                applySimulation(current => ({
+                                  ...current,
+                                  crewUpgrades: current.crewUpgrades.map(
+                                    upgrade =>
+                                      upgrade.crewUpgradeId === id
+                                        ? { ...upgrade, level }
+                                        : upgrade
+                                  )
+                                }));
+                              }}
+                              className="w-24 rounded-md border border-slate-700
+                                bg-slate-900 px-3 py-2 text-white"
+                            />
 
                               {availableLevels !== null && (
-                                <span className={
+                                <span title="Additional levels currently affordable" className={
                                   availableLevels > 0
                                     ? "font-mono text-green-400"
                                     : "font-mono text-slate-500"
@@ -399,7 +434,7 @@ export default function WorkspaceCrewPanel({
                                           resources[0].resourceName
                                         )}
                                         alt=""
-                                        className="h-5 w-5 object-contain"
+                                        className={`h-5 w-5 object-contain ${resources[0].resourceType === "Specimen" ? "brightness-0 invert" : ""}`}
                                       />
                                     )}
                                 </span>
@@ -437,45 +472,6 @@ export default function WorkspaceCrewPanel({
                             {timeLabel}
                           </td>
 
-                          <td className="p-3 text-right">
-                            <input
-                              type="number"
-                              min={0}
-                              max={2147483647}
-                              step={1}
-                              value={affordability.level}
-                              disabled={locked}
-                              aria-label={`Level for ${definition.system_upgrade_name}`}
-                              onChange={event => {
-                                const level = Number(event.target.value);
-
-                                if (
-                                  !Number.isSafeInteger(level) ||
-                                  level < 0 ||
-                                  level > 2147483647
-                                ) {
-                                  return;
-                                }
-
-                                setPreview(null);
-                                setPending(null);
-                                setError(null);
-                                setResultMessage(null);
-
-                                applySimulation(current => ({
-                                  ...current,
-                                  crewUpgrades: current.crewUpgrades.map(
-                                    upgrade =>
-                                      upgrade.crewUpgradeId === id
-                                        ? { ...upgrade, level }
-                                        : upgrade
-                                  )
-                                }));
-                              }}
-                              className="w-24 rounded border border-slate-700
-                                bg-slate-900 px-2 py-1 text-white"
-                            />
-                          </td>
                         </tr>
 
                         {resourceIds.length > 1 &&
@@ -513,7 +509,6 @@ export default function WorkspaceCrewPanel({
                                 ) : "—"}
                               </td>
 
-                              <td></td>
                               <td></td>
                             </tr>
                           ))}

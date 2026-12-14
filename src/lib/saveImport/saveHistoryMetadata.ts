@@ -96,3 +96,15 @@ export function suggestSaveHistoryName(
     timestamp
   ].join("_");
 }
+
+/** Display the archived game's actual region, number and optional variant. */
+export function formatArchivedSector(
+  progression: Pick<ImportedProgression, "currentRegionId" | "currentSector" | "currentSectorVariant">
+): string {
+  const prefix = ["S", "A", "P", "U"][progression.currentRegionId - 1];
+  const sector = progression.currentSector;
+  if (!prefix || !Number.isSafeInteger(sector) || sector < 0) return "Unknown";
+  const variant = progression.currentSectorVariant ?? "";
+  if (variant !== "" && variant !== "A" && variant !== "B") return "Unknown";
+  return `${prefix}${sector}${variant}`;
+}

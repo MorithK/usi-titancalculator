@@ -19,7 +19,7 @@ function displayValue(
   change: WorkspaceChange,
   value: string
 ): string {
-  if (change.category !== "resource") return value;
+  if (change.category !== "resource" || value === "Unknown") return value;
 
   return formatScientific(value);
 }

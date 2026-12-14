@@ -17,6 +17,8 @@ import { extractCrewUpgrades, type ImportedCrewUpgrade, } from "@/lib/saveImport
 import { buildImportChanges, type ImportChange, } from "@/lib/saveImport/buildImportChanges";
 import SnapshotDiffPreview from "@/components/saveImport/SnapshotDiffPreview";
 import { usePlayerWorkspace } from "@/hooks/usePlayerWorkspace";
+import { rateForGuestImport } from "@/lib/workspace/core/resourceImportRate";
+import { setFarmingRegion } from "@/lib/workspace/core/regionActions";
 import type { PlayerSnapshot, WorkspaceSource } from "@/types/playerWorkspace";
 import { extractReintegrations, suggestSaveHistoryName } from "@/lib/saveImport/saveHistoryMetadata";
 import SaveHistoryPanel from "@/components/saveImport/SaveHistoryPanel";
@@ -104,10 +106,8 @@ export default function SaveImportPanel({
      * The snapshot's other properties retain their
      * existing values.
      */
-    applySimulation(snapshot => ({
-      ...snapshot,
-      farmingRegionId: regionId
-    }));
+    const changedAtMs = Date.now();
+    applySimulation(snapshot => setFarmingRegion(snapshot, regionId, Math.max(changedAtMs, snapshot.resourcesAsOfMs ?? changedAtMs)));
   }
   
   /**
@@ -550,7 +550,8 @@ async function handleApplyImport() {
           resourceName: resource.resourceName,
           resourceType: resource.resourceType,
           amount: resource.amount,
-          perSecond: resource.perSecond,
+          perSecond: rateForGuestImport(resource, progression.currentRegionId,
+            workspace?.importedBaseline.resources.find(item => item.resourceTypeId === resource.resourceTypeId)?.perSecond ?? null),
           rawPerSecond: resource.rawPerSecond
         })),
 

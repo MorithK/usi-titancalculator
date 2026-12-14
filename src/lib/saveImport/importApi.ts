@@ -21,6 +21,8 @@ export interface SnapshotImportResult {
   warp_nodes_imported: number;
   crew_upgrades_imported: number;
   spliced_crew_imported: number;
+  /** Set by the application after refreshing the saved cloud state. */
+  workspaceRestored?: boolean;
 }
 
 export interface SaveArchiveMetadata {
@@ -31,6 +33,8 @@ export interface SaveArchiveMetadata {
   saveName: string;
   playerNotes?: string;
   reintegrations: number | null;
+  /** UI-only confirmation flag; not sent to the database. */
+  restoreFromHistory?: boolean;
 }
 
 export type ApplyResourceImport = (

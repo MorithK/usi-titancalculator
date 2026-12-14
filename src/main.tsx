@@ -5,6 +5,7 @@ import { createRoot } from "react-dom/client";
 import "./index.css";
 
 import App from "./App.tsx";
+import CalculatorLab from "@/components/calculatorLab/CalculatorLab";
 import { WorkspaceProvider } from "./context/WorkspaceContext";
 
 /**
@@ -19,7 +20,9 @@ import { WorkspaceProvider } from "./context/WorkspaceContext";
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
     <WorkspaceProvider>
-      <App />
+      {new URLSearchParams(window.location.search).get("lab") === "1" ? (
+        <div className="min-h-screen p-4 lg:p-8"><CalculatorLab /></div>
+      ) : <App />}
     </WorkspaceProvider>
   </StrictMode>
 );

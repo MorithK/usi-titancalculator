@@ -8,6 +8,7 @@ import { calculateTimeToAfford, formatTimeToAfford } from '../../utils/timeToAff
 import AffordabilityProgress from '../AffordabilityProgress'
 import { simulatePurchases, type PurchaseItem, type PurchaseSimulation } from '../../utils/purchaseMath'
 import PurchasePreview from './PurchasePreview'
+import BuySelectionToggle from './BuySelectionToggle'
 import { type WriteGuard } from '../../utils/writeGuard'
 import { getResourceImageSrc } from '../../utils/resourceImages'
 import { type ApplyPurchases } from '../../utils/purchaseApi'
@@ -253,7 +254,7 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
    * Manual selections remain valid only for the resource revision
    * in which they were made.
    */
-  const selectedSlots = displaySlots
+  const eligibleSlots = displaySlots
     .filter(slot => {
       const definition = definitions.find(
         item => item.core_upgrade_id === slot.core_upgrade_id
@@ -264,7 +265,7 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
         highestSector < definition.sector_unlock ||
         !Number.isSafeInteger(slot.current_level) ||
         slot.current_level < 0 ||
-        slot.current_level > 2147483647
+        slot.current_level >= 2147483647
       ) {
         return false
       }
@@ -274,8 +275,14 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
           item.resource_type_id === definition.resource_type_id
       )
   
-      if (!resource) return false
-        
+      return resource !== undefined
+    })
+    .map(slot => slot.slot_number)
+
+  const selectedSlots = eligibleSlots.filter(slotNumber => {
+      const slot = displaySlots.find(item => item.slot_number === slotNumber)!
+      const definition = definitions.find(item => item.core_upgrade_id === slot.core_upgrade_id)!
+      const resource = resources.find(item => item.resource_type_id === definition.resource_type_id)!
       const override =
         selection.revision === resourceRevision &&
         (
@@ -293,7 +300,17 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
         // The player explicitly chooses what to simulate.
       return override ?? resource.gain_active;
     })
-    .map(slot => slot.slot_number)
+
+    function toggleAllSlots() {
+      const selectAll = selectedSlots.length !== eligibleSlots.length;
+      setSelection({
+        revision: resourceRevision,
+        farmingRegionId: workspaceModel?.farmingRegionId ?? null,
+        overrides: Object.fromEntries(displaySlots.map(slot => [slot.slot_number, selectAll && eligibleSlots.includes(slot.slot_number)]))
+      });
+      setPurchasePreview(null);
+      if (workspaceReadOnly) onWorkspaceSelectionChange?.();
+    }
   
     function toggleSlot(slotNumber: number) {
       setSelection(previous => {
@@ -869,7 +886,15 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
             </tr>
 
             <tr>
-              <th className="pb-3 pr-4 text-center">Buy</th>
+              <th className="pb-3 pr-4 text-center">
+                <BuySelectionToggle
+                  panelName="Titan"
+                  eligibleCount={eligibleSlots.length}
+                  selectedCount={selectedSlots.length}
+                  disabled={savingSlot !== null || (workspaceReadOnly && !onWorkspacePreviewPurchases)}
+                  onToggle={toggleAllSlots}
+                />
+              </th>
               <th className="pb-3">Slot</th>
               <th className="pb-3">Component</th>
               <th className="pb-3">Level</th>
@@ -1034,7 +1059,7 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
                         !onWorkspacePreviewPurchases) ||
 
                       // Empty utilities cannot purchase upgrades.
-                      slot.core_upgrade_id === null ||
+                      !eligibleSlots.includes(slot.slot_number) ||
 
                       // Only valid, unlocked components are eligible.
                       locked ||

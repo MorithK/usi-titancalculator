@@ -19,13 +19,15 @@ interface SaveHistoryPanelProps {
   disabled?: boolean;
   onArchiveLoadingChange?: (loading: boolean) => void;
   onSelect: (exportString: string, entry: SaveHistoryEntry) => void;
+  onRestore: (exportString: string, entry: SaveHistoryEntry) => Promise<void>;
 }
 
 export default function SaveHistoryPanel({
   refreshKey,
   disabled = false,
   onArchiveLoadingChange,
-  onSelect
+  onSelect,
+  onRestore
 }: SaveHistoryPanelProps) {
   const [entries, setEntries] = useState<SaveHistoryEntry[]>([]);
   const [selectedId, setSelectedId] = useState<number | null>(null);
@@ -90,15 +92,17 @@ export default function SaveHistoryPanel({
     return () => { cancelled = true; };
   }, [expanded, selectedId, selectedSector, loading]);
 
-  async function handleLoad(item: SaveHistoryEntry) {
+  async function handleLoad(item: SaveHistoryEntry, direct = false) {
+    if (locked || editing !== null) return;
     onArchiveLoadingChange?.(true);
     setBusyId(item.id);
     setError(null);
     try {
       const exportString = await getSaveHistoryString(item.id);
-      onSelect(exportString, item);
+      if (direct) await onRestore(exportString, item);
+      else onSelect(exportString, item);
     } catch (err) {
-      setError(err instanceof Error ? err.message : "Unable to retrieve archived save.");
+      setError(err instanceof Error ? err.message : "Unable to load archived save.");
     } finally {
       setBusyId(null);
       onArchiveLoadingChange?.(false);
@@ -164,7 +168,7 @@ export default function SaveHistoryPanel({
       <div className="space-y-4 border-t border-slate-700 p-4">
         <p className="text-sm text-slate-400">
           Choose a save to inspect its details. Load for Preview places it in the import field
-          without changing your active cloud save.
+          without changing your active cloud save. Load to Workspace restores the selected save directly after confirmation, replacing your current cloud workspace.
         </p>
 
         {loading && <p className="text-sm text-slate-400">Loading saved imports…</p>}
@@ -302,8 +306,11 @@ export default function SaveHistoryPanel({
               </Button>
               <Button variant="outline" disabled={locked} onClick={() => setEditing(null)}>Cancel</Button>
             </> : <>
-              <Button disabled={locked || editing !== null} onClick={() => void handleLoad(entry)}>
-                {busyId !== null ? "Working…" : "Load for Preview"}
+              <Button disabled={locked || editing !== null} onClick={() => void handleLoad(entry, true)}>
+                {busyId !== null ? "Working…" : "Load to Workspace"}
+              </Button>
+              <Button variant="outline" disabled={locked || editing !== null} onClick={() => void handleLoad(entry)}>
+                Load for Preview
               </Button>
               <Button variant="outline" disabled={locked || editing !== null} onClick={() => {
                 setEditedName(entry.label ?? "");

@@ -73,3 +73,7 @@ All seven share player-confirmed C(L)=7e38*2^L for current level L=0..49. Total 
 
 ### Paused Fixture creation progress (2026-12-11 UTC)
 Compared post-resplice Pasted text (2)(4).txt with 054119 export after player reset for Synth. Fixture controller selected_upgrade FixtureTitanDamage1 -> empty, progress 2.47767854859806e41 -> 0, progress_needed 7.168e41 -> 1. Individual FixtureTitanDamage1.progress 0 -> 2.477682266650248e41, purchased/have remain 10. This directly establishes storage of interrupted creation progress on individual upgrade records, rather than discarding it. Preserve per-upgrade stored progress separately from active controller progress; avoid double-counting. Resume transfer not yet observed. All seven Titan Fixture levels remain 10. FixturePoint balance 283846500 -> 285846500. No SQL or application changes.
+
+
+### U170 mixed run fixture checkpoint (025400 save, 2026-12-14 UTC)
+Paired 015917→025400 saves (3272.873s): all seven row4 fixtures amount_have/amount_purchased20→25. Under established C(L)=7e38*2^L model gross completed requirements total1.592786944e47 across35 levels. FixtureTitanDamage1 stored progress8.717545453529128e43→3.230911779539504e45; all six others zero. Controller selected_upgrade empty at both endpoints, use_queue=true, auto_cheapest=true, stop_synth=false, queue list empty. Not a controlled fixture timing interval; no inference of isolated creation speed or exact completion cap.

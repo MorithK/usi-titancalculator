@@ -473,3 +473,18 @@ Screenshots 005936–010027 reconfirm existing IDs29–32: S3XBaseSeven coeffici
 
 ### Third-aspect Infusion initial costs (2026-12-12 local)
 Screenshots 030023 and 030053 confirm Technician Xyloquant and Phenomenologist Verdanix Infusions at level0 each cost1e50 of their respective specimen, with current effect x1 and exponential resistance multiplier 1.025^L. Available balances5.39e45 and1.13e46 respectively. Cost scaling remains unknown from these screenshots alone; obtain consecutive costs or reconcile higher-level save evidence. Correct third-aspect identity for Technician is Xyloquant, not Zephyrion. No SQL/application changes.
+
+
+### U169 to U170 adaptation run (2026-12-14 UTC)
+Paired saves 011853 (embedded timestamp 1797211126.066) and 015917 (1797213550.412), 2424.346 seconds apart, v0.90.2.4 compat41. Player reports an adaptation run to break into 170. VeilController current_layer=3 unchanged; highest_sector [173,171,171,169] -> [173,171,171,170]; highest_sector_this_reinforce [169,169,169,169] -> [170,170,170,170]; all four cleared lists add onehundred_sixtynine; umbra_sector_number remains171. BattleArea distance139870.553862502 ->140131.088278906, sector170, bounds140000–142000. No evidence of sector170 clear. Slot6 CoreTitanSynthEnhancer6 L38 replaced by CoreTitanSpliceLab6 L72 with nodes TitanSpliceLab11/21/31; PartsRefiner inactive, AdaptationEngine T2L10 active; MasteryImbuer T1L10 and SynthSpeeder T2L10 remain active. Tier2 adaptation levels in splice_first/second/third/fourth order:
+
+| Record | First | Second | Third | Fourth |
+|---|---|---|---|---|
+| AAcclimationRate2 | 72→85 | 67→81 | 60→75 | 55→69 |
+| AAlienpotency2 | 9→10 | 8→10 | 7→9 | 7→8 |
+| ACombatSupport2 | 38→45 | 35→43 | 32→39 | 29→36 |
+| ACorruptionCap2 | 61→72 | 57→69 | 51→63 | 47→58 |
+| AMasteryGain2 | 305→361 | 285→343 | 258→317 | 236→292 |
+| Specialist (S1AAFResearch2/S2ASynth2/S3AOverdrive2/S4AWarpChargeSpeed2) | 28→34 | 27→32 | 24→30 | 22→27 |
+
+Total +388 levels across these records, including +29 Combat Support and +229 Mastery Gain. Multiple simultaneous changes; not an isolated adaptation-rate or combat multiplier test. Synth goal SuperMaterialT19 remains in all four slots, actual selections all GravityPlateT19; Super Material XP remains6/100, Gravity Plate L45 XP613→L46 XP278, Veil Refractor L46 XP1058→1124. Mixed-focus interval not suitable for timing a dedicated Synth run. No SQL or application changes.

@@ -84,3 +84,39 @@ describe('registry-driven Decimal bonus engine',()=>{
   expect(importDirectState(registry([]),{Save:{s:{amount_purchased:12,active:true}}})).toEqual({s:{amount_purchased:12}})
  })
 })
+
+describe('consolidated reference formula families',()=>{
+ it('ignores player edits to fixed Titan-entry levels',()=>{
+  const s={...source,state_mode:'static'}
+  const e=effect('power_from_level',{base:'1.3',static_level:'12',level_field:'effective_level'})
+  expect(evaluateEffect(e,s,{s:{effective_level:1}}).value).toBe(evaluateEffect(e,s,{s:{effective_level:99}}).value)
+  expect(evaluateEffect(e,s,{s:{effective_level:1}}).value).toBe('23.298085122481')
+  expect(evaluateEffect(effect('power_from_level',{base:'1.3'}),s,{s:{amount_purchased:12}}).status).toBe('unresolved')
+  expect(importDirectState({...registry([]),sources:[s]},{Save:{s:{amount_purchased:12}}})).toEqual({})
+ })
+ it('uses an explicitly rounded static value only with candidate opt-in',()=>{
+  const s={...source,state_mode:'static'}
+  const e=effect('fixed_multiplier',{titan_static_value:'6.65'},{verification_status:'candidate'})
+  expect(evaluateEffect(e,s,{}).status).toBe('unresolved')
+  expect(evaluateEffect(e,s,{},true).value).toBe('6.65')
+ })
+ it('counts only reached Antum Concentrate milestones',()=>{
+  const e=effect('milestone_count_power',{base:'1.1',level_field:'level',max_level:50,thresholds:[1,5,10,15,20,30,40,50]})
+  expect(evaluateEffect(e,source,{s:{level:49}}).value).toBe('1.9487171')
+  expect(evaluateEffect(e,source,{s:{level:50}}).value).toBe('2.14358881')
+ })
+ it('resolves ranks using owning reference and effective scope and potency once',()=>{
+  const e=effect('crew_rank_linear',{reference_id:11,coefficient:'.0005',max_rank_points:50})
+  const s={...source,activation_rule_key:'crew_member_active'}
+  expect(new Decimal(evaluateEffect(e,s,{s:{active:true,ranks:50,scope_level:1008,potency:'1.9081293'}}).value!).toDecimalPlaces(2).toString()).toBe('49.08')
+  expect(evaluateEffect(e,s,{s:{active:false}}).status).toBe('inactive')
+  expect(evaluateEffect(effect('crew_rank_linear',{reference_id:11}),s,{s:{active:true,ranks:50,scope_level:1008,potency:'1.9081293'}}).status).toBe('unresolved')
+ })
+ it('requires full resonance for mapped slot effects, independent of dissonance',()=>{
+  const e=effect('full_resonance_slot',{slot:'Orange',resonance_cap:'1e11',value:'9'})
+  const s={...source,activation_rule_key:'shard_equipped'}
+  expect(evaluateEffect(e,s,{s:{equipped:true,slot:'Pink',resonance:'1e11'}}).status).toBe('inactive')
+  expect(evaluateEffect(e,s,{s:{equipped:true,slot:'Orange',resonance:'1e10'}}).status).toBe('unresolved')
+  expect(evaluateEffect(e,s,{s:{equipped:true,slot:'Orange',resonance:'1e11',dissonance:2000}}).value).toBe('9')
+ })
+})

@@ -27,6 +27,7 @@ export interface SaveArchiveMetadata {
   compatibilityVersion: number;
   gameTimestamp: number | null;
   saveName: string;
+  playerNotes?: string;
   reintegrations: number | null;
 }
 
@@ -94,7 +95,7 @@ export async function importPlayerSnapshot(
   };
 
   const { data, error } = await supabase.rpc(
-    "import_player_snapshot_with_history",
+    "import_player_snapshot_with_notes",
     {
       p_resources: payload,
       p_progression: progressionPayload,
@@ -117,6 +118,7 @@ export async function importPlayerSnapshot(
       p_compatibility_version: archive.compatibilityVersion,
       p_game_timestamp: archive.gameTimestamp,
       p_save_name: archive.saveName,
+      p_player_notes: archive.playerNotes?.trim() || null,
       p_reintegrations: archive.reintegrations
     }
   );

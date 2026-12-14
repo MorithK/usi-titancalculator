@@ -169,23 +169,7 @@ export default function WorkspaceCorePanel({ userId, writeGuard, writing = false
    * workspace checkpoint or invalidating purchase previews.
    */
   const displaySnapshot = useMemo(() => {
-    async function handleSaveCore() {
-    if (!userId || !workspace || !writeGuard || writing || !writeGuard.begin()) return;
-    setSaveError(null);
-    setSaveMessage(null);
-    try {
-      const saved = await persistCoreWorkspace(workspace, userId);
-      commitPreparedPurchase(workspace, saved);
-      setPurchasePreview(null);
-      setPendingPurchase(null);
-      onSaved?.(saved.simulatedState.farmingRegionId);
-      setSaveMessage('Core workspace saved to your account.');
-    } catch (cause) {
-      setSaveError(cause instanceof Error ? cause.message : 'Unable to save Core workspace.');
-    } finally { writeGuard.end(); }
-  }
-
-  if (!snapshot) return null;
+    if (!snapshot) return null;
 
     const asOfMs = snapshot.resourcesAsOfMs;
 
@@ -518,6 +502,22 @@ export default function WorkspaceCorePanel({ userId, writeGuard, writing = false
     }     
   }
   
+  async function handleSaveCore() {
+    if (!userId || !workspace || !writeGuard || writing || !writeGuard.begin()) return;
+    setSaveError(null);
+    setSaveMessage(null);
+    try {
+      const saved = await persistCoreWorkspace(workspace, userId);
+      commitPreparedPurchase(workspace, saved);
+      setPurchasePreview(null);
+      setPendingPurchase(null);
+      onSaved?.(saved.simulatedState.farmingRegionId);
+      setSaveMessage('Core workspace saved to your account.');
+    } catch (cause) {
+      setSaveError(cause instanceof Error ? cause.message : 'Unable to save Core workspace.');
+    } finally { writeGuard.end(); }
+  }
+
   if (!snapshot) return null;
 
   if (loading) {

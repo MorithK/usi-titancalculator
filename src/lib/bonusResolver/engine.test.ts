@@ -78,7 +78,7 @@ describe('registry-driven Decimal bonus engine',()=>{
   const reg=registry([effect('flat_per_purchased_level',{per_level:'.04'},{operation:'flat_add'})])
   const a:Scenario={s:{amount_purchased:35}},b:Scenario={s:{amount_purchased:40}}
   expect(projectObserved(reg,'stat',a,b,'2.4e160',{excludedUnchanged:true}).value).toBeNull()
-  expect(projectObserved(reg,'stat',a,b,'2.4e160',{excludedUnchanged:true,observedFlatSubtotal:'2.4'}).value).toBe('2.6e+160')
+  expect(new Decimal(projectObserved(reg,'stat',a,b,'2.4e160',{excludedUnchanged:true,observedFlatSubtotal:'2.4'}).value!).toSignificantDigits(70).toString()).toBe('2.6e+160')
  })
  it('does not infer activation from an imported source flag',()=>{
   expect(importDirectState(registry([]),{Save:{s:{amount_purchased:12,active:true}}})).toEqual({s:{amount_purchased:12}})

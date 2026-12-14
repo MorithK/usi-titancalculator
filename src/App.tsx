@@ -28,6 +28,7 @@ export default function App() {
   const [resourceRevision, setResourceRevision] = useState(0)
   const [progressionRevision, setProgressionRevision] = useState(0)
   const [loadingCloud, setLoadingCloud] = useState(false)
+  const [autoLoadingCloud, setAutoLoadingCloud] = useState(false)
   const [cloudMessage, setCloudMessage] = useState('')
   
   const writeLock = useRef(false)
@@ -206,8 +207,36 @@ export default function App() {
       loadSnapshot
     } = usePlayerWorkspace()
     
+    // Restore a cloud baseline once an authenticated session is available.
+    // Never replace an existing imported guest or simulated workspace.
+    const hasWorkspace = workspace !== null
+    useEffect(() => {
+      if (!userId || hasWorkspace || writing) {
+        setAutoLoadingCloud(false)
+        return
+      }
+      let cancelled = false
+      setAutoLoadingCloud(true)
+      setCloudMessage('Loading cloud workspace...')
+      void loadCloudPlayerSnapshot().then(snapshot => {
+        if (cancelled) return
+        loadSnapshot(snapshot, {
+          gameVersion: 'cloud',
+          compatibilityVersion: 0,
+          gameSaveTimestamp: null,
+          importedAt: currentImportTimestamp()
+        }, true)
+        setCloudMessage('Cloud workspace loaded successfully.')
+      }).catch(cause => {
+        if (!cancelled) setCloudMessage(cause instanceof Error ? cause.message : 'Unable to load cloud workspace.')
+      }).finally(() => {
+        if (!cancelled) setAutoLoadingCloud(false)
+      })
+      return () => { cancelled = true }
+    }, [userId, hasWorkspace, writing, loadSnapshot])
+
     async function handleLoadCloudWorkspace() {
-      if (!user || loadingCloud) return
+      if (!user || loadingCloud || autoLoadingCloud || writing) return
     
       setLoadingCloud(true)
       setCloudMessage('Loading cloud snapshot...')
@@ -370,20 +399,20 @@ export default function App() {
                   <p className="mt-1 text-sm text-slate-400">
                     {workspace
                       ? 'A calculator workspace is loaded.'
-                      : 'Load your cloud data to begin using the shared calculator.'}
+                      : autoLoadingCloud ? 'Restoring your saved calculator workspace.' : 'Load your cloud data or import a game save.'}
                   </p>
                 </div>
         
                 <button
                   type="button"
-                  disabled={loadingCloud || writing}
+                  disabled={loadingCloud || autoLoadingCloud || writing}
                   onClick={() => void handleLoadCloudWorkspace()}
                   className="rounded bg-cyan-600 px-4 py-2
                     text-white disabled:opacity-40"
                 >
-                  {loadingCloud
+                  {loadingCloud || autoLoadingCloud
                     ? 'Loading...'
-                    : 'Load Cloud Workspace'}
+                    : workspace ? 'Reload Cloud Workspace' : 'Load Cloud Workspace'}
                 </button>
               </div>
         
@@ -412,7 +441,7 @@ export default function App() {
                 No calculator workspace loaded
               </h3>
               <p className="mt-2 text-sm text-slate-400">
-                Load your cloud data to begin using the calculator.
+                {autoLoadingCloud ? 'Loading your saved workspace…' : 'Import a game save or retry loading your cloud workspace.'}
               </p>
             </div>
           )}

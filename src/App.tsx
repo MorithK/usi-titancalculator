@@ -369,7 +369,7 @@ export default function App() {
     <AppShell
       key={user.id}
       userEmail={user.email ?? 'Signed in'}
-      onSignOut={() => void supabase.auth.signOut()}
+      onSignOut={() => { if (!writeLock.current) void supabase.auth.signOut() }}
       navigationDisabled={writing}
       
       sections={{
@@ -434,7 +434,11 @@ export default function App() {
             </section>        
 
           {workspace ? (
-            <WorkspaceCorePanel />
+            <WorkspaceCorePanel userId={user.id} writeGuard={writeGuard} writing={writing} onSaved={regionId => {
+              setSavedRegion(regionId);
+              setResourceRevision(previous => previous + 1);
+              setProgressionRevision(previous => previous + 1);
+            }} />
           ) : (
             <div className="rounded-lg border border-slate-700 p-6">
               <h3 className="font-semibold text-white">
@@ -448,8 +452,7 @@ export default function App() {
         
             {workspace && (
               <p className="text-xs text-amber-300">
-                Shared workspace changes are simulations only.
-                They are not currently saved to Supabase.
+                Core changes are local until you use Save in either upgrade panel. Other systems remain local simulations.
               </p>
             )}
           </div>

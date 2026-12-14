@@ -150,3 +150,13 @@ describe("workspace comparison", () => {
     expect(diff.simulatedAsOfMs).toBe(5000);
   });
 });
+
+it("tracks rate-only edits including unknown rates", () => {
+  const workspace = createPlayerWorkspace(makeSnapshot(), source);
+  workspace.simulatedState.resources[0].perSecond = "1e1";
+  expect(compareWorkspace(workspace).hasChanges).toBe(false);
+  workspace.simulatedState.resources[0].perSecond = null;
+  expect(compareWorkspace(workspace).changes).toEqual([
+    expect.objectContaining({field:"gain per second", before:"10", after:"Unknown"})
+  ]);
+});

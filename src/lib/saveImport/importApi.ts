@@ -20,6 +20,7 @@ export interface SnapshotImportResult {
   warps_imported: number;
   warp_nodes_imported: number;
   crew_upgrades_imported: number;
+  spliced_crew_imported: number;
 }
 
 export interface SaveArchiveMetadata {
@@ -49,6 +50,7 @@ export async function importPlayerSnapshot(
   titanComponents: ImportedTitanComponent[],
   warps: ImportedWarps,
   crewUpgrades: ImportedCrewUpgrade[],
+  splicedCrew: SplicedCrewMember[],
   crewPoints: ImportedCrewPointState | null,
   archive: SaveArchiveMetadata
 ): Promise<SnapshotImportResult> 
@@ -96,7 +98,7 @@ export async function importPlayerSnapshot(
   };
 
   const { data, error } = await supabase.rpc(
-    "import_player_snapshot_with_notes",
+    "import_player_snapshot_with_crew",
     {
       p_resources: payload,
       p_progression: progressionPayload,
@@ -114,6 +116,7 @@ export async function importPlayerSnapshot(
       // Permanent Humanity and Corruption progression.
       // Null means the imported save did not supply this state.
       p_crew_points: crewPoints,
+      p_spliced_crew: splicedCrew,
       p_import_string: archive.importString,
       p_game_version: archive.gameVersion,
       p_compatibility_version: archive.compatibilityVersion,
@@ -133,6 +136,7 @@ export async function importPlayerSnapshot(
     data.regions_imported !== progression.regions.length ||
     data.titan_components_imported !== titanComponents.length ||
     data.crew_upgrades_imported !== crewUpgrades.length ||
+    data.spliced_crew_imported !== splicedCrew.length ||
     data.warps_imported !== warps.warps.length ||
     data.warp_nodes_imported !== warps.nodes.length ||
     data.resources_imported !== resources.length ||

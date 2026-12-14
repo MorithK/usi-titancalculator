@@ -13,12 +13,14 @@ import {
 interface SaveHistoryPanelProps {
   refreshKey: number;
   disabled?: boolean;
+  onArchiveLoadingChange?: (loading: boolean) => void;
   onSelect: (exportString: string, entry: SaveHistoryEntry) => void;
 }
 
 export default function SaveHistoryPanel({
   refreshKey,
   disabled = false,
+  onArchiveLoadingChange,
   onSelect
 }: SaveHistoryPanelProps) {
   const [entries, setEntries] = useState<SaveHistoryEntry[]>([]);
@@ -61,6 +63,7 @@ export default function SaveHistoryPanel({
   }, [refreshKey]);
 
   async function handleLoad(item: SaveHistoryEntry) {
+    onArchiveLoadingChange?.(true);
     setBusyId(item.id);
     setError(null);
     try {
@@ -70,6 +73,7 @@ export default function SaveHistoryPanel({
       setError(err instanceof Error ? err.message : "Unable to retrieve archived save.");
     } finally {
       setBusyId(null);
+      onArchiveLoadingChange?.(false);
     }
   }
 

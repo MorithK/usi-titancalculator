@@ -1,12 +1,13 @@
 
-import { StrictMode } from "react";
+import { StrictMode, Suspense, lazy } from "react";
 import { createRoot } from "react-dom/client";
 
 import "./index.css";
 
-import App from "./App.tsx";
+
 import CalculatorLab from "@/components/calculatorLab/CalculatorLab";
-import { WorkspaceProvider } from "./context/WorkspaceContext";
+const App = lazy(() => import("./App.tsx"));
+const Workspace = lazy(async () => ({ default: (await import("./context/WorkspaceContext")).WorkspaceProvider }));
 
 /**
  * Mounts the React application into the HTML root element.
@@ -19,10 +20,8 @@ import { WorkspaceProvider } from "./context/WorkspaceContext";
  */
 createRoot(document.getElementById("root")!).render(
   <StrictMode>
-    <WorkspaceProvider>
-      {new URLSearchParams(window.location.search).get("lab") === "1" ? (
+    {new URLSearchParams(window.location.search).get("lab") === "1" ? (
         <div className="min-h-screen p-4 lg:p-8"><CalculatorLab /></div>
-      ) : <App />}
-    </WorkspaceProvider>
+      ) : <Suspense fallback={<p className="p-6">Loading workspace…</p>}><Workspace><App /></Workspace></Suspense>}
   </StrictMode>
 );

@@ -1,4 +1,5 @@
 
+import type { SynthSnapshot } from "../lib/workspace/synth/types";
 import type { CorePlanningImport } from "../lib/saveImport/extractors/corePlanning";
 import type { ImportedProgression } from "../lib/saveImport/extractors/progression";
 import type { ImportedTitanComponent } from "../lib/saveImport/extractors/titanComponents";
@@ -127,6 +128,9 @@ export interface PlayerSnapshot {
 
   /** Read-only settings and presets from the original game import. */
   corePlanning?: CorePlanningImport;
+
+  /** Imported regular Titan Synth and Row 4 Fixture state. */
+  synth?: SynthSnapshot;
 
   /** Most recently selected Core preset in this calculator session. */
   appliedCoreLoadoutId?: string;

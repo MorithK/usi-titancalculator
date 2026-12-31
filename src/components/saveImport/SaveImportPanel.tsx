@@ -1,3 +1,4 @@
+import { extractSynth } from "@/lib/saveImport/extractors/synth";
 import { extractCorePlanning } from "@/lib/saveImport/extractors/corePlanning";
 
 import { useState } from "react";
@@ -354,6 +355,7 @@ async function handleApplyImport() {
         progression,
         titanComponents,
         corePlanning: extractCorePlanning(save),
+        synth: extractSynth(save),
         crewUpgrades,
         warps,
         splicedCrew,

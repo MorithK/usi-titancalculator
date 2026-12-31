@@ -14,6 +14,7 @@ import WorkspaceCorePanel from '@/components/core/WorkspaceCorePanel'
 import { loadCloudPlayerSnapshot } from '@/lib/workspace/loadCloudPlayerSnapshot'
 import { currentImportTimestamp } from "@/lib/workspace/workspaceSource";
 import CrewPanel from "@/components/crew/CrewPanel";
+import WorkspaceSynthPanel, { type SynthRates } from "@/components/synth/WorkspaceSynthPanel";
 
 export default function App() {
   const [user, setUser] = useState<User | null>(null)
@@ -30,6 +31,7 @@ export default function App() {
   const [loadingCloud, setLoadingCloud] = useState(false)
   const [autoLoadingCloud, setAutoLoadingCloud] = useState(false)
   const [cloudMessage, setCloudMessage] = useState('')
+  const [synthRateState, setSynthRateState] = useState<{source:string;rates:SynthRates}>({source:"",rates:{synth:"",fixture:""}})
   
   const writeLock = useRef(false)
   const [writing, setWriting] = useState(false)
@@ -210,6 +212,14 @@ export default function App() {
       loadSnapshot
     } = usePlayerWorkspace()
     
+    // Manual in-game speed readings survive tab navigation, but not a new
+    // import or account change: they are observations, not derived stats.
+    const synthSource = (user?.id ?? "guest") + ":" + (workspace?.source.importedAt ?? "");
+    const synthRates = synthRateState.source === synthSource ? synthRateState.rates : {synth:"",fixture:""};
+    const synthPanel = <WorkspaceSynthPanel key={synthSource} rates={synthRates}
+      onRateChange={(key,value)=>setSynthRateState(old=>({source:synthSource,
+        rates:{...(old.source===synthSource?old.rates:{synth:"",fixture:""}),[key]:value}}))}/>;
+
     // Restore a cloud baseline once an authenticated session is available.
     // Never replace an existing imported guest or simulated workspace.
     const hasWorkspace = workspace !== null
@@ -354,7 +364,8 @@ export default function App() {
               </div>
             ),
 
-            crew: <CrewPanel />,    
+            crew: <CrewPanel />,
+            synth: synthPanel,
             /**
             * Guest imports initialize the local workspace.
             * Omitting onApplyResourceImport prevents the
@@ -472,6 +483,7 @@ export default function App() {
           />
         ),
         crew: <CrewPanel />,
+        synth: synthPanel,
       }}
     />
   )

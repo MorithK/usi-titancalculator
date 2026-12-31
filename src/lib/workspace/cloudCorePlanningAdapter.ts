@@ -1,15 +1,15 @@
 import { supabase } from "@/utils/supabase";
 import { decodeUSISave } from "@/lib/saveImport/decoder";
-import { extractCorePlanning, type CorePlanningImport } from "@/lib/saveImport/extractors/corePlanning";
+import type { USIDecodedSave } from "@/lib/saveImport/types";
 import { extractProgression } from "@/lib/saveImport/extractors/progression";
 import type { PlayerSnapshot } from "@/types/playerWorkspace";
 
-export async function restoreCorePlanning(
+export async function restoreArchivedGameSave(
   userId: string,
   importedAt: string | null | undefined,
   progression: PlayerSnapshot["progression"],
   importString?: string
-): Promise<CorePlanningImport | undefined> {
+): Promise<USIDecodedSave | undefined> {
   let archived = importString;
   if (!archived) {
     // Permanent Crew checkpoint shares the original import transaction time,
@@ -31,5 +31,5 @@ export async function restoreCorePlanning(
   const p = extractProgression(save);
   if (p.currentRegionId !== progression.currentRegionId || p.currentSector !== progression.currentSector ||
       p.currentSectorId !== progression.currentSectorId) return undefined;
-  return extractCorePlanning(save);
+  return save;
 }

@@ -24,7 +24,9 @@ import {
 } from "./cloudSnapshotAdapter";
 
 import { isResourceActive } from "./core/resourceActivity";
-import { restoreCorePlanning } from "./cloudCorePlanningAdapter";
+import { restoreArchivedGameSave } from "./cloudCorePlanningAdapter";
+import { extractCorePlanning } from "@/lib/saveImport/extractors/corePlanning";
+import { extractSynth } from "@/lib/saveImport/extractors/synth";
 import { restoreSplicedCrew } from "./cloudSplicedCrewAdapter";
 
 /**
@@ -303,9 +305,14 @@ export async function loadCloudPlayerSnapshot(
     console.warn('Unable to restore Spliced Crew:', cause instanceof Error ? cause.message : 'Unknown error');
   }
   try {
-    snapshot.corePlanning = await restoreCorePlanning(userId, crewPointStateResult.data?.spliced_crew_imported_at ?? crewPointStateResult.data?.last_update, snapshot.progression, importString);
+    const archive = await restoreArchivedGameSave(userId, crewPointStateResult.data?.spliced_crew_imported_at ?? crewPointStateResult.data?.last_update, snapshot.progression, importString);
+    if (archive) {
+      snapshot.corePlanning = extractCorePlanning(archive);
+      try { snapshot.synth = extractSynth(archive); }
+      catch (cause) { console.warn("Unable to restore Synth state:", cause instanceof Error ? cause.message : "Unknown error"); }
+    }
   } catch (cause) {
-    console.warn("Unable to restore Core presets:", cause instanceof Error ? cause.message : "Unknown error");
+    console.warn("Unable to restore archived Core presets and Synth data:", cause instanceof Error ? cause.message : "Unknown error");
   }
   const final = await supabase.from("player_saves").select("save_revision::text").eq("user_id", userId).maybeSingle();
   if (final.error) throw new Error(final.error.message);

@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, type CSSProperties } from "react";
 import { ChevronsLeft, ChevronsRight } from "lucide-react";
 import type { WorkspaceResource } from "@/types/playerWorkspace";
 import type { ResourceEdit } from "@/lib/workspace/core/resourceEditActions";
@@ -66,7 +66,11 @@ export default function WorkspaceResourceSidebar({
       <div id="core-resource-groups" className="min-h-0 flex-1 overflow-y-auto overscroll-contain px-2.5 pb-2.5">
         <fieldset disabled={disabled} className="min-w-0 border-0 p-0">
           {(["Fragment", "Specimen"] as const).map(resourceType => {
+            const isSpecimen = resourceType === "Specimen";
             const group = resources.filter(resource => resource.resourceType === resourceType && resource.resourceTypeId !== 10);
+            if (expanded && isSpecimen) {
+              group.sort((a, b) => b.resourceName.localeCompare(a.resourceName));
+            }
             return (
               <section key={resourceType} className="mt-2.5">
                 <h4 className="mb-1 text-xs font-semibold text-slate-400">
@@ -76,7 +80,15 @@ export default function WorkspaceResourceSidebar({
                   max-md:[&>*]:border-b max-md:[&>*]:border-slate-800
                   ${expanded
                     ? "relative grid-cols-1 gap-x-4 min-[560px]:max-md:grid-cols-2 after:pointer-events-none after:absolute after:inset-y-0 after:left-1/2 after:w-px after:-translate-x-1/2 after:bg-slate-700 after:hidden min-[560px]:max-md:after:block"
-                    : "grid-cols-2 gap-x-2 min-[560px]:max-md:grid-cols-4"}`}>
+                    : isSpecimen
+                      ? "grid-cols-2 gap-x-2 min-[560px]:max-md:grid-cols-5 min-[560px]:max-md:gap-x-1 min-[560px]:max-md:[&>*]:gap-1"
+                      : "grid-cols-2 gap-x-2 min-[560px]:max-md:grid-cols-4"}
+                  ${expanded && isSpecimen
+                    ? "min-[560px]:max-md:grid-flow-col min-[560px]:max-md:grid-rows-[repeat(var(--specimen-rows),auto)]"
+                    : ""}`}
+                  style={expanded && isSpecimen
+                    ? { "--specimen-rows": Math.max(1, Math.ceil(group.length / 2)) } as CSSProperties
+                    : undefined}>
                   {group.map(resource => (
                     <WorkspaceResourceRow key={resource.resourceTypeId}
                       resource={resource} compact={!expanded}

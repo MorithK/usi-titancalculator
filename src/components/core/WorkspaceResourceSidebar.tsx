@@ -72,7 +72,9 @@ export default function WorkspaceResourceSidebar({
                 <h4 className="mb-1 text-xs font-semibold text-slate-400">
                   {resourceType === "Fragment" ? "Fragments" : "Specimens"}
                 </h4>
-                <div className={`divide-y divide-slate-800 ${expanded ? "" : "grid grid-cols-2 gap-x-2 md:block"}`}>
+                <div className={`grid gap-x-2 md:grid-cols-1 md:divide-y md:divide-slate-800
+                  max-md:[&>*]:border-b max-md:[&>*]:border-slate-800
+                  ${expanded ? "grid-cols-1 min-[560px]:max-md:grid-cols-2" : "grid-cols-2 min-[560px]:max-md:grid-cols-4"}`}>
                   {group.map(resource => (
                     <WorkspaceResourceRow key={resource.resourceTypeId}
                       resource={resource} compact={!expanded}

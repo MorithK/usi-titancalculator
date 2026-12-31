@@ -19,6 +19,15 @@ const numeric = "font-mono tabular-nums whitespace-nowrap";
 const primary = "rounded-md border border-cyan-500/50 bg-cyan-600/15 px-3 py-1.5 text-sm font-medium text-cyan-300 hover:bg-cyan-600/25 disabled:opacity-40";
 const secondary = "rounded-md border border-slate-700 px-3 py-1.5 text-sm text-slate-300 hover:bg-slate-800";
 const SEGMENTS = ["Synth","Fixtures"] as const;
+const fixtureIconFiles: Readonly<Record<string, string>> = {
+  FixtureTitanDamage1: "_TitanDamage.svg",
+  FixtureTitanDefense1: "_TitanShield.svg",
+  FixtureTitanSynthSpeed1: "_Synth.svg",
+  FixtureTitanOverdrive1: "_Overdrive.svg",
+  FixtureStrataExpertise: "_StrataExpertiseGain.svg",
+  FixtureSpecimenGain: "_Specimen.svg",
+  FixtureAdaptationSpeed: "_Adaptation.svg",
+};
 const recipeOrder = ["TitanAlloy","DenseAlloy","Circuitry","Focuser","Booster","Housing","HardenedProcessor",
   "Stabilizer","VoidResistor","DenseContainer","Regulator","NanoFluid","Relay","Serum","CombinationMaterial",
   "ControlSurface","LiminalTincture","MachGear","GrowthPlating","Sensor","CryogenicModulator","VeilRefractor",
@@ -236,12 +245,20 @@ function FixturePanel({snapshot,speed,setSpeed}: {snapshot:SynthSnapshot;speed:s
         </thead>
         <tbody>{plans.map(({f,plan})=>{
           const maxed=f.level===FIXTURE_LEVEL_CAP;
+          const iconFile=fixtureIconFiles[f.id];
           const nextFullTime=toDuration(plan.nextCost,speed);
           const nextRemainingTime=toDuration(plan.nextRemaining,speed);
           const targetFullTime=toDuration(plan.total,speed);
           const targetRemainingTime=toDuration(plan.remaining,speed);
           return <tr key={f.id} className={f.unlocked?"":"opacity-50"}>
-            <td className={td+" font-medium text-white"}>{f.name}{snapshot.activeFixtureId===f.id && <span className="ml-2 text-xs text-cyan-300">Active</span>}</td>
+            <td className={td+" font-medium text-white"}>
+              <div className="flex items-center gap-2">
+                {iconFile && <img src={`${import.meta.env.BASE_URL}images/usi-icons/svg/${iconFile}`} alt=""
+                  className="size-7 shrink-0 rounded-sm border border-amber-400/70 object-contain"/>}
+                <span>{f.name}</span>
+                {snapshot.activeFixtureId===f.id && <span className="text-xs text-cyan-300">Active</span>}
+              </div>
+            </td>
             <td className={td+" "+numeric}>{f.level} / 50</td><td className={td+" "+numeric}>{multiplier(plan.currentEffect)}</td>
             <td className={td+" "+numeric+" text-cyan-300"} title={maxed?undefined:"Full creation requirement before saved progress"}>{maxed?"Max":formatScientific(plan.nextCost.toString())}</td>
             <td className={td} title={"Saved progress: "+formatScientific(plan.credited.toString())}>

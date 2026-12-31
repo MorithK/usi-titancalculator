@@ -1,4 +1,5 @@
 
+import type { CoreBuyMode } from "./coreBuyMode";
 import type { PlayerSnapshot } from
   "@/types/playerWorkspace";
 
@@ -38,7 +39,8 @@ export function prepareWorkspacePurchasePreview(
   purchaseType: WorkspacePurchaseType,
   selectedIds: number[],
   atMs: number,
-  requestedLevels = 1
+  requestedLevels = 1,
+  coreBuyMode?: CoreBuyMode
 ): PreparedPurchasePreview {
 
   // Settle production at the preview timestamp.
@@ -53,7 +55,8 @@ export function prepareWorkspacePurchasePreview(
     definitions,
     purchaseType,
     selectedIds,
-    requestedLevels
+    requestedLevels,
+    coreBuyMode
   );
 
   return {

@@ -1,4 +1,5 @@
 
+import type { CorePlanningImport } from "../lib/saveImport/extractors/corePlanning";
 import type { ImportedProgression } from "../lib/saveImport/extractors/progression";
 import type { ImportedTitanComponent } from "../lib/saveImport/extractors/titanComponents";
 import type { ImportedCrewUpgrade } from "../lib/saveImport/extractors/crewUpgrades";
@@ -123,6 +124,12 @@ export interface PlayerSnapshot {
    * and must be updated separately during simulations.
    */
   titanComponents: ImportedTitanComponent[];
+
+  /** Read-only settings and presets from the original game import. */
+  corePlanning?: CorePlanningImport;
+
+  /** Most recently selected Core preset in this calculator session. */
+  appliedCoreLoadoutId?: string;
 
   /**
    * Crew, Compute and Reactor upgrades currently

@@ -1,19 +1,22 @@
 
 import { useEffect, useState, type ReactNode } from 'react'
 import { supabase } from '../../utils/supabase'
-import { formatScientific, calculateCurrentAmountExact, getEffectiveGainRate } from '../../utils/resourceMath'
-import { calculateNextLevelCost, calculateAffordableLevels, AFFORDABLE_LEVEL_LIMIT,  calculateNextMilestone,  calculateCostToLevel } from '../../utils/upgradeMath'
+import { calculateCurrentAmountExact, getEffectiveGainRate } from '../../utils/resourceMath'
+import { calculateAffordableLevels, AFFORDABLE_LEVEL_LIMIT } from '../../utils/upgradeMath'
 import { type usePlayerResources } from '../../hooks/usePlayerResources'
-import { calculateTimeToAfford, formatTimeToAfford } from '../../utils/timeToAfford'
-import AffordabilityProgress from '../AffordabilityProgress'
 import { simulatePurchases, type PurchaseItem, type PurchaseSimulation } from '../../utils/purchaseMath'
 import PurchasePreview from './PurchasePreview'
 import BuySelectionToggle from './BuySelectionToggle'
 import { type WriteGuard } from '../../utils/writeGuard'
-import { getResourceImageSrc } from '../../utils/resourceImages'
 import { type ApplyPurchases } from '../../utils/purchaseApi'
+import Decimal from "decimal.js";
+import { CORE_BUY_OPTIONS, isCoreBuyMode, coreBatchSize, type CoreBuyMode } from "@/lib/workspace/core/coreBuyMode";
+import { titanRefundCost } from "@/lib/workspace/core/titanActions";
+import CoreTargetCells from "./CoreTargetCells";
 import type { TitanPanelModel } from "@/lib/workspace/core/titanPanelModel";
 import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspace/core/coreResourceModel";
+
+const PlanningDecimal = Decimal.clone({ precision: 50 });
 
   type UpgradeDefinition = {
     core_upgrade_id: number
@@ -74,6 +77,7 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
     workspaceModel,
     onWorkspaceLevelChange,
     onWorkspaceEquipmentChange,
+    onWorkspaceLoadoutChange,
     onWorkspacePreviewPurchases,
     workspacePurchasePreview,
     onWorkspaceApplyPurchase,
@@ -122,9 +126,11 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
     *
     * This callback performs no database writes.
     */
+    onWorkspaceLoadoutChange?: (id: string) => void
     onWorkspacePreviewPurchases?: (
       selectedSlotNumbers: number[],
-      atMs: number
+      atMs: number,
+      mode: CoreBuyMode
     ) => void
 
     /**
@@ -223,6 +229,17 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
    * controls and Supabase persistence.
    */
   const workspaceReadOnly = workspaceModel !== undefined;
+
+  const [view, setView] = useState<"equipped" | "planning">("equipped");
+  const [buyOverride, setBuyOverride] = useState<{ source: TitanPanelModel["corePlanning"]; mode: CoreBuyMode } | null>(null);
+  const buyMode = buyOverride?.source === workspaceModel?.corePlanning && buyOverride
+    ? buyOverride.mode : workspaceModel?.corePlanning?.buyModes.core ?? -1;
+  const [refundSlot, setRefundSlot] = useState<number | null>(null);
+  const loadouts = workspaceModel?.corePlanning?.loadouts ?? [];
+  const equippedUtilities = displaySlots.filter(slot => slot.slot_number >= 6 && slot.core_upgrade_id !== null);
+  const unequippedUtilities = definitions.filter(def => def.component_type === "Utility" &&
+    !equippedUtilities.some(slot => slot.core_upgrade_id === def.core_upgrade_id));
+  const hasEmptyUtility = displaySlots.some(slot => slot.slot_number >= 6 && slot.core_upgrade_id === null);
 
   const [selection, setSelection] = useState<{
     revision: number
@@ -632,7 +649,8 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
           baseCost: String(definition.base_cost),
           scale: String(definition.scale),
           resourceIds: [definition.resource_type_id],
-          requestedLevels: AFFORDABLE_LEVEL_LIMIT
+          requestedLevels: coreBatchSize(definition, slot.current_level, buyMode),
+          wholeBatch: buyMode !== -1
         })
       }
   
@@ -733,9 +751,39 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
         {saveControl}
       </div>
 
-      <p className="mb-5 text-sm text-slate-400">
-        Configure component levels and weapon slots.
-      </p>
+      <div className="mb-5 flex flex-wrap items-center gap-3 text-sm">
+        <div className="inline-flex rounded-md border border-slate-700 bg-slate-900 p-0.5" aria-label="Titan component view">
+          {(["equipped", "planning"] as const).map(mode => <button type="button" key={mode} aria-pressed={view === mode}
+            onClick={() => setView(mode)} className={`rounded px-3 py-1.5 ${view === mode ? "bg-cyan-700 text-white" : "text-slate-300 hover:bg-slate-800"}`}>
+            {mode === "equipped" ? "Equipped" : "Planning"}
+          </button>)}
+        </div>
+        <label className="flex items-center gap-2 text-slate-300">Buy:
+          <select value={buyMode} onChange={event => {
+            const mode = Number(event.target.value);
+            if (!isCoreBuyMode(mode)) return;
+            setBuyOverride({source: workspaceModel?.corePlanning, mode});
+            setPurchasePreview(null);
+            onWorkspaceSelectionChange?.();
+          }} className="rounded-md border border-slate-700 bg-slate-900 px-3 py-1.5 text-white">
+            {CORE_BUY_OPTIONS.map(option => <option key={option.value} value={option.value}>{option.label}</option>)}
+          </select>
+        </label>
+        {workspaceModel && onWorkspaceLoadoutChange && <label className="flex items-center gap-2 text-slate-300">Loadout:
+          <select value={workspaceModel.appliedCoreLoadoutId ?? ""} disabled={loadouts.length === 0} onChange={event => {
+            if (event.target.value) {
+              setPurchasePreview(null);
+              onWorkspaceLoadoutChange(event.target.value);
+            }
+          }} title={loadouts.length === 0 ? "Re-import a game save to load available presets" : "Applies Core equipment only; combat presets preserve utilities"}
+            className="rounded-md border border-slate-700 bg-slate-900 px-3 py-1.5 text-white disabled:opacity-50">
+            <option value="" disabled={loadouts.length > 0}>{loadouts.length ? "Select preset…" : "No saved presets"}</option>
+            {(["combat", "main"] as const).map(kind => <optgroup key={kind} label={kind === "combat" ? "Titan combat" : "Main loadouts (Core only)"}>
+              {loadouts.filter(l => l.kind === kind).map(l => <option key={l.id} value={l.id}>{l.name}</option>)}
+            </optgroup>)}
+          </select>
+        </label>}
+      </div>
 
       <div className="overflow-x-auto">
         <table className="w-full min-w-300 text-left text-sm">
@@ -745,7 +793,7 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
 
               <th colSpan={3}
                 className="pb-2 text-center text-cyan-400">
-                Next Level
+                Next Level <span className="text-xs text-slate-400">(after affordable purchases)</span>
               </th>
 
               <th colSpan={4}
@@ -783,7 +831,7 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
           </thead>       
 
           <tbody>
-            {displaySlots.map(slot => {
+            {displaySlots.filter(slot => view === "equipped" || slot.slot_number < 6 || slot.core_upgrade_id !== null).map(slot => {
               const config = slotDefinitions.find(
                 item => item.slot_number === slot.slot_number
               )!
@@ -835,14 +883,6 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
                   slot.current_level >= 0 &&
                   slot.current_level <= 2147483647
                 
-                const nextCost = definition && !locked && validLevel
-                  ? calculateNextLevelCost(
-                      String(definition.base_cost),
-                      String(definition.scale),
-                      slot.current_level
-                    )
-                  : null
-                
                 const resource = resources.find(
                   item => item.resource_type_id === definition?.resource_type_id
                 )
@@ -869,51 +909,6 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
                         )
                     : null
                       
-                const affordability = resource && nextCost !== null
-                  ? calculateTimeToAfford(
-                      currentAmount,
-                      getEffectiveGainRate(resource),
-                      nextCost
-                    )
-                  : null
-                
-                const nextMilestone =
-                  definition &&
-                  !locked &&
-                  validLevel &&
-                  Array.isArray(definition.milestone_levels)
-                    ? calculateNextMilestone(
-                        slot.current_level,
-                        definition.milestone_levels
-                      )
-                    : null
-
-                const milestoneMaxed =
-                  definition &&
-                  !locked &&
-                  validLevel &&
-                  Array.isArray(definition.milestone_levels) &&
-                  nextMilestone === null
-
-                const milestoneCost =
-                  definition && nextMilestone !== null
-                    ? calculateCostToLevel(
-                        String(definition.base_cost),
-                        String(definition.scale),
-                        slot.current_level,
-                        nextMilestone
-                      )
-                    : null
-
-                const milestoneAffordability =
-                  resource && milestoneCost !== null
-                    ? calculateTimeToAfford(
-                        currentAmount,
-                        getEffectiveGainRate(resource),
-                        milestoneCost
-                      )
-                    : null
-  
               return (
                 <tr key={slot.slot_number}
                   className="border-b border-slate-800">
@@ -1092,97 +1087,40 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
                     </div>
                   </td>
 
-                {/* Next Level Cost */}           
-                  <td className="py-3 text-right font-mono text-cyan-400">
-                    {locked
-                      ? `Unlocks at sector ${definition?.sector_unlock}`
-                      : !validLevel
-                        ? 'Invalid level'
-                        : nextCost !== null
-                          ? (
-                            <>
-                              <span className="inline-flex items-center justify-end gap-2">
-                                {formatScientific(nextCost)}
-
-                                {resource?.resource_name &&
-                                getResourceImageSrc(resource.resource_name) && (
-                                  <img
-                                    src={getResourceImageSrc(resource.resource_name)}
-                                    alt={resource.resource_name}
-                                    className="h-5 w-5 shrink-0 object-contain"
-                                  />
-                              )}
-                              </span>                           
-                            </>
-                          )
-                          : 'Unavailable'}
-                  </td>
-
-                {/* Remaining */}  
-                    <td className="py-3 pl-4 text-right">
-                      <AffordabilityProgress
-                        currentAmount={currentAmount}
-                        targetCost={nextCost}
-                        resourceName={resource?.resource_name}
-                        gainActive={resource?.gain_active}
-                      />
-                    </td>
-                
-                {/* Time to Afford */}      
-                    <td className={`py-3 pl-4 pr-4 text-right font-mono ${
-                    affordability?.status === 'ready'
-                      ? 'text-green-400'
-                      : 'text-slate-300'
-                  }`}>
-                    {locked
-                      ? 'Locked'
-                      : resourcesLoading
-                        ? 'Loading...'
-                        : resourcesError
-                          ? 'Resource error'
-                          : affordability
-                            ? formatTimeToAfford(affordability)
-                            : 'Unavailable'}
-                  </td>
-                
-                {/* MIILESTONE - Next Level  */}      
-                  <td className="py-3 pl-4 text-right font-mono text-white
-                    border-l border-slate-600">
-                    {milestoneMaxed
-                      ? 'Maxed'
-                      : nextMilestone ?? '—'}
-                  </td>
-                
-                {/* MIILESTONE - Level Cost  */}  
-                  <td className="py-3 pl-4 text-right font-mono text-cyan-400">
-                    {milestoneCost !== null
-                      ? formatScientific(milestoneCost)
-                      : '—'}
-                  </td>
-                
-                {/* MIILESTONE - Remaining */}  
-                  <td className="py-3 pl-4 text-right">
-                    <AffordabilityProgress
-                      currentAmount={currentAmount}
-                      targetCost={milestoneCost}
-                      resourceName={resource?.resource_name}
-                      gainActive={resource?.gain_active}
-                    />
-                  </td>
-                
-                {/* MIILESTONE - Time to Afford  */}  
-                  <td className={`py-3 pl-4 text-right font-mono ${
-                    milestoneAffordability?.status === 'ready'
-                      ? 'text-green-400'
-                      : 'text-slate-300'
-                  }`}>
-                    {milestoneAffordability
-                      ? formatTimeToAfford(milestoneAffordability)
-                      : '—'}
-                  </td>
-                
+                <CoreTargetCells definition={definition} level={slot.current_level} currentAmount={currentAmount}
+                  resource={resource} mode={buyMode} locked={locked}/>
                 </tr>
               )
+            })}
+            {view === "planning" && unequippedUtilities.map(definition => {
+              const locked = highestSector < definition.sector_unlock;
+              const resource = resources.find(r => r.resource_type_id === definition.resource_type_id);
+              const currentAmount = resource ? calculateCurrentAmountExact(resource.resource_amt,
+                getEffectiveGainRate(resource), resource.last_update, nowMs) : null;
+              const outgoing = !hasEmptyUtility && refundSlot !== null ? equippedUtilities.find(s => s.slot_number === refundSlot) : undefined;
+              const outgoingDef = definitions.find(d => d.core_upgrade_id === outgoing?.core_upgrade_id);
+              const balance = currentAmount !== null && outgoing && outgoingDef?.resource_type_id === definition.resource_type_id &&
+                outgoing.current_level <= 10000 && outgoing.current_level >= 0 && Number.isSafeInteger(outgoing.current_level)
+                  ? new PlanningDecimal(currentAmount).plus(titanRefundCost(outgoingDef, outgoing.current_level)).toString() : currentAmount;
+              const available = !locked && balance !== null ? calculateAffordableLevels(String(definition.base_cost), String(definition.scale), 0, balance) : null;
+              return <tr key={`planning-${definition.core_upgrade_id}`} className="border-b border-slate-800 bg-slate-900/40">
+                <td className="py-3 pr-4 text-center text-slate-500">—</td>
+                <td className="py-3 pr-4 text-xs text-slate-400">{locked ? "Locked" : "Unequipped"}</td>
+                <td className="py-3 pr-4 text-slate-300">
+                  {definition.core_upgrade_name}
+                  {!locked && !hasEmptyUtility && equippedUtilities.length > 0 && <label className="block text-xs text-slate-400">
+                    <select aria-label="Assumed outgoing utility for refund estimate" value={refundSlot ?? ""} onChange={event => setRefundSlot(event.target.value ? Number(event.target.value) : null)}
+                      className="mt-1 max-w-44 rounded border border-slate-700 bg-slate-900 px-1 py-1">
+                      <option value="">Unspent resources only</option>
+                      {equippedUtilities.map(slot => <option key={slot.slot_number} value={slot.slot_number}>Replace {definitions.find(d => d.core_upgrade_id === slot.core_upgrade_id)?.core_upgrade_name}</option>)}
+                    </select>
+                  </label>}
+                </td>
+                <td className="py-3 pr-4 font-mono text-slate-400">
+                  0 {available !== null && <span className={available > 0 ? "text-green-400" : "text-slate-500"}>+{available >= AFFORDABLE_LEVEL_LIMIT ? "1000+" : available}</span>}
+                </td>
+                <CoreTargetCells definition={definition} level={0} currentAmount={balance} resource={resource} mode={buyMode} locked={locked}/>
+              </tr>
             })}
           </tbody>
         </table>
@@ -1203,7 +1141,8 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
               // Guest previews use the simulated workspace.
               onWorkspacePreviewPurchases?.(
                 selectedSlots,
-                Date.now()
+                Date.now(),
+                buyMode
               );
               } else {
               // Preserve existing authenticated calculations.
@@ -1214,7 +1153,7 @@ import { buildWorkspaceCoreResources, type CoreResourceRow } from "@/lib/workspa
             font-medium text-slate-950
             hover:bg-cyan-400 disabled:opacity-50"
         >
-          Preview Max Purchases
+          Preview {buyMode === -1 ? "Max " : ""}Purchases
         </button>
         
         {!workspaceReadOnly &&

@@ -100,7 +100,7 @@ export default function App() {
         // The database import has succeeded.
         // Refresh the shared calculator's imported baseline.
         try {
-          const snapshot = await loadCloudPlayerSnapshot();
+          const snapshot = await loadCloudPlayerSnapshot(Date.now(), archive.importString);
 
           loadSnapshot(snapshot, {            
             gameVersion: archive.gameVersion,

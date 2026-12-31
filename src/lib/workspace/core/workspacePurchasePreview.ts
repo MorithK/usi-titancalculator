@@ -7,6 +7,7 @@ import { supabase } from "@/utils/supabase";
 import type { PlayerSnapshot } from "@/types/playerWorkspace";
 import { simulatePurchases, type PurchaseItem, type PurchaseSimulation } from "@/utils/purchaseMath";
 import { AFFORDABLE_LEVEL_LIMIT } from "@/utils/upgradeMath";
+import { coreBatchSize, type CoreBuyMode } from "./coreBuyMode";
 import type { TitanSlotReference } from "@/lib/workspace/core/titanPanelModel";
 
 /**
@@ -23,6 +24,7 @@ export interface TitanPurchaseDefinition {
   resource_type_id: number;
   sector_unlock: number;
   component_type: string;
+  milestone_levels?: number[] | null;
 
   // Used to maintain valid imported component metadata.
   game_component_id: string | null;
@@ -105,7 +107,8 @@ export async function loadPublicPurchaseDefinitions():
           sector_unlock,
           component_type,
           game_component_id,
-          game_upgrade_prefix
+          game_upgrade_prefix,
+          milestone_levels
         `),
          
       supabase
@@ -253,7 +256,8 @@ export function buildWorkspacePurchasePreview(
   definitions: WorkspacePurchaseDefinitions,
   purchaseType: WorkspacePurchaseType,
   selectedIds: number[],
-  requestedLevels = 1
+  requestedLevels = 1,
+  coreBuyMode?: CoreBuyMode
 ): PurchaseSimulation {
 
   if (
@@ -350,7 +354,8 @@ export function buildWorkspacePurchasePreview(
         baseCost: definition.base_cost,
         scale: definition.scale,
         resourceIds: [definition.resource_type_id],
-        requestedLevels
+        requestedLevels: coreBuyMode === undefined ? requestedLevels : coreBatchSize(definition, component.level, coreBuyMode),
+        wholeBatch: coreBuyMode !== undefined && coreBuyMode !== -1
       };
     });
 

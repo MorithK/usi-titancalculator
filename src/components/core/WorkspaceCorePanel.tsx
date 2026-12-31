@@ -14,7 +14,8 @@ import { loadPublicPurchaseDefinitions, type WorkspacePurchaseDefinitions } from
 import { prepareWorkspacePurchasePreview } from "@/lib/workspace/core/timedPurchasePreview";
 import { buildTitanPanelModel } from "@/lib/workspace/core/titanPanelModel";
 import TitanComponentsPanel from "@/components/core/TitanComponentsPanel";
-import { setTitanComponentLevel, setTitanEquipment } from "@/lib/workspace/core/titanActions";
+import { setTitanComponentLevel, setTitanEquipment, applyTitanLoadout } from "@/lib/workspace/core/titanActions";
+import type { CoreBuyMode } from "@/lib/workspace/core/coreBuyMode";
 import { setFarmingRegion } from "@/lib/workspace/core/regionActions";
 import WorkspaceCrewPanel from "@/components/core/WorkspaceCrewPanel";
 import { settleResourceCheckpoint } from "@/lib/workspace/core/resourceCheckpointActions";
@@ -253,16 +254,31 @@ export default function WorkspaceCorePanel({ userId, writeGuard, writing = false
     setError(null);
     setMessage(null);
   
-    applySimulation(current =>
-      setTitanEquipment(
-        current,
-        slotNumber,
-        componentId,
-        definitions
-      )
-    );
+    if (!snapshot) return;
+    try {
+      const updated = setTitanEquipment(snapshot, slotNumber, componentId, definitions, Date.now());
+      applySimulation(current => current === snapshot ? updated : current);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Unable to change equipment.");
+    }
   }
   
+  function handleWorkspaceLoadoutChange(id: string) {
+    if (!snapshot || !definitions) return;
+    const preset = snapshot.corePlanning?.loadouts.find(l => l.id === id);
+    if (!preset) return;
+    setPurchasePreview(null);
+    setPendingPurchase(null);
+    setError(null);
+    setMessage(null);
+    try {
+      const updated = applyTitanLoadout(snapshot, preset, definitions, Date.now());
+      applySimulation(current => current === snapshot ? updated : current);
+    } catch (cause) {
+      setError(cause instanceof Error ? cause.message : "Unable to apply loadout.");
+    }
+  }
+
   /**
    * A preview is valid only while the exact simulated
    * snapshot that produced it is still active.
@@ -370,7 +386,8 @@ export default function WorkspaceCorePanel({ userId, writeGuard, writing = false
   
   function handleWorkspacePurchasePreview(
     selectedSlotNumbers: number[],
-    atMs: number
+    atMs: number,
+    mode: CoreBuyMode
   ) {
     if (!snapshot || !definitions) return;
   
@@ -386,7 +403,8 @@ export default function WorkspaceCorePanel({ userId, writeGuard, writing = false
         "titan",
         selectedSlotNumbers,
         atMs,
-        1000
+        1000,
+        mode
       );
   
       /**
@@ -669,6 +687,7 @@ export default function WorkspaceCorePanel({ userId, writeGuard, writing = false
           }
           onWorkspaceLevelChange={handleWorkspaceLevelChange}
           onWorkspaceEquipmentChange={handleWorkspaceEquipmentChange}
+          onWorkspaceLoadoutChange={handleWorkspaceLoadoutChange}
           onWorkspacePreviewPurchases={handleWorkspacePurchasePreview}
           workspacePurchasePreview={activePreview}
           onWorkspaceApplyPurchase={handleApply}

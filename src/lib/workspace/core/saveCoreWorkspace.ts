@@ -45,6 +45,7 @@ export function acceptCoreSave(workspace: PlayerWorkspace, snapshot: PlayerSnaps
     resourcesAsOfMs:snapshot.resourcesAsOfMs,
     farmingRegionId:snapshot.farmingRegionId,
     titanComponents:structuredClone(snapshot.titanComponents),
+    appliedCoreLoadoutId:snapshot.appliedCoreLoadoutId,
     crewUpgrades:structuredClone(snapshot.crewUpgrades)
   };
   const simulatedState = {...snapshot,cloudCheckpoint};

@@ -3,6 +3,7 @@ import Decimal from 'decimal.js'
 
 import {
   calculateNextLevelCost,
+  calculateCostToLevel,
   AFFORDABLE_LEVEL_LIMIT
 } from './upgradeMath'
 
@@ -19,6 +20,7 @@ const GameDecimal = Decimal.clone({
     scale: string
     resourceIds: number[]
     requestedLevels: number
+    wholeBatch?: boolean
   }
 
 export type PurchaseResult = PurchaseItem & {
@@ -60,6 +62,7 @@ export function simulatePurchases(
       !Number.isSafeInteger(item.requestedLevels) ||
       item.requestedLevels < 0 ||
       item.requestedLevels > AFFORDABLE_LEVEL_LIMIT ||
+      (item.wholeBatch && item.currentLevel + item.requestedLevels > 2147483647) ||
       item.resourceIds.length === 0 ||
       new Set(item.resourceIds).size !== item.resourceIds.length
     ) {
@@ -77,11 +80,9 @@ export function simulatePurchases(
       finalLevel: item.currentLevel,
       levelsBought: 0,
       nextCost: new GameDecimal(
-        calculateNextLevelCost(
-          item.baseCost,
-          item.scale,
-          item.currentLevel
-        )
+        item.wholeBatch
+          ? calculateCostToLevel(item.baseCost, item.scale, item.currentLevel, item.currentLevel + item.requestedLevels)
+          : calculateNextLevelCost(item.baseCost, item.scale, item.currentLevel)
       )
     }
   })
@@ -135,12 +136,13 @@ export function simulatePurchases(
       )
     }
 
-    cheapest.finalLevel++
-    cheapest.levelsBought++
-    totalLevelsBought++
+    const bought = cheapest.wholeBatch ? cheapest.requestedLevels : 1
+    cheapest.finalLevel += bought
+    cheapest.levelsBought += bought
+    totalLevelsBought += bought
 
     // Calculate the price of the following level.
-    cheapest.nextCost = new GameDecimal(
+    if (!cheapest.wholeBatch) cheapest.nextCost = new GameDecimal(
       calculateNextLevelCost(
         cheapest.baseCost,
         cheapest.scale,

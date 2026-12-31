@@ -1,3 +1,4 @@
+import { extractCorePlanning } from "@/lib/saveImport/extractors/corePlanning";
 
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -352,6 +353,7 @@ async function handleApplyImport() {
 
         progression,
         titanComponents,
+        corePlanning: extractCorePlanning(save),
         crewUpgrades,
         warps,
         splicedCrew,

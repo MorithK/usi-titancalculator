@@ -59,3 +59,75 @@ The Core calculator currently handles affordability and resources. Full battle-s
 - [Titan Array capacity snapshot](../bonuses/Titan%20Array/titan-array-capacity.md)
 
 **Reviewed:** 2026-11-28.
+
+## Buy modes, Core planning and saved presets (31 December 2026)
+
+Five controlled saves (game version 0.91.0.4, compatibility 41) with unchanged
+component levels confirm these values on `CoreController.buy_amount`:
+
+| Value | Buy mode | Behavior |
+| --- | --- | --- |
+| 1 | 1x | One level |
+| 10 | 10x | Ten additional levels |
+| 100 | 100x | One hundred additional levels |
+| -2 | Smart | A complete purchase to the next milestone; 1x after the final milestone |
+| -1 | Max | Every affordable level; display the next single level if none are affordable |
+
+The other controllers use the same ordinary values: `Crew`,
+`ReactorController`, `ComputeController` and `BasesController`. Smart is Core-only.
+The controlled saves also confirm 1.5 per-level cost scaling for Titan Shield,
+Splicing Lab and Compute Enhancer. Example at Splicing Lab level 80:
+
+| Buy | Target | Displayed cost |
+| --- | --- | --- |
+| 1x | 81 | 2.45e16 |
+| 10x | 90 | 2.77e18 |
+| 100x | 180 | 1.99e34 |
+| Smart | 100 | 1.63e20 |
+| Max | 93 | 9.47e18 |
+
+### Calculator contract
+
+- Equipped view remains the default. Planning mode includes every utility
+  definition, explicitly separates installed and uninstalled utilities, and
+  calculates an uninstalled utility from level zero. A hypothetical replacement
+  can include the outgoing utility's cumulative refund for the same resource;
+  otherwise the estimate uses unspent balances only. These individual estimates
+  are alternatives, not simultaneous purchases.
+- Leave the real level and independently affordable-level count unchanged.
+  Next Level and Next Milestone display the target after virtually buying
+  complete affordable batches and subtracting their cumulative cost.
+  Fixed 10x/100x milestones reached inside a batch display the actual purchase
+  level needed to cross the milestone. Actual manual previews buy one selected
+  batch per item (or all available single levels in Max), with shared balances
+  allocated cheapest-first. No automatic background purchases are simulated.
+- Inactive resources continue to accrue zero. A dimmed affordability estimate
+  uses the last known positive rate; if none is known, show a dash rather than
+  an invented duration.
+- Equipment removals reset the removed levels and refund the cumulative
+  purchase cost to the resource pool. Newly installed components start at zero.
+  Settle resource production before applying the refund. Apply multi-slot
+  changes atomically in memory; confirm all slot types, unlocks and distinct
+  utilities first. The game reportedly runs Core Auto Upgrade on a roughly
+  five-second tick, but the exact cadence/reset behavior is not yet measured.
+- The combat presets are nested under the record named
+  `ActiveTitanElementList`, with `loadout_names.btnLoadout1` through
+  `btnLoadout6` and matching `loadouts` entries. Each `cores` map groups
+  entries by game component ID; `order` is zero-based slot position.
+  Combat presets preserve both equipped utilities.
+- Main presets are separate records named `btnLoadoutN`, with
+  `display_name`, `use_core`, and `loadout_core`. Only complete Titan
+  configurations with Core enabled are offered; empty/disabled or pre-Titan
+  configurations are not treated as instructions to unequip the ship.
+- The calculator imports saved milestone selections, targeting/settings and
+  Titan Array element lists as preset metadata. It applies equipment and
+  records the selected preset identity for planning, but does not yet recompute
+  effective battle/array stats from these choices or apply non-Core systems
+  from main loadouts. Preset selection and Buy overrides are calculator-session
+  settings; saving Core persists the existing equipment/levels/resource fields.
+  On cloud load, recover imported settings from the matching archived game save
+  when one can be identified unambiguously, or re-import the game save.
+
+Existing purchase safety limits apply: at most 1,000 virtual/preview levels per
+item; refunds above 10,000 levels require a more efficient cumulative-cost
+implementation rather than an unbounded calculation.

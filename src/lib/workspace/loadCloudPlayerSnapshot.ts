@@ -24,6 +24,7 @@ import {
 } from "./cloudSnapshotAdapter";
 
 import { isResourceActive } from "./core/resourceActivity";
+import { restoreCorePlanning } from "./cloudCorePlanningAdapter";
 import { restoreSplicedCrew } from "./cloudSplicedCrewAdapter";
 
 /**
@@ -34,7 +35,8 @@ import { restoreSplicedCrew } from "./cloudSplicedCrewAdapter";
  * It does not update PlayerWorkspace or save anything.
  */
 export async function loadCloudPlayerSnapshot(
-  atMs: number = Date.now()
+  atMs: number = Date.now(),
+  importString?: string
 ): Promise<PlayerSnapshot> {
   if (!Number.isSafeInteger(atMs) || atMs < 0) {
     throw new Error("Invalid cloud load timestamp.");
@@ -299,6 +301,11 @@ export async function loadCloudPlayerSnapshot(
   } catch (cause) {
     // A missing or malformed optional Crew snapshot must not block Core restoration.
     console.warn('Unable to restore Spliced Crew:', cause instanceof Error ? cause.message : 'Unknown error');
+  }
+  try {
+    snapshot.corePlanning = await restoreCorePlanning(userId, crewPointStateResult.data?.spliced_crew_imported_at ?? crewPointStateResult.data?.last_update, snapshot.progression, importString);
+  } catch (cause) {
+    console.warn("Unable to restore Core presets:", cause instanceof Error ? cause.message : "Unknown error");
   }
   const final = await supabase.from("player_saves").select("save_revision::text").eq("user_id", userId).maybeSingle();
   if (final.error) throw new Error(final.error.message);

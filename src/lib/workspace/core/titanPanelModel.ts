@@ -60,6 +60,8 @@ export interface TitanPanelSlot {
 export interface TitanPanelModel {
   resources: TitanPanelResource[];
   slots: TitanPanelSlot[];
+  corePlanning?: PlayerSnapshot["corePlanning"];
+  appliedCoreLoadoutId?: string;
   farmingRegionId: number;
 }
 
@@ -119,6 +121,8 @@ export function buildTitanPanelModel(
   return {
     resources,
     slots,
+    corePlanning: snapshot.corePlanning,
+    appliedCoreLoadoutId: snapshot.appliedCoreLoadoutId,
     farmingRegionId: snapshot.farmingRegionId
   };
 }

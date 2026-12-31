@@ -175,7 +175,8 @@ export function applyWorkspacePurchase(
       baseCost: item.baseCost,
       scale: item.scale,
       resourceIds: [...item.resourceIds],
-      requestedLevels: item.requestedLevels
+      requestedLevels: item.requestedLevels,
+      wholeBatch: item.wholeBatch
     })
   );
 

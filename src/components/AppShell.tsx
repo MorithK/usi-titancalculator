@@ -97,7 +97,7 @@ export default function AppShell({
         disabled={navigationDisabled}
         onClick={() => setSection(item.id)}
         aria-current={active ? 'page' : undefined}
-        className={`flex items-center gap-3 rounded-lg px-4 py-3
+        className={`flex shrink-0 items-center gap-3 rounded-lg px-4 py-3
           text-sm font-medium transition-colors
           ${active
             ? 'bg-cyan-400/10 text-cyan-300'
@@ -200,25 +200,12 @@ export default function AppShell({
         </div>
       </header>
 
-      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden lg:flex-row">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
 
-        {/* Desktop navigation */}
-        <aside className="hidden min-h-0 w-60 shrink-0 flex-col overflow-y-auto
-          border-r border-slate-800 bg-[#111827] p-4 lg:flex">
-
-          <p className="mb-4 px-4 text-xs font-semibold
-            uppercase tracking-widest text-slate-500">
-            Navigation
-          </p>
-
-          <nav className="flex flex-col gap-1">
-            {navigation.map(navigationButton)}
-          </nav>
-        </aside>
-
-        {/* Small-screen navigation */}
-        <nav className="flex shrink-0 gap-1 overflow-x-auto border-b
-          border-slate-800 bg-[#111827] p-2 lg:hidden">
+        {/* Stationary horizontal navigation at every viewport size. */}
+        <nav aria-label="Main navigation"
+          className="flex min-w-0 shrink-0 gap-1 overflow-x-auto border-b
+            border-slate-800 bg-[#111827] p-2 lg:px-6">
           {navigation.map(navigationButton)}
         </nav>
 

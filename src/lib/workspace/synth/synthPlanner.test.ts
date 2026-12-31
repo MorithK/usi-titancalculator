@@ -89,6 +89,23 @@ describe("crafting work",()=>{
   });
 });
 describe("Titan Fixtures",()=>{
+  it("matches the level 39 Titan Defense tooltip and separates full from remaining work",()=>{
+    const f={id:"FixtureTitanDefense1",name:"Titan Defense",level:39,progress:"4.9410408795545441e49",factor:"1.2",unlocked:true};
+    const p=fixturePlan(f,40);
+    expect(p.nextCost.eq("3.848290697216e50")).toBe(true);
+    expect(p.nextCost.toExponential(2)).toBe("3.85e+50");
+    expect(p.nextRemaining.toExponential(2)).toBe("3.35e+50");
+    expect(p.total.eq(p.nextCost)).toBe(true);
+    expect(p.credited.div(p.nextCost).times(100).toDecimalPlaces(1).toNumber()).toBe(12.8);
+    // Displayed speed is rounded: full 02:07:16 vs the game tooltip 02:07:13.
+    expect(p.nextCost.div("5.04e46").ceil().toNumber()).toBe(7636);
+    expect(p.nextRemaining.div("5.04e46").ceil().toNumber()).toBe(6656);
+    const higher=fixturePlan(f,41);
+    expect(higher.total.eq(p.nextCost.times(3))).toBe(true);
+    expect(higher.total.minus(higher.remaining).eq(p.credited)).toBe(true);
+    const same=fixturePlan(f,39);
+    expect(same.total.minus(same.remaining).isZero()).toBe(true);
+  });
   it("uses the confirmed geometric curve and subtracts saved progress once",()=>{
     const f={id:"FixtureTitanDamage1",name:"Titan Damage",level:4,progress:"1e39",factor:"1.2",unlocked:true};
     expect(fixtureCost(4).eq(new Decimal("1.12e40"))).toBe(true);

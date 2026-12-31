@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from "react";
 import Decimal from "decimal.js";
 import { usePlayerWorkspace } from "@/hooks/usePlayerWorkspace";
+import AffordabilityProgress from "@/components/AffordabilityProgress";
 import { formatScientific } from "@/utils/resourceMath";
 import { formatTimeToAfford } from "@/utils/timeToAfford";
 import type { SynthRecipe, SynthSnapshot, TitanFixture } from "@/lib/workspace/synth/types";
@@ -12,6 +13,7 @@ const D = Decimal.clone({ precision: 50 });
 const card = "rounded-xl border border-slate-800 bg-[#111827] p-4";
 const field = "min-w-0 rounded-md border border-slate-700 bg-[#0f172a] px-2.5 py-2 text-sm text-white focus-visible:outline-2 focus-visible:outline-cyan-400";
 const th = "px-3 py-2 text-left text-xs font-semibold text-slate-400 whitespace-nowrap";
+const groupTh = "px-3 py-2 text-center text-xs font-semibold text-cyan-300 whitespace-nowrap";
 const td = "border-t border-slate-800 px-3 py-2 text-sm align-middle";
 const numeric = "font-mono tabular-nums whitespace-nowrap";
 const primary = "rounded-md border border-cyan-500/50 bg-cyan-600/15 px-3 py-1.5 text-sm font-medium text-cyan-300 hover:bg-cyan-600/25 disabled:opacity-40";
@@ -218,25 +220,56 @@ function FixturePanel({snapshot,speed,setSpeed}: {snapshot:SynthSnapshot;speed:s
     </div>
     {!fixtures.length ? <p className="text-sm text-slate-400">No Titan Fixture state was found in this export.</p> : <div className="overflow-x-auto">
       <table className="w-full whitespace-nowrap">
-        <thead><tr><th className={th}>Row 4 Fixture</th><th className={th}>Level</th><th className={th}>Current effect</th><th className={th}>Next level remaining</th><th className={th}>Time to next</th><th className={th}>Target</th><th className={th}>Target effect</th><th className={th}>Target remaining</th><th className={th}>Time to target</th></tr></thead>
-        <tbody>{plans.map(({f,plan})=><tr key={f.id} className={f.unlocked?"":"opacity-50"}>
-          <td className={td+" font-medium text-white"}>{f.name}{snapshot.activeFixtureId===f.id && <span className="ml-2 text-xs text-cyan-300">Active</span>}</td>
-          <td className={td+" "+numeric}>{f.level} / 50</td><td className={td+" "+numeric}>{multiplier(plan.currentEffect)}</td>
-          <td className={td+" "+numeric} title={"Saved progress: "+formatScientific(plan.credited.toString())}>{f.level===50?"Max":formatScientific(plan.nextRemaining.toString())}</td>
-          <td className={td+" "+numeric}>{!f.unlocked?"Locked":f.level===50?"Max":toDuration(plan.nextRemaining,speed)}</td>
-          <td className={td}><LevelInput label={f.name+" target level"} min={f.level} max={50} disabled={!f.unlocked} value={getTarget(f)}
-            onChange={n=>setTargets(old=>({...old,[f.id]:n}))}/></td>
-          <td className={td+" "+numeric+" text-cyan-300"}>{multiplier(plan.targetEffect)}</td>
-          <td className={td+" "+numeric}>{formatScientific(plan.remaining.toString())}</td>
-          <td className={td+" "+numeric}>{f.unlocked?toDuration(plan.remaining,speed):"—"}</td>
-        </tr>)}</tbody>
+        <thead>
+          <tr>
+            <th rowSpan={2} className={th}>Row 4 Fixture</th>
+            <th rowSpan={2} className={th}>Level</th>
+            <th rowSpan={2} className={th}>Current effect</th>
+            <th colSpan={3} className={groupTh}>Next Level</th>
+            <th colSpan={5} className={groupTh+" border-l border-slate-700"}>Target</th>
+          </tr>
+          <tr>
+            <th className={th}>Cost</th><th className={th}>Remaining</th><th className={th}>Time to next</th>
+            <th className={th+" border-l border-slate-700"}>Level</th><th className={th}>Effect</th>
+            <th className={th}>Cost</th><th className={th}>Remaining</th><th className={th}>Time to target</th>
+          </tr>
+        </thead>
+        <tbody>{plans.map(({f,plan})=>{
+          const maxed=f.level===FIXTURE_LEVEL_CAP;
+          const nextFullTime=toDuration(plan.nextCost,speed);
+          const nextRemainingTime=toDuration(plan.nextRemaining,speed);
+          const targetFullTime=toDuration(plan.total,speed);
+          const targetRemainingTime=toDuration(plan.remaining,speed);
+          return <tr key={f.id} className={f.unlocked?"":"opacity-50"}>
+            <td className={td+" font-medium text-white"}>{f.name}{snapshot.activeFixtureId===f.id && <span className="ml-2 text-xs text-cyan-300">Active</span>}</td>
+            <td className={td+" "+numeric}>{f.level} / 50</td><td className={td+" "+numeric}>{multiplier(plan.currentEffect)}</td>
+            <td className={td+" "+numeric+" text-cyan-300"} title={maxed?undefined:"Full creation requirement before saved progress"}>{maxed?"Max":formatScientific(plan.nextCost.toString())}</td>
+            <td className={td} title={"Saved progress: "+formatScientific(plan.credited.toString())}>
+              {maxed?"Max":<AffordabilityProgress currentAmount={plan.credited.toString()} targetCost={plan.nextCost.toString()} resourceName={f.name+" next level creation"}/>}
+            </td>
+            <td className={td+" "+numeric}>
+              {!f.unlocked?"Locked":maxed?"Max":<>
+                {nextRemainingTime}
+                {plan.credited.gt(0) && nextFullTime!=="—" && <span className="block text-xs text-slate-400" title="Full creation time before saved progress">Full: {nextFullTime}</span>}
+              </>}
+            </td>
+            <td className={td+" border-l border-slate-700"}><LevelInput label={f.name+" target level"} min={f.level} max={50} disabled={!f.unlocked} value={getTarget(f)}
+              onChange={n=>setTargets(old=>({...old,[f.id]:n}))}/></td>
+            <td className={td+" "+numeric+" text-cyan-300"}>{multiplier(plan.targetEffect)}</td>
+            <td className={td+" "+numeric+" text-cyan-300"} title="Full creation requirement for the chosen target">{formatScientific(plan.total.toString())}</td>
+            <td className={td}><AffordabilityProgress currentAmount={plan.total.minus(plan.remaining).toString()} targetCost={plan.total.toString()} resourceName={f.name+" target creation"}/></td>
+            <td className={td+" "+numeric} title={f.unlocked?"Full target time before saved progress: "+targetFullTime:undefined}>
+              {f.unlocked?targetRemainingTime:"—"}
+            </td>
+          </tr>;
+        })}</tbody>
       </table>
     </div>}
     <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-800 pt-3">
       <div><p className="text-xs text-slate-400">Total remaining creation work</p><p className="font-mono text-cyan-300">{formatScientific(total.toString())}</p></div>
       <div><p className="text-xs text-slate-400">Sequential time to targets</p><p className="font-mono text-cyan-300">{toDuration(total,speed)}</p></div>
     </div>
-    <p className="mt-3 text-xs text-slate-500">Uses saved active or paused creation progress and the confirmed Row 4 cost curve. Time assumes one Fixture at a time, constant Fixture Creation Speed in progress units per second; this timing conversion still needs an in-game comparison. No Synth material inventory is consumed.</p>
+    <p className="mt-3 text-xs text-slate-500">Cost shows the full creation requirement. Remaining and progress bars credit saved active or paused progress; full creation time is shown when progress exists. Estimates use the entered Fixture Creation Speed at a constant rate, one Fixture at a time. No Synth materials are consumed.</p>
   </section>;
 }
 

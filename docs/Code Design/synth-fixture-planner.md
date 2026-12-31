@@ -12,7 +12,10 @@ The planner consumes shared finite stock once, treats explicit infinite supply a
 The result is an optimistic workload estimate: direct work plus ingredient work divided by the same selected slot capacity and input speed. It is not an exact Smarter Crafting event schedule. Locked recipes are not auto-unlocked, and in-flight crafts/reserved inputs, cancellation, dynamic speed and module queue changes are not simulated. Progress and availability in the actual game remain authoritative. The planner never writes or consumes live game inventory.
 
 ## Fixtures
-Row 4 cap50 and per-level effects use documented player-confirmed factors. C(L)=7e38*2^L, summed geometrically to the requested level, less saved current-level progress (active controller or stored progress, not their sum). Time assumes one Fixture at a time and progress units per second equal to the entered Fixture Creation Speed; the conversion requires a live tooltip comparison. No material costs. 
+Row 4 cap50 and per-level effects use documented player-confirmed factors. C(L)=7e38*2^L, summed geometrically to the requested level, less saved current-level progress (active controller or stored progress, not their sum). Time assumes one Fixture at a time and progress units per second equal to the entered Fixture Creation Speed. Cost and Remaining are separate, with progress bars representing credited work and full creation time shown separately from the remaining ETA. No material costs. 
+
+### Live tooltip comparison (2026-12-31)
+Titan Defense L39 → 40: in-game cost 3.85e50, creation time ~02:07:13 at displayed Fixture Creation Speed 5.04e46. The supplied export records exact controller requirement 3.848290697216e50 and active progress 4.9410408795545441e49 (12.84%). Full cost / displayed speed gives 7635.497 s (~02:07:16 when rounded up); the ~3 s difference is consistent with displayed speed rounding. Remaining work = 3.35418660926054559e50, remaining time ≈ 6655.132 s (~01:50:56). The tooltip reports full creation time, not remaining time. Progress is credited once and is static as of import; no live game progression is simulated. This validates the unit conversion at the supplied checkpoint.
 
 ## Evidence
 - [Synth](../Game%20Docs/systems/Synth/synth.md)

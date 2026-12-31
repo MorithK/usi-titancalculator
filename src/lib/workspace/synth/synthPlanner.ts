@@ -1,9 +1,10 @@
 import Decimal from "decimal.js";
-import type { SynthRecipe } from "./types";
+import type { SynthRecipe, SynthIngredient } from "./types";
 import { compatibleProfile, masteryXp, outputAt, ingredientFactorAt, timeFactorsBetween, masteryTargetCap } from "./recipeProfiles";
 
 const D = Decimal.clone({ precision: 50 });
 type Goal = { type: "stock"; quantity: string } | { type: "mastery"; level: number };
+type StageEstimate = { work:string; cumulative:string; error:string|null };
 type State = {
   recipe: SynthRecipe;
   inventory: Decimal;
@@ -43,6 +44,15 @@ export type SynthPlan = {
  * Work/available slots is an optimistic estimate, not an event scheduler.
  */
 export function planSynth(recipes: SynthRecipe[], targetId: string, goal: Goal): SynthPlan {
+  return runPlan(recipes,targetId,goal);
+}
+
+/** Module costs are material consumption, not independent inventory targets.
+ * All stages share the same working stock and evolving recipe mastery. */
+export function planMaterialStages(recipes:SynthRecipe[], stages:SynthIngredient[][]) {
+  return runPlan(recipes, null, {type:"materials",stages});
+}
+function runPlan(recipes:SynthRecipe[], targetId:string|null, goal:Goal|{type:"materials";stages:SynthIngredient[][]}): SynthPlan & {stages:StageEstimate[]} {
   const states = new Map<string, State>(recipes.map(recipe => [recipe.id, {
     recipe, inventory:new D(recipe.stock), infinite:recipe.infinite, level:recipe.level, xp:recipe.xp, next:recipe.nextLevelAt,
     output:1+recipe.outputBonus, time:new D(recipe.timeCost),
@@ -50,7 +60,10 @@ export function planSynth(recipes: SynthRecipe[], targetId: string, goal: Goal):
     profile:compatibleProfile(recipe), needsUnknownProjection:false,
     demanded:new D(0), crafts:new D(0), produced:new D(0), work:new D(0)
   }]));
-  const target = states.get(targetId);
+  const target = targetId===null?undefined:states.get(targetId);
+  const stages:StageEstimate[]=[];
+  const totalWork=()=>[...states.values()].reduce((sum,s)=>sum.plus(s.work),new D(0));
+  let completedStageWork=new D(0);
   let error: string | null = null;
   const stack = new Set<string>();
   let operations = 0;
@@ -122,8 +135,27 @@ export function planSynth(recipes: SynthRecipe[], targetId: string, goal: Goal):
     }
   }
   try {
-    if (!target) throw Error("Select an imported recipe.");
-    if (goal.type === "stock") {
+    if (goal.type==="materials") {
+      for (const stage of goal.stages) {
+        if (error) { stages.push({work:"0",cumulative:completedStageWork.toString(),error:"Not estimated after blocked entry."}); continue; }
+        const before=totalWork();
+        try {
+          for (const ingredient of stage) {
+            const quantity=new D(ingredient.amount);
+            if (!quantity.isFinite()||quantity.lt(0)||!quantity.isInteger()||quantity.gt("1e300"))
+              throw Error("Invalid material requirement.");
+            if (quantity.gt(0)) spend(ingredient.resourceId,quantity);
+          }
+          const cumulative=totalWork();
+          stages.push({work:cumulative.minus(before).toString(),cumulative:cumulative.toString(),error:null});
+          completedStageWork=cumulative;
+        } catch (cause) {
+          error=cause instanceof Error?cause.message:"Unable to plan module materials.";
+          stages.push({work:"0",cumulative:completedStageWork.toString(),error});
+        }
+      }
+    } else if (!target) throw Error("Select an imported recipe.");
+    else if (goal.type === "stock") {
       const quantity = new D(goal.quantity);
       if (!quantity.isFinite() || quantity.lt(0) || !quantity.isInteger() || quantity.gt("1e300"))
         throw Error("Enter a non-negative whole material quantity.");
@@ -145,8 +177,8 @@ export function planSynth(recipes: SynthRecipe[], targetId: string, goal: Goal):
       demand:s.demanded.toString(),crafted:s.crafts.toString(),output:s.produced.toString(),
       endStock:s.inventory.toString(),beforeLevel:s.recipe.level,afterLevel:s.level,work:s.work.toString() }));
   const direct = target?.work ?? new D(0);
-  const total = [...states.values()].reduce((sum,s)=>sum.plus(s.work),new D(0));
+  const total = goal.type==="materials"?completedStageWork:totalWork();
   return { rows, directWork:direct.toString(),upstreamWork:total.minus(direct).toString(),totalWork:total.toString(),
     targetCrafts:target?.crafts.toString() ?? "0",targetOutput:target?.produced.toString() ?? "0",
-    targetLevel:target?.level ?? 0,error };
+    targetLevel:target?.level ?? 0,error,stages };
 }

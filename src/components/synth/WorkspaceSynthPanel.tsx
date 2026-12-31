@@ -1,13 +1,15 @@
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type Dispatch, type SetStateAction } from "react";
 import Decimal from "decimal.js";
 import { usePlayerWorkspace } from "@/hooks/usePlayerWorkspace";
 import AffordabilityProgress from "@/components/AffordabilityProgress";
 import { formatScientific } from "@/utils/resourceMath";
 import { formatTimeToAfford } from "@/utils/timeToAfford";
-import type { SynthRecipe, SynthSnapshot, TitanFixture } from "@/lib/workspace/synth/types";
+import type { SynthRecipe, SynthSnapshot, TitanFixture, TitanModule, ModuleQueueEntry, SynthIngredient } from "@/lib/workspace/synth/types";
 import { FIXTURE_LEVEL_CAP, fixturePlan } from "@/lib/workspace/synth/fixturePlanner";
 import { masteryTargetCap } from "@/lib/workspace/synth/recipeProfiles";
-import { planSynth } from "@/lib/workspace/synth/synthPlanner";
+import { planSynth, planMaterialStages } from "@/lib/workspace/synth/synthPlanner";
+import { moduleDefinition, moduleNext, moduleUpgradePlan, planModuleQueue, MODULE_QUEUE_CAP } from "@/lib/workspace/synth/modulePlanner";
+import { MaterialIcon, MaterialLabel, ModuleIcon, materialName, tierColour, tierTextColour } from "./SynthIcons";
 
 const D = Decimal.clone({ precision: 50 });
 const card = "rounded-xl border border-slate-800 bg-[#111827] p-4";
@@ -18,7 +20,7 @@ const td = "border-t border-slate-800 px-3 py-2 text-sm align-middle";
 const numeric = "font-mono tabular-nums whitespace-nowrap";
 const primary = "rounded-md border border-cyan-500/50 bg-cyan-600/15 px-3 py-1.5 text-sm font-medium text-cyan-300 hover:bg-cyan-600/25 disabled:opacity-40";
 const secondary = "rounded-md border border-slate-700 px-3 py-1.5 text-sm text-slate-300 hover:bg-slate-800";
-const SEGMENTS = ["Synth","Fixtures"] as const;
+const SEGMENTS = ["Synth","Module Crafting","Fixtures"] as const;
 const fixtureIconFiles: Readonly<Record<string, string>> = {
   FixtureTitanDamage1: "_TitanDamage.svg",
   FixtureTitanDefense1: "_TitanShield.svg",
@@ -121,15 +123,15 @@ function RecipePlanner({snapshot, speed, setSpeed}: {snapshot:SynthSnapshot;spee
           </select>
         </label>
         <div className="flex flex-wrap items-center gap-2">
-          {tiers.map(t=><button key={t} type="button" aria-pressed={tier===t} className={tier===t?primary:secondary}
+          {tiers.map(t=><button key={t} type="button" aria-pressed={tier===t} className="rounded-md border px-3 py-1.5 text-sm font-medium" style={{color:tierTextColour(t),borderColor:tier===t?tierColour(t):"#334155",backgroundColor:tier===t?tierColour(t)+"22":"transparent"}}
             onClick={()=>{setTier(t);setTargetLevel(null);setSelectedId("");}}>T{t}</button>)}
         </div>
         <label className="flex items-center gap-2 py-2 text-sm text-slate-300"><input type="checkbox" checked={showCompleted} onChange={e=>setShowCompleted(e.target.checked)} className="accent-cyan-500"/>Show completed</label>
         <label className="flex items-center gap-2 py-2 text-sm text-slate-300"><input type="checkbox" checked={showLocked} onChange={e=>setShowLocked(e.target.checked)} className="accent-cyan-500"/>Show locked</label>
       </div>
       <div className="mt-3 flex flex-wrap gap-2">
-        {snapshot.slots.filter(s=>!s.locked).map(s=><span key={s.id} className="rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-400">
-          {s.id}: <span className="text-slate-200">{s.on ? snapshot.recipes.find(r=>r.id===s.recipeId)?.name ?? (s.recipeId || "Idle") : "Off"}</span>
+        {snapshot.slots.filter(s=>!s.locked).map(s=><span key={s.id} className="inline-flex items-center gap-1.5 rounded border border-slate-700 bg-slate-900 px-2 py-1 text-xs text-slate-400">
+          {s.id}: <span className="text-slate-200">{s.on && s.recipeId && snapshot.recipes.some(r=>r.id===s.recipeId)?<MaterialLabel id={s.recipeId} size={18} tierLabel/>:s.on?(s.recipeId||"Idle"):"Off"}</span>
         </span>)}
       </div>
     </section>
@@ -138,9 +140,10 @@ function RecipePlanner({snapshot, speed, setSpeed}: {snapshot:SynthSnapshot;spee
       {selected ? <>
         <div className="flex flex-wrap items-end gap-3">
           <label className="flex min-w-0 flex-col gap-1 text-xs text-slate-400">Recipe
-            <select aria-label="Target recipe" className={field} value={selected.id} onChange={e=>{const r=visible.find(r=>r.id===e.target.value);if(r)select(r);}}>
-              {visible.map(r=><option key={r.id} value={r.id}>{r.name}{r.locked?" (locked)":""}</option>)}
-            </select>
+            <span className="inline-flex items-center gap-2"><MaterialIcon id={selected.id} size={30}/>
+              <select aria-label="Target recipe" className={field} value={selected.id} onChange={e=>{const r=visible.find(r=>r.id===e.target.value);if(r)select(r);}}>
+                {visible.map(r=><option key={r.id} value={r.id}>{r.name}{r.locked?" (locked)":""}</option>)}
+              </select></span>
           </label>
           <div className="flex rounded-md border border-slate-700 bg-slate-900 p-0.5">
             {(["mastery","stock"] as const).map(mode=><button type="button" key={mode} aria-pressed={mode===goalMode}
@@ -170,7 +173,7 @@ function RecipePlanner({snapshot, speed, setSpeed}: {snapshot:SynthSnapshot;spee
             <table className="w-full whitespace-nowrap">
               <thead><tr><th className={th}>Material</th><th className={th}>Inventory</th><th className={th}>Demand</th><th className={th}>Crafts</th><th className={th}>Produced</th><th className={th}>Mastery</th><th className={th}>Time share</th></tr></thead>
               <tbody>{plan.rows.map(row=><tr key={row.id}>
-                <td className={td}>{row.name} <span className="text-xs text-slate-500">T{row.tier}</span></td>
+                <td className={td}><MaterialLabel id={row.id} name={row.name} tierLabel/></td>
                 <td className={td+" "+numeric}>{qty(row.stock,snapshot.recipes.find(r=>r.id===row.id)?.infinite)}</td>
                 <td className={td+" "+numeric}>{qty(row.demand)}</td><td className={td+" "+numeric+" text-cyan-300"}>{qty(row.crafted)}</td>
                 <td className={td+" "+numeric}>{qty(row.output)}</td>
@@ -184,14 +187,14 @@ function RecipePlanner({snapshot, speed, setSpeed}: {snapshot:SynthSnapshot;spee
       </> : <p className="text-sm text-slate-400">No recipes match these filters. Enable completed or locked recipes to inspect them.</p>}
     </section>
     <section className={card}>
-      <h3 className="mb-3 font-semibold text-white">T{tier} recipes</h3>
+      <h3 className="mb-3 font-semibold" style={{color:tierTextColour(tier)}}>T{tier} recipes</h3>
       <div className="overflow-x-auto">
         <table className="w-full whitespace-nowrap">
           <thead><tr><th className={th}>Recipe</th><th className={th}>Level</th><th className={th}>XP</th><th className={th}>Stock</th><th className={th}>Output</th><th className={th}>Time / craft</th><th className={th}>Next mastery (direct)</th></tr></thead>
           <tbody>{visible.map(recipe=>{
             const nextWork = recipe.nextLevelAt===null?null:new D(recipe.timeCost).times(recipe.nextLevelAt-recipe.xp);
             return <tr key={recipe.id} className={selected?.id===recipe.id?"bg-cyan-400/5":""}>
-              <td className={td}><button type="button" onClick={()=>select(recipe)} className="text-left font-medium text-cyan-300 hover:underline">{recipe.name}</button>
+              <td className={td}><button type="button" onClick={()=>select(recipe)} className="text-left font-medium hover:underline" style={{color:tierTextColour(recipe.tier)}}><MaterialLabel id={recipe.id} name={recipe.name}/></button>
                 {recipe.locked && <span className="ml-2 text-xs text-slate-500">Locked</span>}
               </td>
               <td className={td+" "+numeric}>{recipe.level}</td><td className={td+" "+numeric}>{recipe.nextLevelAt===null?"Max":qty(String(recipe.xp))+" / "+qty(String(recipe.nextLevelAt))}</td>
@@ -202,6 +205,119 @@ function RecipePlanner({snapshot, speed, setSpeed}: {snapshot:SynthSnapshot;spee
           })}</tbody>
         </table>
       </div>
+    </section>
+  </div>;
+}
+
+function ModuleName({module}: {module:TitanModule}) {
+  const definition=moduleDefinition(module.id);
+  return <span className="inline-flex items-center gap-2">
+    {definition&&<ModuleIcon file={definition.icon} active={module.active} locked={module.locked}/>}
+    <span className="font-medium text-slate-100">{module.name}</span>
+  </span>;
+}
+function ModuleIngredients({ingredients, recipes}: {ingredients:SynthIngredient[];recipes:SynthRecipe[]}) {
+  return <div className="space-y-1.5">{ingredients.map(i=>{
+    const resource=recipes.find(r=>r.id===i.resourceId);
+    const available=resource?.infinite?i.amount:resource?.stock??"0";
+    const affordable=resource?.infinite||new D(available).gte(i.amount);
+    return <div key={i.resourceId} className="flex items-center gap-2" title={materialName(i.resourceId)+" "+i.resourceId.match(/T\d+$/)?.[0]+": available / cost"}>
+      <MaterialLabel id={i.resourceId} tierLabel size={20}/>
+      <span className={"ml-auto text-right font-mono text-xs "+(affordable?"text-emerald-300":"text-slate-400")}>{resource?qty(resource.stock,resource.infinite):"—"} / {qty(i.amount)}</span>
+    </div>;
+  })}</div>;
+}
+function ModuleCraftingPanel({snapshot,speed,setSpeed,queue,setQueue}: {snapshot:SynthSnapshot;speed:string;setSpeed:(v:string)=>void;queue:ModuleQueueEntry[];setQueue:Dispatch<SetStateAction<ModuleQueueEntry[]>>}) {
+  const modules=useMemo(()=>snapshot.modules??[],[snapshot.modules]);
+  const slotMax=Math.max(1,snapshot.slots.filter(s=>!s.locked).length||4);
+  const [slotCount,setSlotCount]=useState(slotMax);
+  const rows=useMemo(()=>modules.map(module=>{
+    const next=moduleNext(module);
+    if (!next||module.locked) return {module,next,ingredients:[] as SynthIngredient[],work:"0",error:null as string|null};
+    const upgrade=moduleUpgradePlan(module);
+    const plan=planMaterialStages(snapshot.recipes,[upgrade.ingredients]);
+    return {module,next,ingredients:upgrade.ingredients,work:plan.totalWork,error:plan.error};
+  }),[modules,snapshot.recipes]);
+  const estimate=useMemo(()=>planModuleQueue(modules,snapshot.recipes,queue),[modules,snapshot.recipes,queue]);
+  const eligible=rows.filter(r=>r.next&&!r.next.tierUp&&!r.module.locked);
+  const addOne=(id:string)=>setQueue(prev=>prev.length<MODULE_QUEUE_CAP?[...prev,{moduleId:id,count:1}]:prev);
+  const addAll=(craftable:boolean)=>setQueue(prev=>{
+    const candidates=eligible.filter(r=>(!craftable||!r.error)&&!prev.some(e=>e.moduleId===r.module.id));
+    return [...prev,...candidates.map(r=>({moduleId:r.module.id,count:1}))].slice(0,MODULE_QUEUE_CAP);
+  });
+  const reorder=(index:number,delta:number)=>setQueue(prev=>{
+    const next=[...prev]; const to=index+delta;
+    if(to<0||to>=next.length)return prev;
+    [next[index],next[to]]=[next[to],next[index]];return next;
+  });
+  if (!modules.length) return <section className={card}><h3 className="font-semibold text-white">Module crafting</h3>
+    <p className="mt-2 text-sm text-slate-400">No Titan module data found. Reload the cloud workspace or import a save with Titan modules.</p></section>;
+  return <div className="space-y-4">
+    <section className={card}>
+      <div className="mb-3 flex flex-wrap items-end gap-3">
+        <SpeedInput label="Synth Speed" value={speed} onChange={setSpeed}/>
+        <label className="flex flex-col gap-1 text-xs text-slate-400">Synth slots
+          <select className={field} value={slotCount} onChange={e=>setSlotCount(Number(e.target.value))}>
+            {Array.from({length:slotMax},(_,i)=><option key={i+1} value={i+1}>{i+1}</option>)}
+          </select>
+        </label>
+        <div className="ml-auto flex flex-wrap items-center gap-3 text-xs text-slate-400">
+          <span><strong className="text-emerald-300">{modules.filter(m=>m.active).length}</strong> active</span>
+          <span>Queue: {snapshot.moduleQueueEnabled?"On":"Off"}</span>
+          <span>Repeat: {snapshot.moduleQueueRepeat?"On":"Off"}</span>
+          {snapshot.activeModuleCraft&&<span>Crafting: <strong className="text-cyan-300">{moduleDefinition(snapshot.activeModuleCraft)?.name}</strong></span>}
+        </div>
+      </div>
+      <div className="overflow-x-auto">
+        <table className="w-full whitespace-nowrap">
+          <thead><tr><th className={th}>Module</th><th className={th}>Status</th><th className={th}>Level</th><th className={th}>Next upgrade</th><th className={th}>Materials · available / cost</th><th className={th}>Time to craft</th><th className={th}></th></tr></thead>
+          <tbody>{rows.map(({module,next,ingredients,work,error})=><tr key={module.id} className={module.locked?"opacity-60":""}>
+            <td className={td}><ModuleName module={module}/></td>
+            <td className={td}><span className={module.locked?"text-slate-500":module.active?"text-emerald-300":"text-slate-400"}>{module.locked?"Locked":module.active?"Active":"Inactive"}</span></td>
+            <td className={td+" "+numeric}>T{module.tier} · {module.level}/10</td>
+            <td className={td+" "+numeric}>{next?next.tierUp?<span className="text-amber-300">Tier + → T{next.targetTier}</span>:module.level+" → "+next.targetLevel:"Maxed"}</td>
+            <td className={td}>{ingredients.length?<ModuleIngredients ingredients={ingredients} recipes={snapshot.recipes}/>:"—"}</td>
+            <td className={td+" "+numeric} title={error??undefined}>{module.locked||!next?"—":error?<span className="text-amber-300">Blocked</span>:new D(work).isZero()?<span className="text-emerald-300">Ready</span>:toDuration(work,speed,slotCount)}</td>
+            <td className={td}>{!module.locked&&next&&!next.tierUp&&<button type="button" disabled={queue.length>=MODULE_QUEUE_CAP} className={secondary+" disabled:opacity-30"} onClick={()=>addOne(module.id)}>+ Queue</button>}</td>
+          </tr>)}</tbody>
+        </table>
+      </div>
+      <p className="mt-2 text-xs text-slate-500">Tier-up requirements are shown separately; automatic tier transitions are not estimated. Hover over Blocked for the reason.</p>
+    </section>
+    <section className={card}>
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+        <h3 className="font-semibold text-white">Module queue <span className="font-normal text-xs text-slate-400">{queue.length}/{MODULE_QUEUE_CAP} entries</span></h3>
+        <div className="flex flex-wrap gap-2">
+          <button className={secondary} type="button" onClick={()=>addAll(false)} disabled={queue.length>=MODULE_QUEUE_CAP}>Add all</button>
+          <button className={primary} type="button" onClick={()=>addAll(true)} disabled={queue.length>=MODULE_QUEUE_CAP}>Add all craftable</button>
+          <button className={secondary} type="button" onClick={()=>setQueue(snapshot.moduleQueue??[])}>Restore save</button>
+          <button className={secondary} type="button" onClick={()=>setQueue([])}>Clear</button>
+        </div>
+      </div>
+      {queue.length?<div className="overflow-x-auto"><table className="w-full whitespace-nowrap">
+        <thead><tr><th className={th}>Module</th><th className={th}>Upgrades</th><th className={th}>Target</th><th className={th}>Entry estimate</th><th className={th}>Cumulative</th><th className={th}>Order</th></tr></thead>
+        <tbody>{estimate.rows.map((r,index)=>{
+          const module=modules.find(m=>m.id===r.entry.moduleId);
+          return <tr key={index} className="align-middle">
+            <td className={td}>{module?<ModuleName module={module}/>:r.entry.moduleId}</td>
+            <td className={td}><LevelInput label={r.entry.moduleId+" queue count "+(index+1)} value={r.entry.count} min={1} max={10}
+              onChange={count=>setQueue(prev=>prev.map((e,i)=>i===index?{...e,count}:e))}/></td>
+            <td className={td+" "+numeric}>{r.target}</td>
+            <td className={td+" "+numeric}>{r.error?<span className="text-amber-300" title={r.error}>Blocked</span>:toDuration(r.work,speed,slotCount)}</td>
+            <td className={td+" "+numeric}>{r.error?"—":toDuration(r.cumulative,speed,slotCount)}</td>
+            <td className={td}><div className="flex gap-1">
+              <button className={secondary+" disabled:opacity-30"} title="Move up" aria-label={"Move entry "+(index+1)+" up"} disabled={!index} onClick={()=>reorder(index,-1)}>↑</button>
+              <button className={secondary+" disabled:opacity-30"} title="Move down" aria-label={"Move entry "+(index+1)+" down"} disabled={index===queue.length-1} onClick={()=>reorder(index,1)}>↓</button>
+              <button className={secondary} title="Remove" aria-label={"Remove entry "+(index+1)} onClick={()=>setQueue(prev=>prev.filter((_,i)=>i!==index))}>×</button>
+            </div></td>
+          </tr>;
+        })}</tbody>
+      </table></div>:<p className="py-3 text-sm text-slate-400">Add module upgrades to estimate a crafting queue.</p>}
+      {estimate.rows.some(r=>r.error)&&<p role="status" className="mt-2 text-xs text-amber-300">{estimate.rows.find(r=>r.error)?.error} No complete queue ETA.</p>}
+      {queue.length>0&&<div className="mt-3 flex items-center justify-between border-t border-slate-800 pt-3 text-sm">
+        <span className="text-slate-400">{estimate.complete?"One queue pass":"Work through last complete entry"}</span><strong className="font-mono text-cyan-300">{toDuration(estimate.totalWork,speed,slotCount)}</strong>
+      </div>}
+      <p className="mt-3 text-xs text-slate-500">One-pass planning only. Shared materials are spent once, with recipe mastery changes included; repeat, automatic tier-up and failure removal are not simulated. Craftability means obtainable using the imported recipe state, not just stock on hand. Speed and slots are fixed. Changes never alter the game save.</p>
     </section>
   </div>;
 }
@@ -294,6 +410,8 @@ export default function WorkspaceSynthPanel({rates,onRateChange}: {rates:SynthRa
   const {workspace} = usePlayerWorkspace();
   const snapshot = workspace?.simulatedState.synth;
   const [view,setView] = useState<(typeof SEGMENTS)[number]>("Synth");
+  const [queue,setQueue]=useState<ModuleQueueEntry[]>(()=>snapshot?.moduleQueue??[]);
+  useEffect(()=>setQueue(snapshot?.moduleQueue??[]),[snapshot?.sourceTimestamp,snapshot?.moduleQueue]);
   if (!snapshot) return <section className={card}>
     <h3 className="font-semibold text-white">Synth &amp; Fixtures</h3>
     <p className="mt-2 text-sm text-slate-400">Import a game save or reload the cloud workspace to populate recipes and Fixture progress. If the original archive cannot be matched, load a save from Save Game Import.</p>
@@ -306,6 +424,7 @@ export default function WorkspaceSynthPanel({rates,onRateChange}: {rates:SynthRa
       <span className="text-xs text-slate-500">Imported inventory · planning only</span>
     </div>
     {view==="Synth" ? <RecipePlanner snapshot={snapshot} speed={rates.synth} setSpeed={v=>onRateChange("synth",v)}/>
+      : view==="Module Crafting"?<ModuleCraftingPanel key={snapshot.sourceTimestamp??"modules"} snapshot={snapshot} speed={rates.synth} setSpeed={v=>onRateChange("synth",v)} queue={queue} setQueue={setQueue}/>
       : <FixturePanel snapshot={snapshot} speed={rates.fixture} setSpeed={v=>onRateChange("fixture",v)}/>}
   </div>;
 }

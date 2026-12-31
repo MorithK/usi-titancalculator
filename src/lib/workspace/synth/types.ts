@@ -41,7 +41,26 @@ export interface TitanFixture {
   unlocked: boolean;
 }
 
+export interface TitanModule {
+  id: string;
+  name: string;
+  tier: number;
+  level: number;
+  active: boolean;
+  locked: boolean;
+}
+export interface ModuleQueueEntry {
+  moduleId: string;
+  count: number;
+}
+
 export interface SynthSnapshot {
+  /** Optional for older saved calculator snapshots. */
+  modules?: TitanModule[];
+  moduleQueue?: ModuleQueueEntry[];
+  moduleQueueEnabled?: boolean;
+  moduleQueueRepeat?: boolean;
+  activeModuleCraft?: string | null;
   recipes: SynthRecipe[];
   slots: SynthSlot[];
   fixtures: TitanFixture[];

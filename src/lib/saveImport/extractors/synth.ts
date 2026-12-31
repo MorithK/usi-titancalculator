@@ -1,7 +1,8 @@
 import Decimal from "decimal.js";
 import { isLosslessNumber } from "lossless-json";
 import type { USIDecodedSave } from "../types";
-import type { SynthSnapshot, SynthRecipe, SynthSlot, TitanFixture } from "@/lib/workspace/synth/types";
+import type { SynthSnapshot, SynthRecipe, SynthSlot, TitanFixture, TitanModule, ModuleQueueEntry } from "@/lib/workspace/synth/types";
+import { TITAN_MODULES, MODULE_LEVEL_CAP, MODULE_QUEUE_CAP } from "@/lib/workspace/synth/modulePlanner";
 import { TITAN_FIXTURES, FIXTURE_LEVEL_CAP } from "@/lib/workspace/synth/fixturePlanner";
 
 function object(value: unknown): Record<string, unknown> {
@@ -86,8 +87,28 @@ export function extractSynth(save: USIDecodedSave): SynthSnapshot | undefined {
     const progress = active === null ? stored : Decimal.max(stored, active).toString();
     fixtures.push({ ...definition, level, progress, unlocked: record.unlocked });
   }
-  if (!recipes.length && !fixtures.length) return undefined;
+  const moduleRecords = object(save.data.Modules?.modules_load);
+  const modules: TitanModule[] = [];
+  for (const definition of TITAN_MODULES) {
+    const m = object(moduleRecords[definition.id]);
+    const tier = integer(m.tier), level = integer(m.level);
+    if (m.removed !== false || typeof m.active !== "boolean" || typeof m.locked !== "boolean" ||
+        tier === null || tier < 1 || tier > 21-definition.materialStart || level === null || level > MODULE_LEVEL_CAP) continue;
+    modules.push({id:definition.id,name:definition.name,tier,level,active:m.active,locked:m.locked});
+  }
+  const moduleQueue: ModuleQueueEntry[] = [];
+  const queue = save.data.ModuleQueue?.queue_list_load;
+  if (Array.isArray(queue)) for (const entry of queue.slice(0,MODULE_QUEUE_CAP)) {
+    if (!Array.isArray(entry) || typeof entry[0] !== "string") continue;
+    const count = integer(entry[1]);
+    if (count && modules.some(m=>m.id===entry[0])) moduleQueue.push({moduleId:entry[0],count});
+  }
+  const rawActive = save.data.SynthModuleArea?.module_auto_crafting;
+  const activeModuleCraft = typeof rawActive === "string" && modules.some(m=>m.id===rawActive) ? rawActive : null;
+  if (!recipes.length && !fixtures.length && !modules.length) return undefined;
   return { recipes, slots, fixtures, activeFixtureId: selected,
+    modules,moduleQueue,moduleQueueEnabled:save.data.SynthingArea?.use_queue===true,
+    moduleQueueRepeat:save.data.ModuleQueue?.loop_queue===true,activeModuleCraft,
     fixtureAutoCheapest: controller?.auto_cheapest === true,
     fixtureQueueEnabled: controller?.use_queue === true,
     sourceTimestamp: save.timestamp };

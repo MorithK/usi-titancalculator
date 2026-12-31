@@ -7,10 +7,11 @@ import { formatScientific } from "@/utils/resourceMath";
 import { getResourceImageSrc } from "@/utils/resourceImages";
 
 export default function WorkspaceResourceRow({
-  resource, active, onSave
+  resource, active, onSave, compact = false
 }: {
   resource: WorkspaceResource;
   active: boolean;
+  compact?: boolean;
   onSave: (id: number, edit: ResourceEdit) => void;
 }) {
   const [editing, setEditing] = useState(false);
@@ -60,25 +61,40 @@ export default function WorkspaceResourceRow({
       setError(cause instanceof Error ? cause.message : "Unable to edit resource.");
     }
   }
+  const rateText = resource.perSecond === null ? "—/s" : `${formatScientific(resource.perSecond)}/s`;
+  const rateTitle = resource.perSecond === null ? "Rate unavailable" :
+    active ? "Current gain per second" : "Last known gain per second (not accruing in this region)";
+  const values = (
+    <div className="min-w-0 text-right font-mono tabular-nums leading-tight">
+      <div className="text-sm text-cyan-400">{formatScientific(resource.amount)}</div>
+      <div className={`text-xs ${active ? "text-slate-300" : "text-slate-500"}`} title={rateTitle}>
+        {rateText}
+      </div>
+    </div>
+  );
+  const image = src && <img src={src} alt={compact ? resource.resourceName : ""} title={resource.resourceName}
+    className={`size-5 shrink-0 object-contain ${resource.resourceType === "Specimen" ? "brightness-0 invert" : ""}`}/>;
+
+  if (compact) return (
+    <div className="flex min-w-0 items-center justify-between gap-2 py-1.5" title={resource.resourceName}>
+      {image || <span className="truncate text-xs" title={resource.resourceName}>{resource.resourceName}</span>}
+      {values}
+    </div>
+  );
+
   return (
-    <div className="space-y-2 border-b border-slate-800 py-2">
-      <div className="flex items-center justify-between gap-3">
-        <div className="flex min-w-0 items-center gap-2">
-          {src && <img src={src} alt="" aria-hidden="true" className={`h-6 w-6 shrink-0 object-contain ${resource.resourceType === "Specimen" ? "brightness-0 invert" : ""}`}/>}
-          <span className="break-words">{resource.resourceName}</span>
+    <div className="min-w-0 space-y-1.5 py-1.5">
+      <div className="flex min-w-0 items-center justify-between gap-2">
+        <div className="flex min-w-0 flex-1 items-center gap-1.5">
+          {image}
+          <span className="min-w-0 truncate text-xs" title={resource.resourceName}>{resource.resourceName}</span>
         </div>
-        <div className="flex shrink-0 items-center gap-2">
-          {!editing && <div className="text-right font-mono text-sm">
-            <div className="text-cyan-400">{formatScientific(resource.amount)}</div>
-            <div className="text-xs text-slate-400">
-              {resource.perSecond === null ? "Rate unavailable" : `${active ? "" : "Last known: "}${formatScientific(resource.perSecond)}/s`}
-              {!active && " · Inactive"}
-            </div>
-          </div>}
+        <div className="flex shrink-0 items-center gap-1">
+          {!editing && values}
           {editing ? <>
-            <Button type="button" variant="ghost" size="icon" title="Save resource changes" aria-label={`Save ${resource.resourceName} changes`} className="text-cyan-300" onClick={save}><Save aria-hidden="true" className="size-4"/></Button>
-            <Button type="button" variant="ghost" size="icon" title="Cancel editing" aria-label={`Cancel editing ${resource.resourceName}`} onClick={cancel}><X aria-hidden="true" className="size-4"/></Button>
-          </> : <Button type="button" variant="ghost" size="icon" title="Edit resource" aria-label={`Edit ${resource.resourceName}`} onClick={begin} className="text-slate-400 hover:text-cyan-300"><Pencil aria-hidden="true" className="size-4"/></Button>}
+            <Button type="button" variant="ghost" size="icon-sm" title="Save resource changes" aria-label={`Save ${resource.resourceName} changes`} className="text-cyan-300" onClick={save}><Save aria-hidden="true" className="size-4"/></Button>
+            <Button type="button" variant="ghost" size="icon-sm" title="Cancel editing" aria-label={`Cancel editing ${resource.resourceName}`} onClick={cancel}><X aria-hidden="true" className="size-4"/></Button>
+          </> : <Button type="button" variant="ghost" size="icon-sm" title="Edit resource" aria-label={`Edit ${resource.resourceName}`} onClick={begin} className="text-slate-400 hover:text-cyan-300"><Pencil aria-hidden="true" className="size-3.5"/></Button>}
         </div>
       </div>
       {editing && <form onSubmit={event=>{event.preventDefault();save();}} onKeyDown={event=>{
@@ -86,17 +102,17 @@ export default function WorkspaceResourceRow({
           event.preventDefault();
           if (!event.repeat) save();
         }
-      }} className="grid gap-2 sm:grid-cols-2">
+      }} className="grid grid-cols-2 gap-1.5">
         <label className="min-w-0 space-y-1 text-xs text-slate-300">
-          <span>Current amount</span>
+          <span>Amount</span>
           <input aria-label={`${resource.resourceName} amount`} value={amount} onChange={e=>setAmount(e.target.value)} className={inputClass} autoComplete="off" spellCheck={false}/>
         </label>
         <label className="min-w-0 space-y-1 text-xs text-slate-300">
-          <span>{active ? "Gain per second" : "Last known gain per second"}</span>
+          <span>{active ? "Gain/s" : "Last known gain/s"}</span>
           <input aria-label={`${resource.resourceName} gain per second`} value={rate} onChange={e=>setRate(e.target.value)} className={inputClass} placeholder="Unknown" autoComplete="off" spellCheck={false}/>
         </label>
-        <p className="text-xs text-slate-400 sm:col-span-2">Enter to save. Scientific notation supported. Blank rate = unknown. {!active && "Inactive resources do not accrue. "}Changes affect this workspace only.</p>
-        {error && <p role="alert" className="text-xs text-red-400 sm:col-span-2">{error}</p>}
+        <p className="col-span-2 text-xs text-slate-400">Enter to save. Blank gain = unknown.</p>
+        {error && <p role="alert" className="col-span-2 text-xs text-red-400">{error}</p>}
       </form>}
     </div>
   );

@@ -115,11 +115,11 @@ export default function AppShell({
   )
 
   return (
-    <div className="min-h-screen bg-[#0B1120] text-slate-200">
+    <div className="flex h-dvh min-w-0 flex-col overflow-hidden bg-[#0B1120] text-slate-200">
 
       {/* Application header */}
-      <header className="flex min-h-16 items-center justify-between
-        border-b border-slate-800 bg-[#111827] px-6">
+      <header className="flex min-h-16 shrink-0 items-center justify-between gap-3
+        border-b border-slate-800 bg-[#111827] px-4 lg:px-6">
 
         <div>
           <h1 className="text-lg font-bold tracking-wide text-cyan-400">
@@ -200,12 +200,11 @@ export default function AppShell({
         </div>
       </header>
 
-      <div className="lg:grid lg:grid-cols-[240px_minmax(0,1fr)]">
+      <div className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden lg:flex-row">
 
         {/* Desktop navigation */}
-        <aside className="hidden min-h-[calc(100vh-4rem)]
-          flex-col border-r border-slate-800
-          bg-[#111827] p-4 lg:flex">
+        <aside className="hidden min-h-0 w-60 shrink-0 flex-col overflow-y-auto
+          border-r border-slate-800 bg-[#111827] p-4 lg:flex">
 
           <p className="mb-4 px-4 text-xs font-semibold
             uppercase tracking-widest text-slate-500">
@@ -218,23 +217,22 @@ export default function AppShell({
         </aside>
 
         {/* Small-screen navigation */}
-        <nav className="flex gap-1 overflow-x-auto border-b
+        <nav className="flex shrink-0 gap-1 overflow-x-auto border-b
           border-slate-800 bg-[#111827] p-2 lg:hidden">
           {navigation.map(navigationButton)}
         </nav>
 
         {/* Main workspace */}
-        <main className="min-w-0 p-4 lg:p-8">
+        <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
 
-          <div className="mb-6">
+          <div className="shrink-0 px-4 pt-4 pb-3 lg:px-6 lg:pt-5">
             <h2 className="text-2xl font-semibold text-white">
               {selectedSection?.label}
             </h2>
-            <p className="mt-1 text-sm text-slate-400">
-              Titan progression and planning workspace
-            </p>
           </div>
 
+          {/* Core has two separate scroll regions; other tabs scroll here. */}
+          <div key={section} className={`min-h-0 min-w-0 flex-1 px-4 pb-4 lg:px-6 lg:pb-6 ${section === 'core' ? 'flex flex-col overflow-hidden' : 'overflow-auto'}`}>
           {sections[section] ?? (
               <div className="rounded-xl border border-slate-800
               bg-[#111827] p-8">
@@ -246,7 +244,7 @@ export default function AppShell({
               </p>
             </div>
           )}
-
+          </div>
         </main>
       </div>
     </div>

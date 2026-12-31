@@ -1,14 +1,13 @@
 
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { Save } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { persistCoreWorkspace } from "@/lib/workspace/core/saveCoreWorkspace";
 import type { WriteGuard } from "@/utils/writeGuard";
 import { usePlayerWorkspace } from "@/hooks/usePlayerWorkspace";
 import type { PlayerSnapshot } from "@/types/playerWorkspace";
-import WorkspaceResourceRow from "@/components/core/WorkspaceResourceRow";
+import WorkspaceResourceSidebar from "@/components/core/WorkspaceResourceSidebar";
 import { editWorkspaceResource, type ResourceEdit } from "@/lib/workspace/core/resourceEditActions";
-import { isResourceActive } from "@/lib/workspace/core/resourceActivity";
 import type { PurchaseSimulation } from "@/utils/purchaseMath";
 import { loadPublicPurchaseDefinitions, type WorkspacePurchaseDefinitions } from "@/lib/workspace/core/workspacePurchasePreview";
 import { prepareWorkspacePurchasePreview } from "@/lib/workspace/core/timedPurchasePreview";
@@ -56,7 +55,7 @@ interface PendingGuestPurchase {
  *
  * No authenticated data or database writes are used.
  */
-export default function WorkspaceCorePanel({ userId, writeGuard, writing = false, onSaved }: { userId?: string; writeGuard?: WriteGuard; writing?: boolean; onSaved?: (regionId:number) => void } = {}) {
+export default function WorkspaceCorePanel({ userId, writeGuard, writing = false, onSaved, workspaceControls }: { userId?: string; writeGuard?: WriteGuard; writing?: boolean; onSaved?: (regionId:number) => void; workspaceControls?: ReactNode } = {}) {
 
   const {
     workspace,
@@ -540,17 +539,19 @@ export default function WorkspaceCorePanel({ userId, writeGuard, writing = false
 
   if (loading) {
     return (
-      <p className="text-sm text-slate-400">
-        Loading purchase definitions...
-      </p>
+      <div className="min-h-0 flex-1 space-y-4 overflow-auto">
+        {workspaceControls}
+        <p className="text-sm text-slate-400">Loading purchase definitions...</p>
+      </div>
     );
   }
 
   if (!definitions) {
     return (
-      <p role="alert" className="text-sm text-red-400">
-        {error ?? "Purchase definitions are unavailable."}
-      </p>
+      <div className="min-h-0 flex-1 space-y-4 overflow-auto">
+        {workspaceControls}
+        <p role="alert" className="text-sm text-red-400">{error ?? "Purchase definitions are unavailable."}</p>
+      </div>
     );
   }
 
@@ -576,96 +577,11 @@ export default function WorkspaceCorePanel({ userId, writeGuard, writing = false
   ) : null;
 
   return (
-    <fieldset disabled={writing} className="min-w-0 space-y-4 rounded-lg border
-      border-slate-700 p-4">
-      
-      {/* Active farming region for the guest calculator. */}
-      <div className="rounded-xl border border-slate-800
-        bg-[#111827] p-4">
-
-        <label
-          htmlFor="guest-farming-region"
-          className="mb-2 block text-sm font-medium text-white"
-        >
-          Active Farming Region
-        </label>
-
-        <select
-          id="guest-farming-region"
-          value={snapshot.farmingRegionId}          
-          onChange={event => {
-            handleFarmingRegionChange(
-              Number(event.target.value),
-              Date.now()
-            );
-          }}
-                    className="w-full rounded-md border border-slate-700
-            bg-slate-900 px-3 py-2 text-white"
-        >
-          <option value={1}>Surface</option>
-          <option value={2}>Antumbra</option>
-          <option value={3}>Penumbra</option>
-          <option value={4}>Umbra</option>
-        </select>
-
-        <p className="mt-2 text-xs text-slate-400">
-          Changes calculator calculations only.
-          Your imported progression remains unchanged.
-        </p>
-      </div>
-
-      {/*
-      * Guest resource overview.
-      *
-      * All balances come from the current simulated workspace.
-      * Purchases update this same snapshot, so displayed
-      * balances change automatically without reloading data.
-      *
-      * Manual resource edits update only simulatedState. The
-      * imported baseline and database remain unchanged.
-      */}
-      <div className="grid grid-cols-1 gap-4 xl:grid-cols-2">
-        {(["Fragment", "Specimen"] as const).map(resourceType => {
-
-          const resources = (displaySnapshot?.resources ?? []).filter(
-            resource =>
-            resource.resourceType === resourceType &&
-            resource.resourceTypeId !== 10
-          );
-
-          return (
-            <section
-              key={resourceType}
-              className="rounded-xl border border-slate-800
-                bg-[#111827] p-4"
-            >
-              <h3 className="mb-3 font-semibold text-white">
-                {resourceType === "Fragment"
-                  ? "Fragments"
-                  : "Specimens"}
-              </h3>
-
-              <div className="space-y-2">
-                {resources.map(resource => (
-                  <WorkspaceResourceRow
-                    key={resource.resourceTypeId}
-                    resource={resource}
-                    active={isResourceActive(resource.resourceTypeId, resource.resourceType, snapshot.farmingRegionId)}
-                    onSave={handleResourceEdit}
-                  />
-                ))}
-
-                {resources.length === 0 && (
-                  <p className="text-sm text-slate-500">
-                    No imported {resourceType.toLowerCase()} resources.
-                  </p>
-                )}
-              </div>
-            </section>
-          );
-        })}
-      </div>
-
+    <div className="grid min-h-0 min-w-0 flex-1 grid-rows-[auto_minmax(0,1fr)] gap-3 md:grid-cols-[minmax(0,1fr)_auto] md:grid-rows-1">
+      {/* The purchase panels scroll independently of the stationary resource rail. */}
+      <fieldset disabled={writing}
+        className="order-last min-h-0 min-w-0 space-y-4 overflow-auto overscroll-contain border-0 p-0 md:order-first">
+        {workspaceControls}
       {/*
       * Shared Titan interface, currently read-only.
       *
@@ -714,6 +630,13 @@ export default function WorkspaceCorePanel({ userId, writeGuard, writing = false
       </div>}
       {saveMessage && <p role="status" className="text-sm text-green-400">{saveMessage}</p>}
       {saveError && <p role="alert" className="text-sm text-red-400">{saveError}</p>}
-    </fieldset>
+      {userId && <p className="text-xs text-amber-300">
+        Core changes are local until you use Save in either upgrade panel. Other systems remain local simulations.
+      </p>}
+      </fieldset>
+      <WorkspaceResourceSidebar resources={displaySnapshot?.resources ?? snapshot.resources}
+        farmingRegionId={snapshot.farmingRegionId} disabled={writing}
+        onRegionChange={handleFarmingRegionChange} onSave={handleResourceEdit}/>
+    </div>
   );
 }

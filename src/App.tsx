@@ -368,6 +368,56 @@ export default function App() {
       )
     }
 
+  const cloudWorkspaceControls = (
+    <section className="rounded-xl border
+      border-slate-700 bg-[#111827] p-4">
+
+      <div className="flex flex-wrap items-center
+        justify-between gap-4">
+
+        <div>
+          <h3 className="font-semibold text-white">
+            Calculator Workspace
+          </h3>
+
+          <p className="mt-1 text-sm text-slate-400">
+            {workspace
+              ? 'A calculator workspace is loaded.'
+              : autoLoadingCloud ? 'Restoring your saved calculator workspace.' : 'Load your cloud data or import a game save.'}
+          </p>
+        </div>
+
+        <button
+          type="button"
+          disabled={loadingCloud || autoLoadingCloud || writing}
+          onClick={() => void handleLoadCloudWorkspace()}
+          className="rounded bg-cyan-600 px-4 py-2
+            text-white disabled:opacity-40"
+        >
+          {loadingCloud || autoLoadingCloud
+            ? 'Loading...'
+            : workspace ? 'Reload Cloud Workspace' : 'Load Cloud Workspace'}
+        </button>
+      </div>
+
+      {cloudMessage && (
+        <p role="status" className="mt-3 text-sm
+          text-cyan-300">
+          {cloudMessage}
+        </p>
+      )}
+
+      {workspace && (
+        <p className="mt-3 text-sm text-slate-400">
+          Simulated changes:
+          {' '}
+          {workspace.hasUnsavedChanges ? 'Yes' : 'No'}
+        </p>
+      )}
+
+    </section>
+  );
+
   return (
     <AppShell
       key={user.id}
@@ -385,82 +435,25 @@ export default function App() {
           />        
         ),
         
-        core: (
-          <div className="min-w-0 space-y-6">
-        
-            <section className="rounded-xl border
-              border-slate-700 bg-[#111827] p-4">
-        
-              <div className="flex flex-wrap items-center
-                justify-between gap-4">
-        
-                <div>
-                  <h3 className="font-semibold text-white">
-                    Calculator Workspace
-                  </h3>
-        
-                  <p className="mt-1 text-sm text-slate-400">
-                    {workspace
-                      ? 'A calculator workspace is loaded.'
-                      : autoLoadingCloud ? 'Restoring your saved calculator workspace.' : 'Load your cloud data or import a game save.'}
-                  </p>
-                </div>
-        
-                <button
-                  type="button"
-                  disabled={loadingCloud || autoLoadingCloud || writing}
-                  onClick={() => void handleLoadCloudWorkspace()}
-                  className="rounded bg-cyan-600 px-4 py-2
-                    text-white disabled:opacity-40"
-                >
-                  {loadingCloud || autoLoadingCloud
-                    ? 'Loading...'
-                    : workspace ? 'Reload Cloud Workspace' : 'Load Cloud Workspace'}
-                </button>
-              </div>
-        
-              {cloudMessage && (
-                <p role="status" className="mt-3 text-sm
-                  text-cyan-300">
-                  {cloudMessage}
-                </p>
-              )}
-        
-              {workspace && (
-                <p className="mt-3 text-sm text-slate-400">
-                  Simulated changes:
-                  {' '}
-                  {workspace.hasUnsavedChanges ? 'Yes' : 'No'}
-                </p>
-              )}
-        
-            </section>        
-
-          {workspace ? (
-            <WorkspaceCorePanel userId={user.id} writeGuard={writeGuard} writing={writing} onSaved={regionId => {
+        core: workspace ? (
+          <WorkspaceCorePanel userId={user.id} writeGuard={writeGuard} writing={writing}
+            workspaceControls={cloudWorkspaceControls} onSaved={regionId => {
               setSavedRegion(regionId);
               setResourceRevision(previous => previous + 1);
               setProgressionRevision(previous => previous + 1);
             }} />
-          ) : (
+        ) : (
+          <div className="min-h-0 min-w-0 flex-1 space-y-4 overflow-auto">
+            {cloudWorkspaceControls}
             <div className="rounded-lg border border-slate-700 p-6">
-              <h3 className="font-semibold text-white">
-                No calculator workspace loaded
-              </h3>
+              <h3 className="font-semibold text-white">No calculator workspace loaded</h3>
               <p className="mt-2 text-sm text-slate-400">
                 {autoLoadingCloud ? 'Loading your saved workspace…' : 'Import a game save or retry loading your cloud workspace.'}
               </p>
             </div>
-          )}
-        
-            {workspace && (
-              <p className="text-xs text-amber-300">
-                Core changes are local until you use Save in either upgrade panel. Other systems remain local simulations.
-              </p>
-            )}
           </div>
-        ),      
-                
+        ),
+
         saveImport: (
           <fieldset
             disabled={writing}

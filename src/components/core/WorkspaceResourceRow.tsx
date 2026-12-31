@@ -65,7 +65,7 @@ export default function WorkspaceResourceRow({
   const rateTitle = resource.perSecond === null ? "Rate unavailable" :
     active ? "Current gain per second" : "Last known gain per second (not accruing in this region)";
   const values = (
-    <div className="min-w-0 text-right font-mono tabular-nums leading-tight">
+    <div className={`min-w-0 font-mono tabular-nums leading-tight ${compact ? "text-left" : "text-right"}`}>
       <div className="text-sm text-cyan-400">{formatScientific(resource.amount)}</div>
       <div className={`text-xs ${active ? "text-slate-300" : "text-slate-500"}`} title={rateTitle}>
         {rateText}
@@ -76,7 +76,7 @@ export default function WorkspaceResourceRow({
     className={`size-5 shrink-0 object-contain ${resource.resourceType === "Specimen" ? "brightness-0 invert" : ""}`}/>;
 
   if (compact) return (
-    <div className="flex min-w-0 items-center justify-between gap-2 py-1.5" title={resource.resourceName}>
+    <div className="flex min-w-0 items-center justify-start gap-2 py-1.5" title={resource.resourceName}>
       {image || <span className="truncate text-xs" title={resource.resourceName}>{resource.resourceName}</span>}
       {values}
     </div>
